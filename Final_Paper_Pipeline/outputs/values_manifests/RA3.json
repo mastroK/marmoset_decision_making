@@ -61,12 +61,6 @@
         "mean": 15.90738164430276,
         "sem": 2.3581741630598128,
         "n": 5
-      },
-      {
-        "Behavioral_State": "Unknown",
-        "mean": 124.59935773525372,
-        "sem": 51.8295181363615,
-        "n": 5
       }
     ],
     "post_win_vs_post_loss": [
@@ -96,32 +90,32 @@
       },
       {
         "Behavioral_State": "Exploit",
-        "post_win_mean": 6.747273474431123,
-        "post_loss_mean": 6.638754218430854,
+        "post_win_mean": 6.645422991002943,
+        "post_loss_mean": 6.5100466486376165,
         "n_animals": 5,
         "wilcoxon_stat": 6.0,
         "wilcoxon_p": 0.8125
       },
       {
         "Behavioral_State": "Left Bias",
-        "post_win_mean": 12.83023115648283,
-        "post_loss_mean": 10.022358505959886,
+        "post_win_mean": 11.144615213381766,
+        "post_loss_mean": 9.859651307958941,
         "n_animals": 5,
-        "wilcoxon_stat": 5.0,
-        "wilcoxon_p": 0.625
+        "wilcoxon_stat": 7.0,
+        "wilcoxon_p": 1.0
       },
       {
         "Behavioral_State": "Random Exploration",
-        "post_win_mean": 16.521878383636356,
-        "post_loss_mean": 12.256230221869565,
+        "post_win_mean": 15.337271765681939,
+        "post_loss_mean": 13.172109767600466,
         "n_animals": 5,
         "wilcoxon_stat": 6.0,
         "wilcoxon_p": 0.8125
       },
       {
         "Behavioral_State": "Right Bias",
-        "post_win_mean": 20.059226124117536,
-        "post_loss_mean": 13.943910905789417,
+        "post_win_mean": 20.47883730736584,
+        "post_loss_mean": 13.943708832250957,
         "n_animals": 5,
         "wilcoxon_stat": 3.0,
         "wilcoxon_p": 0.3125
@@ -431,12 +425,6 @@
           "Behavioral_State": "Right Bias",
           "mean": 15.90738164430276,
           "sem": 2.3581741630598128,
-          "n": 5
-        },
-        {
-          "Behavioral_State": "Unknown",
-          "mean": 124.59935773525372,
-          "sem": 51.8295181363615,
           "n": 5
         }
       ]

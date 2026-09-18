@@ -423,3 +423,161 @@ def run_random_forest_validation(df, target_col, predictor_features, train_sessi
         "corrected_accuracy_gain": rf_accuracy - baseline_accuracy,
         "feature_importances": dict(zip(predictor_features, [float(v) for v in rf.feature_importances_])),
     }
+
+
+# ---------------------------------------------------------------------------
+# Reviewer-response addition (RA2_validation_statistics.ipynb, R2-Maj1
+# revision): aggregates run_random_forest_validation's per-fold
+# `per_class_report` into one per-class summary -- mean +/- 95% CI
+# precision/recall/F1 across the 5 folds, plus total n (support summed
+# across folds) so class imbalance sits right next to the metrics. The
+# per-fold reports already exist in the manifest; this is a
+# re-aggregation, not a new model fit.
+# ---------------------------------------------------------------------------
+
+def aggregate_rf_per_class_metrics(per_fold_reports, classes):
+    """`per_fold_reports` is a list of `run_random_forest_validation`'s own
+    `per_class_report` dicts, one per fold. Returns a DataFrame with one
+    row per class: precision/recall/f1 mean + 95% CI across folds, and
+    n_trials_total (support summed across folds).
+    """
+    from scipy import stats as scipy_stats
+
+    rows = []
+    for cls in classes:
+        precisions = [r[cls]["precision"] for r in per_fold_reports]
+        recalls = [r[cls]["recall"] for r in per_fold_reports]
+        f1s = [r[cls]["f1-score"] for r in per_fold_reports]
+        supports = [r[cls]["support"] for r in per_fold_reports]
+        n_folds = len(precisions)
+
+        def _mean_ci(vals):
+            vals = np.asarray(vals, dtype=float)
+            mean = float(vals.mean())
+            if n_folds > 1:
+                sem = vals.std(ddof=1) / np.sqrt(n_folds)
+                tcrit = scipy_stats.t.ppf(0.975, n_folds - 1)
+                return mean, float(mean - tcrit * sem), float(mean + tcrit * sem)
+            return mean, float("nan"), float("nan")
+
+        p_mean, p_lo, p_hi = _mean_ci(precisions)
+        r_mean, r_lo, r_hi = _mean_ci(recalls)
+        f_mean, f_lo, f_hi = _mean_ci(f1s)
+        rows.append({
+            "state": cls,
+            "precision_mean": p_mean, "precision_ci95_low": p_lo, "precision_ci95_high": p_hi,
+            "recall_mean": r_mean, "recall_ci95_low": r_lo, "recall_ci95_high": r_hi,
+            "f1_mean": f_mean, "f1_ci95_low": f_lo, "f1_ci95_high": f_hi,
+            "n_trials_total": int(sum(supports)),
+            "n_folds": n_folds,
+        })
+    return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------------------
+# Reviewer-response addition (RA2_validation_statistics.ipynb, R2-Maj1
+# revision): bootstrap cluster-stability across k -- a fourth, independent
+# line of evidence on k alongside silhouette (K-Means-partition-based),
+# cross-validated ARI (recovers the RULE-BASED labels), and RF
+# recoverability (supervised, immune to both of the above). Standard
+# subsample/bootstrap stability design (e.g. Ben-Hur, Elisseeff & Guyon
+# 2002): resample sessions with replacement, refit K-Means on each
+# resample, predict the FULL dataset's cluster assignments from each
+# resampled fit (so every bootstrap replicate yields a partition over the
+# SAME trials, directly comparable), then pairwise ARI between replicates.
+# A k whose bootstrap fits agree with each other (high pairwise ARI) is a
+# more reproducible clustering solution than a k whose fits disagree.
+# ---------------------------------------------------------------------------
+
+def bootstrap_cluster_stability(df, features, k_range, seed, n_bootstrap=50, session_col="Session_ID"):
+    """Resamples SESSIONS (not trials, to respect within-session
+    dependence -- a session drawn twice contributes its trials twice to
+    that resample's training fit) with replacement, `n_bootstrap` times,
+    with a fixed seed schedule (`seed + b`) reused identically across
+    every k (the resample itself doesn't depend on k, so redrawing per k
+    would only add noise, not rigor). For each k and each resample: fits
+    a fresh StandardScaler + KMeans on that resample's own trials (fold-
+    train-only scaling, matching `run_kmeans_validation`'s convention),
+    then predicts cluster labels for the FULL dataset's trials with that
+    fit. Pairwise ARI is computed between every pair of the resulting
+    `n_bootstrap` full-dataset partitions.
+
+    Per this pipeline's standing pseudoreplication-correction convention,
+    the summary is NOT a naive mean over all C(n_bootstrap, 2) pairs
+    (which are not independent -- each replicate contributes to
+    n_bootstrap-1 of them). Instead, each replicate's own mean similarity
+    to every other replicate is computed first, and the mean +/- 95% CI
+    is taken ACROSS THOSE `n_bootstrap` (genuinely independent) values.
+
+    Returns (detail_df, summary_df):
+      - detail_df: one row per (k, bootstrap_i, bootstrap_j, ari) -- full
+        pairwise disclosure.
+      - summary_df: one row per k with mean_pairwise_ari, ci95_low/high,
+        n_bootstrap.
+    """
+    from itertools import combinations
+    from scipy import stats as scipy_stats
+
+    d_valid = df.dropna(subset=features).reset_index(drop=True).copy()
+    sessions_all = d_valid[session_col].unique()
+    n_sessions = len(sessions_all)
+
+    resampled_session_lists = []
+    for b in range(n_bootstrap):
+        rng_b = np.random.default_rng(seed + b)
+        resampled_session_lists.append(rng_b.choice(sessions_all, size=n_sessions, replace=True))
+
+    detail_rows, summary_rows = [], []
+    for k in k_range:
+        partitions = []
+        for b, boot_sessions in enumerate(resampled_session_lists):
+            train_df = pd.concat([d_valid[d_valid[session_col] == s] for s in boot_sessions], ignore_index=True)
+            scaler = StandardScaler()
+            X_train = scaler.fit_transform(train_df[features])
+            X_full = scaler.transform(d_valid[features])
+            km = KMeans(n_clusters=k, random_state=seed + b, n_init=10)
+            km.fit(X_train)
+            partitions.append(km.predict(X_full))
+
+        pair_matrix = np.full((n_bootstrap, n_bootstrap), np.nan)
+        for i, j in combinations(range(n_bootstrap), 2):
+            ari = float(adjusted_rand_score(partitions[i], partitions[j]))
+            pair_matrix[i, j] = pair_matrix[j, i] = ari
+            detail_rows.append({"k": k, "bootstrap_i": i, "bootstrap_j": j, "ari": ari})
+
+        per_replicate_mean = np.nanmean(pair_matrix, axis=1)
+        mean_ari = float(per_replicate_mean.mean())
+        sem = per_replicate_mean.std(ddof=1) / np.sqrt(n_bootstrap)
+        tcrit = scipy_stats.t.ppf(0.975, n_bootstrap - 1)
+        summary_rows.append({
+            "k": k, "mean_pairwise_ari": mean_ari,
+            "ci95_low": float(mean_ari - tcrit * sem), "ci95_high": float(mean_ari + tcrit * sem),
+            "n_bootstrap": n_bootstrap,
+        })
+
+    return pd.DataFrame(detail_rows), pd.DataFrame(summary_rows)
+
+
+# ---------------------------------------------------------------------------
+# Reviewer-response addition (RA2_validation_statistics.ipynb, R2-Maj1
+# revision): the k=3-vs-k=4 comparison artifact -- a single K-Means fit on
+# the FULL canonical dataset (no train/test split; this is a descriptive
+# "shown for comparison" figure, not a held-out generalization check),
+# cross-tabulated against the rule-based target to show directly whether
+# reducing k merges Left Bias and Right Bias into one cluster while
+# preserving the Engaged/Exploration split.
+# ---------------------------------------------------------------------------
+
+def fit_kmeans_and_crosstab(df, target_col, features, k, seed):
+    """Fits K-Means at a single `k` on the full (non-split) dataset and
+    cross-tabulates the resulting cluster assignments against
+    `target_col`. Returns (crosstab_df, cluster_labels_series) --
+    crosstab_df is target_col (rows) x cluster id (columns), raw counts.
+    """
+    d = df.loc[df[target_col] != "Unknown"].dropna(subset=features + [target_col]).copy()
+    scaler = StandardScaler()
+    X = scaler.fit_transform(d[features])
+    km = KMeans(n_clusters=k, random_state=seed, n_init=10)
+    d["_cluster"] = km.fit_predict(X)
+    crosstab = pd.crosstab(d[target_col], d["_cluster"])
+    return crosstab, d["_cluster"]

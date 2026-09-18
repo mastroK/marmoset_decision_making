@@ -476,17 +476,21 @@ def state_behavioral_metrics_by_state(df, states, min_trials=5):
 # artifact of the classifier definition.
 # ---------------------------------------------------------------------------
 
-def psychometric_slope_by_state(df_q, states, min_trials=20, acc_col="Rolling_Accuracy", acc_band=None):
+def psychometric_slope_by_state(df_q, states, min_trials=20, acc_col="Rolling_Accuracy", acc_band=None,
+                                 state_col="Behavioral_State"):
     """Per-animal logistic-regression slope (and 95% CI) of Choice_Binary
     on Q_diff (Q_right - Q_left), fit separately within each state in
-    `states`. `df_q` must already carry Q_diff/Choice_Binary/Behavioral_State
+    `states`. `df_q` must already carry Q_diff/Choice_Binary/`state_col`
     (i.e. the output of `q_following_model.compute_qvalues_sticky` merged
     onto a classified dataframe). `acc_band=(lo, hi)` restricts to
     `lo <= acc_col <= hi` before fitting (circularity control -- see module
     note above); `acc_band=None` (default) uses all trials in each state.
+    `state_col` defaults to `Behavioral_State` but accepts any categorical
+    grouping column -- e.g. `accuracy_tier_within_switch_eligible_pool`'s
+    `Accuracy_Tier`, to run this exact same test on a different partition.
 
     Returns (animal_df, summary_df):
-      - animal_df: one row per (Animal_Name, Behavioral_State) with slope/CI/n.
+      - animal_df: one row per (Animal_Name, state_col value) with slope/CI/n.
       - summary_df: per-state mean slope +/- 95% CI ACROSS ANIMALS (matching
         this pipeline's standing pseudoreplication-correction convention --
         session/trial-level fits are per-animal, then animals are the unit
@@ -500,7 +504,7 @@ def psychometric_slope_by_state(df_q, states, min_trials=20, acc_col="Rolling_Ac
         d = d[(d[acc_col] >= lo) & (d[acc_col] <= hi)]
 
     records = []
-    for (animal, state), g in d.groupby(["Animal_Name", "Behavioral_State"], observed=True):
+    for (animal, state), g in d.groupby(["Animal_Name", state_col], observed=True):
         if state not in states:
             continue
         valid = g.dropna(subset=["Q_diff", "Choice_Binary"])
@@ -514,7 +518,7 @@ def psychometric_slope_by_state(df_q, states, min_trials=20, acc_col="Rolling_Ac
             continue
         ci = fit.conf_int().loc["Q_diff"]
         records.append({
-            "Animal_Name": animal, "Behavioral_State": state,
+            "Animal_Name": animal, state_col: state,
             "slope": float(fit.params["Q_diff"]),
             "ci95_low": float(ci[0]), "ci95_high": float(ci[1]),
             "n_trials": int(len(valid)),
@@ -538,8 +542,249 @@ def psychometric_slope_by_state(df_q, states, min_trials=20, acc_col="Rolling_Ac
             "n_animals": n,
         })
 
-    summary_df = animal_df.groupby("Behavioral_State").apply(_summarize, include_groups=False).reset_index()
+    summary_df = animal_df.groupby(state_col).apply(_summarize, include_groups=False).reset_index()
     return animal_df, summary_df
+
+
+# ---------------------------------------------------------------------------
+# Reviewer-response addition (RA1_exploration_states.ipynb, R1-C1/R2-1): the
+# actual psychometric curve (empirical P(Choice_Binary) vs Q_diff, plus a
+# smooth logistic overlay) underlying `psychometric_slope_by_state`'s slope
+# statistic -- for plotting, not a new test. Same per-animal-then-average
+# convention: bin edges are shared (pooled quantiles within state) so
+# animals align on the same x-bins, each animal's bin means are computed
+# separately, then averaged across animals for the plotted point +/- SEM;
+# the curve overlay averages each animal's own logistic prediction (the
+# same per-animal fit `psychometric_slope_by_state` already computes) rather
+# than refitting a pooled model, so one high-trial animal can't dominate it.
+# ---------------------------------------------------------------------------
+
+def psychometric_curve_by_state(df_q, states, n_bins=7, min_trials=20, min_trials_per_bin=10,
+                                 acc_col="Rolling_Accuracy", acc_band=None, curve_points=100,
+                                 state_col="Behavioral_State"):
+    """Binned empirical psychometric curve + smooth logistic overlay, per
+    state, for plotting the choice-vs-Q_diff relationship
+    `psychometric_slope_by_state` summarizes as a single slope. `state_col`
+    defaults to `Behavioral_State` but accepts any categorical grouping
+    column, same as `psychometric_slope_by_state`.
+
+    Returns dict keyed by state:
+      {"binned": DataFrame[bin_center, p_mean, p_sem, n_animals],
+       "curve": {"x": [...], "y_mean": [...], "y_sem": [...], "n_animals": int}}
+    A state with no animal clearing `min_trials` returns empty structures
+    rather than raising, matching this module's other honest-limitation
+    handling.
+    """
+    import statsmodels.api as sm
+
+    d = df_q
+    if acc_band is not None:
+        lo, hi = acc_band
+        d = d[(d[acc_col] >= lo) & (d[acc_col] <= hi)]
+
+    out = {}
+    for state in states:
+        sub = d[d[state_col] == state].dropna(subset=["Q_diff", "Choice_Binary"])
+        empty = {"binned": pd.DataFrame(), "curve": {"x": [], "y_mean": [], "y_sem": [], "n_animals": 0}}
+        if sub.empty:
+            out[state] = empty
+            continue
+
+        try:
+            bin_edges = np.unique(np.quantile(sub["Q_diff"], np.linspace(0, 1, n_bins + 1)))
+        except Exception:
+            bin_edges = np.linspace(sub["Q_diff"].min(), sub["Q_diff"].max(), n_bins + 1)
+        if len(bin_edges) < 3:
+            out[state] = empty
+            continue
+
+        lo_grid, hi_grid = sub["Q_diff"].quantile(0.01), sub["Q_diff"].quantile(0.99)
+        x_grid = np.linspace(lo_grid, hi_grid, curve_points)
+
+        bin_records, curve_ys = [], []
+        for animal, g in sub.groupby("Animal_Name", observed=True):
+            if len(g) < min_trials or g["Choice_Binary"].nunique() < 2:
+                continue
+            g = g.copy()
+            g["_bin_idx"] = pd.cut(g["Q_diff"], bins=bin_edges, include_lowest=True, labels=False)
+            for bin_idx, gb in g.groupby("_bin_idx", observed=True):
+                if len(gb) < min_trials_per_bin:
+                    continue
+                bin_records.append({
+                    "Animal_Name": animal, "bin_idx": int(bin_idx),
+                    "bin_center": float(gb["Q_diff"].mean()),
+                    "p_choice": float(gb["Choice_Binary"].mean()),
+                })
+
+            X = sm.add_constant(g["Q_diff"].astype(float))
+            y = g["Choice_Binary"].astype(int)
+            try:
+                fit = sm.Logit(y, X).fit(disp=0)
+            except Exception:
+                continue
+            curve_ys.append(fit.predict(sm.add_constant(x_grid, has_constant="add")))
+
+        bin_df = pd.DataFrame(bin_records)
+        if bin_df.empty:
+            binned_summary = pd.DataFrame()
+        else:
+            def _agg(g):
+                n = len(g)
+                p_sem = g["p_choice"].std(ddof=1) / np.sqrt(n) if n > 1 else np.nan
+                return pd.Series({"bin_center": g["bin_center"].mean(), "p_mean": g["p_choice"].mean(),
+                                   "p_sem": p_sem, "n_animals": n})
+            binned_summary = (bin_df.groupby("bin_idx").apply(_agg, include_groups=False)
+                               .reset_index(drop=True).sort_values("bin_center").reset_index(drop=True))
+
+        if curve_ys:
+            curve_mat = np.vstack(curve_ys)
+            y_mean = curve_mat.mean(axis=0)
+            y_sem = (curve_mat.std(axis=0, ddof=1) / np.sqrt(len(curve_ys))
+                      if len(curve_ys) > 1 else np.full_like(y_mean, np.nan))
+        else:
+            y_mean, y_sem = np.array([]), np.array([])
+
+        out[state] = {
+            "binned": binned_summary,
+            "curve": {"x": x_grid.tolist(), "y_mean": y_mean.tolist(), "y_sem": y_sem.tolist(),
+                      "n_animals": len(curve_ys)},
+        }
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Reviewer-response addition (RA1_exploration_states.ipynb, R2-5/R1-s
+# follow-up): isolates whether Random Exploration's value-insensitivity is
+# a genuine property of low reward-based accuracy, or an artifact of
+# classify_state_v7's rule order (Random checked before Directed) simply
+# stealing trials that would otherwise be Directed Exploration. From
+# `classify_state_v7`'s own logic: Directed Exploration = switch_rate >=
+# threshold AND acc <= 0.6; Random Exploration = acc < 0.4 (checked first,
+# so it wins any trial satisfying BOTH conditions). The reclassification
+# check above already showed 99.6% of Random-labeled trials also satisfy
+# Directed's switch-rate criterion -- i.e. almost none of "Random
+# Exploration" is switch_rate < 0.2; nearly all of it is this overlap.
+# Restricting to the switch-eligible pool (switch_rate >= threshold, acc <=
+# 0.6) and splitting ONLY by accuracy holds the switch-rate criterion fixed
+# across both halves, so a slope difference between them cannot be
+# rule-order stealing (both halves pass the identical switch-rate gate) --
+# it isolates accuracy's own association with value-(in)sensitivity.
+# ---------------------------------------------------------------------------
+
+LOW_ACC_TIER = "Low accuracy (overlaps Random Exploration)"
+HIGH_ACC_TIER = "Higher accuracy (unambiguous Directed Exploration)"
+
+
+def accuracy_tier_within_switch_eligible_pool(df_q, switch_col="Rolling_Switch_Rate", switch_threshold=0.2,
+                                               acc_col="Rolling_Accuracy", low_acc_threshold=0.4,
+                                               high_acc_bound=0.6):
+    """Adds an `Accuracy_Tier` column splitting the switch-eligible pool
+    (`switch_col >= switch_threshold` and `acc_col <= high_acc_bound` --
+    i.e. every trial satisfying Directed Exploration's own criteria,
+    regardless of which label `classify_state_v7`'s rule order actually
+    assigned) into `LOW_ACC_TIER` (`acc_col < low_acc_threshold` -- the
+    trials current-order Random Exploration takes from this pool) and
+    `HIGH_ACC_TIER` (the rest -- unambiguously Directed under either
+    ordering). Trials outside the switch-eligible pool get `Accuracy_Tier
+    = NaN` and are excluded from any test using this column. Thresholds
+    default to `classify_state_v7`'s own config values.
+    """
+    d = df_q.copy()
+    eligible = (d[switch_col] >= switch_threshold) & (d[acc_col] <= high_acc_bound)
+    tier = pd.Series(np.nan, index=d.index, dtype=object)
+    tier[eligible & (d[acc_col] < low_acc_threshold)] = LOW_ACC_TIER
+    tier[eligible & (d[acc_col] >= low_acc_threshold)] = HIGH_ACC_TIER
+    d["Accuracy_Tier"] = tier
+    return d
+
+
+def mean_abs_qdiff_by_tier(df_q, tier_col="Accuracy_Tier", tiers=(LOW_ACC_TIER, HIGH_ACC_TIER)):
+    """Per-animal mean |Q_diff| within each tier of `tier_col`, plus the
+    across-animal mean +/- SEM -- rules out the alternative explanation
+    that a tier's flat psychometric curve is just range restriction (i.e.
+    that tier happening to have smaller |Q_diff| on average, not smaller
+    choice sensitivity to a given |Q_diff|), rather than genuine
+    value-insensitivity.
+    """
+    d = df_q.dropna(subset=["Q_diff", tier_col])
+    d = d[d[tier_col].isin(tiers)].copy()
+    d["_abs_qdiff"] = d["Q_diff"].abs()
+    per_animal = d.groupby(["Animal_Name", tier_col], observed=True)["_abs_qdiff"].mean().reset_index()
+    per_animal = per_animal.rename(columns={"_abs_qdiff": "mean_abs_qdiff"})
+
+    def _summarize(sdf):
+        n = len(sdf)
+        mean = sdf["mean_abs_qdiff"].mean()
+        sem = sdf["mean_abs_qdiff"].std(ddof=1) / np.sqrt(n) if n > 1 else np.nan
+        return pd.Series({"mean_abs_qdiff": mean, "sem": sem, "n_animals": n})
+
+    summary = per_animal.groupby(tier_col).apply(_summarize, include_groups=False).reset_index()
+    return per_animal, summary
+
+
+def build_qdiff_matched_subset(df_q, tier_col="Accuracy_Tier", low_tier=LOW_ACC_TIER, high_tier=HIGH_ACC_TIER,
+                                q_col="Q_diff"):
+    """Restricts `high_tier` trials to a |Q_diff| cap chosen so the
+    high_tier's OWN post-cap mean |Q_diff| matches low_tier's mean |Q_diff|
+    (searched exactly via a sorted cumulative-mean sweep over every
+    candidate cap in high_tier), leaving `low_tier` unchanged.
+
+    NOTE: an earlier version of this capped at low_tier's 99th percentile
+    of |Q_diff| -- checked directly, that barely moved high_tier's mean
+    |Q_diff| (0.567 -> 0.563) because |Q_diff| is long-tailed, so a cap
+    near the tail's edge excludes almost no trials and does not equalize
+    the MEAN the way it needs to. Matching the mean directly (this
+    version) is the actual range-matching control the follow-up needs.
+
+    Returns (qdiff_cap, d_matched) where `d_matched` contains only these
+    two tiers, mean-matched -- shared by
+    `qdiff_range_matched_slope_comparison` and any curve plot of the same
+    matched subset.
+    """
+    d = df_q.dropna(subset=[q_col, tier_col])
+    low_abs_qdiff = d.loc[d[tier_col] == low_tier, q_col].abs()
+    high_abs_qdiff = d.loc[d[tier_col] == high_tier, q_col].abs()
+    target_mean = float(low_abs_qdiff.mean())
+
+    sorted_high = np.sort(high_abs_qdiff.values)
+    cumulative_mean = np.cumsum(sorted_high) / np.arange(1, len(sorted_high) + 1)
+    best_idx = int(np.argmin(np.abs(cumulative_mean - target_mean)))
+    qdiff_cap = float(sorted_high[best_idx])
+
+    matched_mask = (d[tier_col] == low_tier) | ((d[tier_col] == high_tier) & (d[q_col].abs() <= qdiff_cap))
+    return qdiff_cap, d[matched_mask]
+
+
+def qdiff_range_matched_slope_comparison(df_q, tier_col="Accuracy_Tier", low_tier=LOW_ACC_TIER,
+                                          high_tier=HIGH_ACC_TIER, q_col="Q_diff", min_trials=20):
+    """Range-matched follow-up to `accuracy_tier_within_switch_eligible_pool`'s
+    test: refits the psychometric slope comparison on
+    `build_qdiff_matched_subset`'s mean-|Q_diff|-matched subset. A
+    restricted |Q_diff| range can attenuate an estimated logistic slope via
+    lapse-rate/noise interaction even with no real change in value
+    sensitivity, independent of accuracy -- `mean_abs_qdiff_by_tier`'s
+    check on the ORIGINAL (unmatched) tiers found the higher-accuracy
+    tier's mean |Q_diff| noticeably larger, so this test asks whether that
+    alone (rather than accuracy) could explain the slope difference.
+
+    Returns (qdiff_cap, d_matched, animal_df, summary_df, comparison_or_None,
+    mean_abs_qdiff_check_summary) -- same shapes as
+    `psychometric_slope_by_state`/`slope_ci_excludes`/
+    `mean_abs_qdiff_by_tier`, computed on {low_tier: unchanged, high_tier:
+    range-matched-only} so the two are on equal footing; `d_matched` is
+    returned too so a matching psychometric curve can be plotted on the
+    identical subset.
+    """
+    qdiff_cap, d_matched = build_qdiff_matched_subset(
+        df_q, tier_col=tier_col, low_tier=low_tier, high_tier=high_tier, q_col=q_col,
+    )
+    animal_df, summary_df = psychometric_slope_by_state(
+        d_matched, [low_tier, high_tier], min_trials=min_trials, state_col=tier_col
+    )
+    comparison = (slope_ci_excludes(summary_df, low_tier, high_tier, state_col=tier_col)
+                  if len(summary_df) == 2 else None)
+    _, mean_abs_qdiff_check = mean_abs_qdiff_by_tier(d_matched, tier_col=tier_col, tiers=(low_tier, high_tier))
+    return qdiff_cap, d_matched, animal_df, summary_df, comparison, mean_abs_qdiff_check
 
 
 def slope_ci_excludes(summary_df, state_a, state_b, state_col="Behavioral_State"):

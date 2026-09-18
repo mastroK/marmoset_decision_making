@@ -7,7 +7,7 @@ gradient (Exploit dwell time vs. predictability). LETTER-ONLY: the primary
 import numpy as np
 import matplotlib.pyplot as plt
 
-from .style import clean_axes
+from .style import clean_axes, add_animal_legend
 
 COL_8020 = "#4878CF"
 COL_9010 = "#59A14F"
@@ -60,21 +60,26 @@ def plot_predictability_gradient(exploit_dwell_df, out_path):
     plt.close(fig)
 
 
-def plot_primary_8020_vs_9010(values_80_20, values_90_10, animals, pinned_animals, out_path):
+def plot_primary_8020_vs_9010(values_80_20, values_90_10, animals, pinned_animals, out_path, animal_colors):
     """LETTER-ONLY. Paired per-animal alpha, 80-20 vs. 90-10, with
     boundary-pinned animals (in EITHER condition) marked with an open
-    (unfilled) marker instead of solid, rather than dropped."""
+    (unfilled) marker instead of solid, rather than dropped. Connecting
+    lines are per-animal-colored (canonical
+    `config["plotting"]["animal_colors"]`) instead of a uniform grey."""
     fig, ax = plt.subplots(figsize=(2.4, 2.6))
     x = np.array([0, 1])
+    plotted_animals = []
     for a in animals:
         y = [values_80_20.get(a, np.nan), values_90_10.get(a, np.nan)]
         if any(np.isnan(y)):
             continue
         is_pinned = a in pinned_animals
-        ax.plot(x, y, color="#AAAAAA", linewidth=0.8, zorder=1)
+        ax.plot(x, y, color=animal_colors.get(a, "#AAAAAA"), linewidth=1.0, zorder=1)
         ax.scatter(x, y, s=28, zorder=2,
                     facecolor="none" if is_pinned else [COL_8020, COL_9010],
                     edgecolor=[COL_8020, COL_9010], linewidth=1.2 if is_pinned else 0.4)
+        plotted_animals.append(a)
+    add_animal_legend(ax, plotted_animals, animal_colors)
     ax.set_xticks(x)
     ax.set_xticklabels(["80-20", "90-10"], fontsize=FONTSIZE)
     ax.set_ylabel("fitted alpha\n(open = boundary-pinned)", fontsize=FONTSIZE)

@@ -855,6 +855,13 @@ ra1:
     - directed_exploration_accuracy_threshold
     - bias_deviation_threshold
   rolling_window_sweep: [3, 5, 7, 10]   # state_taxonomy.rolling_window default is 5
+  # Psychometric curve plot (empirical P(choice) vs Q_diff, binned): shared
+  # quantile bin edges pooled within each state, per-animal bin means then
+  # averaged across animals -- min_trials_per_bin_animal is the floor for an
+  # animal to contribute a point to a given bin (not the whole-state floor,
+  # which stays psychometric_min_trials above).
+  psychometric_curve_n_bins: 7
+  psychometric_curve_min_trials_per_bin: 10
 
 # ---------------------------------------------------------------------------
 # RA2 -- reviewer-response validation-statistics analysis
@@ -878,6 +885,18 @@ ra2:
   # state_taxonomy.features list, plus rolling win-stay/lose-switch/
   # violation-rate (q_following_model.add_rolling_wsls_violation_features).
   control_clustering_extra_features: ["Rolling_WinStay_Rate", "Rolling_LoseSwitch_Rate", "Rolling_Violation_Rate"]
+  # Bootstrap cluster-stability across k (R2-Maj1 revision, 2026-09-18):
+  # B=50 session-level bootstrap resamples per k, not B=100 -- 100 would
+  # mean 7 k values x C(100,2)=4950 pairwise ARI computations plus 700
+  # K-Means fits; 50 keeps this bounded (7 x C(50,2)=1225 pairwise ARI,
+  # 350 fits) while still giving a stable mean/CI per k. Stated explicitly
+  # in the manifest per the user's instruction.
+  stability_n_bootstrap: 50
+  stability_seed: 42
+  # k=3 comparison artifact (R2-Maj1 revision): single K-Means fit on the
+  # FULL canonical dataset (no train/test split -- this is a descriptive
+  # "shown for comparison" figure, not a held-out generalization check).
+  k3_comparison_seed: 42
 
 # ---------------------------------------------------------------------------
 # RA3 -- reviewer-response ITI and transition-structure analysis

@@ -9,8 +9,20 @@
       "path": "../../outputs/figures/reviewer_analyses/RA2/supp_candidates/RA2_k_selection.svg",
       "tag": "PAPER"
     },
+    "cluster_stability_by_k": {
+      "path": "../../outputs/figures/reviewer_analyses/RA2/supp_candidates/RA2_cluster_stability_by_k.svg",
+      "tag": "PAPER"
+    },
+    "k3_comparison_crosstab": {
+      "path": "../../outputs/figures/reviewer_analyses/RA2/supp_candidates/RA2_k3_comparison_crosstab.svg",
+      "tag": "PAPER"
+    },
     "rf_confusion_matrix": {
       "path": "../../outputs/figures/reviewer_analyses/RA2/supp_candidates/RA2_rf_confusion_matrix.svg",
+      "tag": "PAPER"
+    },
+    "rf_per_class_metrics": {
+      "path": "../../outputs/figures/reviewer_analyses/RA2/supp_candidates/RA2_rf_per_class_metrics.svg",
       "tag": "PAPER"
     },
     "pca_loadings": {
@@ -249,6 +261,10 @@
       "ci95_high": 0.47519639318344875,
       "n_folds": 5
     },
+    "original_single_split_ari": {
+      "kmeans": 0.8512892780043468,
+      "hmm": 0.471551313289314
+    },
     "note": "Replaces the manuscript's single-split ARI numbers -- see this notebook's intro cell for why."
   },
   "k_selection": {
@@ -303,7 +319,86 @@
       8,
       8,
       8
-    ]
+    ],
+    "silhouette_model": "KMeans (km.fit_predict labels)",
+    "bic_model": "GaussianMixture (separate fit, same features/scaling/k -- not the KMeans model)"
+  },
+  "cluster_stability_by_k": {
+    "n_bootstrap": 50,
+    "summary": [
+      {
+        "k": 2,
+        "mean_pairwise_ari": 0.9164168607385775,
+        "ci95_low": 0.9072828649505512,
+        "ci95_high": 0.9255508565266038,
+        "n_bootstrap": 50
+      },
+      {
+        "k": 3,
+        "mean_pairwise_ari": 0.8793449180389818,
+        "ci95_low": 0.8565394150380159,
+        "ci95_high": 0.9021504210399478,
+        "n_bootstrap": 50
+      },
+      {
+        "k": 4,
+        "mean_pairwise_ari": 0.9869217434092468,
+        "ci95_low": 0.9764502026110459,
+        "ci95_high": 0.9973932842074477,
+        "n_bootstrap": 50
+      },
+      {
+        "k": 5,
+        "mean_pairwise_ari": 0.8823255253237872,
+        "ci95_low": 0.86772612209565,
+        "ci95_high": 0.8969249285519243,
+        "n_bootstrap": 50
+      },
+      {
+        "k": 6,
+        "mean_pairwise_ari": 0.7970126713883051,
+        "ci95_low": 0.7796355180731467,
+        "ci95_high": 0.8143898247034635,
+        "n_bootstrap": 50
+      },
+      {
+        "k": 7,
+        "mean_pairwise_ari": 0.6575588830133419,
+        "ci95_low": 0.642614160115107,
+        "ci95_high": 0.6725036059115768,
+        "n_bootstrap": 50
+      },
+      {
+        "k": 8,
+        "mean_pairwise_ari": 0.6417480506011222,
+        "ci95_low": 0.6314063315086947,
+        "ci95_high": 0.6520897696935496,
+        "n_bootstrap": 50
+      }
+    ],
+    "detail_n_rows": 8575
+  },
+  "k3_comparison": {
+    "crosstab": {
+      "0": {
+        "Engaged": 16657,
+        "Exploration": 5779,
+        "Left Bias": 0,
+        "Right Bias": 0
+      },
+      "1": {
+        "Engaged": 341,
+        "Exploration": 3128,
+        "Left Bias": 3736,
+        "Right Bias": 0
+      },
+      "2": {
+        "Engaged": 369,
+        "Exploration": 2746,
+        "Left Bias": 0,
+        "Right Bias": 3717
+      }
+    }
   },
   "random_forest_validation": {
     "per_fold": [
@@ -576,7 +671,66 @@
       "ci95_low": 0.30413999421118315,
       "ci95_high": 0.3287839439708707,
       "n_folds": 5
-    }
+    },
+    "baseline_type": "majority-class rate on each fold's own held-out test set (y_true.value_counts(normalize=True).max()), not permutation/label-shuffle",
+    "per_class_summary": [
+      {
+        "state": "Engaged",
+        "precision_mean": 0.8918941907055306,
+        "precision_ci95_low": 0.8829951759941209,
+        "precision_ci95_high": 0.9007932054169402,
+        "recall_mean": 0.8069701942831923,
+        "recall_ci95_low": 0.7925685839709201,
+        "recall_ci95_high": 0.8213718045954644,
+        "f1_mean": 0.8472622630910353,
+        "f1_ci95_low": 0.8384871485608131,
+        "f1_ci95_high": 0.8560373776212574,
+        "n_trials_total": 17327,
+        "n_folds": 5
+      },
+      {
+        "state": "Exploration",
+        "precision_mean": 0.7480282396734614,
+        "precision_ci95_low": 0.732476537892321,
+        "precision_ci95_high": 0.7635799414546018,
+        "recall_mean": 0.7219099959340787,
+        "recall_ci95_low": 0.7095594462789581,
+        "recall_ci95_high": 0.7342605455891993,
+        "f1_mean": 0.7347110624645224,
+        "f1_ci95_low": 0.7221203423434291,
+        "f1_ci95_high": 0.7473017825856157,
+        "n_trials_total": 11596,
+        "n_folds": 5
+      },
+      {
+        "state": "Left Bias",
+        "precision_mean": 0.6786625407985414,
+        "precision_ci95_low": 0.6593864628975734,
+        "precision_ci95_high": 0.6979386186995093,
+        "recall_mean": 0.8704956250784969,
+        "recall_ci95_low": 0.8355563363632131,
+        "recall_ci95_high": 0.9054349137937806,
+        "f1_mean": 0.7626302462932427,
+        "f1_ci95_low": 0.7387346478172886,
+        "f1_ci95_high": 0.7865258447691968,
+        "n_trials_total": 3733,
+        "n_folds": 5
+      },
+      {
+        "state": "Right Bias",
+        "precision_mean": 0.6866547252011722,
+        "precision_ci95_low": 0.6536906297601204,
+        "precision_ci95_high": 0.719618820642224,
+        "recall_mean": 0.8704673004777694,
+        "recall_ci95_low": 0.844569020158629,
+        "recall_ci95_high": 0.8963655807969099,
+        "f1_mean": 0.767526954475587,
+        "f1_ci95_low": 0.7407382197877108,
+        "f1_ci95_high": 0.7943156891634633,
+        "n_trials_total": 3717,
+        "n_folds": 5
+      }
+    ]
   },
   "pca_loadings": {
     "loadings": {
@@ -654,7 +808,7 @@
   },
   "response_manifest": {
     "R2-Maj1_cross_validated_ari": {
-      "sentence": "5-fold, session-level, animal-stratified cross-validation (replacing the manuscript's single 80/20 session holdout) gives a K-Means ARI of 0.848 (95% CI [0.845, 0.851], n=5 folds) and an HMM ARI of 0.460 (95% CI [0.444, 0.475], n=5 folds) on held-out sessions.",
+      "sentence": "5-fold, session-level, animal-stratified cross-validation (replacing the manuscript's single 80/20 session holdout) gives a K-Means ARI of 0.848 (95% CI [0.845, 0.851], n=5 folds) and an HMM ARI of 0.460 (95% CI [0.444, 0.475], n=5 folds) on held-out sessions -- close to the manuscript's original single-split values (0.851 K-Means, 0.472 HMM, Fig 6, unchanged here), so this disclosed upgrade to k-fold CV does not change the reported numbers materially, only their uncertainty.",
       "test": "StratifiedKFold(k=5) on unique Session_ID, stratified by Animal_Name; K-Means/HMM refit per fold",
       "kmeans_ari": {
         "mean": 0.8482125152649586,
@@ -668,11 +822,18 @@
         "ci95_high": 0.47519639318344875,
         "n_folds": 5
       },
+      "original_single_split_ari": {
+        "kmeans": 0.8512892780043468,
+        "hmm": 0.471551313289314
+      },
       "replaces_manuscript_single_split": true
     },
-    "R1-C2_k_selection": {
-      "sentence": "K-Means (K=4, the value reported in the manuscript) is compared honestly against silhouette- and BIC-optimal k per fold: [4, 3, 4, 4, 4] (silhouette) and [8, 8, 8, 8, 8] (BIC).",
+    "R1-C1_k_selection": {
+      "sentence": "Silhouette (computed on the K-Means partition itself) plateaus indistinguishably at k=3-4 (0.395 vs. 0.399). Checked directly (k3_comparison above, RA2_k3_comparison_crosstab.svg): the k=3 solution does NOT merge Left Bias and Right Bias -- each remains its own pure cluster (1.00 and 1.00 row purity) -- it instead fails to recover Exploration as a distinct cluster: Exploration trials split 0.50/0.27/0.24 across the three clusters (absorbed partly into the Engaged-dominant cluster and partly into each bias cluster), while Engaged stays cleanly separated (0.96 purity). k=4 is used because it recovers all four rule-based categories as distinct clusters, not because it uniquely maximizes silhouette. Per-fold silhouette-optimal k: [4, 3, 4, 4, 4].",
+      "silhouette_model": "KMeans (km.fit_predict labels)",
       "k_used": 4,
+      "silhouette_at_k3": 0.39451424914825906,
+      "silhouette_at_k4": 0.3987191777290449,
       "silhouette_optimal_k_per_fold": [
         4,
         3,
@@ -680,26 +841,150 @@
         4,
         4
       ],
+      "k3_merges_bias_states": false,
+      "k3_fails_to_separate": "Exploration"
+    },
+    "R2-2_bic_disclosure": {
+      "sentence": "BIC -- computed on a SEPARATE GaussianMixture fit (same features/scaling/k, not the K-Means model silhouette is computed on) -- decreases monotonically across the entire tested range (k=2 through 8), never turning over, with per-fold optimum at k=[8, 8, 8, 8, 8]. This is disclosed plainly as a known limitation of likelihood-based model-selection criteria on continuous, non-Gaussian-mixture-generated behavioral data (BIC's linear-in-k parameter penalty is generically outpaced by the likelihood gain from adding components to real data of this kind), not explained away -- the fuller argument for why this doesn't undermine k=4 is in the response letter.",
+      "bic_model": "GaussianMixture (separate fit, same features/scaling/k)",
       "bic_optimal_k_per_fold": [
         8,
         8,
         8,
         8,
         8
+      ],
+      "bic_never_turns_over_in_tested_range": true
+    },
+    "R2-Maj1_taxonomy_not_a_feature_space_claim": {
+      "sentence": "The manuscript's 7-state taxonomy is not a feature-space clustering claim, so no clustering criterion -- including BIC's preference for larger k above -- bears on the Directed/Random Exploration subdivision specifically. That split is defined and defended on the choice-vs-\u0394Q psychometric-slope axis established in RA1 (non-overlapping CIs, robust to holding switch-rate fixed and to |\u0394Q|-range-matching), a dimension entirely absent from the 4-feature clustering set used here (Signed_Deviation, Choice_Deviation, Rolling_Accuracy, Rolling_Switch_Rate). K-Means/HMM validation in this notebook targets a separate, coarser 4-class target (Behavioral_State_v3) that was never designed to test the Exploration subdivision at all -- see RA1's response_manifest entry R2-5_R1-s_taxonomy_state_count_clarification for the full accounting."
+    },
+    "R2-Maj1_bootstrap_cluster_stability": {
+      "sentence": "A fourth, independent line of evidence on k: bootstrap cluster-stability (B=50 session-level resamples per k, pairwise ARI between resampled K-Means fits' predictions on the full dataset) peaks at k=4 (mean pairwise ARI=0.987), and degrades at larger k (full table in cluster_stability_by_k above; k=4's own mean pairwise ARI is 0.987).",
+      "n_bootstrap": 50,
+      "summary": [
+        {
+          "k": 2,
+          "mean_pairwise_ari": 0.9164168607385775,
+          "ci95_low": 0.9072828649505512,
+          "ci95_high": 0.9255508565266038,
+          "n_bootstrap": 50
+        },
+        {
+          "k": 3,
+          "mean_pairwise_ari": 0.8793449180389818,
+          "ci95_low": 0.8565394150380159,
+          "ci95_high": 0.9021504210399478,
+          "n_bootstrap": 50
+        },
+        {
+          "k": 4,
+          "mean_pairwise_ari": 0.9869217434092468,
+          "ci95_low": 0.9764502026110459,
+          "ci95_high": 0.9973932842074477,
+          "n_bootstrap": 50
+        },
+        {
+          "k": 5,
+          "mean_pairwise_ari": 0.8823255253237872,
+          "ci95_low": 0.86772612209565,
+          "ci95_high": 0.8969249285519243,
+          "n_bootstrap": 50
+        },
+        {
+          "k": 6,
+          "mean_pairwise_ari": 0.7970126713883051,
+          "ci95_low": 0.7796355180731467,
+          "ci95_high": 0.8143898247034635,
+          "n_bootstrap": 50
+        },
+        {
+          "k": 7,
+          "mean_pairwise_ari": 0.6575588830133419,
+          "ci95_low": 0.642614160115107,
+          "ci95_high": 0.6725036059115768,
+          "n_bootstrap": 50
+        },
+        {
+          "k": 8,
+          "mean_pairwise_ari": 0.6417480506011222,
+          "ci95_low": 0.6314063315086947,
+          "ci95_high": 0.6520897696935496,
+          "n_bootstrap": 50
+        }
       ]
     },
     "R2-Maj1_random_forest_recoverability": {
-      "sentence": "A Random Forest trained on behavior-history features independent of the classifier's own rules recovers Behavioral_State_v3 with 0.793 accuracy (95% CI [0.781, 0.805]) versus a 0.476 majority-class baseline -- a corrected gain of 0.316 (95% CI [0.304, 0.329]).",
-      "rf_accuracy": {
-        "mean": 0.7927323960461785,
-        "ci95_low": 0.7807393939538851,
-        "ci95_high": 0.8047253981384719,
-        "n_folds": 5
-      },
+      "sentence": "Per-class recovery (mean +/- 95% CI across the 5 folds, n = total support summed across folds): Engaged recall=0.807 (95% CI [0.793, 0.821], n=17,327); Exploration recall=0.722 (95% CI [0.710, 0.734], n=11,596); Left Bias recall=0.870 (95% CI [0.836, 0.905], n=3,733); Right Bias recall=0.870 (95% CI [0.845, 0.896], n=3,717). Vs. a majority-class baseline of 0.476 (mean per-fold majority-class rate, not permutation), overall RF accuracy is 0.793 (95% CI [0.781, 0.805]) -- a corrected gain of 0.316 (95% CI [0.304, 0.329]).",
+      "per_class_summary": [
+        {
+          "state": "Engaged",
+          "precision_mean": 0.8918941907055306,
+          "precision_ci95_low": 0.8829951759941209,
+          "precision_ci95_high": 0.9007932054169402,
+          "recall_mean": 0.8069701942831923,
+          "recall_ci95_low": 0.7925685839709201,
+          "recall_ci95_high": 0.8213718045954644,
+          "f1_mean": 0.8472622630910353,
+          "f1_ci95_low": 0.8384871485608131,
+          "f1_ci95_high": 0.8560373776212574,
+          "n_trials_total": 17327,
+          "n_folds": 5
+        },
+        {
+          "state": "Exploration",
+          "precision_mean": 0.7480282396734614,
+          "precision_ci95_low": 0.732476537892321,
+          "precision_ci95_high": 0.7635799414546018,
+          "recall_mean": 0.7219099959340787,
+          "recall_ci95_low": 0.7095594462789581,
+          "recall_ci95_high": 0.7342605455891993,
+          "f1_mean": 0.7347110624645224,
+          "f1_ci95_low": 0.7221203423434291,
+          "f1_ci95_high": 0.7473017825856157,
+          "n_trials_total": 11596,
+          "n_folds": 5
+        },
+        {
+          "state": "Left Bias",
+          "precision_mean": 0.6786625407985414,
+          "precision_ci95_low": 0.6593864628975734,
+          "precision_ci95_high": 0.6979386186995093,
+          "recall_mean": 0.8704956250784969,
+          "recall_ci95_low": 0.8355563363632131,
+          "recall_ci95_high": 0.9054349137937806,
+          "f1_mean": 0.7626302462932427,
+          "f1_ci95_low": 0.7387346478172886,
+          "f1_ci95_high": 0.7865258447691968,
+          "n_trials_total": 3733,
+          "n_folds": 5
+        },
+        {
+          "state": "Right Bias",
+          "precision_mean": 0.6866547252011722,
+          "precision_ci95_low": 0.6536906297601204,
+          "precision_ci95_high": 0.719618820642224,
+          "recall_mean": 0.8704673004777694,
+          "recall_ci95_low": 0.844569020158629,
+          "recall_ci95_high": 0.8963655807969099,
+          "f1_mean": 0.767526954475587,
+          "f1_ci95_low": 0.7407382197877108,
+          "f1_ci95_high": 0.7943156891634633,
+          "n_trials_total": 3717,
+          "n_folds": 5
+        }
+      ],
+      "baseline_type": "majority-class rate on each fold's own held-out test set, not permutation/label-shuffle",
       "baseline_accuracy": {
         "mean": 0.47627042695515165,
         "ci95_low": 0.45910485509467075,
         "ci95_high": 0.49343599881563255,
+        "n_folds": 5
+      },
+      "rf_accuracy": {
+        "mean": 0.7927323960461785,
+        "ci95_low": 0.7807393939538851,
+        "ci95_high": 0.8047253981384719,
         "n_folds": 5
       },
       "corrected_accuracy_gain": {
