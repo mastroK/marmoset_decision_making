@@ -205,6 +205,30 @@ def plot_threshold_sensitivity_tornado(threshold_sweep_results, out_path, state_
     plt.close(fig)
 
 
+def plot_episode_length_histogram(episodes_df, states, out_path, state_colors, max_length=40):
+    """PAPER candidate. Histogram of contiguous same-state episode
+    lengths, one panel per state, capped at `max_length` (longer
+    episodes pooled into the final bin) so a handful of very long
+    episodes don't compress the rest of the histogram. Median marked
+    with a dotted line."""
+    fig, axes = plt.subplots(1, len(states), figsize=(3.0 * len(states), 2.6), sharey=True)
+    if len(states) == 1:
+        axes = [axes]
+    bins = np.arange(1, max_length + 2)
+    for ax, state in zip(axes, states):
+        lengths = episodes_df.loc[episodes_df["state"] == state, "length"].to_numpy()
+        capped = np.minimum(lengths, max_length)
+        ax.hist(capped, bins=bins, color=state_colors.get(state, GREY), edgecolor="black", linewidth=0.4)
+        ax.axvline(np.median(lengths), color="black", linewidth=0.8, linestyle=":")
+        ax.set_title(f"{state}\nn={len(lengths):,} episodes, median={np.median(lengths):.0f}", fontsize=6.5)
+        ax.set_xlabel(f"episode length (trials, capped {max_length})", fontsize=FONTSIZE - 1)
+        clean_axes(ax)
+    axes[0].set_ylabel("n episodes", fontsize=FONTSIZE)
+    plt.tight_layout()
+    plt.savefig(out_path, bbox_inches="tight", dpi=300)
+    plt.close(fig)
+
+
 def plot_reclassification_crosstab(crosstab, out_path):
     """LETTER-ONLY. Heatmap of the original-vs-reordered state crosstab.
     `crosstab` should already have Unknown excluded (filtered by the
@@ -255,6 +279,48 @@ def plot_threshold_sensitivity(threshold_sweep_results, out_path, state_colors):
         clean_axes(ax)
     axes[0].set_ylabel("occupancy (proportion)", fontsize=FONTSIZE)
     axes[0].legend(fontsize=6, frameon=False)
+
+    plt.tight_layout()
+    plt.savefig(out_path, bbox_inches="tight", dpi=300)
+    plt.close(fig)
+
+
+def plot_slope_dissociation_across_sweep(sweep_slope_results, setting_order, out_path, state_colors):
+    """PAPER candidate. Random/Directed choice-vs-ΔQ slope (mean +/- 95%
+    CI ribbon) at every sensitivity-sweep setting in `setting_order`.
+    Settings where `sweep_slope_results[setting]["estimable"]` is False
+    (e.g. window=3, where Directed Exploration occupancy is 0 and the
+    criterion cannot fire) are shown as a gap with a "n.e." (not
+    estimable) annotation, distinct from a real zero/overlapping slope.
+    """
+    x = np.arange(len(setting_order))
+    fig, ax = plt.subplots(figsize=(0.55 * len(setting_order) + 1.5, 3.0))
+
+    for state, key_prefix in (("Random Exploration", "random"), ("Directed Exploration", "directed")):
+        color = state_colors.get(state, GREY)
+        xs_est, means, los, his = [], [], [], []
+        for xi, setting in zip(x, setting_order):
+            row = sweep_slope_results[setting]
+            if not row.get("estimable", False):
+                continue
+            xs_est.append(xi)
+            means.append(row[f"{key_prefix}_slope"])
+            los.append(row[f"{key_prefix}_ci_low"])
+            his.append(row[f"{key_prefix}_ci_high"])
+        xs_est, means, los, his = map(np.array, (xs_est, means, los, his))
+        ax.plot(xs_est, means, "o-", color=color, markersize=4, linewidth=1.2, label=state, zorder=2)
+        ax.fill_between(xs_est, los, his, color=color, alpha=0.2, linewidth=0, zorder=1)
+
+    for xi, setting in zip(x, setting_order):
+        if not sweep_slope_results[setting].get("estimable", False):
+            ax.annotate("n.e.", (xi, 0), ha="center", va="center", fontsize=6, color="#888888", rotation=90)
+
+    ax.axhline(0, color="black", linewidth=0.6, linestyle=":", alpha=0.6)
+    ax.set_xticks(x)
+    ax.set_xticklabels(setting_order, rotation=60, ha="right", fontsize=6)
+    ax.set_ylabel("choice-vs-ΔQ psychometric slope", fontsize=FONTSIZE)
+    ax.legend(fontsize=6.5, frameon=False)
+    clean_axes(ax)
 
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300)

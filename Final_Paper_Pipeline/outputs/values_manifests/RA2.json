@@ -376,7 +376,142 @@
         "n_bootstrap": 50
       }
     ],
-    "detail_n_rows": 8575
+    "detail_n_rows": 8575,
+    "k_check": 4,
+    "k_check_ari_distribution": {
+      "min": 0.7332863604825112,
+      "median": 0.9999501746241526,
+      "max": 1.0,
+      "std": 0.05217883458670713,
+      "n_pairs": 1225
+    },
+    "k_check_example_crosstabs": {
+      "resample_0_vs_1": {
+        "0": {
+          "0": 4663,
+          "1": 0,
+          "2": 1,
+          "3": 0
+        },
+        "1": {
+          "0": 0,
+          "1": 17094,
+          "2": 0,
+          "3": 0
+        },
+        "2": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 4784
+        },
+        "3": {
+          "0": 0,
+          "1": 0,
+          "2": 9931,
+          "3": 0
+        }
+      },
+      "resample_0_vs_2": {
+        "0": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 4784
+        },
+        "1": {
+          "0": 0,
+          "1": 17094,
+          "2": 0,
+          "3": 0
+        },
+        "2": {
+          "0": 0,
+          "1": 0,
+          "2": 9931,
+          "3": 0
+        },
+        "3": {
+          "0": 4663,
+          "1": 0,
+          "2": 1,
+          "3": 0
+        }
+      },
+      "resample_1_vs_2": {
+        "0": {
+          "0": 0,
+          "1": 0,
+          "2": 4784,
+          "3": 0
+        },
+        "1": {
+          "0": 0,
+          "1": 17094,
+          "2": 0,
+          "3": 0
+        },
+        "2": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 9931
+        },
+        "3": {
+          "0": 4664,
+          "1": 0,
+          "2": 0,
+          "3": 0
+        }
+      }
+    },
+    "k_check_near_identical": false,
+    "resample_diversity_check": {
+      "n_sessions_total": 100,
+      "example_resamples": [
+        {
+          "bootstrap": 0,
+          "n_draws": 100,
+          "n_unique_sessions": 66,
+          "pct_of_total_sessions": 0.66
+        },
+        {
+          "bootstrap": 1,
+          "n_draws": 100,
+          "n_unique_sessions": 64,
+          "pct_of_total_sessions": 0.64
+        },
+        {
+          "bootstrap": 2,
+          "n_draws": 100,
+          "n_unique_sessions": 64,
+          "pct_of_total_sessions": 0.64
+        }
+      ],
+      "pairwise_overlap": [
+        {
+          "resample_i": 0,
+          "resample_j": 1,
+          "n_unique_i": 66,
+          "n_unique_j": 64,
+          "jaccard_overlap": 0.42857142857142855
+        },
+        {
+          "resample_i": 0,
+          "resample_j": 2,
+          "n_unique_i": 66,
+          "n_unique_j": 64,
+          "jaccard_overlap": 0.4606741573033708
+        },
+        {
+          "resample_i": 1,
+          "resample_j": 2,
+          "n_unique_i": 64,
+          "n_unique_j": 64,
+          "jaccard_overlap": 0.45454545454545453
+        }
+      ]
+    }
   },
   "k3_comparison": {
     "crosstab": {
@@ -400,6 +535,33 @@
       }
     }
   },
+  "per_class_silhouette_at_k4": [
+    {
+      "Behavioral_State_v3": "Exploration",
+      "mean": 0.2346408583037408,
+      "std": 0.13399386445846856,
+      "n": 1629
+    },
+    {
+      "Behavioral_State_v3": "Right Bias",
+      "mean": 0.4699016088001855,
+      "std": 0.12100196454437089,
+      "n": 476
+    },
+    {
+      "Behavioral_State_v3": "Engaged",
+      "mean": 0.47406608229433916,
+      "std": 0.16722070561066396,
+      "n": 2363
+    },
+    {
+      "Behavioral_State_v3": "Left Bias",
+      "mean": 0.47789028431561,
+      "std": 0.12239133825196644,
+      "n": 532
+    }
+  ],
+  "least_compact_state_at_k4": "Exploration",
   "random_forest_validation": {
     "per_fold": [
       {
@@ -829,7 +991,7 @@
       "replaces_manuscript_single_split": true
     },
     "R1-C1_k_selection": {
-      "sentence": "Silhouette (computed on the K-Means partition itself) plateaus indistinguishably at k=3-4 (0.395 vs. 0.399). Checked directly (k3_comparison above, RA2_k3_comparison_crosstab.svg): the k=3 solution does NOT merge Left Bias and Right Bias -- each remains its own pure cluster (1.00 and 1.00 row purity) -- it instead fails to recover Exploration as a distinct cluster: Exploration trials split 0.50/0.27/0.24 across the three clusters (absorbed partly into the Engaged-dominant cluster and partly into each bias cluster), while Engaged stays cleanly separated (0.96 purity). k=4 is used because it recovers all four rule-based categories as distinct clusters, not because it uniquely maximizes silhouette. Per-fold silhouette-optimal k: [4, 3, 4, 4, 4].",
+      "sentence": "Silhouette (computed on the K-Means partition itself) plateaus indistinguishably at k=3-4 (0.395 vs. 0.399). Checked directly (k3_comparison above, RA2_k3_comparison_crosstab.svg): the k=3 solution does NOT merge Left Bias and Right Bias -- each remains its own pure cluster (1.00 and 1.00 row purity) -- it instead fails to recover Exploration as a distinct cluster: Exploration trials split 0.50/0.27/0.24 across the three clusters (absorbed partly into the Engaged-dominant cluster and partly into each bias cluster), while Engaged stays cleanly separated (0.96 purity). k=4 is used because it recovers all four rule-based categories as distinct clusters, not because it uniquely maximizes silhouette. Per-fold silhouette-optimal k: [4, 3, 4, 4, 4]. Methods: silhouette was computed on a seeded 5,000-point subsample of each fold's training data (sklearn silhouette_score, sample_size=5000, random_state=seed) using the K-Means partition; BIC was computed on a separately fitted full-covariance GaussianMixture on the same fold-train features/scaling (not the K-Means model).",
       "silhouette_model": "KMeans (km.fit_predict labels)",
       "k_used": 4,
       "silhouette_at_k3": 0.39451424914825906,
@@ -845,7 +1007,7 @@
       "k3_fails_to_separate": "Exploration"
     },
     "R2-2_bic_disclosure": {
-      "sentence": "BIC -- computed on a SEPARATE GaussianMixture fit (same features/scaling/k, not the K-Means model silhouette is computed on) -- decreases monotonically across the entire tested range (k=2 through 8), never turning over, with per-fold optimum at k=[8, 8, 8, 8, 8]. This is disclosed plainly as a known limitation of likelihood-based model-selection criteria on continuous, non-Gaussian-mixture-generated behavioral data (BIC's linear-in-k parameter penalty is generically outpaced by the likelihood gain from adding components to real data of this kind), not explained away -- the fuller argument for why this doesn't undermine k=4 is in the response letter.",
+      "sentence": "BIC -- computed on a SEPARATE GaussianMixture fit (same features/scaling/k, not the K-Means model silhouette is computed on) -- decreases monotonically across the entire tested range (k=2 through 8), never turning over, with per-fold optimum at k=[8, 8, 8, 8, 8]. This is disclosed plainly as a known limitation of likelihood-based model-selection criteria on continuous, non-Gaussian-mixture-generated behavioral data (BIC's linear-in-k parameter penalty is generically outpaced by the likelihood gain from adding components to real data of this kind), not explained away -- the fuller argument for why this doesn't undermine k=4 is in the response letter. Methods: silhouette was computed on a seeded 5,000-point subsample of each fold's training data (sklearn silhouette_score, sample_size=5000, random_state=seed) using the K-Means partition; BIC was computed on a separately fitted full-covariance GaussianMixture on the same fold-train features/scaling (not the K-Means model).",
       "bic_model": "GaussianMixture (separate fit, same features/scaling/k)",
       "bic_optimal_k_per_fold": [
         8,
@@ -860,7 +1022,7 @@
       "sentence": "The manuscript's 7-state taxonomy is not a feature-space clustering claim, so no clustering criterion -- including BIC's preference for larger k above -- bears on the Directed/Random Exploration subdivision specifically. That split is defined and defended on the choice-vs-\u0394Q psychometric-slope axis established in RA1 (non-overlapping CIs, robust to holding switch-rate fixed and to |\u0394Q|-range-matching), a dimension entirely absent from the 4-feature clustering set used here (Signed_Deviation, Choice_Deviation, Rolling_Accuracy, Rolling_Switch_Rate). K-Means/HMM validation in this notebook targets a separate, coarser 4-class target (Behavioral_State_v3) that was never designed to test the Exploration subdivision at all -- see RA1's response_manifest entry R2-5_R1-s_taxonomy_state_count_clarification for the full accounting."
     },
     "R2-Maj1_bootstrap_cluster_stability": {
-      "sentence": "A fourth, independent line of evidence on k: bootstrap cluster-stability (B=50 session-level resamples per k, pairwise ARI between resampled K-Means fits' predictions on the full dataset) peaks at k=4 (mean pairwise ARI=0.987), and degrades at larger k (full table in cluster_stability_by_k above; k=4's own mean pairwise ARI is 0.987).",
+      "sentence": "A fourth, independent line of evidence on k: bootstrap cluster-stability (B=50 session-level resamples per k, pairwise ARI between resampled K-Means fits' predictions on the full dataset) peaks sharply and exclusively at k=4, mean pairwise ARI=0.987 (95% CI [0.976, 0.997]); the median pairwise ARI is 1.0000 -- most bootstrap-pair partitions are essentially identical -- with the full range (0.733-1.000) showing a small minority of pairs (one or a few resamples landing on a different local optimum) diverge more, pulling the mean below the median. Reported as mean +/- CI (not 'near-identical' framing) because that minority is real, not negligible. And degrades at larger k. Resample-diversity check confirms this is not an artifact of degenerate resampling (see resample_diversity_check above). Full table in cluster_stability_by_k above.",
       "n_bootstrap": 50,
       "summary": [
         {
@@ -912,7 +1074,61 @@
           "ci95_high": 0.6520897696935496,
           "n_bootstrap": 50
         }
-      ]
+      ],
+      "k_check": {
+        "min": 0.7332863604825112,
+        "median": 0.9999501746241526,
+        "max": 1.0,
+        "std": 0.05217883458670713,
+        "n_pairs": 1225
+      },
+      "k_check_near_identical": false,
+      "resample_diversity_check": {
+        "n_sessions_total": 100,
+        "example_resamples": [
+          {
+            "bootstrap": 0,
+            "n_draws": 100,
+            "n_unique_sessions": 66,
+            "pct_of_total_sessions": 0.66
+          },
+          {
+            "bootstrap": 1,
+            "n_draws": 100,
+            "n_unique_sessions": 64,
+            "pct_of_total_sessions": 0.64
+          },
+          {
+            "bootstrap": 2,
+            "n_draws": 100,
+            "n_unique_sessions": 64,
+            "pct_of_total_sessions": 0.64
+          }
+        ],
+        "pairwise_overlap": [
+          {
+            "resample_i": 0,
+            "resample_j": 1,
+            "n_unique_i": 66,
+            "n_unique_j": 64,
+            "jaccard_overlap": 0.42857142857142855
+          },
+          {
+            "resample_i": 0,
+            "resample_j": 2,
+            "n_unique_i": 66,
+            "n_unique_j": 64,
+            "jaccard_overlap": 0.4606741573033708
+          },
+          {
+            "resample_i": 1,
+            "resample_j": 2,
+            "n_unique_i": 64,
+            "n_unique_j": 64,
+            "jaccard_overlap": 0.45454545454545453
+          }
+        ]
+      }
     },
     "R2-Maj1_random_forest_recoverability": {
       "sentence": "Per-class recovery (mean +/- 95% CI across the 5 folds, n = total support summed across folds): Engaged recall=0.807 (95% CI [0.793, 0.821], n=17,327); Exploration recall=0.722 (95% CI [0.710, 0.734], n=11,596); Left Bias recall=0.870 (95% CI [0.836, 0.905], n=3,733); Right Bias recall=0.870 (95% CI [0.845, 0.896], n=3,717). Vs. a majority-class baseline of 0.476 (mean per-fold majority-class rate, not permutation), overall RF accuracy is 0.793 (95% CI [0.781, 0.805]) -- a corrected gain of 0.316 (95% CI [0.304, 0.329]).",
@@ -1019,6 +1235,47 @@
       },
       "ari_delta_mean": -0.129570760506028,
       "tag": "LETTER-ONLY"
+    },
+    "R2-Maj1_full_k_selection_case": {
+      "sentence": "Four independent diagnostics support k=4. (1) Silhouette plateaus indistinguishably at k=3-4 (0.395 vs. 0.399), and at k=3 it is specifically Exploration that fails to recover as its own cluster (Left/Right Bias remain pure at both k). (2) Bootstrap cluster-stability peaks sharply and exclusively at k=4 (verified directly against a resample-diversity check, not degenerate resampling; see cluster_stability_by_k above). (3) Cross-validated K-Means ARI recovers the rule-based target at 0.848 (95% CI [0.845, 0.851]). (4) A Random Forest independent of the classifier's own rules recovers each class at 0.72-0.87 recall versus a 0.476 majority-class baseline. BIC (a separately fitted GaussianMixture, not the K-Means model) decreases monotonically across the entire tested range instead -- disclosed as a known limitation of likelihood-based criteria on continuous, non-Gaussian-mixture-generated behavioral data, not evidence for a larger true k. Firewall: the Directed/Random Exploration subdivision within the manuscript's 7-state taxonomy is not a feature-space clustering claim and none of these four diagnostics bears on it -- it is defended on the choice-vs-\u0394Q psychometric-slope axis established in RA1, a dimension absent from this 4-feature clustering set. Consistent with that: Exploration is directly measured as the least compact/separable of the four rule-based categories in this feature space (per-sample silhouette by true label, k=4: 0.235 vs. 0.478 for the most compact category, Left Bias) -- exactly the category this feature space was never built to resolve on the \u0394Q axis RA1 uses instead. Methods: silhouette was computed on a seeded 5,000-point subsample of each fold's training data (sklearn silhouette_score, sample_size=5000, random_state=seed) using the K-Means partition; BIC was computed on a separately fitted full-covariance GaussianMixture on the same fold-train features/scaling (not the K-Means model).",
+      "kmeans_cv_ari": {
+        "mean": 0.8482125152649586,
+        "ci95_low": 0.8454279799710216,
+        "ci95_high": 0.8509970505588955,
+        "n_folds": 5
+      },
+      "rf_recall_range": [
+        0.7219099959340787,
+        0.8704956250784969
+      ],
+      "rf_baseline": 0.47627042695515165,
+      "least_compact_state_at_k4": "Exploration",
+      "per_class_silhouette_at_k4": [
+        {
+          "Behavioral_State_v3": "Exploration",
+          "mean": 0.2346408583037408,
+          "std": 0.13399386445846856,
+          "n": 1629
+        },
+        {
+          "Behavioral_State_v3": "Right Bias",
+          "mean": 0.4699016088001855,
+          "std": 0.12100196454437089,
+          "n": 476
+        },
+        {
+          "Behavioral_State_v3": "Engaged",
+          "mean": 0.47406608229433916,
+          "std": 0.16722070561066396,
+          "n": 2363
+        },
+        {
+          "Behavioral_State_v3": "Left Bias",
+          "mean": 0.47789028431561,
+          "std": 0.12239133825196644,
+          "n": 532
+        }
+      ]
     }
   }
 }

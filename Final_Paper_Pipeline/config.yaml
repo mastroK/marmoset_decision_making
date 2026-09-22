@@ -863,6 +863,42 @@ ra1:
   psychometric_curve_n_bins: 7
   psychometric_curve_min_trials_per_bin: 10
 
+  # Leakage-control adjudication addendum (R1-C1/R2-1/R2-Maj2), item B1:
+  # sticky-Q-learning-with-lapse, a 5th model added to the existing Supp
+  # Fig 2 four-model family. x0/bounds for alpha/beta/kappa match
+  # suppfig3.sticky_model_x0/sticky_model_bounds exactly (same model,
+  # +lambda); lambda bounded [0, 0.5] (a lapse rate above 0.5 is not
+  # identifiable as "lapse" vs. just relabeling which side is preferred).
+  # n_restarts=5 for the point estimate (guards against local optima with
+  # a 4th free parameter, unlike the existing 3-param fits' single x0);
+  # bootstrap CI kept to n_bootstrap=30 with only 2 restarts per replicate
+  # (warm-started from the point estimate) to keep compute bounded -- the
+  # recursive per-trial NLL is the expensive part, not vectorizable.
+  lapse_x0: [0.3, 2.0, 0.0, 0.1]
+  lapse_bounds:
+    alpha: [0.0001, 0.9999]
+    beta: [0.001, 50.0]
+    kappa: [-10.0, 10.0]
+    lam: [0.0, 0.5]
+  lapse_n_restarts: 5
+  lapse_bootstrap_n: 30
+  lapse_bootstrap_n_restarts: 2
+  lapse_seed: 42
+
+  # Item B2: two-stage lapse fit (beta'/kappa'/lambda only, Q_diff held at
+  # the canonical pipeline's own already-fitted values) -- exists so
+  # item C's posteriors are computed on the same Q_diff every other RA1
+  # analysis uses. Vectorized (no per-trial Python loop), so n_bootstrap
+  # can be much larger than B1's for the same compute budget.
+  two_stage_lapse_x0: [2.0, 0.0, 0.1]
+  two_stage_lapse_bounds:
+    beta: [0.001, 50.0]
+    kappa: [-10.0, 10.0]
+    lam: [0.0, 0.5]
+  two_stage_lapse_n_restarts: 5
+  two_stage_bootstrap_n: 200
+  two_stage_seed: 42
+
 # ---------------------------------------------------------------------------
 # RA2 -- reviewer-response validation-statistics analysis
 # (Final_Paper_Pipeline/notebooks/reviewer_analyses/RA2_validation_statistics.ipynb)
@@ -949,3 +985,100 @@ ra4:
       "100-0": 1.0
       "90-10": 0.9
       "80-20": 0.8
+
+# ---------------------------------------------------------------------------
+# RA6 -- reviewer-response age-effects analysis
+# (Final_Paper_Pipeline/notebooks/reviewer_analyses/RA6_age_effects.ipynb)
+# New analysis (not tied to a specific reviewer comment ID): does 80-20
+# task behavior change with age, at the trial level and the state level,
+# both across the 5 animals and within an individual animal's own testing
+# history.
+#
+# Data: the pipeline's existing canonical 80-20 2-ABT snapshot
+# (state_taxonomy.input_files.reversal_80_20_2abt) is a stale ~3-week cut
+# per animal (frozen 2022), discovered while scoping this notebook -- the
+# live Google Drive merge has 2.9-4.3 years of within-animal 80-20/Reversal
+# history per animal, running through 2026-08-28. Filtered locally to the
+# 5 overlapping animals + Task_Type=="Reversal" (originally
+# prob_Condition=="80-20" only, matching state_taxonomy's own filter;
+# EXPANDED 2026-09-21 to all 3 Reversal prob-conditions -- 80-20/90-10/
+# 100-0, same task machinery, same classifier/model, already precedented
+# by Fig 8's own 80-20-vs-100-0 comparison -- roughly doubling session
+# count per animal, e.g. Fiona 36->107 sessions) and saved as its own
+# snapshot below, separate from the existing stale one so Fig6/7/8/RA1-5
+# are not touched.
+#
+# IMPORTANT: state occupancy differs sharply by prob_Condition (e.g.
+# Right Bias ~29% under 100-0/90-10 vs ~4% under 80-20, confirmed
+# directly) -- an animal's condition MIX shifting across its own age
+# range could fake an age-related state-occupancy trend that's really
+# just a condition-mix artifact. The notebook checks and discloses each
+# animal's condition mix per age tercile for exactly this reason.
+# ---------------------------------------------------------------------------
+ra6:
+  input_files:
+    reversal_all_conditions_full_history: "filtered_df_Reversal_all_conditions_full_history_20260918.csv"
+  prob_conditions: ["80-20", "90-10", "100-0"]
+  # Real animal-facility birth dates (Research summary and termination
+  # date_20240906_Kevin.xlsx, "Birth Date" column) -- not derivable from
+  # any file already in this repo. Age = session Date - birth date.
+  birth_dates:
+    Fiona: "2016-02-29"
+    Zazu: "2019-02-24"
+    Sunflower: "2021-08-03"
+    Sonic: "2022-06-09"
+    Knuckles: "2022-06-09"
+  # Within-animal age binning: terciles of that animal's OWN session-level
+  # age range (not a shared absolute cutoff across animals) -- avoids
+  # imposing a life-stage label (e.g. "young"/"aged") on an arbitrary
+  # round-number age cutoff, since the 5 animals cover very different
+  # absolute age ranges (1.2-10.5 yr) and per-animal spans (2.9-4.3 yr).
+  # Bins are purely "earlier vs. later in this animal's own recorded
+  # history" -- reported as age-in-years per bin, not named life stages.
+  age_tercile_labels: ["Early", "Middle", "Late"]
+  min_trials_per_age_bin: 200   # per animal per bin, for a stable slope/occupancy estimate
+  # Testing EPOCHS: sessions come in 2-5 discrete blocks per animal separated
+  # by 94-927 days (within-block gaps are days), so session-level age
+  # regressions are pseudoreplicated -- the epoch is the honest unit. A new
+  # epoch starts after a gap > epoch_gap_days; any threshold between ~30 and
+  # ~90 days gives the same split here (only Knuckles has a 94-day gap).
+  epoch_gap_days: 30
+  session_grid_n_bins: 8   # equal-count age bins per animal for the binned-mean overlay in the grid figure
+  # Sticky Q-learning refit per (animal, age tercile) -- same model/x0/
+  # bounds as suppfig3.sticky_model_x0/sticky_model_bounds (reused, not
+  # duplicated), just refit on each age-binned subset instead of the
+  # animal's full session history.
+  qlearning_n_restarts: 5
+  qlearning_bootstrap_n: 30
+  qlearning_bootstrap_n_restarts: 2
+  seed: 42
+
+  # Exploratory PCA "aging axis" (session-level, n~262 sessions): does a
+  # composite of many behavioral features together track age better than
+  # any single metric did? Explicit feature list (not inferred
+  # implicitly) so the PCA's inputs are self-documenting -- 9 session
+  # metrics (age_effects.session_level_summary/add_bandit_metrics) + 7
+  # per-session state-occupancy proportions (plotting.state_colors_v7's
+  # canonical 7 states). Two variants reported: pooled (raw, likely
+  # dominated by animal identity) and within-animal-demeaned (the
+  # candidate for a genuine age axis, isolated from that confound).
+  pca:
+    features:
+      - P_High_Prob
+      - Switch_Rate
+      - Reward_Rate
+      - Win_Stay
+      - Lose_Shift
+      - Choice_Entropy_Bits
+      - Median_ITI_sec
+      - N_Trials
+      - Session_Duration_sec
+      - "Exploit"
+      - "Adapting (fast)"
+      - "Adapting (slow)"
+      - "Directed Exploration"
+      - "Random Exploration"
+      - "Left Bias"
+      - "Right Bias"
+    n_components_report: 5
+    seed: 42

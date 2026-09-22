@@ -1,0 +1,4711 @@
+{
+  "_stage": "RA6 -- age effects on 80-20 task behavior, trial-level to state-level",
+  "figures": {
+    "alpha_by_age_bin": "../../outputs/figures/reviewer_analyses/RA6/alpha_by_age_bin.svg",
+    "beta_by_age_bin": "../../outputs/figures/reviewer_analyses/RA6/beta_by_age_bin.svg",
+    "kappa_by_age_bin": "../../outputs/figures/reviewer_analyses/RA6/kappa_by_age_bin.svg",
+    "state_occupancy_by_age_bin": "../../outputs/figures/reviewer_analyses/RA6/state_occupancy_by_age_bin.svg",
+    "adapting_speed_occupancy_by_age_bin": "../../outputs/figures/reviewer_analyses/RA6/adapting_speed_occupancy_by_age_bin.svg",
+    "episode_length_Exploit_by_age_bin": "../../outputs/figures/reviewer_analyses/RA6/episode_length_Exploit_by_age_bin.svg",
+    "episode_length_Random Exploration_by_age_bin": "../../outputs/figures/reviewer_analyses/RA6/episode_length_Random_Exploration_by_age_bin.svg",
+    "pca_scree_pooled": "../../outputs/figures/reviewer_analyses/RA6/pca_scree_pooled.svg",
+    "pca_scree_demeaned": "../../outputs/figures/reviewer_analyses/RA6/pca_scree_demeaned.svg",
+    "pca_PC1_loadings": "../../outputs/figures/reviewer_analyses/RA6/pca_PC1_loadings.svg",
+    "age_trend_grid_metrics_by_animal": "../../outputs/figures/reviewer_analyses/RA6/age_trend_grid_metrics_by_animal.svg",
+    "age_trend_forest_r_by_metric": "../../outputs/figures/reviewer_analyses/RA6/age_trend_forest_r_by_metric.svg",
+    "age_trend_cross_animal_summary": "../../outputs/figures/reviewer_analyses/RA6/age_trend_cross_animal_summary.svg",
+    "age_trend_cross_animal_summary_condition_adjusted": "../../outputs/figures/reviewer_analyses/RA6/age_trend_cross_animal_summary_condition_adjusted.svg",
+    "age_trend_epoch_means": "../../outputs/figures/reviewer_analyses/RA6/age_trend_epoch_means.svg"
+  },
+  "n_trials": 180718,
+  "n_sessions": 564,
+  "prob_condition_counts": {
+    "80-20": 92269,
+    "90-10": 51818,
+    "100-0": 36631
+  },
+  "iti_note": "Inter-trial interval is computed as the START-TO-START gap between consecutive trials (AbsoluteTrialStartTime diff) within a session, since ReactionTime/StartTimes/EndTimes are all unpopulated in this snapshot -- it conflates each trial's own response/reward duration with the true dead-time gap before the next trial, not a purified ITI. 240 non-positive-gap trials (timestamp anomalies) are excluded from the per-session median.",
+  "age_tercile_bins": [
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Early",
+      "n_sessions": 36,
+      "age_min": 6.075290896646133,
+      "age_max": 6.907597535934292,
+      "age_mean": 6.250513347022586
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Middle",
+      "n_sessions": 36,
+      "age_min": 6.910335386721424,
+      "age_max": 10.33264887063655,
+      "age_mean": 8.381549927751161
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Late",
+      "n_sessions": 35,
+      "age_min": 10.335386721423683,
+      "age_max": 10.494182067077343,
+      "age_mean": 10.41900850689352
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Early",
+      "n_sessions": 30,
+      "age_min": 1.1690622861054072,
+      "age_max": 1.3415468856947297,
+      "age_mean": 1.2499201460187088
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Middle",
+      "n_sessions": 30,
+      "age_min": 1.3524982888432582,
+      "age_max": 4.093086926762491,
+      "age_mean": 2.735934291581109
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Late",
+      "n_sessions": 29,
+      "age_min": 4.095824777549623,
+      "age_max": 4.219028062970568,
+      "age_mean": 4.15822889376667
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Early",
+      "n_sessions": 28,
+      "age_min": 1.2265571526351813,
+      "age_max": 1.3908281998631074,
+      "age_mean": 1.3080082135523614
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Middle",
+      "n_sessions": 27,
+      "age_min": 1.3990417522245038,
+      "age_max": 4.098562628336755,
+      "age_mean": 3.271833092503866
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Late",
+      "n_sessions": 27,
+      "age_min": 4.101300479123887,
+      "age_max": 4.219028062970568,
+      "age_mean": 4.161837402083809
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Early",
+      "n_sessions": 38,
+      "age_min": 2.0698151950718686,
+      "age_max": 2.3600273785078714,
+      "age_mean": 2.186462048344681
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Middle",
+      "n_sessions": 38,
+      "age_min": 2.42299794661191,
+      "age_max": 4.895277207392197,
+      "age_mean": 2.965020353759141
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Late",
+      "n_sessions": 37,
+      "age_min": 4.903490759753593,
+      "age_max": 5.06776180698152,
+      "age_mean": 4.98784616238415
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Early",
+      "n_sessions": 58,
+      "age_min": 3.0910335386721424,
+      "age_max": 3.9342915811088295,
+      "age_mean": 3.279756425688593
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Middle",
+      "n_sessions": 58,
+      "age_min": 3.9397672826830936,
+      "age_max": 4.993839835728953,
+      "age_mean": 4.6509476268026155
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Late",
+      "n_sessions": 57,
+      "age_min": 4.996577686516085,
+      "age_max": 7.507186858316222,
+      "age_mean": 6.8699400794937375
+    }
+  ],
+  "condition_mix_by_age_bin": [
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Early",
+      "prob_Condition": "100-0",
+      "n": 1212,
+      "proportion": 0.097
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Early",
+      "prob_Condition": "80-20",
+      "n": 5256,
+      "proportion": 0.42
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Early",
+      "prob_Condition": "90-10",
+      "n": 6051,
+      "proportion": 0.483
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Middle",
+      "prob_Condition": "100-0",
+      "n": 5096,
+      "proportion": 0.52
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Middle",
+      "prob_Condition": "80-20",
+      "n": 1346,
+      "proportion": 0.137
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Middle",
+      "prob_Condition": "90-10",
+      "n": 3356,
+      "proportion": 0.343
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Late",
+      "prob_Condition": "100-0",
+      "n": 1340,
+      "proportion": 0.104
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Late",
+      "prob_Condition": "80-20",
+      "n": 6467,
+      "proportion": 0.501
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Late",
+      "prob_Condition": "90-10",
+      "n": 5101,
+      "proportion": 0.395
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Early",
+      "prob_Condition": "100-0",
+      "n": 2000,
+      "proportion": 0.154
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Early",
+      "prob_Condition": "80-20",
+      "n": 9813,
+      "proportion": 0.758
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Early",
+      "prob_Condition": "90-10",
+      "n": 1137,
+      "proportion": 0.088
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Middle",
+      "prob_Condition": "100-0",
+      "n": 6506,
+      "proportion": 0.481
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Middle",
+      "prob_Condition": "80-20",
+      "n": 6450,
+      "proportion": 0.477
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Middle",
+      "prob_Condition": "90-10",
+      "n": 565,
+      "proportion": 0.042
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Late",
+      "prob_Condition": "80-20",
+      "n": 9085,
+      "proportion": 0.546
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Late",
+      "prob_Condition": "90-10",
+      "n": 7542,
+      "proportion": 0.454
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Early",
+      "prob_Condition": "100-0",
+      "n": 1921,
+      "proportion": 0.188
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Early",
+      "prob_Condition": "80-20",
+      "n": 6682,
+      "proportion": 0.653
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Early",
+      "prob_Condition": "90-10",
+      "n": 1624,
+      "proportion": 0.159
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Middle",
+      "prob_Condition": "100-0",
+      "n": 3646,
+      "proportion": 0.438
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Middle",
+      "prob_Condition": "80-20",
+      "n": 4020,
+      "proportion": 0.483
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Middle",
+      "prob_Condition": "90-10",
+      "n": 651,
+      "proportion": 0.078
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Late",
+      "prob_Condition": "80-20",
+      "n": 3023,
+      "proportion": 0.516
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Late",
+      "prob_Condition": "90-10",
+      "n": 2835,
+      "proportion": 0.484
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Early",
+      "prob_Condition": "100-0",
+      "n": 1801,
+      "proportion": 0.182
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Early",
+      "prob_Condition": "80-20",
+      "n": 5389,
+      "proportion": 0.544
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Early",
+      "prob_Condition": "90-10",
+      "n": 2710,
+      "proportion": 0.274
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Middle",
+      "prob_Condition": "100-0",
+      "n": 2281,
+      "proportion": 0.217
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Middle",
+      "prob_Condition": "80-20",
+      "n": 8001,
+      "proportion": 0.76
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Middle",
+      "prob_Condition": "90-10",
+      "n": 247,
+      "proportion": 0.023
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Late",
+      "prob_Condition": "100-0",
+      "n": 1898,
+      "proportion": 0.157
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Late",
+      "prob_Condition": "80-20",
+      "n": 5383,
+      "proportion": 0.446
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Late",
+      "prob_Condition": "90-10",
+      "n": 4776,
+      "proportion": 0.396
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Early",
+      "prob_Condition": "100-0",
+      "n": 1182,
+      "proportion": 0.073
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Early",
+      "prob_Condition": "80-20",
+      "n": 9376,
+      "proportion": 0.583
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Early",
+      "prob_Condition": "90-10",
+      "n": 5525,
+      "proportion": 0.344
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Middle",
+      "prob_Condition": "100-0",
+      "n": 2032,
+      "proportion": 0.216
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Middle",
+      "prob_Condition": "80-20",
+      "n": 3395,
+      "proportion": 0.361
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Middle",
+      "prob_Condition": "90-10",
+      "n": 3966,
+      "proportion": 0.422
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Late",
+      "prob_Condition": "100-0",
+      "n": 5716,
+      "proportion": 0.285
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Late",
+      "prob_Condition": "80-20",
+      "n": 8583,
+      "proportion": 0.428
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Late",
+      "prob_Condition": "90-10",
+      "n": 5732,
+      "proportion": 0.286
+    }
+  ],
+  "reaction_time_note": "ReactionTime is 100% NaN (180718/180718 trials) in this snapshot -- excluded from the trial-level metrics below, not silently dropped.",
+  "non_independence_note": "Sonic and Knuckles share an identical recorded birth date (2022-06-09) and adjacent facility IDs (22-167/22-168), consistent with marmoset littermates (twins are the norm for the species). They are treated as 2 separate animals throughout (real, distinct behavioral histories), but are NOT independent draws of age in the n=5 across-animal comparisons below.",
+  "session_level_summary_n": 564,
+  "qlearning_params_by_age_bin": [
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Early",
+      "n_sessions": 36,
+      "n_trials": 12519,
+      "alpha": 0.0001,
+      "beta": 0.2477104496838165,
+      "kappa": 1.8955720396709865,
+      "alpha_ci95_low": 0.0001,
+      "alpha_ci95_high": 0.6756501354086972,
+      "beta_ci95_low": 0.001,
+      "beta_ci95_high": 34.56543269047217,
+      "kappa_ci95_low": 1.4887374787964927,
+      "kappa_ci95_high": 1.9143289891975597,
+      "age_mean": 6.250513347022586
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Middle",
+      "n_sessions": 36,
+      "n_trials": 9798,
+      "alpha": 0.9288085243856149,
+      "beta": 0.7611600863334862,
+      "kappa": 1.3687727159272094,
+      "alpha_ci95_low": 0.8773772046473542,
+      "alpha_ci95_high": 0.9930541354649429,
+      "beta_ci95_low": 0.6138934697738826,
+      "beta_ci95_high": 0.8088132526364651,
+      "kappa_ci95_low": 1.2854613837925857,
+      "kappa_ci95_high": 1.4961714867210276,
+      "age_mean": 8.381549927751161
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Age_Bin": "Late",
+      "n_sessions": 35,
+      "n_trials": 12908,
+      "alpha": 0.84216603879715,
+      "beta": 0.9659230858616319,
+      "kappa": 1.475525916064036,
+      "alpha_ci95_low": 0.7865546142081918,
+      "alpha_ci95_high": 0.8930350523505023,
+      "beta_ci95_low": 0.8940864743939738,
+      "beta_ci95_high": 1.0950476078874183,
+      "kappa_ci95_low": 1.416571899731262,
+      "kappa_ci95_high": 1.5424596493713505,
+      "age_mean": 10.41900850689352
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Early",
+      "n_sessions": 30,
+      "n_trials": 12950,
+      "alpha": 0.7508845841281736,
+      "beta": 0.8758410564678198,
+      "kappa": 1.1892718003071894,
+      "alpha_ci95_low": 0.6774457681461058,
+      "alpha_ci95_high": 0.8312864191200614,
+      "beta_ci95_low": 0.7469482655717072,
+      "beta_ci95_high": 1.0106843428094259,
+      "kappa_ci95_low": 0.9041588552183196,
+      "kappa_ci95_high": 1.344153031283246,
+      "age_mean": 1.2499201460187088
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Middle",
+      "n_sessions": 30,
+      "n_trials": 13521,
+      "alpha": 0.8334995220904707,
+      "beta": 1.1311997282643458,
+      "kappa": 1.2061966062400555,
+      "alpha_ci95_low": 0.758632307988811,
+      "alpha_ci95_high": 0.9467643345881258,
+      "beta_ci95_low": 1.0434916158110603,
+      "beta_ci95_high": 1.197751291288279,
+      "kappa_ci95_low": 1.1500252771170774,
+      "kappa_ci95_high": 1.2538032352288064,
+      "age_mean": 2.735934291581109
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Age_Bin": "Late",
+      "n_sessions": 29,
+      "n_trials": 16627,
+      "alpha": 0.7177953173102041,
+      "beta": 0.9082410694923376,
+      "kappa": 0.9313839701706315,
+      "alpha_ci95_low": 0.6370416925552347,
+      "alpha_ci95_high": 0.7468876868501897,
+      "beta_ci95_low": 0.8515460586178052,
+      "beta_ci95_high": 1.013743608316639,
+      "kappa_ci95_low": 0.8406560172620442,
+      "kappa_ci95_high": 1.0213540670904733,
+      "age_mean": 4.15822889376667
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Early",
+      "n_sessions": 28,
+      "n_trials": 10227,
+      "alpha": 0.8956117970267896,
+      "beta": 0.8504108394393725,
+      "kappa": 1.3893455412985873,
+      "alpha_ci95_low": 0.8032883732186952,
+      "alpha_ci95_high": 0.9499253332581128,
+      "beta_ci95_low": 0.7528990869213633,
+      "beta_ci95_high": 0.9365744592412749,
+      "kappa_ci95_low": 1.3119159061241812,
+      "kappa_ci95_high": 1.442918147459561,
+      "age_mean": 1.3080082135523614
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Middle",
+      "n_sessions": 27,
+      "n_trials": 8317,
+      "alpha": 0.0001,
+      "beta": 0.001,
+      "kappa": 1.6605197049481468,
+      "alpha_ci95_low": 0.0001,
+      "alpha_ci95_high": 0.9919976485972222,
+      "beta_ci95_low": 0.001,
+      "beta_ci95_high": 20.70412893227895,
+      "kappa_ci95_low": 1.2898681171248803,
+      "kappa_ci95_high": 1.7407163467611806,
+      "age_mean": 3.271833092503866
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Age_Bin": "Late",
+      "n_sessions": 27,
+      "n_trials": 5858,
+      "alpha": 0.8471801363538425,
+      "beta": 0.9714047821381236,
+      "kappa": 1.6329709471980958,
+      "alpha_ci95_low": 0.7632915113642448,
+      "alpha_ci95_high": 0.9173901191945368,
+      "beta_ci95_low": 0.847102919328137,
+      "beta_ci95_high": 1.1305976300463298,
+      "kappa_ci95_low": 1.518100930604095,
+      "kappa_ci95_high": 1.7935212285187683,
+      "age_mean": 4.161837402083809
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Early",
+      "n_sessions": 38,
+      "n_trials": 9900,
+      "alpha": 0.7948005350121707,
+      "beta": 1.0676314925289316,
+      "kappa": 1.0073826997576025,
+      "alpha_ci95_low": 0.7530688635117742,
+      "alpha_ci95_high": 0.864962487703519,
+      "beta_ci95_low": 0.9518833609219328,
+      "beta_ci95_high": 1.1533751559311738,
+      "kappa_ci95_low": 0.9692152994514842,
+      "kappa_ci95_high": 1.061484232994674,
+      "age_mean": 2.186462048344681
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Middle",
+      "n_sessions": 38,
+      "n_trials": 10529,
+      "alpha": 0.9602145722695539,
+      "beta": 1.280744539060422,
+      "kappa": 0.8877559809524452,
+      "alpha_ci95_low": 0.9094614359378148,
+      "alpha_ci95_high": 0.9999,
+      "beta_ci95_low": 1.2023549946728243,
+      "beta_ci95_high": 1.3975681233680972,
+      "kappa_ci95_low": 0.7827450592778699,
+      "kappa_ci95_high": 0.964392240449231,
+      "age_mean": 2.965020353759141
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Age_Bin": "Late",
+      "n_sessions": 37,
+      "n_trials": 12057,
+      "alpha": 0.9999,
+      "beta": 1.5126722749901114,
+      "kappa": 1.0471701107049087,
+      "alpha_ci95_low": 0.9999,
+      "alpha_ci95_high": 0.9999,
+      "beta_ci95_low": 1.3725166646449714,
+      "beta_ci95_high": 1.6620551668982668,
+      "kappa_ci95_low": 0.9140279707307944,
+      "kappa_ci95_high": 1.148792678730512,
+      "age_mean": 4.98784616238415
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Early",
+      "n_sessions": 58,
+      "n_trials": 16083,
+      "alpha": 0.8151697028484178,
+      "beta": 0.8910585686395717,
+      "kappa": 1.4585096508944093,
+      "alpha_ci95_low": 0.7198777769453656,
+      "alpha_ci95_high": 0.8558049104422943,
+      "beta_ci95_low": 0.7646212731351155,
+      "beta_ci95_high": 1.043666125199451,
+      "kappa_ci95_low": 1.3214090204617361,
+      "kappa_ci95_high": 1.5457833825092946,
+      "age_mean": 3.279756425688593
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Middle",
+      "n_sessions": 58,
+      "n_trials": 9393,
+      "alpha": 0.8735150372282215,
+      "beta": 0.7942080267662205,
+      "kappa": 1.2911967989586544,
+      "alpha_ci95_low": 0.8084413375941852,
+      "alpha_ci95_high": 0.9669192912931767,
+      "beta_ci95_low": 0.667579621288049,
+      "beta_ci95_high": 0.9512152308886059,
+      "kappa_ci95_low": 1.1725741282640885,
+      "kappa_ci95_high": 1.4672769737552163,
+      "age_mean": 4.6509476268026155
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Age_Bin": "Late",
+      "n_sessions": 57,
+      "n_trials": 20031,
+      "alpha": 0.84550809013055,
+      "beta": 1.2181517321698274,
+      "kappa": 1.4444666779887618,
+      "alpha_ci95_low": 0.8105169886083157,
+      "alpha_ci95_high": 0.9033713616787086,
+      "beta_ci95_low": 1.1342192348778903,
+      "beta_ci95_high": 1.3495116407312167,
+      "kappa_ci95_low": 1.3494884774791347,
+      "kappa_ci95_high": 1.5096233263399372,
+      "age_mean": 6.8699400794937375
+    }
+  ],
+  "qlearning_point_outside_ci": [],
+  "alpha_age_trend_per_animal": [
+    {
+      "Animal_Name": "Fiona",
+      "n_bins": 3,
+      "slope": 0.20379564509235126,
+      "r": 0.828045135591152,
+      "p": 0.37890614742826056
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "n_bins": 3,
+      "slope": -0.010877747473251794,
+      "r": -0.26545608360823963,
+      "p": 0.8289549431764874
+    },
+    {
+      "Animal_Name": "Sonic",
+      "n_bins": 3,
+      "slope": -0.08934057540329836,
+      "r": -0.25903150474652425,
+      "p": 0.833193301879973
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "n_bins": 3,
+      "slope": 0.06246137513858827,
+      "r": 0.8302762396831496,
+      "p": 0.37636527822309895
+    },
+    {
+      "Animal_Name": "Zazu",
+      "n_bins": 3,
+      "slope": 0.0064374394127985545,
+      "r": 0.3996754076134403,
+      "p": 0.7382456865450451
+    }
+  ],
+  "beta_age_trend_per_animal": [
+    {
+      "Animal_Name": "Fiona",
+      "n_bins": 3,
+      "slope": 0.17282052186972147,
+      "r": 0.973604543385972,
+      "p": 0.14659516631914857
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "n_bins": 3,
+      "slope": 0.012339645626841592,
+      "r": 0.12907846211244253,
+      "p": 0.9175961841836138
+    },
+    {
+      "Animal_Name": "Sonic",
+      "n_bins": 3,
+      "slope": -0.0358892843508198,
+      "r": -0.09910117294665317,
+      "p": 0.9368065068832745
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "n_bins": 3,
+      "slope": 0.14999529594747352,
+      "r": 0.9744304393872187,
+      "p": 0.14427348266273868
+    },
+    {
+      "Animal_Name": "Zazu",
+      "n_bins": 3,
+      "slope": 0.10065507121414999,
+      "r": 0.8208793576928666,
+      "p": 0.386967578335897
+    }
+  ],
+  "kappa_age_trend_per_animal": [
+    {
+      "Animal_Name": "Fiona",
+      "n_bins": 3,
+      "slope": -0.1018870378375158,
+      "r": -0.7625868407562777,
+      "p": 0.44785797944282785
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "n_bins": 3,
+      "slope": -0.0879261213127891,
+      "r": -0.8302600083546069,
+      "p": 0.3763838175997542
+    },
+    {
+      "Animal_Name": "Sonic",
+      "n_bins": 3,
+      "slope": 0.09405768795046576,
+      "r": 0.9202391813755575,
+      "p": 0.2559880700240252
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "n_bins": 3,
+      "slope": 0.027163860122748122,
+      "r": 0.47340244580023033,
+      "p": 0.6860512854918959
+    },
+    {
+      "Animal_Name": "Zazu",
+      "n_bins": 3,
+      "slope": 0.003060395941065925,
+      "r": 0.05974033387512201,
+      "p": 0.9619454637964613
+    }
+  ],
+  "state_occupancy_by_age_bin": [
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Exploit",
+      "Proportion": 64.89954770169349,
+      "Age_Bin": "Early",
+      "age_mean": 6.250513347022586
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Exploit",
+      "Proportion": 51.931330472103,
+      "Age_Bin": "Early",
+      "age_mean": 1.2499201460187088
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Exploit",
+      "Proportion": 58.777734527053326,
+      "Age_Bin": "Early",
+      "age_mean": 1.3080082135523614
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Exploit",
+      "Proportion": 53.63599839292888,
+      "Age_Bin": "Early",
+      "age_mean": 2.186462048344681
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Exploit",
+      "Proportion": 55.52627244276066,
+      "Age_Bin": "Early",
+      "age_mean": 3.279756425688593
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 18.428526349005995,
+      "Age_Bin": "Early",
+      "age_mean": 6.250513347022586
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 27.120376047414673,
+      "Age_Bin": "Early",
+      "age_mean": 1.2499201460187088
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 23.251589464123523,
+      "Age_Bin": "Early",
+      "age_mean": 1.3080082135523614
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 29.79777688496049,
+      "Age_Bin": "Early",
+      "age_mean": 2.186462048344681
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 23.043979575028825,
+      "Age_Bin": "Early",
+      "age_mean": 3.279756425688593
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 2.471862837908909,
+      "Age_Bin": "Early",
+      "age_mean": 6.250513347022586
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 5.36480686695279,
+      "Age_Bin": "Early",
+      "age_mean": 1.2499201460187088
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 3.399506941741274,
+      "Age_Bin": "Early",
+      "age_mean": 1.3080082135523614
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 3.361457077809026,
+      "Age_Bin": "Early",
+      "age_mean": 2.186462048344681
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 3.557898204579147,
+      "Age_Bin": "Early",
+      "age_mean": 3.279756425688593
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 7.384032817923636,
+      "Age_Bin": "Early",
+      "age_mean": 6.250513347022586
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 8.726752503576538,
+      "Age_Bin": "Early",
+      "age_mean": 1.2499201460187088
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 7.850006487608667,
+      "Age_Bin": "Early",
+      "age_mean": 1.3080082135523614
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 5.209588857640284,
+      "Age_Bin": "Early",
+      "age_mean": 2.186462048344681
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 11.192554768571899,
+      "Age_Bin": "Early",
+      "age_mean": 3.279756425688593
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 6.816030293467971,
+      "Age_Bin": "Early",
+      "age_mean": 6.250513347022586
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 6.856734109952995,
+      "Age_Bin": "Early",
+      "age_mean": 1.2499201460187088
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 6.721162579473205,
+      "Age_Bin": "Early",
+      "age_mean": 1.3080082135523614
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 7.9951787866613095,
+      "Age_Bin": "Early",
+      "age_mean": 2.186462048344681
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 6.679295009059463,
+      "Age_Bin": "Early",
+      "age_mean": 3.279756425688593
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Exploit",
+      "Proportion": 61.54988524368841,
+      "Age_Bin": "Middle",
+      "age_mean": 8.381549927751161
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Exploit",
+      "Proportion": 64.73539248475309,
+      "Age_Bin": "Middle",
+      "age_mean": 2.735934291581109
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Exploit",
+      "Proportion": 64.78357733927434,
+      "Age_Bin": "Middle",
+      "age_mean": 3.271833092503866
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Exploit",
+      "Proportion": 55.12078510317061,
+      "Age_Bin": "Middle",
+      "age_mean": 2.965020353759141
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Exploit",
+      "Proportion": 58.3438952260245,
+      "Age_Bin": "Middle",
+      "age_mean": 4.6509476268026155
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 17.71297421358175,
+      "Age_Bin": "Middle",
+      "age_mean": 8.381549927751161
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 21.69978359236671,
+      "Age_Bin": "Middle",
+      "age_mean": 2.735934291581109
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 18.84150222788033,
+      "Age_Bin": "Middle",
+      "age_mean": 3.271833092503866
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 31.529944640161045,
+      "Age_Bin": "Middle",
+      "age_mean": 2.965020353759141
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 23.376989156456837,
+      "Age_Bin": "Middle",
+      "age_mean": 4.6509476268026155
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 0.8640475226137436,
+      "Age_Bin": "Middle",
+      "age_mean": 8.381549927751161
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 2.764115679716703,
+      "Age_Bin": "Middle",
+      "age_mean": 2.735934291581109
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 3.373647358370465,
+      "Age_Bin": "Middle",
+      "age_mean": 3.271833092503866
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 4.9572219426270765,
+      "Age_Bin": "Middle",
+      "age_mean": 2.965020353759141
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 2.394029009998592,
+      "Age_Bin": "Middle",
+      "age_mean": 4.6509476268026155
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 12.029161603888214,
+      "Age_Bin": "Middle",
+      "age_mean": 8.381549927751161
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 4.4560299036002355,
+      "Age_Bin": "Middle",
+      "age_mean": 2.735934291581109
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 8.720560152768938,
+      "Age_Bin": "Middle",
+      "age_mean": 3.271833092503866
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 3.082536487166583,
+      "Age_Bin": "Middle",
+      "age_mean": 2.965020353759141
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 7.562315166877904,
+      "Age_Bin": "Middle",
+      "age_mean": 4.6509476268026155
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 7.843931416227893,
+      "Age_Bin": "Middle",
+      "age_mean": 8.381549927751161
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 6.3446783395632504,
+      "Age_Bin": "Middle",
+      "age_mean": 2.735934291581109
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 4.28071292170592,
+      "Age_Bin": "Middle",
+      "age_mean": 3.271833092503866
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 5.309511826874686,
+      "Age_Bin": "Middle",
+      "age_mean": 2.965020353759141
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 8.322771440642162,
+      "Age_Bin": "Middle",
+      "age_mean": 4.6509476268026155
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Exploit",
+      "Proportion": 60.24716786817713,
+      "Age_Bin": "Late",
+      "age_mean": 10.41900850689352
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Exploit",
+      "Proportion": 50.068038101336754,
+      "Age_Bin": "Late",
+      "age_mean": 4.15822889376667
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Exploit",
+      "Proportion": 57.865418894830654,
+      "Age_Bin": "Late",
+      "age_mean": 4.161837402083809
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Exploit",
+      "Proportion": 63.864713010906684,
+      "Age_Bin": "Late",
+      "age_mean": 4.98784616238415
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Exploit",
+      "Proportion": 66.1982101425257,
+      "Age_Bin": "Late",
+      "age_mean": 6.8699400794937375
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 20.319258496395467,
+      "Age_Bin": "Late",
+      "age_mean": 10.41900850689352
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 29.24837909229168,
+      "Age_Bin": "Late",
+      "age_mean": 4.15822889376667
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 19.83065953654189,
+      "Age_Bin": "Late",
+      "age_mean": 4.161837402083809
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 22.992178032389557,
+      "Age_Bin": "Late",
+      "age_mean": 4.98784616238415
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Directed Exploration",
+      "Proportion": 19.49618826648989,
+      "Age_Bin": "Late",
+      "age_mean": 6.8699400794937375
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 2.883625128733265,
+      "Age_Bin": "Late",
+      "age_mean": 10.41900850689352
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 4.114304010245737,
+      "Age_Bin": "Late",
+      "age_mean": 4.15822889376667
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 3.2085561497326207,
+      "Age_Bin": "Late",
+      "age_mean": 4.161837402083809
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 2.9304836399691525,
+      "Age_Bin": "Late",
+      "age_mean": 4.98784616238415
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Random Exploration",
+      "Proportion": 2.2141199867417964,
+      "Age_Bin": "Late",
+      "age_mean": 6.8699400794937375
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 12.657054582904223,
+      "Age_Bin": "Late",
+      "age_mean": 10.41900850689352
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 10.597934843512368,
+      "Age_Bin": "Late",
+      "age_mean": 4.15822889376667
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 6.4393939393939394,
+      "Age_Bin": "Late",
+      "age_mean": 4.161837402083809
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 2.842348793654291,
+      "Age_Bin": "Late",
+      "age_mean": 4.98784616238415
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Left Bias",
+      "Proportion": 5.011600928074246,
+      "Age_Bin": "Late",
+      "age_mean": 6.8699400794937375
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 3.892893923789907,
+      "Age_Bin": "Late",
+      "age_mean": 10.41900850689352
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 5.971343952613464,
+      "Age_Bin": "Late",
+      "age_mean": 4.15822889376667
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 12.655971479500892,
+      "Age_Bin": "Late",
+      "age_mean": 4.161837402083809
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 7.370276523080313,
+      "Age_Bin": "Late",
+      "age_mean": 4.98784616238415
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Right Bias",
+      "Proportion": 7.079880676168379,
+      "Age_Bin": "Late",
+      "age_mean": 6.8699400794937375
+    }
+  ],
+  "state_occupancy_age_trend": [
+    {
+      "Behavioral_State": "Exploit",
+      "Animal_Name": "Fiona",
+      "slope": -1.1195678269695972,
+      "r": -0.9723277952288021,
+      "p": 0.1501148347700045
+    },
+    {
+      "Behavioral_State": "Exploit",
+      "Animal_Name": "Knuckles",
+      "slope": -0.5716030631597555,
+      "r": -0.10410532527916856,
+      "p": 0.9336041891047953
+    },
+    {
+      "Behavioral_State": "Exploit",
+      "Animal_Name": "Sonic",
+      "slope": 0.23713173135712107,
+      "r": 0.09212398036785462,
+      "p": 0.9412687783264995
+    },
+    {
+      "Behavioral_State": "Exploit",
+      "Animal_Name": "Sunflower",
+      "slope": 3.7859888415903526,
+      "r": 0.990514675507907,
+      "p": 0.08775363213116885
+    },
+    {
+      "Behavioral_State": "Exploit",
+      "Animal_Name": "Zazu",
+      "slope": 3.026701531838603,
+      "r": 0.9914939081343833,
+      "p": 0.08309377355397275
+    },
+    {
+      "Behavioral_State": "Directed Exploration",
+      "Animal_Name": "Fiona",
+      "slope": 0.4475383884833553,
+      "r": 0.6927638567258655,
+      "p": 0.5127856416269465
+    },
+    {
+      "Behavioral_State": "Directed Exploration",
+      "Animal_Name": "Knuckles",
+      "slope": 0.6990185220906142,
+      "r": 0.2611833623464341,
+      "p": 0.8317745526398741
+    },
+    {
+      "Behavioral_State": "Directed Exploration",
+      "Animal_Name": "Sonic",
+      "slope": -1.3712934001351766,
+      "r": -0.8652901523823541,
+      "p": 0.33426829567433997
+    },
+    {
+      "Behavioral_State": "Directed Exploration",
+      "Animal_Name": "Sunflower",
+      "slope": -2.7887509845225034,
+      "r": -0.8935199772692809,
+      "p": 0.29645606845136585
+    },
+    {
+      "Behavioral_State": "Directed Exploration",
+      "Animal_Name": "Zazu",
+      "slope": -1.0608606016343882,
+      "r": -0.8935589350041523,
+      "p": 0.29640082989720684
+    },
+    {
+      "Behavioral_State": "Random Exploration",
+      "Animal_Name": "Fiona",
+      "slope": 0.09225249266226095,
+      "r": 0.18018718076849075,
+      "p": 0.8846593028641604
+    },
+    {
+      "Behavioral_State": "Random Exploration",
+      "Animal_Name": "Knuckles",
+      "slope": -0.4398267868754019,
+      "r": -0.49176976335936295,
+      "p": 0.672700338889318
+    },
+    {
+      "Behavioral_State": "Random Exploration",
+      "Animal_Name": "Sonic",
+      "slope": -0.058051529987836276,
+      "r": -0.8182857929710933,
+      "p": 0.38984931794389
+    },
+    {
+      "Behavioral_State": "Random Exploration",
+      "Animal_Name": "Sunflower",
+      "slope": -0.3239878923818592,
+      "r": -0.4387860114186176,
+      "p": 0.7108172275763053
+    },
+    {
+      "Behavioral_State": "Random Exploration",
+      "Animal_Name": "Zazu",
+      "slope": -0.34628230529045234,
+      "r": -0.8600286430436705,
+      "p": 0.34089112130932564
+    },
+    {
+      "Behavioral_State": "Left Bias",
+      "Animal_Name": "Fiona",
+      "slope": 1.2719678634118476,
+      "r": 0.9205058350124747,
+      "p": 0.2555539562911786
+    },
+    {
+      "Behavioral_State": "Left Bias",
+      "Animal_Name": "Knuckles",
+      "slope": 0.6171456355727019,
+      "r": 0.285091131187688,
+      "p": 0.8159522665448781
+    },
+    {
+      "Behavioral_State": "Left Bias",
+      "Animal_Name": "Sonic",
+      "slope": -0.3397374157576833,
+      "r": -0.430931707430882,
+      "p": 0.7163699647164231
+    },
+    {
+      "Behavioral_State": "Left Bias",
+      "Animal_Name": "Sunflower",
+      "slope": -0.6993168747465663,
+      "r": -0.7761094486225424,
+      "p": 0.4343808048230732
+    },
+    {
+      "Behavioral_State": "Left Bias",
+      "Animal_Name": "Zazu",
+      "slope": -1.6669717696512525,
+      "r": -0.9722812320960569,
+      "p": 0.15024166736274924
+    },
+    {
+      "Behavioral_State": "Right Bias",
+      "Animal_Name": "Fiona",
+      "slope": -0.6921909175878697,
+      "r": -0.7038556744154831,
+      "p": 0.5029203365626415
+    },
+    {
+      "Behavioral_State": "Right Bias",
+      "Animal_Name": "Knuckles",
+      "slope": -0.304734307628156,
+      "r": -0.9969934258821772,
+      "p": 0.049378733838267665
+    },
+    {
+      "Behavioral_State": "Right Bias",
+      "Animal_Name": "Sonic",
+      "slope": 1.531950614523576,
+      "r": 0.519325981863097,
+      "p": 0.6523661050363093
+    },
+    {
+      "Behavioral_State": "Right Bias",
+      "Animal_Name": "Sunflower",
+      "slope": 0.02606691006057594,
+      "r": 0.026821140009442072,
+      "p": 0.9829230840881387
+    },
+    {
+      "Behavioral_State": "Right Bias",
+      "Animal_Name": "Zazu",
+      "slope": 0.04741314473749546,
+      "r": 0.10023634610352636,
+      "p": 0.9360802167295218
+    }
+  ],
+  "adapting_speed_occupancy_by_age_bin": [
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 37.92517006802721,
+      "Age_Bin": "Early",
+      "age_mean": 6.250513347022586
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 54.73582474226804,
+      "Age_Bin": "Early",
+      "age_mean": 1.2499201460187088
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 61.24188311688312,
+      "Age_Bin": "Early",
+      "age_mean": 1.3080082135523614
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 57.02163767501061,
+      "Age_Bin": "Early",
+      "age_mean": 2.186462048344681
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 54.248366013071895,
+      "Age_Bin": "Early",
+      "age_mean": 3.279756425688593
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 62.074829931972786,
+      "Age_Bin": "Early",
+      "age_mean": 6.250513347022586
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 45.26417525773196,
+      "Age_Bin": "Early",
+      "age_mean": 1.2499201460187088
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 38.758116883116884,
+      "Age_Bin": "Early",
+      "age_mean": 1.3080082135523614
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 42.97836232498939,
+      "Age_Bin": "Early",
+      "age_mean": 2.186462048344681
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 45.751633986928105,
+      "Age_Bin": "Early",
+      "age_mean": 3.279756425688593
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 54.075032341526516,
+      "Age_Bin": "Middle",
+      "age_mean": 8.381549927751161
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 57.7845220030349,
+      "Age_Bin": "Middle",
+      "age_mean": 2.735934291581109
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 61.192521475492676,
+      "Age_Bin": "Middle",
+      "age_mean": 3.271833092503866
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 58.36327345309381,
+      "Age_Bin": "Middle",
+      "age_mean": 2.965020353759141
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 58.59375,
+      "Age_Bin": "Middle",
+      "age_mean": 4.6509476268026155
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 45.924967658473484,
+      "Age_Bin": "Middle",
+      "age_mean": 8.381549927751161
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 42.2154779969651,
+      "Age_Bin": "Middle",
+      "age_mean": 2.735934291581109
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 38.807478524507324,
+      "Age_Bin": "Middle",
+      "age_mean": 3.271833092503866
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 41.63672654690619,
+      "Age_Bin": "Middle",
+      "age_mean": 2.965020353759141
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 41.40625,
+      "Age_Bin": "Middle",
+      "age_mean": 4.6509476268026155
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 55.626598465473144,
+      "Age_Bin": "Late",
+      "age_mean": 10.41900850689352
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 52.13444553483808,
+      "Age_Bin": "Late",
+      "age_mean": 4.15822889376667
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 52.12765957446809,
+      "Age_Bin": "Late",
+      "age_mean": 4.161837402083809
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 60.73640743289745,
+      "Age_Bin": "Late",
+      "age_mean": 4.98784616238415
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Adapting (fast)",
+      "Proportion": 52.048841059602644,
+      "Age_Bin": "Late",
+      "age_mean": 6.8699400794937375
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 44.37340153452685,
+      "Age_Bin": "Late",
+      "age_mean": 10.41900850689352
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 47.86555446516193,
+      "Age_Bin": "Late",
+      "age_mean": 4.15822889376667
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 47.87234042553192,
+      "Age_Bin": "Late",
+      "age_mean": 4.161837402083809
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 39.26359256710255,
+      "Age_Bin": "Late",
+      "age_mean": 4.98784616238415
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Behavioral_State": "Adapting (slow)",
+      "Proportion": 47.951158940397356,
+      "Age_Bin": "Late",
+      "age_mean": 6.8699400794937375
+    }
+  ],
+  "episode_length_by_age_bin": [
+    {
+      "Animal_Name": "Fiona",
+      "state": "Exploit",
+      "n_episodes": 709,
+      "median": 9.0,
+      "q1": 4.0,
+      "q3": 13.0,
+      "mean": 8.702397743300423,
+      "Age_Bin": "Early",
+      "age_mean": 6.250513347022586
+    },
+    {
+      "Animal_Name": "Fiona",
+      "state": "Random Exploration",
+      "n_episodes": 121,
+      "median": 1.0,
+      "q1": 1.0,
+      "q3": 3.0,
+      "mean": 1.9421487603305785,
+      "Age_Bin": "Early",
+      "age_mean": 6.250513347022586
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "state": "Exploit",
+      "n_episodes": 862,
+      "median": 4.0,
+      "q1": 2.0,
+      "q3": 9.0,
+      "mean": 5.895591647331787,
+      "Age_Bin": "Early",
+      "age_mean": 1.2499201460187088
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "state": "Random Exploration",
+      "n_episodes": 315,
+      "median": 1.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "mean": 1.6666666666666667,
+      "Age_Bin": "Early",
+      "age_mean": 1.2499201460187088
+    },
+    {
+      "Animal_Name": "Sonic",
+      "state": "Exploit",
+      "n_episodes": 634,
+      "median": 6.0,
+      "q1": 3.0,
+      "q3": 11.0,
+      "mean": 7.145110410094637,
+      "Age_Bin": "Early",
+      "age_mean": 1.3080082135523614
+    },
+    {
+      "Animal_Name": "Sonic",
+      "state": "Random Exploration",
+      "n_episodes": 159,
+      "median": 1.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "mean": 1.6477987421383649,
+      "Age_Bin": "Early",
+      "age_mean": 1.3080082135523614
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "state": "Exploit",
+      "n_episodes": 699,
+      "median": 5.0,
+      "q1": 2.0,
+      "q3": 8.0,
+      "mean": 5.7296137339055795,
+      "Age_Bin": "Early",
+      "age_mean": 2.186462048344681
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "state": "Random Exploration",
+      "n_episodes": 133,
+      "median": 1.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "mean": 1.887218045112782,
+      "Age_Bin": "Early",
+      "age_mean": 2.186462048344681
+    },
+    {
+      "Animal_Name": "Zazu",
+      "state": "Exploit",
+      "n_episodes": 984,
+      "median": 6.0,
+      "q1": 3.0,
+      "q3": 11.0,
+      "mean": 6.8516260162601625,
+      "Age_Bin": "Early",
+      "age_mean": 3.279756425688593
+    },
+    {
+      "Animal_Name": "Zazu",
+      "state": "Random Exploration",
+      "n_episodes": 233,
+      "median": 1.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "mean": 1.854077253218884,
+      "Age_Bin": "Early",
+      "age_mean": 3.279756425688593
+    },
+    {
+      "Animal_Name": "Fiona",
+      "state": "Exploit",
+      "n_episodes": 752,
+      "median": 7.0,
+      "q1": 3.0,
+      "q3": 13.0,
+      "mean": 7.779255319148936,
+      "Age_Bin": "Late",
+      "age_mean": 10.41900850689352
+    },
+    {
+      "Animal_Name": "Fiona",
+      "state": "Random Exploration",
+      "n_episodes": 159,
+      "median": 1.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "mean": 1.7610062893081762,
+      "Age_Bin": "Late",
+      "age_mean": 10.41900850689352
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "state": "Exploit",
+      "n_episodes": 1029,
+      "median": 5.0,
+      "q1": 2.0,
+      "q3": 9.0,
+      "mean": 6.078717201166181,
+      "Age_Bin": "Late",
+      "age_mean": 4.15822889376667
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "state": "Random Exploration",
+      "n_episodes": 291,
+      "median": 1.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "mean": 1.7663230240549828,
+      "Age_Bin": "Late",
+      "age_mean": 4.15822889376667
+    },
+    {
+      "Animal_Name": "Sonic",
+      "state": "Exploit",
+      "n_episodes": 331,
+      "median": 7.0,
+      "q1": 4.0,
+      "q3": 12.0,
+      "mean": 7.8459214501510575,
+      "Age_Bin": "Late",
+      "age_mean": 4.161837402083809
+    },
+    {
+      "Animal_Name": "Sonic",
+      "state": "Random Exploration",
+      "n_episodes": 86,
+      "median": 1.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "mean": 1.6744186046511629,
+      "Age_Bin": "Late",
+      "age_mean": 4.161837402083809
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "state": "Exploit",
+      "n_episodes": 746,
+      "median": 6.0,
+      "q1": 3.0,
+      "q3": 13.0,
+      "mean": 7.770777479892762,
+      "Age_Bin": "Late",
+      "age_mean": 4.98784616238415
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "state": "Random Exploration",
+      "n_episodes": 139,
+      "median": 2.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "mean": 1.9136690647482015,
+      "Age_Bin": "Late",
+      "age_mean": 4.98784616238415
+    },
+    {
+      "Animal_Name": "Zazu",
+      "state": "Exploit",
+      "n_episodes": 1256,
+      "median": 7.0,
+      "q1": 3.0,
+      "q3": 13.0,
+      "mean": 7.9506369426751595,
+      "Age_Bin": "Late",
+      "age_mean": 6.8699400794937375
+    },
+    {
+      "Animal_Name": "Zazu",
+      "state": "Random Exploration",
+      "n_episodes": 174,
+      "median": 1.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "mean": 1.9195402298850575,
+      "Age_Bin": "Late",
+      "age_mean": 6.8699400794937375
+    },
+    {
+      "Animal_Name": "Fiona",
+      "state": "Exploit",
+      "n_episodes": 603,
+      "median": 6.0,
+      "q1": 3.0,
+      "q3": 13.0,
+      "mean": 7.560530679933665,
+      "Age_Bin": "Middle",
+      "age_mean": 8.381549927751161
+    },
+    {
+      "Animal_Name": "Fiona",
+      "state": "Random Exploration",
+      "n_episodes": 41,
+      "median": 1.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "mean": 1.5609756097560976,
+      "Age_Bin": "Middle",
+      "age_mean": 8.381549927751161
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "state": "Exploit",
+      "n_episodes": 852,
+      "median": 7.0,
+      "q1": 3.0,
+      "q3": 12.0,
+      "mean": 7.724178403755869,
+      "Age_Bin": "Middle",
+      "age_mean": 2.735934291581109
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "state": "Random Exploration",
+      "n_episodes": 154,
+      "median": 2.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "mean": 1.8246753246753247,
+      "Age_Bin": "Middle",
+      "age_mean": 2.735934291581109
+    },
+    {
+      "Animal_Name": "Sonic",
+      "state": "Exploit",
+      "n_episodes": 487,
+      "median": 7.0,
+      "q1": 4.0,
+      "q3": 14.0,
+      "mean": 8.359342915811089,
+      "Age_Bin": "Middle",
+      "age_mean": 3.271833092503866
+    },
+    {
+      "Animal_Name": "Sonic",
+      "state": "Random Exploration",
+      "n_episodes": 105,
+      "median": 2.0,
+      "q1": 1.0,
+      "q3": 3.0,
+      "mean": 2.019047619047619,
+      "Age_Bin": "Middle",
+      "age_mean": 3.271833092503866
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "state": "Exploit",
+      "n_episodes": 712,
+      "median": 5.0,
+      "q1": 2.0,
+      "q3": 9.0,
+      "mean": 6.15308988764045,
+      "Age_Bin": "Middle",
+      "age_mean": 2.965020353759141
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "state": "Random Exploration",
+      "n_episodes": 203,
+      "median": 2.0,
+      "q1": 1.0,
+      "q3": 3.0,
+      "mean": 1.9408866995073892,
+      "Age_Bin": "Middle",
+      "age_mean": 2.965020353759141
+    },
+    {
+      "Animal_Name": "Zazu",
+      "state": "Exploit",
+      "n_episodes": 621,
+      "median": 6.0,
+      "q1": 2.0,
+      "q3": 10.0,
+      "mean": 6.671497584541063,
+      "Age_Bin": "Middle",
+      "age_mean": 4.6509476268026155
+    },
+    {
+      "Animal_Name": "Zazu",
+      "state": "Random Exploration",
+      "n_episodes": 102,
+      "median": 1.0,
+      "q1": 1.0,
+      "q3": 2.0,
+      "mean": 1.6666666666666667,
+      "Age_Bin": "Middle",
+      "age_mean": 4.6509476268026155
+    }
+  ],
+  "pca_n_sessions": 562,
+  "pca_n_dropped": 2,
+  "pca_features": [
+    "P_High_Prob",
+    "Switch_Rate",
+    "Reward_Rate",
+    "Win_Stay",
+    "Lose_Shift",
+    "Choice_Entropy_Bits",
+    "Median_ITI_sec",
+    "N_Trials",
+    "Session_Duration_sec",
+    "Exploit",
+    "Adapting (fast)",
+    "Adapting (slow)",
+    "Directed Exploration",
+    "Random Exploration",
+    "Left Bias",
+    "Right Bias"
+  ],
+  "pca_pooled_explained_variance_ratio": [
+    0.32141198660923126,
+    0.1731489677383187,
+    0.14026541004092213,
+    0.07806417248189572,
+    0.07179923535940252,
+    0.06593898767251666,
+    0.0446689507003589,
+    0.030140792889627736,
+    0.02796280330032063,
+    0.01539148169863805,
+    0.013238416707875199,
+    0.009946438385521755,
+    0.004521886982208583,
+    0.002435248972639185,
+    0.0010652204605228876,
+    0.0
+  ],
+  "pca_pooled_pc_age_correlation": [
+    {
+      "PC": "PC1",
+      "Animal_Name": "Fiona",
+      "r": 0.12518244104194015,
+      "p": 0.2010426814518632,
+      "n": 106
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "Knuckles",
+      "r": 0.2089364710812771,
+      "p": 0.049416168275252366,
+      "n": 89
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "Sonic",
+      "r": -0.03318530497438363,
+      "p": 0.7672500109767922,
+      "n": 82
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "Sunflower",
+      "r": 0.5570105017244187,
+      "p": 1.4834960971048167e-10,
+      "n": 113
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "Zazu",
+      "r": 0.327423827931337,
+      "p": 1.1637143279625456e-05,
+      "n": 172
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "POOLED",
+      "r": 0.15279692931534639,
+      "p": 0.00027734416894987656,
+      "n": 562
+    },
+    {
+      "PC": "PC2",
+      "Animal_Name": "Fiona",
+      "r": 0.21055957662038724,
+      "p": 0.030273765422380326,
+      "n": 106
+    },
+    {
+      "PC": "PC2",
+      "Animal_Name": "Knuckles",
+      "r": 0.13563308278878833,
+      "p": 0.20503483744189008,
+      "n": 89
+    },
+    {
+      "PC": "PC2",
+      "Animal_Name": "Sonic",
+      "r": -0.3752037423719616,
+      "p": 0.0005141713663241695,
+      "n": 82
+    },
+    {
+      "PC": "PC2",
+      "Animal_Name": "Sunflower",
+      "r": -0.2307154483140874,
+      "p": 0.013950543223950687,
+      "n": 113
+    },
+    {
+      "PC": "PC2",
+      "Animal_Name": "Zazu",
+      "r": 0.1320732049888265,
+      "p": 0.0841555866611248,
+      "n": 172
+    },
+    {
+      "PC": "PC2",
+      "Animal_Name": "POOLED",
+      "r": -0.2171048693139247,
+      "p": 2.0202567255477245e-07,
+      "n": 562
+    },
+    {
+      "PC": "PC3",
+      "Animal_Name": "Fiona",
+      "r": -0.17611756200322923,
+      "p": 0.07093626601287419,
+      "n": 106
+    },
+    {
+      "PC": "PC3",
+      "Animal_Name": "Knuckles",
+      "r": -0.26715187690269576,
+      "p": 0.01137846417187387,
+      "n": 89
+    },
+    {
+      "PC": "PC3",
+      "Animal_Name": "Sonic",
+      "r": -0.20809266877261634,
+      "p": 0.06065204225661247,
+      "n": 82
+    },
+    {
+      "PC": "PC3",
+      "Animal_Name": "Sunflower",
+      "r": -0.29855308796156066,
+      "p": 0.001318328647349059,
+      "n": 113
+    },
+    {
+      "PC": "PC3",
+      "Animal_Name": "Zazu",
+      "r": -0.0007590066851399097,
+      "p": 0.9921156761770886,
+      "n": 172
+    },
+    {
+      "PC": "PC3",
+      "Animal_Name": "POOLED",
+      "r": -0.08098299628534801,
+      "p": 0.05502174644060446,
+      "n": 562
+    },
+    {
+      "PC": "PC4",
+      "Animal_Name": "Fiona",
+      "r": 0.23068687412500102,
+      "p": 0.01735549796506016,
+      "n": 106
+    },
+    {
+      "PC": "PC4",
+      "Animal_Name": "Knuckles",
+      "r": 0.1770318890736329,
+      "p": 0.0969864048835168,
+      "n": 89
+    },
+    {
+      "PC": "PC4",
+      "Animal_Name": "Sonic",
+      "r": -0.495841626854963,
+      "p": 2.1718012801079574e-06,
+      "n": 82
+    },
+    {
+      "PC": "PC4",
+      "Animal_Name": "Sunflower",
+      "r": 0.10369558855192341,
+      "p": 0.2743970060485517,
+      "n": 113
+    },
+    {
+      "PC": "PC4",
+      "Animal_Name": "Zazu",
+      "r": -0.15629961320157218,
+      "p": 0.040608592724830056,
+      "n": 172
+    },
+    {
+      "PC": "PC4",
+      "Animal_Name": "POOLED",
+      "r": 0.0005958695857452012,
+      "p": 0.9887545439660774,
+      "n": 562
+    },
+    {
+      "PC": "PC5",
+      "Animal_Name": "Fiona",
+      "r": 0.0018104000055505108,
+      "p": 0.9853052191124282,
+      "n": 106
+    },
+    {
+      "PC": "PC5",
+      "Animal_Name": "Knuckles",
+      "r": -0.102731530300218,
+      "p": 0.3380605662969389,
+      "n": 89
+    },
+    {
+      "PC": "PC5",
+      "Animal_Name": "Sonic",
+      "r": 0.1509178587492844,
+      "p": 0.17592625425194447,
+      "n": 82
+    },
+    {
+      "PC": "PC5",
+      "Animal_Name": "Sunflower",
+      "r": -0.10330411176902485,
+      "p": 0.2762226397139234,
+      "n": 113
+    },
+    {
+      "PC": "PC5",
+      "Animal_Name": "Zazu",
+      "r": -0.26435756023525936,
+      "p": 0.0004578306408300882,
+      "n": 172
+    },
+    {
+      "PC": "PC5",
+      "Animal_Name": "POOLED",
+      "r": -0.05867558611922951,
+      "p": 0.16480385077490073,
+      "n": 562
+    }
+  ],
+  "pca_demeaned_explained_variance_ratio": [
+    0.3300497990261196,
+    0.15691763548832272,
+    0.14773266819071723,
+    0.07964946262579814,
+    0.07272660928934596,
+    0.06372928369411117,
+    0.04545945020552719,
+    0.030136880995418402,
+    0.026576574652536388,
+    0.015532156666661703,
+    0.013349996033803926,
+    0.010117050795558621,
+    0.004431354963855755,
+    0.0024887050839736183,
+    0.0011023722882494854,
+    0.0
+  ],
+  "pca_demeaned_pc_age_correlation": [
+    {
+      "PC": "PC1",
+      "Animal_Name": "Fiona",
+      "r": 0.12430779912260971,
+      "p": 0.20423323082214262,
+      "n": 106
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "Knuckles",
+      "r": 0.21592148474706713,
+      "p": 0.04212906145704677,
+      "n": 89
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "Sonic",
+      "r": -0.05170116856115831,
+      "p": 0.6445867299337109,
+      "n": 82
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "Sunflower",
+      "r": 0.5599713756000239,
+      "p": 1.130451966877558e-10,
+      "n": 113
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "Zazu",
+      "r": 0.3302259385994584,
+      "p": 9.687185767165674e-06,
+      "n": 172
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "POOLED",
+      "r": 0.15309260849770204,
+      "p": 0.00026978251476151416,
+      "n": 562
+    },
+    {
+      "PC": "PC2",
+      "Animal_Name": "Fiona",
+      "r": 0.24477205104545396,
+      "p": 0.011445522616870938,
+      "n": 106
+    },
+    {
+      "PC": "PC2",
+      "Animal_Name": "Knuckles",
+      "r": 0.20307887838050953,
+      "p": 0.05630093908684197,
+      "n": 89
+    },
+    {
+      "PC": "PC2",
+      "Animal_Name": "Sonic",
+      "r": -0.28030676332353094,
+      "p": 0.010751512548060019,
+      "n": 82
+    },
+    {
+      "PC": "PC2",
+      "Animal_Name": "Sunflower",
+      "r": -0.16375153571263104,
+      "p": 0.08308373843058897,
+      "n": 113
+    },
+    {
+      "PC": "PC2",
+      "Animal_Name": "Zazu",
+      "r": 0.12289480926336854,
+      "p": 0.10825374202510427,
+      "n": 172
+    },
+    {
+      "PC": "PC2",
+      "Animal_Name": "POOLED",
+      "r": 0.048344619326337344,
+      "p": 0.25254029086654617,
+      "n": 562
+    },
+    {
+      "PC": "PC3",
+      "Animal_Name": "Fiona",
+      "r": -0.12878376452471604,
+      "p": 0.18828319467159266,
+      "n": 106
+    },
+    {
+      "PC": "PC3",
+      "Animal_Name": "Knuckles",
+      "r": -0.22989803011711996,
+      "p": 0.03021101061386706,
+      "n": 89
+    },
+    {
+      "PC": "PC3",
+      "Animal_Name": "Sonic",
+      "r": -0.27582305015009967,
+      "p": 0.012134831402582143,
+      "n": 82
+    },
+    {
+      "PC": "PC3",
+      "Animal_Name": "Sunflower",
+      "r": -0.3398333052123663,
+      "p": 0.00023092515758950304,
+      "n": 113
+    },
+    {
+      "PC": "PC3",
+      "Animal_Name": "Zazu",
+      "r": 0.03344830192934261,
+      "p": 0.6631316383504012,
+      "n": 172
+    },
+    {
+      "PC": "PC3",
+      "Animal_Name": "POOLED",
+      "r": -0.08566158537132942,
+      "p": 0.04236154211730101,
+      "n": 562
+    },
+    {
+      "PC": "PC4",
+      "Animal_Name": "Fiona",
+      "r": 0.26389736770580163,
+      "p": 0.006268272044666953,
+      "n": 106
+    },
+    {
+      "PC": "PC4",
+      "Animal_Name": "Knuckles",
+      "r": 0.08934015129703564,
+      "p": 0.40507869770442656,
+      "n": 89
+    },
+    {
+      "PC": "PC4",
+      "Animal_Name": "Sonic",
+      "r": -0.48305633916214974,
+      "p": 4.296484950185205e-06,
+      "n": 82
+    },
+    {
+      "PC": "PC4",
+      "Animal_Name": "Sunflower",
+      "r": 0.12036554489397897,
+      "p": 0.20412046290042066,
+      "n": 113
+    },
+    {
+      "PC": "PC4",
+      "Animal_Name": "Zazu",
+      "r": -0.16179185397957901,
+      "p": 0.03397247029788298,
+      "n": 172
+    },
+    {
+      "PC": "PC4",
+      "Animal_Name": "POOLED",
+      "r": -0.012996633497032742,
+      "p": 0.758514424892352,
+      "n": 562
+    },
+    {
+      "PC": "PC5",
+      "Animal_Name": "Fiona",
+      "r": 0.002612304531705632,
+      "p": 0.9787975428820306,
+      "n": 106
+    },
+    {
+      "PC": "PC5",
+      "Animal_Name": "Knuckles",
+      "r": -0.10671317205466346,
+      "p": 0.31956896623844344,
+      "n": 89
+    },
+    {
+      "PC": "PC5",
+      "Animal_Name": "Sonic",
+      "r": 0.15240225255599255,
+      "p": 0.17166483602500113,
+      "n": 82
+    },
+    {
+      "PC": "PC5",
+      "Animal_Name": "Sunflower",
+      "r": -0.0914111533657413,
+      "p": 0.3355838372512265,
+      "n": 113
+    },
+    {
+      "PC": "PC5",
+      "Animal_Name": "Zazu",
+      "r": -0.2797162183144151,
+      "p": 0.00020228031169612547,
+      "n": 172
+    },
+    {
+      "PC": "PC5",
+      "Animal_Name": "POOLED",
+      "r": -0.055432088024152434,
+      "p": 0.18945731928179776,
+      "n": 562
+    }
+  ],
+  "pca_aging_axis": "PC1",
+  "pca_aging_axis_pooled_r": 0.15309260849770204,
+  "pca_aging_axis_pooled_p": 0.00026978251476151416,
+  "pca_aging_axis_per_animal": [
+    {
+      "PC": "PC1",
+      "Animal_Name": "Fiona",
+      "r": 0.12430779912260971,
+      "p": 0.20423323082214262,
+      "n": 106
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "Knuckles",
+      "r": 0.21592148474706713,
+      "p": 0.04212906145704677,
+      "n": 89
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "Sonic",
+      "r": -0.05170116856115831,
+      "p": 0.6445867299337109,
+      "n": 82
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "Sunflower",
+      "r": 0.5599713756000239,
+      "p": 1.130451966877558e-10,
+      "n": 113
+    },
+    {
+      "PC": "PC1",
+      "Animal_Name": "Zazu",
+      "r": 0.3302259385994584,
+      "p": 9.687185767165674e-06,
+      "n": 172
+    }
+  ],
+  "pca_aging_axis_n_animals_same_sign": 4,
+  "pca_aging_axis_loadings": {
+    "P_High_Prob": 0.40188536764144167,
+    "Reward_Rate": 0.3915701078179259,
+    "Exploit": 0.38861532320932535,
+    "Win_Stay": 0.3595855249949141,
+    "Switch_Rate": -0.31473276973163333,
+    "Left Bias": -0.27127616877023064,
+    "Median_ITI_sec": -0.23088038903504687,
+    "Adapting (fast)": 0.20692805619105037,
+    "Directed Exploration": -0.20542450615072194,
+    "N_Trials": 0.1689062732263685,
+    "Random Exploration": -0.16689938546410282,
+    "Right Bias": -0.15284336328202008,
+    "Choice_Entropy_Bits": 0.09685177001067669,
+    "Session_Duration_sec": 0.06630916364158368,
+    "Lose_Shift": 0.017719208250771577,
+    "Adapting (slow)": 0.005360582654861409
+  },
+  "age_trend_statistics": [
+    {
+      "metric": "P_High_Prob",
+      "label": "P(choose high-prob side)",
+      "animal": "Fiona",
+      "n_sessions": 107,
+      "slope": 0.005724844063436048,
+      "ci_lo": -0.005713998791958134,
+      "ci_hi": 0.01716368691883023,
+      "r": 0.0963922518120928,
+      "r_lo": -0.09521205849265263,
+      "r_hi": 0.2811094244409097,
+      "p": 0.3233093470888986,
+      "adj_slope": 0.002513472708992272,
+      "adj_ci_lo": -0.00883669792880198,
+      "adj_ci_hi": 0.013863643346786525,
+      "adj_p": 0.6614439366301474,
+      "adj_partial_r": 0.04323420332992337
+    },
+    {
+      "metric": "P_High_Prob",
+      "label": "P(choose high-prob side)",
+      "animal": "Knuckles",
+      "n_sessions": 89,
+      "slope": 0.011372016303127438,
+      "ci_lo": 0.0017378918450508662,
+      "ci_hi": 0.02100614076120401,
+      "r": 0.24393536215197104,
+      "r_lo": 0.037584272577657146,
+      "r_hi": 0.43033394811875186,
+      "p": 0.021241366884344567,
+      "adj_slope": 0.001827042788426581,
+      "adj_ci_lo": -0.007449427702838701,
+      "adj_ci_hi": 0.011103513279691862,
+      "adj_p": 0.6963350178957168,
+      "adj_partial_r": 0.04243654189097853
+    },
+    {
+      "metric": "P_High_Prob",
+      "label": "P(choose high-prob side)",
+      "animal": "Sonic",
+      "n_sessions": 82,
+      "slope": -0.0026025694276702828,
+      "ci_lo": -0.01565710430251067,
+      "ci_hi": 0.010451965447170107,
+      "r": -0.04431349626082638,
+      "r_lo": -0.25883538883064117,
+      "r_hi": 0.17437436464669115,
+      "p": 0.6926143370340732,
+      "adj_slope": -0.007812898982883995,
+      "adj_ci_lo": -0.02050995567758043,
+      "adj_ci_hi": 0.004884157711812439,
+      "adj_p": 0.224250122219692,
+      "adj_partial_r": -0.13739204000258237
+    },
+    {
+      "metric": "P_High_Prob",
+      "label": "P(choose high-prob side)",
+      "animal": "Sunflower",
+      "n_sessions": 113,
+      "slope": 0.02588572845905612,
+      "ci_lo": 0.018002070992747164,
+      "ci_hi": 0.033769385925365075,
+      "r": 0.525439878913485,
+      "r_lo": 0.3773330040496076,
+      "r_hi": 0.6473383700464824,
+      "p": 2.2951408895522236e-09,
+      "adj_slope": 0.017904212127122964,
+      "adj_ci_lo": 0.011084495808458786,
+      "adj_ci_hi": 0.024723928445787142,
+      "adj_p": 9.270105338527259e-07,
+      "adj_partial_r": 0.4460628157438772
+    },
+    {
+      "metric": "P_High_Prob",
+      "label": "P(choose high-prob side)",
+      "animal": "Zazu",
+      "n_sessions": 173,
+      "slope": 0.022928792630826568,
+      "ci_lo": 0.013988037889401074,
+      "ci_hi": 0.03186954737225206,
+      "r": 0.36101001736751165,
+      "r_lo": 0.22386529490357351,
+      "r_hi": 0.484135602664777,
+      "p": 1.0635981602109218e-06,
+      "adj_slope": 0.02003615103701674,
+      "adj_ci_lo": 0.01093747869387923,
+      "adj_ci_hi": 0.029134823380154246,
+      "adj_p": 2.375852443251743e-05,
+      "adj_partial_r": 0.31713536977614626
+    },
+    {
+      "metric": "Switch_Rate",
+      "label": "P(switch)",
+      "animal": "Fiona",
+      "n_sessions": 107,
+      "slope": -0.001608202028572187,
+      "ci_lo": -0.009365617276681386,
+      "ci_hi": 0.0061492132195370116,
+      "r": -0.040083165309652,
+      "r_lo": -0.22820825521522378,
+      "r_hi": 0.1509272452784735,
+      "p": 0.6818658595254415,
+      "adj_slope": -0.00024591962727882723,
+      "adj_ci_lo": -0.008208001683994097,
+      "adj_ci_hi": 0.007716162429436443,
+      "adj_p": 0.9512742081780673,
+      "adj_partial_r": -0.006035601813779244
+    },
+    {
+      "metric": "Switch_Rate",
+      "label": "P(switch)",
+      "animal": "Knuckles",
+      "n_sessions": 89,
+      "slope": 0.007648824109220159,
+      "ci_lo": -0.003671570335877873,
+      "ci_hi": 0.01896921855431819,
+      "r": 0.14251111962993654,
+      "r_lo": -0.0677604200999727,
+      "r_hi": 0.3406609461026696,
+      "p": 0.18277723709502489,
+      "adj_slope": 0.019483156483130537,
+      "adj_ci_lo": 0.008249191703230163,
+      "adj_ci_hi": 0.03071712126303091,
+      "adj_p": 0.0008799328055871387,
+      "adj_partial_r": 0.35031636775682207
+    },
+    {
+      "metric": "Switch_Rate",
+      "label": "P(switch)",
+      "animal": "Sonic",
+      "n_sessions": 82,
+      "slope": -0.005298629446647765,
+      "ci_lo": -0.0129120236905155,
+      "ci_hi": 0.002314764797219971,
+      "r": -0.15302480126062656,
+      "r_lo": -0.35814256737329675,
+      "r_hi": 0.06618402928043973,
+      "p": 0.16990035680236104,
+      "adj_slope": -0.006189407741015268,
+      "adj_ci_lo": -0.014252006060314671,
+      "adj_ci_hi": 0.0018731905782841353,
+      "adj_p": 0.13048048721410918,
+      "adj_partial_r": -0.1705130328098548
+    },
+    {
+      "metric": "Switch_Rate",
+      "label": "P(switch)",
+      "animal": "Sunflower",
+      "n_sessions": 113,
+      "slope": -0.023806762428463447,
+      "ci_lo": -0.0322545217661536,
+      "ci_hi": -0.015359003090773295,
+      "r": -0.4683190214069396,
+      "r_lo": -0.6010526651874007,
+      "r_hi": -0.3104436135122387,
+      "p": 1.687225492882775e-07,
+      "adj_slope": -0.01903226077156443,
+      "adj_ci_lo": -0.027440034342931147,
+      "adj_ci_hi": -0.010624487200197711,
+      "adj_p": 1.8020502976766502e-05,
+      "adj_partial_r": -0.3948160649343839
+    },
+    {
+      "metric": "Switch_Rate",
+      "label": "P(switch)",
+      "animal": "Zazu",
+      "n_sessions": 173,
+      "slope": -0.009556907196488103,
+      "ci_lo": -0.017452691106647097,
+      "ci_hi": -0.0016611232863291102,
+      "r": -0.17973233416787748,
+      "r_lo": -0.3203447283542366,
+      "r_hi": -0.03137063908065168,
+      "p": 0.01797302695886591,
+      "adj_slope": -0.00892301328681162,
+      "adj_ci_lo": -0.017064517496343697,
+      "adj_ci_hi": -0.0007815090772795453,
+      "adj_p": 0.03189971808171756,
+      "adj_partial_r": -0.16417226716591013
+    },
+    {
+      "metric": "Reward_Rate",
+      "label": "P(rewarded)",
+      "animal": "Fiona",
+      "n_sessions": 107,
+      "slope": 0.006677838394131592,
+      "ci_lo": -0.003662668387509345,
+      "ci_hi": 0.01701834517577253,
+      "r": 0.12399865357424582,
+      "r_lo": -0.06745113682510488,
+      "r_hi": 0.3066413311286953,
+      "p": 0.2031941329732794,
+      "adj_slope": 0.0006345370647037269,
+      "adj_ci_lo": -0.008209067025972433,
+      "adj_ci_hi": 0.009478141155379888,
+      "adj_p": 0.8871201596683067,
+      "adj_partial_r": 0.014019966142922323
+    },
+    {
+      "metric": "Reward_Rate",
+      "label": "P(rewarded)",
+      "animal": "Knuckles",
+      "n_sessions": 89,
+      "slope": 0.021246937700984982,
+      "ci_lo": 0.009201002865492313,
+      "ci_hi": 0.033292872536477655,
+      "r": 0.35182974530374833,
+      "r_lo": 0.15492067834859818,
+      "r_hi": 0.5218528753173031,
+      "p": 0.0007221816303792245,
+      "adj_slope": 0.003955797153030065,
+      "adj_ci_lo": -0.004348928596864003,
+      "adj_ci_hi": 0.012260522902924132,
+      "adj_p": 0.34628610276545746,
+      "adj_partial_r": 0.10218678946665735
+    },
+    {
+      "metric": "Reward_Rate",
+      "label": "P(rewarded)",
+      "animal": "Sonic",
+      "n_sessions": 82,
+      "slope": 0.0028361170097644353,
+      "ci_lo": -0.012696383637321779,
+      "ci_hi": 0.01836861765685065,
+      "r": 0.04059257360516707,
+      "r_lo": -0.17798630097040835,
+      "r_hi": 0.25535413732359774,
+      "p": 0.7172865654471292,
+      "adj_slope": -0.0068251195299694365,
+      "adj_ci_lo": -0.018433569978666502,
+      "adj_ci_hi": 0.004783330918727628,
+      "adj_p": 0.24536091474396568,
+      "adj_partial_r": -0.13138490895830532
+    },
+    {
+      "metric": "Reward_Rate",
+      "label": "P(rewarded)",
+      "animal": "Sunflower",
+      "n_sessions": 113,
+      "slope": 0.02988133141057348,
+      "ci_lo": 0.019044752131976934,
+      "ci_hi": 0.04071791068917002,
+      "r": 0.46039291403563465,
+      "r_lo": 0.3012839196426169,
+      "r_hi": 0.5945589198914114,
+      "p": 2.8857857300240247e-07,
+      "adj_slope": 0.015226852985933265,
+      "adj_ci_lo": 0.009362953564065055,
+      "adj_ci_hi": 0.021090752407801474,
+      "adj_p": 1.1831922447654677e-06,
+      "adj_partial_r": 0.442151004184464
+    },
+    {
+      "metric": "Reward_Rate",
+      "label": "P(rewarded)",
+      "animal": "Zazu",
+      "n_sessions": 173,
+      "slope": 0.02263674497237114,
+      "ci_lo": 0.013604678648236172,
+      "ci_hi": 0.0316688112965061,
+      "r": 0.35384584566061217,
+      "r_lo": 0.2160491795136445,
+      "r_hi": 0.47782224382174354,
+      "p": 1.7899444862332782e-06,
+      "adj_slope": 0.01677020090201969,
+      "adj_ci_lo": 0.00853936004119862,
+      "adj_ci_hi": 0.02500104176284076,
+      "adj_p": 8.67792790809945e-05,
+      "adj_partial_r": 0.2955755693804848
+    },
+    {
+      "metric": "Win_Stay",
+      "label": "P(stay | previous rewarded)",
+      "animal": "Fiona",
+      "n_sessions": 107,
+      "slope": 0.007978453183690115,
+      "ci_lo": -0.006367122505341988,
+      "ci_hi": 0.022324028872722217,
+      "r": 0.10700099568859683,
+      "r_lo": -0.08457907699649335,
+      "r_hi": 0.29095200306474656,
+      "p": 0.272650366159883,
+      "adj_slope": 0.006601492421115961,
+      "adj_ci_lo": -0.008325411332929245,
+      "adj_ci_hi": 0.02152839617516117,
+      "adj_p": 0.3824693138222348,
+      "adj_partial_r": 0.08610303809069564
+    },
+    {
+      "metric": "Win_Stay",
+      "label": "P(stay | previous rewarded)",
+      "animal": "Knuckles",
+      "n_sessions": 89,
+      "slope": -0.0045155332370931354,
+      "ci_lo": -0.015172093446862843,
+      "ci_hi": 0.006141026972676572,
+      "r": -0.08992903064915643,
+      "r_lo": -0.2927074611392117,
+      "r_hi": 0.12058990583400649,
+      "p": 0.40197710593226377,
+      "adj_slope": -0.013173008243703335,
+      "adj_ci_lo": -0.02437628115101296,
+      "adj_ci_hi": -0.0019697353363937135,
+      "adj_p": 0.021745096774317067,
+      "adj_partial_r": -0.24579523358852068
+    },
+    {
+      "metric": "Win_Stay",
+      "label": "P(stay | previous rewarded)",
+      "animal": "Sonic",
+      "n_sessions": 82,
+      "slope": -0.000642110574706819,
+      "ci_lo": -0.009815688740279514,
+      "ci_hi": 0.008531467590865875,
+      "r": -0.015571853859114517,
+      "r_lo": -0.23179952931441658,
+      "r_hi": 0.2021221572601958,
+      "p": 0.8895664966123595,
+      "adj_slope": -0.00019032468065897316,
+      "adj_ci_lo": -0.009805923783110872,
+      "adj_ci_hi": 0.009425274421792928,
+      "adj_p": 0.968667794341934,
+      "adj_partial_r": -0.004461747997403783
+    },
+    {
+      "metric": "Win_Stay",
+      "label": "P(stay | previous rewarded)",
+      "animal": "Sunflower",
+      "n_sessions": 113,
+      "slope": 0.025635845604990527,
+      "ci_lo": 0.01642330483210489,
+      "ci_hi": 0.03484838637787616,
+      "r": 0.463706941296892,
+      "r_lo": 0.30511015965448723,
+      "r_hi": 0.597276185342357,
+      "p": 2.309511731739333e-07,
+      "adj_slope": 0.025202112698877354,
+      "adj_ci_lo": 0.015406814005430551,
+      "adj_ci_hi": 0.03499741139232416,
+      "adj_p": 1.447859306380944e-06,
+      "adj_partial_r": 0.4388774830267431
+    },
+    {
+      "metric": "Win_Stay",
+      "label": "P(stay | previous rewarded)",
+      "animal": "Zazu",
+      "n_sessions": 173,
+      "slope": 0.013556490656875031,
+      "ci_lo": 0.001417781056602136,
+      "ci_hi": 0.025695200257147926,
+      "r": 0.16623563925120358,
+      "r_lo": 0.0174658943803684,
+      "r_hi": 0.30780416817348605,
+      "p": 0.028825152169721473,
+      "adj_slope": 0.013621251133922253,
+      "adj_ci_lo": 0.0010416811778555333,
+      "adj_ci_hi": 0.026200821089988974,
+      "adj_p": 0.03398931513893761,
+      "adj_partial_r": 0.1622497782089282
+    },
+    {
+      "metric": "Lose_Shift",
+      "label": "P(switch | previous unrewarded)",
+      "animal": "Fiona",
+      "n_sessions": 106,
+      "slope": 0.008682647040853177,
+      "ci_lo": 0.00020732348434665364,
+      "ci_hi": 0.017157970597359698,
+      "r": 0.19537066331643863,
+      "r_lo": 0.0047903621989791485,
+      "r_hi": 0.37225600517284435,
+      "p": 0.04474977532666415,
+      "adj_slope": 0.006023674041153513,
+      "adj_ci_lo": -0.002426153199436192,
+      "adj_ci_hi": 0.014473501281743217,
+      "adj_p": 0.1604113091861586,
+      "adj_partial_r": 0.13865306676358768
+    },
+    {
+      "metric": "Lose_Shift",
+      "label": "P(switch | previous unrewarded)",
+      "animal": "Knuckles",
+      "n_sessions": 89,
+      "slope": 0.03244811212487592,
+      "ci_lo": 0.0162505357996908,
+      "ci_hi": 0.04864568845006105,
+      "r": 0.39260830745485087,
+      "r_lo": 0.20076321930117502,
+      "r_hi": 0.5554523185757223,
+      "p": 0.00014152307285419903,
+      "adj_slope": 0.03626849831577425,
+      "adj_ci_lo": 0.018403983053346794,
+      "adj_ci_hi": 0.0541330135782017,
+      "adj_p": 0.00011822639294182594,
+      "adj_partial_r": 0.4010712011496605
+    },
+    {
+      "metric": "Lose_Shift",
+      "label": "P(switch | previous unrewarded)",
+      "animal": "Sonic",
+      "n_sessions": 82,
+      "slope": -0.0027200191997474397,
+      "ci_lo": -0.019245865940893114,
+      "ci_hi": 0.013805827541398237,
+      "r": -0.036596466240033695,
+      "r_lo": -0.25160921442381623,
+      "r_hi": 0.18185881361450618,
+      "p": 0.7441089408452366,
+      "adj_slope": -0.011177256911961253,
+      "adj_ci_lo": -0.025728083114733714,
+      "adj_ci_hi": 0.00337356929081121,
+      "adj_p": 0.13024191974540447,
+      "adj_partial_r": -0.17061732623144532
+    },
+    {
+      "metric": "Lose_Shift",
+      "label": "P(switch | previous unrewarded)",
+      "animal": "Sunflower",
+      "n_sessions": 113,
+      "slope": 0.012529877266421295,
+      "ci_lo": 0.0016342806205896163,
+      "ci_hi": 0.023425473912252973,
+      "r": 0.2114047460638423,
+      "r_lo": 0.02775555649814233,
+      "r_hi": 0.3812488004531894,
+      "p": 0.024592445890648358,
+      "adj_slope": 0.010579024057914947,
+      "adj_ci_lo": -0.000973340966126451,
+      "adj_ci_hi": 0.022131389081956346,
+      "adj_p": 0.07227724446202237,
+      "adj_partial_r": 0.17127448706856935
+    },
+    {
+      "metric": "Lose_Shift",
+      "label": "P(switch | previous unrewarded)",
+      "animal": "Zazu",
+      "n_sessions": 172,
+      "slope": 0.008050399392314726,
+      "ci_lo": -0.002720915645864106,
+      "ci_hi": 0.018821714430493557,
+      "r": 0.11243779753442655,
+      "r_lo": -0.03783591351313325,
+      "r_hi": 0.257738507676844,
+      "p": 0.14196409143769512,
+      "adj_slope": 0.005111711877893085,
+      "adj_ci_lo": -0.005909206993081415,
+      "adj_ci_hi": 0.016132630748867584,
+      "adj_p": 0.3611552629497057,
+      "adj_partial_r": 0.07046943403829903
+    },
+    {
+      "metric": "Choice_Entropy_Bits",
+      "label": "Choice entropy (bits)",
+      "animal": "Fiona",
+      "n_sessions": 107,
+      "slope": 0.0051460639585861135,
+      "ci_lo": -0.009217633690722243,
+      "ci_hi": 0.01950976160789447,
+      "r": 0.0691600659621475,
+      "r_lo": -0.12230775413188219,
+      "r_hi": 0.25566478323824576,
+      "p": 0.47904290062964194,
+      "adj_slope": 0.005332115811567558,
+      "adj_ci_lo": -0.00958372323843444,
+      "adj_ci_hi": 0.020247954861569557,
+      "adj_p": 0.47994011483428856,
+      "adj_partial_r": 0.06968779333374343
+    },
+    {
+      "metric": "Choice_Entropy_Bits",
+      "label": "Choice entropy (bits)",
+      "animal": "Knuckles",
+      "n_sessions": 89,
+      "slope": 0.002356508126882182,
+      "ci_lo": -0.0054008801190731604,
+      "ci_hi": 0.010113896372837525,
+      "r": 0.06459762721895607,
+      "r_lo": -0.14562189225290365,
+      "r_hi": 0.2692360090580775,
+      "p": 0.5475559749961791,
+      "adj_slope": 0.0014303499239505298,
+      "adj_ci_lo": -0.007337663547745886,
+      "adj_ci_hi": 0.010198363395646946,
+      "adj_p": 0.7464687302249353,
+      "adj_partial_r": 0.035159114861744944
+    },
+    {
+      "metric": "Choice_Entropy_Bits",
+      "label": "Choice entropy (bits)",
+      "animal": "Sonic",
+      "n_sessions": 82,
+      "slope": -0.007281933237826176,
+      "ci_lo": -0.020600972508030523,
+      "ci_hi": 0.00603710603237817,
+      "r": -0.12075524414970137,
+      "r_lo": -0.3291410201548948,
+      "r_hi": 0.09884602425695006,
+      "p": 0.27984909091090143,
+      "adj_slope": -0.008951623740761595,
+      "adj_ci_lo": -0.02303205049609281,
+      "adj_ci_hi": 0.005128803014569621,
+      "adj_p": 0.20939525333477824,
+      "adj_partial_r": -0.14186068739597793
+    },
+    {
+      "metric": "Choice_Entropy_Bits",
+      "label": "Choice entropy (bits)",
+      "animal": "Sunflower",
+      "n_sessions": 113,
+      "slope": -0.008680932574249242,
+      "ci_lo": -0.016666741762962786,
+      "ci_hi": -0.0006951233855356995,
+      "r": -0.2003098168399189,
+      "r_lo": -0.37130330107703347,
+      "r_hi": -0.016175222375015653,
+      "p": 0.03339872181636312,
+      "adj_slope": -0.011963674633057919,
+      "adj_ci_lo": -0.020247479327421505,
+      "adj_ci_hi": -0.003679869938694333,
+      "adj_p": 0.005042585647414052,
+      "adj_partial_r": -0.2644111398054202
+    },
+    {
+      "metric": "Choice_Entropy_Bits",
+      "label": "Choice entropy (bits)",
+      "animal": "Zazu",
+      "n_sessions": 173,
+      "slope": 0.024599516141098624,
+      "ci_lo": 0.011055216267953279,
+      "ci_hi": 0.03814381601424397,
+      "r": 0.2644035218612326,
+      "r_lo": 0.11993185914820807,
+      "r_hi": 0.39790904434676583,
+      "p": 0.00043935177653650257,
+      "adj_slope": 0.022272275468502075,
+      "adj_ci_lo": 0.008498686693504516,
+      "adj_ci_hi": 0.036045864243499634,
+      "adj_p": 0.0016840647165552488,
+      "adj_partial_r": 0.23846786310175255
+    },
+    {
+      "metric": "Median_ITI_sec",
+      "label": "Median inter-trial interval (s)",
+      "animal": "Fiona",
+      "n_sessions": 107,
+      "slope": -1.5428402124878282,
+      "ci_lo": -5.080818103343508,
+      "ci_hi": 1.9951376783678514,
+      "r": -0.08408387848508299,
+      "r_lo": -0.2696410575958933,
+      "r_hi": 0.10749400459338936,
+      "p": 0.3891935731257339,
+      "adj_slope": -1.2861247621904321,
+      "adj_ci_lo": -4.972302685966254,
+      "adj_ci_hi": 2.4000531615853893,
+      "adj_p": 0.4905130169213442,
+      "adj_partial_r": -0.06802391555770877
+    },
+    {
+      "metric": "Median_ITI_sec",
+      "label": "Median inter-trial interval (s)",
+      "animal": "Knuckles",
+      "n_sessions": 89,
+      "slope": -0.01596290164785502,
+      "ci_lo": -1.7720162562883235,
+      "ci_hi": 1.7400904529926133,
+      "r": -0.001937066307591173,
+      "r_lo": -0.21011275291859757,
+      "r_hi": 0.2064066501865035,
+      "p": 0.9856261487959385,
+      "adj_slope": -0.5452843638221233,
+      "adj_ci_lo": -2.4543425299298454,
+      "adj_ci_hi": 1.3637738022855985,
+      "adj_p": 0.5715938491586566,
+      "adj_partial_r": -0.06148185289071588
+    },
+    {
+      "metric": "Median_ITI_sec",
+      "label": "Median inter-trial interval (s)",
+      "animal": "Sonic",
+      "n_sessions": 82,
+      "slope": 0.4323360907242297,
+      "ci_lo": -0.2373997726515809,
+      "ci_hi": 1.1020719541000403,
+      "r": 0.14216932185242534,
+      "r_lo": -0.07722421013786826,
+      "r_hi": 0.3484304272010412,
+      "p": 0.20262198034455425,
+      "adj_slope": 0.36618048248451723,
+      "adj_ci_lo": -0.3183246674606928,
+      "adj_ci_hi": 1.0506856324297273,
+      "adj_p": 0.29015419435430784,
+      "adj_partial_r": 0.11972203741071723
+    },
+    {
+      "metric": "Median_ITI_sec",
+      "label": "Median inter-trial interval (s)",
+      "animal": "Sunflower",
+      "n_sessions": 113,
+      "slope": -0.22881519847882556,
+      "ci_lo": -0.4452562252210895,
+      "ci_hi": -0.012374171736561634,
+      "r": -0.19501718397931062,
+      "r_lo": -0.3665451195202213,
+      "r_hi": -0.010668384505856025,
+      "p": 0.038458915193884065,
+      "adj_slope": -0.23905453595364948,
+      "adj_ci_lo": -0.4679721845802167,
+      "adj_ci_hi": -0.010136887327082206,
+      "adj_p": 0.040841257194048,
+      "adj_partial_r": -0.1944600297680477
+    },
+    {
+      "metric": "Median_ITI_sec",
+      "label": "Median inter-trial interval (s)",
+      "animal": "Zazu",
+      "n_sessions": 173,
+      "slope": -0.8069294229997558,
+      "ci_lo": -2.8734894391859163,
+      "ci_hi": 1.2596305931864045,
+      "r": -0.05883950415432928,
+      "r_lo": -0.2062319370889163,
+      "r_hi": 0.09116377391295427,
+      "p": 0.44191180185368106,
+      "adj_slope": -0.5970460947763193,
+      "adj_ci_lo": -2.726901931712613,
+      "adj_ci_hi": 1.5328097421599742,
+      "adj_p": 0.5807315754678343,
+      "adj_partial_r": -0.042529514537774045
+    },
+    {
+      "metric": "N_Trials",
+      "label": "Trials per session",
+      "animal": "Fiona",
+      "n_sessions": 107,
+      "slope": 6.965858159248248,
+      "ci_lo": -6.015268912674814,
+      "ci_hi": 19.94698523117131,
+      "r": 0.10328115365188462,
+      "r_lo": -0.08831239167327654,
+      "r_hi": 0.2875052357812486,
+      "p": 0.2897663445781443,
+      "adj_slope": 8.563476123766987,
+      "adj_ci_lo": -4.690869039279894,
+      "adj_ci_hi": 21.817821286813867,
+      "adj_p": 0.20294324090508853,
+      "adj_partial_r": 0.12526206947863322
+    },
+    {
+      "metric": "N_Trials",
+      "label": "Trials per session",
+      "animal": "Knuckles",
+      "n_sessions": 89,
+      "slope": 38.283549311402844,
+      "ci_lo": 21.92214671605483,
+      "ci_hi": 54.64495190675086,
+      "r": 0.4462196858272546,
+      "r_lo": 0.2623383131241143,
+      "r_hi": 0.5988308377699892,
+      "p": 1.1720085272443239e-05,
+      "adj_slope": 51.19166527579773,
+      "adj_ci_lo": 34.58938919094699,
+      "adj_ci_hi": 67.79394136064847,
+      "adj_p": 2.653091921481484e-08,
+      "adj_partial_r": 0.5537172997934476
+    },
+    {
+      "metric": "N_Trials",
+      "label": "Trials per session",
+      "animal": "Sonic",
+      "n_sessions": 82,
+      "slope": -61.328705632735016,
+      "ci_lo": -81.3089890088371,
+      "ci_hi": -41.34842225663294,
+      "r": -0.5639704170710926,
+      "r_lo": -0.6958213731932764,
+      "r_hi": -0.39534480130066046,
+      "p": 3.4423200843244825e-08,
+      "adj_slope": -56.28881774965342,
+      "adj_ci_lo": -76.02755583272643,
+      "adj_ci_hi": -36.5500796665804,
+      "adj_p": 2.243797318174588e-07,
+      "adj_partial_r": -0.5407389730419119
+    },
+    {
+      "metric": "N_Trials",
+      "label": "Trials per session",
+      "animal": "Sunflower",
+      "n_sessions": 113,
+      "slope": 19.462577252796482,
+      "ci_lo": 7.226250405409415,
+      "ci_hi": 31.698904100183547,
+      "r": 0.2866052327310151,
+      "r_lo": 0.10756729514981268,
+      "r_hi": 0.44763796394551997,
+      "p": 0.002086646648597394,
+      "adj_slope": 21.37729475428344,
+      "adj_ci_lo": 8.925808510774177,
+      "adj_ci_hi": 33.828780997792705,
+      "adj_p": 0.0009339944942983664,
+      "adj_partial_r": 0.30987957744934547
+    },
+    {
+      "metric": "N_Trials",
+      "label": "Trials per session",
+      "animal": "Zazu",
+      "n_sessions": 173,
+      "slope": 30.357391518546766,
+      "ci_lo": 18.407829385019863,
+      "ci_hi": 42.30695365207367,
+      "r": 0.3580584998075423,
+      "r_lo": 0.2206430493765876,
+      "r_hi": 0.4815361575358787,
+      "p": 1.3200160032804418e-06,
+      "adj_slope": 28.77397923844036,
+      "adj_ci_lo": 16.794602961655762,
+      "adj_ci_hi": 40.75335551522496,
+      "adj_p": 4.4811657085678035e-06,
+      "adj_partial_r": 0.34266435864191375
+    },
+    {
+      "metric": "Session_Duration_sec",
+      "label": "Session duration (s)",
+      "animal": "Fiona",
+      "n_sessions": 107,
+      "slope": -20.263719820228278,
+      "ci_lo": -141.02804637041308,
+      "ci_hi": 100.50060672995652,
+      "r": -0.03245183889202879,
+      "r_lo": -0.22095228583978394,
+      "r_hi": 0.158385848769139,
+      "p": 0.7400183351715939,
+      "adj_slope": -47.19425283522706,
+      "adj_ci_lo": -171.07620940697052,
+      "adj_ci_hi": 76.68770373651641,
+      "adj_p": 0.4516450670365152,
+      "adj_partial_r": -0.0742408346325848
+    },
+    {
+      "metric": "Session_Duration_sec",
+      "label": "Session duration (s)",
+      "animal": "Knuckles",
+      "n_sessions": 89,
+      "slope": 12.558852421446545,
+      "ci_lo": -122.05427559797116,
+      "ci_hi": 147.17198044086425,
+      "r": 0.01987686566767193,
+      "r_lo": -0.18916665107470057,
+      "r_hi": 0.22719681877519587,
+      "p": 0.8533189522980265,
+      "adj_slope": -48.63289339694354,
+      "adj_ci_lo": -197.64523985603995,
+      "adj_ci_hi": 100.37945306215289,
+      "adj_p": 0.5181476517362211,
+      "adj_partial_r": -0.07021020263448124
+    },
+    {
+      "metric": "Session_Duration_sec",
+      "label": "Session duration (s)",
+      "animal": "Sonic",
+      "n_sessions": 82,
+      "slope": -37.86715243491865,
+      "ci_lo": -184.41203094363607,
+      "ci_hi": 108.67772607379875,
+      "r": -0.05739807735299016,
+      "r_lo": -0.2710330728742378,
+      "r_hi": 0.1616261269699263,
+      "p": 0.6085075789985255,
+      "adj_slope": -32.17003690554828,
+      "adj_ci_lo": -187.49618048106325,
+      "adj_ci_hi": 123.1561066699667,
+      "adj_p": 0.6812286649618565,
+      "adj_partial_r": -0.04663637641895321
+    },
+    {
+      "metric": "Session_Duration_sec",
+      "label": "Session duration (s)",
+      "animal": "Sunflower",
+      "n_sessions": 113,
+      "slope": -44.99745680928761,
+      "ci_lo": -170.39685566802024,
+      "ci_hi": 80.40194204944503,
+      "r": -0.06733686499885523,
+      "r_lo": -0.2489729434384917,
+      "r_hi": 0.11887500298413306,
+      "p": 0.47854365627659123,
+      "adj_slope": -64.96129354480486,
+      "adj_ci_lo": -196.44003737119192,
+      "adj_ci_hi": 66.51745028158221,
+      "adj_p": 0.32962264502877126,
+      "adj_partial_r": -0.09338569879611347
+    },
+    {
+      "metric": "Session_Duration_sec",
+      "label": "Session duration (s)",
+      "animal": "Zazu",
+      "n_sessions": 173,
+      "slope": -212.52138900284672,
+      "ci_lo": -299.4999583580957,
+      "ci_hi": -125.54281964759778,
+      "r": -0.3460422585915369,
+      "r_lo": -0.47093080261838577,
+      "r_hi": -0.20755550982382664,
+      "p": 3.1107441297223484e-06,
+      "adj_slope": -227.11774595011855,
+      "adj_ci_lo": -316.8608045737281,
+      "adj_ci_hi": -137.374687326509,
+      "adj_p": 1.45086926650118e-06,
+      "adj_partial_r": -0.35872672042966686
+    },
+    {
+      "metric": "Exploit",
+      "label": "Exploit occupancy",
+      "animal": "Fiona",
+      "n_sessions": 107,
+      "slope": 0.004732119919893347,
+      "ci_lo": -0.008993145877486812,
+      "ci_hi": 0.018457385717273504,
+      "r": 0.06656688493760947,
+      "r_lo": -0.1248731400709166,
+      "r_hi": 0.2532282716363301,
+      "p": 0.49571854429197515,
+      "adj_slope": -0.0014820650489522063,
+      "adj_ci_lo": -0.014225262137443495,
+      "adj_ci_hi": 0.011261132039539082,
+      "adj_p": 0.8180376591594802,
+      "adj_partial_r": -0.022721587851978357
+    },
+    {
+      "metric": "Exploit",
+      "label": "Exploit occupancy",
+      "animal": "Knuckles",
+      "n_sessions": 89,
+      "slope": 0.01971643328861553,
+      "ci_lo": 0.0010556358496988556,
+      "ci_hi": 0.0383772307275322,
+      "r": 0.2196502147305436,
+      "r_lo": 0.011935760456199889,
+      "r_hi": 0.4091923823864426,
+      "p": 0.03862002291511256,
+      "adj_slope": -0.00256590053525036,
+      "adj_ci_lo": -0.01783225189685799,
+      "adj_ci_hi": 0.01270045082635727,
+      "adj_p": 0.7390674269887546,
+      "adj_partial_r": -0.036223040016245434
+    },
+    {
+      "metric": "Exploit",
+      "label": "Exploit occupancy",
+      "animal": "Sonic",
+      "n_sessions": 82,
+      "slope": 0.00783759608618717,
+      "ci_lo": -0.00897723862594169,
+      "ci_hi": 0.02465243079831603,
+      "r": 0.10315473687833795,
+      "r_lo": -0.11646336551175777,
+      "r_hi": 0.31315551504963374,
+      "p": 0.35640919122237724,
+      "adj_slope": -0.0011962915467621654,
+      "adj_ci_lo": -0.014563831077222839,
+      "adj_ci_hi": 0.012171247983698508,
+      "adj_p": 0.859054970196948,
+      "adj_partial_r": -0.020169159627419837
+    },
+    {
+      "metric": "Exploit",
+      "label": "Exploit occupancy",
+      "animal": "Sunflower",
+      "n_sessions": 113,
+      "slope": 0.042765987118832546,
+      "ci_lo": 0.02930085526897637,
+      "ci_hi": 0.05623111896868872,
+      "r": 0.5128274050454432,
+      "r_lo": 0.3624294609087112,
+      "r_hi": 0.6371950926951951,
+      "p": 6.351191877707263e-09,
+      "adj_slope": 0.026577620467915963,
+      "adj_ci_lo": 0.017774230627560363,
+      "adj_ci_hi": 0.035381010308271565,
+      "adj_p": 2.8297244747080565e-08,
+      "adj_partial_r": 0.4972481447678317
+    },
+    {
+      "metric": "Exploit",
+      "label": "Exploit occupancy",
+      "animal": "Zazu",
+      "n_sessions": 172,
+      "slope": 0.027767766890322107,
+      "ci_lo": 0.01639842080327473,
+      "ci_hi": 0.039137112977369486,
+      "r": 0.3468192379235861,
+      "r_lo": 0.20797541858837912,
+      "r_hi": 0.47196289038841205,
+      "p": 3.149647157322958e-06,
+      "adj_slope": 0.022708427084942348,
+      "adj_ci_lo": 0.011924274147083235,
+      "adj_ci_hi": 0.03349258002280146,
+      "adj_p": 5.1267534992838e-05,
+      "adj_partial_r": 0.30540282160635696
+    },
+    {
+      "metric": "PC1",
+      "label": "PC1 (demeaned PCA aging axis)",
+      "animal": "Fiona",
+      "n_sessions": 106,
+      "slope": 0.17802352106461128,
+      "ci_lo": -0.09829603651941521,
+      "ci_hi": 0.45434307864863777,
+      "r": 0.12430779912260863,
+      "r_lo": -0.06806504600702885,
+      "r_hi": 0.3077685728616265,
+      "p": 0.20423323082214295,
+      "adj_slope": 0.08604930726406788,
+      "adj_ci_lo": -0.1880411433120009,
+      "adj_ci_hi": 0.3601397578401367,
+      "adj_p": 0.5348659682565942,
+      "adj_partial_r": 0.06154044148067343
+    },
+    {
+      "metric": "PC1",
+      "label": "PC1 (demeaned PCA aging axis)",
+      "animal": "Knuckles",
+      "n_sessions": 89,
+      "slope": 0.29697057450795494,
+      "ci_lo": 0.01080243790536306,
+      "ci_hi": 0.5831387111105468,
+      "r": 0.21592148474706727,
+      "r_lo": 0.008021757268981624,
+      "r_hi": 0.4059281932599245,
+      "p": 0.04212906145704676,
+      "adj_slope": -0.04860054783448191,
+      "adj_ci_lo": -0.3058983697766827,
+      "adj_ci_hi": 0.20869727410771888,
+      "adj_p": 0.7081792328681091,
+      "adj_partial_r": -0.04070150493518803
+    },
+    {
+      "metric": "PC1",
+      "label": "PC1 (demeaned PCA aging axis)",
+      "animal": "Sonic",
+      "n_sessions": 82,
+      "slope": -0.06960959909837394,
+      "ci_lo": -0.3687737034812384,
+      "ci_hi": 0.2295545052844905,
+      "r": -0.05170116856115983,
+      "r_lo": -0.2657307308495203,
+      "r_hi": 0.16718559438300482,
+      "p": 0.6445867299337107,
+      "adj_slope": -0.18930605630532385,
+      "adj_ci_lo": -0.4757416706867733,
+      "adj_ci_hi": 0.09712955807612558,
+      "adj_p": 0.1921101012587636,
+      "adj_partial_r": -0.14735375381358864
+    },
+    {
+      "metric": "PC1",
+      "label": "PC1 (demeaned PCA aging axis)",
+      "animal": "Sunflower",
+      "n_sessions": 113,
+      "slope": 0.7910587318916188,
+      "ci_lo": 0.5709238328236664,
+      "ci_hi": 1.0111936309595713,
+      "r": 0.5599713756000241,
+      "r_lo": 0.4185335519925015,
+      "r_hi": 0.6748903054711624,
+      "p": 1.130451966877541e-10,
+      "adj_slope": 0.5430966914426285,
+      "adj_ci_lo": 0.3724832302399981,
+      "adj_ci_hi": 0.7137101526452589,
+      "adj_p": 6.177016312247623e-09,
+      "adj_partial_r": 0.5171944803492485
+    },
+    {
+      "metric": "PC1",
+      "label": "PC1 (demeaned PCA aging axis)",
+      "animal": "Zazu",
+      "n_sessions": 172,
+      "slope": 0.5493742786499205,
+      "ci_lo": 0.311629837836511,
+      "ci_hi": 0.78711871946333,
+      "r": 0.33022593859945876,
+      "r_lo": 0.1899763128826054,
+      "r_hi": 0.45726761567331,
+      "p": 9.68718576716554e-06,
+      "adj_slope": 0.4748064124575003,
+      "adj_ci_lo": 0.23444810665439467,
+      "adj_ci_hi": 0.715164718260606,
+      "adj_p": 0.00013895866358341465,
+      "adj_partial_r": 0.2881192954762305
+    }
+  ],
+  "age_trend_cross_animal_summary": [
+    {
+      "metric": "P_High_Prob",
+      "label": "P(choose high-prob side)",
+      "n_animals": 5,
+      "mean_r": 0.24739415500759576,
+      "t": 2.3161843442396255,
+      "p": 0.08147711132113537,
+      "n_pos": 4,
+      "n_neg": 1,
+      "n_sig": 3,
+      "n_sig_pos": 3,
+      "n_sig_neg": 0,
+      "mean_adj_partial_r": 0.14999760865503198,
+      "t_adj": 1.36097589399156,
+      "p_adj": 0.24515124317541023,
+      "n_sig_adj": 2
+    },
+    {
+      "metric": "Switch_Rate",
+      "label": "P(switch)",
+      "n_animals": 5,
+      "mean_r": -0.14702156714219852,
+      "t": -1.3891073851032956,
+      "p": 0.2371345621901162,
+      "n_pos": 1,
+      "n_neg": 4,
+      "n_sig": 2,
+      "n_sig_pos": 0,
+      "n_sig_neg": 2,
+      "mean_adj_partial_r": -0.0789534463122127,
+      "t_adj": -0.6122809564247853,
+      "p_adj": 0.5734470944881735,
+      "n_sig_adj": 3
+    },
+    {
+      "metric": "Reward_Rate",
+      "label": "P(rewarded)",
+      "n_animals": 5,
+      "mean_r": 0.27298439049177037,
+      "t": 3.2938201553132354,
+      "p": 0.03010737646807466,
+      "n_pos": 5,
+      "n_neg": 0,
+      "n_sig": 3,
+      "n_sig_pos": 3,
+      "n_sig_neg": 0,
+      "mean_adj_partial_r": 0.15161845265405285,
+      "t_adj": 1.4254761359475856,
+      "p_adj": 0.22715462767353645,
+      "n_sig_adj": 2
+    },
+    {
+      "metric": "Win_Stay",
+      "label": "P(stay | previous rewarded)",
+      "n_animals": 5,
+      "mean_r": 0.13349493294458312,
+      "t": 1.310864816762962,
+      "p": 0.26009609348649065,
+      "n_pos": 3,
+      "n_neg": 2,
+      "n_sig": 2,
+      "n_sig_pos": 2,
+      "n_sig_neg": 0,
+      "mean_adj_partial_r": 0.0928236877028251,
+      "t_adj": 0.7930325400921922,
+      "p_adj": 0.4721436728720593,
+      "n_sig_adj": 3
+    },
+    {
+      "metric": "Lose_Shift",
+      "label": "P(switch | previous unrewarded)",
+      "n_animals": 5,
+      "mean_r": 0.17880479051793755,
+      "t": 2.4584335085921847,
+      "p": 0.06980891601637046,
+      "n_pos": 4,
+      "n_neg": 1,
+      "n_sig": 3,
+      "n_sig_pos": 3,
+      "n_sig_neg": 0,
+      "mean_adj_partial_r": 0.12646725214409188,
+      "t_adj": 1.326348319522887,
+      "p_adj": 0.2553858160855417,
+      "n_sig_adj": 1
+    },
+    {
+      "metric": "Choice_Entropy_Bits",
+      "label": "Choice entropy (bits)",
+      "n_animals": 5,
+      "mean_r": 0.016077156076699746,
+      "t": 0.1942682816156843,
+      "p": 0.855433134125975,
+      "n_pos": 3,
+      "n_neg": 2,
+      "n_sig": 2,
+      "n_sig_pos": 1,
+      "n_sig_neg": 1,
+      "mean_adj_partial_r": -0.013108385048137439,
+      "t_adj": -0.1474299016949032,
+      "p_adj": 0.8899254325166689,
+      "n_sig_adj": 2
+    },
+    {
+      "metric": "Median_ITI_sec",
+      "label": "Median inter-trial interval (s)",
+      "n_animals": 5,
+      "mean_r": -0.039886028573585926,
+      "t": -0.716014066296831,
+      "p": 0.5135594328667121,
+      "n_pos": 1,
+      "n_neg": 4,
+      "n_sig": 1,
+      "n_sig_pos": 0,
+      "n_sig_neg": 1,
+      "mean_adj_partial_r": -0.04974154241497193,
+      "t_adj": -0.9846955153298528,
+      "p_adj": 0.3805219457212736,
+      "n_sig_adj": 1
+    },
+    {
+      "metric": "N_Trials",
+      "label": "Trials per session",
+      "n_animals": 5,
+      "mean_r": 0.12228597726442185,
+      "t": 0.6142133785709162,
+      "p": 0.5722893784551875,
+      "n_pos": 4,
+      "n_neg": 1,
+      "n_sig": 4,
+      "n_sig_pos": 3,
+      "n_sig_neg": 1,
+      "mean_adj_partial_r": 0.16292909947165823,
+      "t_adj": 0.7899274865619188,
+      "p_adj": 0.4737623597443346,
+      "n_sig_adj": 4
+    },
+    {
+      "metric": "Session_Duration_sec",
+      "label": "Session duration (s)",
+      "n_animals": 5,
+      "mean_r": -0.09935601344035624,
+      "t": -1.4869107106049257,
+      "p": 0.21124219911547176,
+      "n_pos": 1,
+      "n_neg": 4,
+      "n_sig": 1,
+      "n_sig_pos": 0,
+      "n_sig_neg": 1,
+      "mean_adj_partial_r": -0.13132832279371826,
+      "t_adj": -2.1551687894743163,
+      "p_adj": 0.09741520930686981,
+      "n_sig_adj": 1
+    },
+    {
+      "metric": "Exploit",
+      "label": "Exploit occupancy",
+      "n_animals": 5,
+      "mean_r": 0.25838008127578566,
+      "t": 2.889165824183864,
+      "p": 0.044600264454002066,
+      "n_pos": 5,
+      "n_neg": 0,
+      "n_sig": 3,
+      "n_sig_pos": 3,
+      "n_sig_neg": 0,
+      "mean_adj_partial_r": 0.15513221502246252,
+      "t_adj": 1.3284701295434755,
+      "p_adj": 0.25474684411125703,
+      "n_sig_adj": 2
+    },
+    {
+      "metric": "PC1",
+      "label": "PC1 (demeaned PCA aging axis)",
+      "n_animals": 5,
+      "mean_r": 0.24838496805471624,
+      "t": 2.213336112046023,
+      "p": 0.09128647735081499,
+      "n_pos": 4,
+      "n_neg": 1,
+      "n_sig": 3,
+      "n_sig_pos": 3,
+      "n_sig_neg": 0,
+      "mean_adj_partial_r": 0.1472176305878436,
+      "t_adj": 1.148902585875519,
+      "p_adj": 0.3146249639198019,
+      "n_sig_adj": 2
+    }
+  ],
+  "epochs": [
+    {
+      "Animal_Name": "Fiona",
+      "Epoch": 1,
+      "n_sessions": 31,
+      "age_min": 6.075290896646132,
+      "age_max": 6.214921286789869,
+      "age_mean": 6.145680157205626,
+      "p_100-0": 0.097,
+      "p_80-20": 0.484,
+      "p_90-10": 0.419
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Epoch": 2,
+      "n_sessions": 14,
+      "age_min": 6.888432580424367,
+      "age_max": 6.959616700889803,
+      "age_mean": 6.921286789869953,
+      "p_100-0": 0.0,
+      "p_80-20": 0.143,
+      "p_90-10": 0.857
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Epoch": 3,
+      "n_sessions": 17,
+      "age_min": 7.953456536618756,
+      "age_max": 8.0684462696783,
+      "age_mean": 8.01546080444498,
+      "p_100-0": 0.412,
+      "p_80-20": 0.235,
+      "p_90-10": 0.353
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Epoch": 4,
+      "n_sessions": 45,
+      "age_min": 10.261464750171116,
+      "age_max": 10.494182067077347,
+      "age_mean": 10.394280933911325,
+      "p_100-0": 0.333,
+      "p_80-20": 0.333,
+      "p_90-10": 0.333
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Epoch": 1,
+      "n_sessions": 44,
+      "age_min": 1.1690622861054072,
+      "age_max": 1.4483230663928812,
+      "age_mean": 1.2973679298114615,
+      "p_100-0": 0.114,
+      "p_80-20": 0.818,
+      "p_90-10": 0.068
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Epoch": 2,
+      "n_sessions": 1,
+      "age_min": 1.705681040383299,
+      "age_max": 1.705681040383299,
+      "age_mean": 1.705681040383299,
+      "p_100-0": 1.0,
+      "p_80-20": 0.0,
+      "p_90-10": 0.0
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Epoch": 3,
+      "n_sessions": 44,
+      "age_min": 3.9972621492128675,
+      "age_max": 4.219028062970567,
+      "age_mean": 4.122145479435007,
+      "p_100-0": 0.318,
+      "p_80-20": 0.341,
+      "p_90-10": 0.341
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Epoch": 1,
+      "n_sessions": 36,
+      "age_min": 1.226557152635181,
+      "age_max": 1.4483230663928812,
+      "age_mean": 1.333181230511826,
+      "p_100-0": 0.25,
+      "p_80-20": 0.639,
+      "p_90-10": 0.111
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Epoch": 2,
+      "n_sessions": 46,
+      "age_min": 3.98631074606434,
+      "age_max": 4.219028062970567,
+      "age_mean": 4.116061065976252,
+      "p_100-0": 0.348,
+      "p_80-20": 0.326,
+      "p_90-10": 0.326
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Epoch": 1,
+      "n_sessions": 69,
+      "age_min": 2.0698151950718686,
+      "age_max": 2.6420260095824775,
+      "age_mean": 2.3417750399269908,
+      "p_100-0": 0.145,
+      "p_80-20": 0.725,
+      "p_90-10": 0.13
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Epoch": 2,
+      "n_sessions": 44,
+      "age_min": 4.851471594798084,
+      "age_max": 5.067761806981521,
+      "age_mean": 4.971003671209011,
+      "p_100-0": 0.318,
+      "p_80-20": 0.341,
+      "p_90-10": 0.341
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Epoch": 1,
+      "n_sessions": 56,
+      "age_min": 3.0910335386721424,
+      "age_max": 3.4743326488706368,
+      "age_mean": 3.2564290603304977,
+      "p_100-0": 0.054,
+      "p_80-20": 0.5,
+      "p_90-10": 0.446
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Epoch": 2,
+      "n_sessions": 10,
+      "age_min": 3.9315537303216965,
+      "age_max": 3.978097193702944,
+      "age_mean": 3.952908966461328,
+      "p_100-0": 0.0,
+      "p_80-20": 0.0,
+      "p_90-10": 1.0
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Epoch": 3,
+      "n_sessions": 63,
+      "age_min": 4.514715947980834,
+      "age_max": 5.081451060917181,
+      "age_mean": 4.819356170485534,
+      "p_100-0": 0.222,
+      "p_80-20": 0.46,
+      "p_90-10": 0.317
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Epoch": 4,
+      "n_sessions": 44,
+      "age_min": 7.290896646132783,
+      "age_max": 7.507186858316222,
+      "age_mean": 7.410428722543712,
+      "p_100-0": 0.318,
+      "p_80-20": 0.341,
+      "p_90-10": 0.341
+    }
+  ],
+  "epoch_means": [
+    {
+      "Animal_Name": "Fiona",
+      "Epoch": 1,
+      "n_sessions": 31,
+      "Age_Years": 6.145680157205625,
+      "age_min": 6.075290896646132,
+      "age_max": 6.214921286789869,
+      "p_80-20": 0.4838709677419355,
+      "p_90-10": 0.41935483870967744,
+      "p_100-0": 0.0967741935483871,
+      "P_High_Prob": 0.730120353854459,
+      "P_High_Prob_ci": 0.019972573691250228,
+      "Reward_Rate": 0.6652275431511324,
+      "Reward_Rate_ci": 0.024495931576910986,
+      "Exploit": 0.49688237823705267,
+      "Exploit_ci": 0.033777161495837926,
+      "Win_Stay": 0.9301373723546655,
+      "Win_Stay_ci": 0.016037133415775635,
+      "Switch_Rate": 0.13552927718931915,
+      "Switch_Rate_ci": 0.01810441049859559,
+      "PC1": 0.6423259976186275,
+      "PC1_ci": 0.501587183628076
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Epoch": 2,
+      "n_sessions": 14,
+      "Age_Years": 6.921286789869952,
+      "age_min": 6.888432580424367,
+      "age_max": 6.959616700889803,
+      "p_80-20": 0.14285714285714285,
+      "p_90-10": 0.8571428571428571,
+      "p_100-0": 0.0,
+      "P_High_Prob": 0.5551562401275272,
+      "P_High_Prob_ci": 0.11575934646375478,
+      "Reward_Rate": 0.565573417763595,
+      "Reward_Rate_ci": 0.08717796703485119,
+      "Exploit": 0.2999372160080374,
+      "Exploit_ci": 0.12503592545708322,
+      "Win_Stay": 0.7036487789433136,
+      "Win_Stay_ci": 0.18420945159474353,
+      "Switch_Rate": 0.25196605273735034,
+      "Switch_Rate_ci": 0.08437769487946092,
+      "PC1": -3.5837471410107806,
+      "PC1_ci": 3.2384923943589827
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Epoch": 3,
+      "n_sessions": 17,
+      "Age_Years": 8.015460804444983,
+      "age_min": 7.953456536618756,
+      "age_max": 8.0684462696783,
+      "p_80-20": 0.23529411764705882,
+      "p_90-10": 0.35294117647058826,
+      "p_100-0": 0.4117647058823529,
+      "P_High_Prob": 0.7063264836169384,
+      "P_High_Prob_ci": 0.03202725688323151,
+      "Reward_Rate": 0.6733326784507264,
+      "Reward_Rate_ci": 0.04300611436039594,
+      "Exploit": 0.4640974459329539,
+      "Exploit_ci": 0.04707730218108056,
+      "Win_Stay": 0.9040829957427895,
+      "Win_Stay_ci": 0.02154004192619861,
+      "Switch_Rate": 0.16654676990930384,
+      "Switch_Rate_ci": 0.02940618614075408,
+      "PC1": 0.1815209739717731,
+      "PC1_ci": 0.7228077535614096
+    },
+    {
+      "Animal_Name": "Fiona",
+      "Epoch": 4,
+      "n_sessions": 45,
+      "Age_Years": 10.394280933911325,
+      "age_min": 10.261464750171116,
+      "age_max": 10.494182067077347,
+      "p_80-20": 0.3333333333333333,
+      "p_90-10": 0.3333333333333333,
+      "p_100-0": 0.3333333333333333,
+      "P_High_Prob": 0.7159252560545825,
+      "P_High_Prob_ci": 0.02464776330063085,
+      "Reward_Rate": 0.6741905930873618,
+      "Reward_Rate_ci": 0.02836813380517265,
+      "Exploit": 0.4747818848070312,
+      "Exploit_ci": 0.030679764736508883,
+      "Win_Stay": 0.9124586708666746,
+      "Win_Stay_ci": 0.013053207408583482,
+      "Switch_Rate": 0.15519906497924396,
+      "Switch_Rate_ci": 0.01057610861229241,
+      "PC1": 0.5242388966542784,
+      "PC1_ci": 0.51309416202772
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Epoch": 1,
+      "n_sessions": 44,
+      "Age_Years": 1.2973679298114615,
+      "age_min": 1.1690622861054072,
+      "age_max": 1.4483230663928812,
+      "p_80-20": 0.8181818181818182,
+      "p_90-10": 0.06818181818181818,
+      "p_100-0": 0.11363636363636363,
+      "P_High_Prob": 0.6850164191892126,
+      "P_High_Prob_ci": 0.014642746190203608,
+      "Reward_Rate": 0.6136102862580658,
+      "Reward_Rate_ci": 0.018608262890932058,
+      "Exploit": 0.3997628618370625,
+      "Exploit_ci": 0.02761392967856038,
+      "Win_Stay": 0.8847700677525371,
+      "Win_Stay_ci": 0.01812994371799609,
+      "Switch_Rate": 0.19911960825803063,
+      "Switch_Rate_ci": 0.02408903878479739,
+      "PC1": -0.29424392158209617,
+      "PC1_ci": 0.4156571570764166
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Epoch": 2,
+      "n_sessions": 1,
+      "Age_Years": 1.705681040383299,
+      "age_min": 1.705681040383299,
+      "age_max": 1.705681040383299,
+      "p_80-20": 0.0,
+      "p_90-10": 0.0,
+      "p_100-0": 1.0,
+      "P_High_Prob": 0.4411764705882353,
+      "P_High_Prob_ci": NaN,
+      "Reward_Rate": 0.4411764705882353,
+      "Reward_Rate_ci": NaN,
+      "Exploit": 0.0625,
+      "Exploit_ci": NaN,
+      "Win_Stay": 0.5333333333333333,
+      "Win_Stay_ci": NaN,
+      "Switch_Rate": 0.4411764705882353,
+      "Switch_Rate_ci": NaN,
+      "PC1": -8.558966902349281,
+      "PC1_ci": NaN
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Epoch": 3,
+      "n_sessions": 44,
+      "Age_Years": 4.122145479435007,
+      "age_min": 3.9972621492128675,
+      "age_max": 4.219028062970567,
+      "p_80-20": 0.3409090909090909,
+      "p_90-10": 0.3409090909090909,
+      "p_100-0": 0.3181818181818182,
+      "P_High_Prob": 0.7150127358539721,
+      "P_High_Prob_ci": 0.020678534976734452,
+      "Reward_Rate": 0.6751407678871969,
+      "Reward_Rate_ci": 0.02783171191386216,
+      "Exploit": 0.45603399095832137,
+      "Exploit_ci": 0.04324136314123564,
+      "Win_Stay": 0.8680636343165301,
+      "Win_Stay_ci": 0.019164569255806264,
+      "Switch_Rate": 0.22213547034073555,
+      "Switch_Rate_ci": 0.019437034863907538,
+      "PC1": 0.48876589663548986,
+      "PC1_ci": 0.5989550478391643
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Epoch": 1,
+      "n_sessions": 36,
+      "Age_Years": 1.333181230511826,
+      "age_min": 1.226557152635181,
+      "age_max": 1.4483230663928812,
+      "p_80-20": 0.6388888888888888,
+      "p_90-10": 0.1111111111111111,
+      "p_100-0": 0.25,
+      "P_High_Prob": 0.7135549338307239,
+      "P_High_Prob_ci": 0.020352670133806847,
+      "Reward_Rate": 0.6511702831113665,
+      "Reward_Rate_ci": 0.025792790832773572,
+      "Exploit": 0.45341899487341597,
+      "Exploit_ci": 0.02957676296059741,
+      "Win_Stay": 0.9118689432355165,
+      "Win_Stay_ci": 0.009669857862125562,
+      "Switch_Rate": 0.16848049041833155,
+      "Switch_Rate_ci": 0.011645762723327317,
+      "PC1": 0.06942165456185928,
+      "PC1_ci": 0.42992649578727804
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Epoch": 2,
+      "n_sessions": 46,
+      "Age_Years": 4.116061065976252,
+      "age_min": 3.98631074606434,
+      "age_max": 4.219028062970567,
+      "p_80-20": 0.32608695652173914,
+      "p_90-10": 0.32608695652173914,
+      "p_100-0": 0.34782608695652173,
+      "P_High_Prob": 0.7094094670114096,
+      "P_High_Prob_ci": 0.028473113139103005,
+      "Reward_Rate": 0.6651551359824565,
+      "Reward_Rate_ci": 0.0330636689762184,
+      "Exploit": 0.48126331057269056,
+      "Exploit_ci": 0.03490737956198007,
+      "Win_Stay": 0.9091544623324488,
+      "Win_Stay_ci": 0.02158724724245959,
+      "Switch_Rate": 0.15427245040491427,
+      "Switch_Rate_ci": 0.016704961563690807,
+      "PC1": -0.05432999052667266,
+      "PC1_ci": 0.6674591001882789
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Epoch": 1,
+      "n_sessions": 69,
+      "Age_Years": 2.3417750399269908,
+      "age_min": 2.0698151950718686,
+      "age_max": 2.6420260095824775,
+      "p_80-20": 0.7246376811594203,
+      "p_90-10": 0.13043478260869565,
+      "p_100-0": 0.14492753623188406,
+      "P_High_Prob": 0.6997755904183173,
+      "P_High_Prob_ci": 0.012834832423962318,
+      "Reward_Rate": 0.6306636864123153,
+      "Reward_Rate_ci": 0.015185397321387855,
+      "Exploit": 0.39125760520177255,
+      "Exploit_ci": 0.02121227007029608,
+      "Win_Stay": 0.8795991383099914,
+      "Win_Stay_ci": 0.019358362895455936,
+      "Switch_Rate": 0.22893176227047518,
+      "Switch_Rate_ci": 0.016445436635160047,
+      "PC1": -0.8479048970494151,
+      "PC1_ci": 0.3729386364752321
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Epoch": 2,
+      "n_sessions": 44,
+      "Age_Years": 4.97100367120901,
+      "age_min": 4.851471594798084,
+      "age_max": 5.067761806981521,
+      "p_80-20": 0.3409090909090909,
+      "p_90-10": 0.3409090909090909,
+      "p_100-0": 0.3181818181818182,
+      "P_High_Prob": 0.7701633384549637,
+      "P_High_Prob_ci": 0.01670186223040134,
+      "Reward_Rate": 0.7162360881239445,
+      "Reward_Rate_ci": 0.02642043318352586,
+      "Exploit": 0.5110111584545787,
+      "Exploit_ci": 0.029100184653804335,
+      "Win_Stay": 0.946114541463925,
+      "Win_Stay_ci": 0.005687907927346677,
+      "Switch_Rate": 0.16351884364013125,
+      "Switch_Rate_ci": 0.010666887240216673,
+      "PC1": 1.3296690431002198,
+      "PC1_ci": 0.42614678219108365
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Epoch": 1,
+      "n_sessions": 56,
+      "Age_Years": 3.2564290603304977,
+      "age_min": 3.0910335386721424,
+      "age_max": 3.4743326488706368,
+      "p_80-20": 0.5,
+      "p_90-10": 0.44642857142857145,
+      "p_100-0": 0.05357142857142857,
+      "P_High_Prob": 0.6816002378353793,
+      "P_High_Prob_ci": 0.01912004224328227,
+      "Reward_Rate": 0.6170975868597198,
+      "Reward_Rate_ci": 0.01922286487543051,
+      "Exploit": 0.40590184791924777,
+      "Exploit_ci": 0.02836878271985315,
+      "Win_Stay": 0.9047747093228489,
+      "Win_Stay_ci": 0.015860919427711895,
+      "Switch_Rate": 0.17379886251785173,
+      "Switch_Rate_ci": 0.02134717543026729,
+      "PC1": -0.2600660164577927,
+      "PC1_ci": 0.4888903101040988
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Epoch": 2,
+      "n_sessions": 10,
+      "Age_Years": 3.952908966461328,
+      "age_min": 3.9315537303216965,
+      "age_max": 3.978097193702944,
+      "p_80-20": 0.0,
+      "p_90-10": 1.0,
+      "p_100-0": 0.0,
+      "P_High_Prob": 0.553340989851046,
+      "P_High_Prob_ci": 0.1589627454172565,
+      "Reward_Rate": 0.5374877762766916,
+      "Reward_Rate_ci": 0.12979789075182815,
+      "Exploit": 0.37020866492313736,
+      "Exploit_ci": 0.15509030830176546,
+      "Win_Stay": 0.7832587150471575,
+      "Win_Stay_ci": 0.21932042094867316,
+      "Switch_Rate": 0.16533285617580712,
+      "Switch_Rate_ci": 0.11331190236300406,
+      "PC1": -2.6139699351491883,
+      "PC1_ci": 4.398603830124971
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Epoch": 3,
+      "n_sessions": 63,
+      "Age_Years": 4.819356170485534,
+      "age_min": 4.514715947980834,
+      "age_max": 5.081451060917181,
+      "p_80-20": 0.4603174603174603,
+      "p_90-10": 0.31746031746031744,
+      "p_100-0": 0.2222222222222222,
+      "P_High_Prob": 0.6840647900249077,
+      "P_High_Prob_ci": 0.02419612043561726,
+      "Reward_Rate": 0.6373747029650677,
+      "Reward_Rate_ci": 0.02716914813311352,
+      "Exploit": 0.41525052476798563,
+      "Exploit_ci": 0.03519019062401438,
+      "Win_Stay": 0.8428703351799034,
+      "Win_Stay_ci": 0.038950480009812286,
+      "Switch_Rate": 0.2189066317111282,
+      "Switch_Rate_ci": 0.021633808678965496,
+      "PC1": -0.6111643582473926,
+      "PC1_ci": 0.6698801947148949
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Epoch": 4,
+      "n_sessions": 44,
+      "Age_Years": 7.410428722543713,
+      "age_min": 7.290896646132783,
+      "age_max": 7.507186858316222,
+      "p_80-20": 0.3409090909090909,
+      "p_90-10": 0.3409090909090909,
+      "p_100-0": 0.3181818181818182,
+      "P_High_Prob": 0.7639221624705965,
+      "P_High_Prob_ci": 0.010743968282003155,
+      "Reward_Rate": 0.7079826820543963,
+      "Reward_Rate_ci": 0.018878070712679593,
+      "Exploit": 0.5221479443365272,
+      "Exploit_ci": 0.01890664212362517,
+      "Win_Stay": 0.944155383380818,
+      "Win_Stay_ci": 0.00620373763647163,
+      "Switch_Rate": 0.13604217007504638,
+      "Switch_Rate_ci": 0.007845082692096323,
+      "PC1": 1.786263329192422,
+      "PC1_ci": 0.27815103649567685
+    }
+  ],
+  "epoch_level_tests": [
+    {
+      "metric": "P_High_Prob",
+      "label": "P(high-prob)",
+      "n_epochs": 14,
+      "n_epochs_dropped": 1,
+      "n_animals": 5,
+      "df_resid": 8,
+      "slope": 0.018479755956166355,
+      "p": 0.15552182227128292,
+      "partial_r": 0.4848475646322542,
+      "adj_slope": 0.00814671562575281,
+      "adj_p": 0.6034606985192466,
+      "adj_partial_r": 0.21832629812100462,
+      "adj_df_resid": 6
+    },
+    {
+      "metric": "Reward_Rate",
+      "label": "P(rewarded)",
+      "n_epochs": 14,
+      "n_epochs_dropped": 1,
+      "n_animals": 5,
+      "df_resid": 8,
+      "slope": 0.020337375920926104,
+      "p": 0.03307771507345569,
+      "partial_r": 0.6726256271940949,
+      "adj_slope": 0.008644551545176127,
+      "adj_p": 0.4687954096941288,
+      "adj_partial_r": 0.3009946328501116,
+      "adj_df_resid": 6
+    },
+    {
+      "metric": "Exploit",
+      "label": "Exploit occ.",
+      "n_epochs": 14,
+      "n_epochs_dropped": 1,
+      "n_animals": 5,
+      "df_resid": 8,
+      "slope": 0.0231924910569294,
+      "p": 0.0646704378278182,
+      "partial_r": 0.6035537811920662,
+      "adj_slope": 0.008266290679646127,
+      "adj_p": 0.6886442519453454,
+      "adj_partial_r": 0.16926144328076453,
+      "adj_df_resid": 6
+    },
+    {
+      "metric": "Win_Stay",
+      "label": "Win-stay",
+      "n_epochs": 14,
+      "n_epochs_dropped": 1,
+      "n_animals": 5,
+      "df_resid": 8,
+      "slope": 0.013957318628056936,
+      "p": 0.3280001076202253,
+      "partial_r": 0.34560610618693627,
+      "adj_slope": 0.0022854911547465218,
+      "adj_p": 0.913700846604843,
+      "adj_partial_r": 0.04609145200187247,
+      "adj_df_resid": 6
+    },
+    {
+      "metric": "Switch_Rate",
+      "label": "P(switch)",
+      "n_epochs": 14,
+      "n_epochs_dropped": 1,
+      "n_animals": 5,
+      "df_resid": 8,
+      "slope": -0.006983195172776131,
+      "p": 0.34921497335273693,
+      "partial_r": -0.331630299741646,
+      "adj_slope": -0.0036486292972347095,
+      "adj_p": 0.8210189767516667,
+      "adj_partial_r": -0.09604557556002223,
+      "adj_df_resid": 6
+    },
+    {
+      "metric": "PC1",
+      "label": "PC1 (aging axis)",
+      "n_epochs": 14,
+      "n_epochs_dropped": 1,
+      "n_animals": 5,
+      "df_resid": 8,
+      "slope": 0.4702181146487331,
+      "p": 0.11472118856873093,
+      "partial_r": 0.5304369270517393,
+      "adj_slope": 0.19704207505676108,
+      "adj_p": 0.6338348762978729,
+      "adj_partial_r": 0.2006049695932523,
+      "adj_df_resid": 6
+    }
+  ],
+  "epoch_level_per_animal": [
+    {
+      "metric": "P_High_Prob",
+      "animal": "Fiona",
+      "n_epochs": 4,
+      "r": 0.2789174750929121,
+      "p": 0.721082524907088
+    },
+    {
+      "metric": "P_High_Prob",
+      "animal": "Knuckles",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "P_High_Prob",
+      "animal": "Sonic",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "P_High_Prob",
+      "animal": "Sunflower",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "P_High_Prob",
+      "animal": "Zazu",
+      "n_epochs": 4,
+      "r": 0.687138159472052,
+      "p": 0.31286184052794797
+    },
+    {
+      "metric": "Reward_Rate",
+      "animal": "Fiona",
+      "n_epochs": 4,
+      "r": 0.4034477926372667,
+      "p": 0.5965522073627332
+    },
+    {
+      "metric": "Reward_Rate",
+      "animal": "Knuckles",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "Reward_Rate",
+      "animal": "Sonic",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "Reward_Rate",
+      "animal": "Sunflower",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "Reward_Rate",
+      "animal": "Zazu",
+      "n_epochs": 4,
+      "r": 0.7931269070471616,
+      "p": 0.2068730929528384
+    },
+    {
+      "metric": "Exploit",
+      "animal": "Fiona",
+      "n_epochs": 4,
+      "r": 0.25141385603916344,
+      "p": 0.7485861439608366
+    },
+    {
+      "metric": "Exploit",
+      "animal": "Knuckles",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "Exploit",
+      "animal": "Sonic",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "Exploit",
+      "animal": "Sunflower",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "Exploit",
+      "animal": "Zazu",
+      "n_epochs": 4,
+      "r": 0.9208271932906037,
+      "p": 0.07917280670939641
+    },
+    {
+      "metric": "Win_Stay",
+      "animal": "Fiona",
+      "n_epochs": 4,
+      "r": 0.28122686198979935,
+      "p": 0.7187731380102007
+    },
+    {
+      "metric": "Win_Stay",
+      "animal": "Knuckles",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "Win_Stay",
+      "animal": "Sonic",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "Win_Stay",
+      "animal": "Sunflower",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "Win_Stay",
+      "animal": "Zazu",
+      "n_epochs": 4,
+      "r": 0.5537990508116638,
+      "p": 0.4462009491883361
+    },
+    {
+      "metric": "Switch_Rate",
+      "animal": "Fiona",
+      "n_epochs": 4,
+      "r": -0.19691344653490475,
+      "p": 0.8030865534650953
+    },
+    {
+      "metric": "Switch_Rate",
+      "animal": "Knuckles",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "Switch_Rate",
+      "animal": "Sonic",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "Switch_Rate",
+      "animal": "Sunflower",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "Switch_Rate",
+      "animal": "Zazu",
+      "n_epochs": 4,
+      "r": -0.4837146850239876,
+      "p": 0.5162853149760123
+    },
+    {
+      "metric": "PC1",
+      "animal": "Fiona",
+      "n_epochs": 4,
+      "r": 0.3237586247126478,
+      "p": 0.6762413752873522
+    },
+    {
+      "metric": "PC1",
+      "animal": "Knuckles",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "PC1",
+      "animal": "Sonic",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "PC1",
+      "animal": "Sunflower",
+      "n_epochs": 2,
+      "r": NaN,
+      "p": NaN
+    },
+    {
+      "metric": "PC1",
+      "animal": "Zazu",
+      "n_epochs": 4,
+      "r": 0.7502226480756718,
+      "p": 0.24977735192432826
+    }
+  ],
+  "mixed_model_age_effects": [
+    {
+      "metric": "P_High_Prob",
+      "label": "P(high-prob)",
+      "n_sessions": 564,
+      "n_animals": 5,
+      "n_epochs": 15,
+      "age_coef": 0.009803074084755467,
+      "age_se": 0.0174596255928476,
+      "age_z": 0.561471036857247,
+      "age_p": 0.57447646937935,
+      "animal_var": 1.3420776498377141e-08,
+      "epoch_var": 0.006359813340510206,
+      "resid_var": 0.0055660554126355285,
+      "converged": true
+    },
+    {
+      "metric": "Reward_Rate",
+      "label": "P(rewarded)",
+      "n_sessions": 564,
+      "n_animals": 5,
+      "n_epochs": 15,
+      "age_coef": 0.008245265408533896,
+      "age_se": 0.01193665983452286,
+      "age_z": 0.6907514767814008,
+      "age_p": 0.48972173371257854,
+      "animal_var": 7.379913614849047e-05,
+      "epoch_var": 0.0036899678288583116,
+      "resid_var": 0.0044063228448257535,
+      "converged": true
+    },
+    {
+      "metric": "Exploit",
+      "label": "Exploit occ.",
+      "n_sessions": 563,
+      "n_animals": 5,
+      "n_epochs": 15,
+      "age_coef": 0.012944421277930352,
+      "age_se": 0.013056052737830693,
+      "age_z": 0.9914498308070645,
+      "age_p": 0.321465978280733,
+      "animal_var": 7.551731463370147e-09,
+      "epoch_var": 0.008256092883185356,
+      "resid_var": 0.00816553374353398,
+      "converged": true
+    },
+    {
+      "metric": "Win_Stay",
+      "label": "Win-stay",
+      "n_sessions": 564,
+      "n_animals": 5,
+      "n_epochs": 15,
+      "age_coef": 0.007348589458755196,
+      "age_se": 0.015892837273459175,
+      "age_z": 0.4623837350318336,
+      "age_p": 0.6438061611288577,
+      "animal_var": 0.0001732455294800392,
+      "epoch_var": 0.005711337388489717,
+      "resid_var": 0.009296498045710675,
+      "converged": true
+    },
+    {
+      "metric": "Switch_Rate",
+      "label": "P(switch)",
+      "n_sessions": 564,
+      "n_animals": 5,
+      "n_epochs": 15,
+      "age_coef": -0.006154527173548891,
+      "age_se": 0.004728404697760807,
+      "age_z": -1.3016075329726835,
+      "age_p": 0.19305058338044812,
+      "animal_var": 7.627764394131447e-05,
+      "epoch_var": 0.0016469374665234748,
+      "resid_var": 0.004415780629403118,
+      "converged": true
+    },
+    {
+      "metric": "PC1",
+      "label": "PC1 (aging axis)",
+      "n_sessions": 562,
+      "n_animals": 5,
+      "n_epochs": 15,
+      "age_coef": 0.2999066317690739,
+      "age_se": 0.5024346274305886,
+      "age_z": 0.5969067723352846,
+      "age_p": 0.5505696254999223,
+      "animal_var": 0.005758512034894472,
+      "epoch_var": 4.514042191829375,
+      "resid_var": 3.500218294826243,
+      "converged": true
+    }
+  ],
+  "response_manifest": {
+    "R6_P_High_Prob_vs_age": "Within-animal, session-level P(choose high-prob side) vs. age, per animal (OLS across that animal's own sessions; r = unadjusted, partial r = age term after adding prob_Condition as a covariate): Fiona r=+0.10 (p=0.323), partial r=+0.04 (p=0.661); Knuckles r=+0.24 (p=0.021), partial r=+0.04 (p=0.696); Sonic r=-0.04 (p=0.693), partial r=-0.14 (p=0.224); Sunflower r=+0.53 (p<0.001), partial r=+0.45 (p<0.001); Zazu r=+0.36 (p<0.001), partial r=+0.32 (p<0.001). Significant (p<0.05) in 3/5 animals unadjusted, 2/5 condition-adjusted. Cross-animal test (animal = unit, n=5, one-sample t on Fisher-z): mean r=+0.25 (p=0.081); condition-adjusted mean partial r=+0.15 (p=0.245). NOTE: session-level p-values are pseudoreplicated across testing epochs -- see the epoch-level entries.",
+    "R6_Switch_Rate_vs_age": "Within-animal, session-level P(switch) vs. age, per animal (OLS across that animal's own sessions; r = unadjusted, partial r = age term after adding prob_Condition as a covariate): Fiona r=-0.04 (p=0.682), partial r=-0.01 (p=0.951); Knuckles r=+0.14 (p=0.183), partial r=+0.35 (p<0.001); Sonic r=-0.15 (p=0.170), partial r=-0.17 (p=0.130); Sunflower r=-0.47 (p<0.001), partial r=-0.39 (p<0.001); Zazu r=-0.18 (p=0.018), partial r=-0.16 (p=0.032). Significant (p<0.05) in 2/5 animals unadjusted, 3/5 condition-adjusted. Cross-animal test (animal = unit, n=5, one-sample t on Fisher-z): mean r=-0.15 (p=0.237); condition-adjusted mean partial r=-0.08 (p=0.573). NOTE: session-level p-values are pseudoreplicated across testing epochs -- see the epoch-level entries.",
+    "R6_Reward_Rate_vs_age": "Within-animal, session-level P(rewarded) vs. age, per animal (OLS across that animal's own sessions; r = unadjusted, partial r = age term after adding prob_Condition as a covariate): Fiona r=+0.12 (p=0.203), partial r=+0.01 (p=0.887); Knuckles r=+0.35 (p<0.001), partial r=+0.10 (p=0.346); Sonic r=+0.04 (p=0.717), partial r=-0.13 (p=0.245); Sunflower r=+0.46 (p<0.001), partial r=+0.44 (p<0.001); Zazu r=+0.35 (p<0.001), partial r=+0.30 (p<0.001). Significant (p<0.05) in 3/5 animals unadjusted, 2/5 condition-adjusted. Cross-animal test (animal = unit, n=5, one-sample t on Fisher-z): mean r=+0.27 (p=0.030); condition-adjusted mean partial r=+0.15 (p=0.227). NOTE: session-level p-values are pseudoreplicated across testing epochs -- see the epoch-level entries.",
+    "R6_Win_Stay_vs_age": "Within-animal, session-level P(stay | previous rewarded) vs. age, per animal (OLS across that animal's own sessions; r = unadjusted, partial r = age term after adding prob_Condition as a covariate): Fiona r=+0.11 (p=0.273), partial r=+0.09 (p=0.382); Knuckles r=-0.09 (p=0.402), partial r=-0.25 (p=0.022); Sonic r=-0.02 (p=0.890), partial r=-0.00 (p=0.969); Sunflower r=+0.46 (p<0.001), partial r=+0.44 (p<0.001); Zazu r=+0.17 (p=0.029), partial r=+0.16 (p=0.034). Significant (p<0.05) in 2/5 animals unadjusted, 3/5 condition-adjusted. Cross-animal test (animal = unit, n=5, one-sample t on Fisher-z): mean r=+0.13 (p=0.260); condition-adjusted mean partial r=+0.09 (p=0.472). NOTE: session-level p-values are pseudoreplicated across testing epochs -- see the epoch-level entries.",
+    "R6_Lose_Shift_vs_age": "Within-animal, session-level P(switch | previous unrewarded) vs. age, per animal (OLS across that animal's own sessions; r = unadjusted, partial r = age term after adding prob_Condition as a covariate): Fiona r=+0.20 (p=0.045), partial r=+0.14 (p=0.160); Knuckles r=+0.39 (p<0.001), partial r=+0.40 (p<0.001); Sonic r=-0.04 (p=0.744), partial r=-0.17 (p=0.130); Sunflower r=+0.21 (p=0.025), partial r=+0.17 (p=0.072); Zazu r=+0.11 (p=0.142), partial r=+0.07 (p=0.361). Significant (p<0.05) in 3/5 animals unadjusted, 1/5 condition-adjusted. Cross-animal test (animal = unit, n=5, one-sample t on Fisher-z): mean r=+0.18 (p=0.070); condition-adjusted mean partial r=+0.13 (p=0.255). NOTE: session-level p-values are pseudoreplicated across testing epochs -- see the epoch-level entries.",
+    "R6_Choice_Entropy_Bits_vs_age": "Within-animal, session-level Choice entropy (bits) vs. age, per animal (OLS across that animal's own sessions; r = unadjusted, partial r = age term after adding prob_Condition as a covariate): Fiona r=+0.07 (p=0.479), partial r=+0.07 (p=0.480); Knuckles r=+0.06 (p=0.548), partial r=+0.04 (p=0.746); Sonic r=-0.12 (p=0.280), partial r=-0.14 (p=0.209); Sunflower r=-0.20 (p=0.033), partial r=-0.26 (p=0.005); Zazu r=+0.26 (p<0.001), partial r=+0.24 (p=0.002). Significant (p<0.05) in 2/5 animals unadjusted, 2/5 condition-adjusted. Cross-animal test (animal = unit, n=5, one-sample t on Fisher-z): mean r=+0.02 (p=0.855); condition-adjusted mean partial r=-0.01 (p=0.890). NOTE: session-level p-values are pseudoreplicated across testing epochs -- see the epoch-level entries.",
+    "R6_Median_ITI_sec_vs_age": "Within-animal, session-level Median inter-trial interval (s) vs. age, per animal (OLS across that animal's own sessions; r = unadjusted, partial r = age term after adding prob_Condition as a covariate): Fiona r=-0.08 (p=0.389), partial r=-0.07 (p=0.491); Knuckles r=-0.00 (p=0.986), partial r=-0.06 (p=0.572); Sonic r=+0.14 (p=0.203), partial r=+0.12 (p=0.290); Sunflower r=-0.20 (p=0.038), partial r=-0.19 (p=0.041); Zazu r=-0.06 (p=0.442), partial r=-0.04 (p=0.581). Significant (p<0.05) in 1/5 animals unadjusted, 1/5 condition-adjusted. Cross-animal test (animal = unit, n=5, one-sample t on Fisher-z): mean r=-0.04 (p=0.514); condition-adjusted mean partial r=-0.05 (p=0.381). NOTE: session-level p-values are pseudoreplicated across testing epochs -- see the epoch-level entries.",
+    "R6_N_Trials_vs_age": "Within-animal, session-level Trials per session vs. age, per animal (OLS across that animal's own sessions; r = unadjusted, partial r = age term after adding prob_Condition as a covariate): Fiona r=+0.10 (p=0.290), partial r=+0.13 (p=0.203); Knuckles r=+0.45 (p<0.001), partial r=+0.55 (p<0.001); Sonic r=-0.56 (p<0.001), partial r=-0.54 (p<0.001); Sunflower r=+0.29 (p=0.002), partial r=+0.31 (p<0.001); Zazu r=+0.36 (p<0.001), partial r=+0.34 (p<0.001). Significant (p<0.05) in 4/5 animals unadjusted, 4/5 condition-adjusted. Cross-animal test (animal = unit, n=5, one-sample t on Fisher-z): mean r=+0.12 (p=0.572); condition-adjusted mean partial r=+0.16 (p=0.474). NOTE: session-level p-values are pseudoreplicated across testing epochs -- see the epoch-level entries.",
+    "R6_Session_Duration_sec_vs_age": "Within-animal, session-level Session duration (s) vs. age, per animal (OLS across that animal's own sessions; r = unadjusted, partial r = age term after adding prob_Condition as a covariate): Fiona r=-0.03 (p=0.740), partial r=-0.07 (p=0.452); Knuckles r=+0.02 (p=0.853), partial r=-0.07 (p=0.518); Sonic r=-0.06 (p=0.609), partial r=-0.05 (p=0.681); Sunflower r=-0.07 (p=0.479), partial r=-0.09 (p=0.330); Zazu r=-0.35 (p<0.001), partial r=-0.36 (p<0.001). Significant (p<0.05) in 1/5 animals unadjusted, 1/5 condition-adjusted. Cross-animal test (animal = unit, n=5, one-sample t on Fisher-z): mean r=-0.10 (p=0.211); condition-adjusted mean partial r=-0.13 (p=0.097). NOTE: session-level p-values are pseudoreplicated across testing epochs -- see the epoch-level entries.",
+    "R6_Exploit_vs_age": "Within-animal, session-level Exploit occupancy vs. age, per animal (OLS across that animal's own sessions; r = unadjusted, partial r = age term after adding prob_Condition as a covariate): Fiona r=+0.07 (p=0.496), partial r=-0.02 (p=0.818); Knuckles r=+0.22 (p=0.039), partial r=-0.04 (p=0.739); Sonic r=+0.10 (p=0.356), partial r=-0.02 (p=0.859); Sunflower r=+0.51 (p<0.001), partial r=+0.50 (p<0.001); Zazu r=+0.35 (p<0.001), partial r=+0.31 (p<0.001). Significant (p<0.05) in 3/5 animals unadjusted, 2/5 condition-adjusted. Cross-animal test (animal = unit, n=5, one-sample t on Fisher-z): mean r=+0.26 (p=0.045); condition-adjusted mean partial r=+0.16 (p=0.255). NOTE: session-level p-values are pseudoreplicated across testing epochs -- see the epoch-level entries.",
+    "R6_PC1_vs_age": "Within-animal, session-level PC1 (demeaned PCA aging axis) vs. age, per animal (OLS across that animal's own sessions; r = unadjusted, partial r = age term after adding prob_Condition as a covariate): Fiona r=+0.12 (p=0.204), partial r=+0.06 (p=0.535); Knuckles r=+0.22 (p=0.042), partial r=-0.04 (p=0.708); Sonic r=-0.05 (p=0.645), partial r=-0.15 (p=0.192); Sunflower r=+0.56 (p<0.001), partial r=+0.52 (p<0.001); Zazu r=+0.33 (p<0.001), partial r=+0.29 (p<0.001). Significant (p<0.05) in 3/5 animals unadjusted, 2/5 condition-adjusted. Cross-animal test (animal = unit, n=5, one-sample t on Fisher-z): mean r=+0.25 (p=0.091); condition-adjusted mean partial r=+0.15 (p=0.315). NOTE: session-level p-values are pseudoreplicated across testing epochs -- see the epoch-level entries.",
+    "R6_alpha_vs_age": "Learning rate (alpha) (sticky Q-learning, refit per age tercile): Fiona slope=0.2038/yr (p=0.379); Knuckles slope=-0.01088/yr (p=0.829); Sonic slope=-0.08934/yr (p=0.833); Sunflower slope=0.06246/yr (p=0.376); Zazu slope=0.006437/yr (p=0.738). 0/5 animals show a significant (p<0.05) within-animal age trend in alpha.",
+    "R6_beta_vs_age": "Choice-value sensitivity (beta) (sticky Q-learning, refit per age tercile): Fiona slope=0.1728/yr (p=0.147); Knuckles slope=0.01234/yr (p=0.918); Sonic slope=-0.03589/yr (p=0.937); Sunflower slope=0.15/yr (p=0.144); Zazu slope=0.1007/yr (p=0.387). 0/5 animals show a significant (p<0.05) within-animal age trend in beta.",
+    "R6_kappa_vs_age": "Choice stickiness (kappa) (sticky Q-learning, refit per age tercile): Fiona slope=-0.1019/yr (p=0.448); Knuckles slope=-0.08793/yr (p=0.376); Sonic slope=0.09406/yr (p=0.256); Sunflower slope=0.02716/yr (p=0.686); Zazu slope=0.00306/yr (p=0.962). 0/5 animals show a significant (p<0.05) within-animal age trend in kappa.",
+    "R6_state_occupancy_vs_age": "Of 25 (state, animal) within-animal occupancy-vs-age trends tested across the 5 steady states, 1 are significant at p<0.05: Knuckles/Right Bias slope=-0.3047/yr (p=0.049)",
+    "R6_pca_pooled": "Pooled PCA (562 sessions, 16 features, raw z-scored): PC1 explains 32.1% of variance, pooled-across-animals correlation with age r=0.153 (p<0.001) -- reported as a descriptive baseline only: with animal identity NOT removed, this pooled correlation is expected to mostly reflect which animal a session belongs to, not age itself (same n=5 confound as every other pooled check in this notebook).",
+    "R6_pca_aging_axis": "Within-animal-demeaned PCA (between-animal offset removed): the candidate aging axis is PC1 (smallest pooled p-value among the first 5 PCs), explaining 33.0% of the demeaned variance; top loadings (|value| descending): P_High_Prob=+0.402; Reward_Rate=+0.392; Exploit=+0.389; Win_Stay=+0.360; Switch_Rate=-0.315 -- i.e. a more-accurate / more-rewarded / more-exploitative / more-win-stay / less-switching composite. Pooled session-level correlation with age r=0.153 (p<0.001), but per animal, after controlling for prob_Condition, only 2/5 animals show a significant within-animal trend on this axis (Sunflower partial r=+0.52, Zazu partial r=+0.29). At the epoch level (animal fixed effects, 14 epochs): partial r=+0.53 (p=0.115) unadjusted, +0.20 (p=0.634) with the epoch's condition mix as covariates; mixed model age coefficient +0.300 +/- 0.502 per year (p=0.551). The axis is a real within-animal pattern in a minority of animals, not a cohort-level age effect.",
+    "R6_epoch_structure": "Sessions come in discrete testing epochs (new epoch after a gap > 30 days; the between-epoch gaps here are 94-927 days, so the split is threshold-insensitive): Fiona 4 epochs, Knuckles 3 epochs, Sonic 2 epochs, Sunflower 2 epochs, Zazu 4 epochs (15 total; 1 with < 5 sessions excluded from the epoch-level regressions). Within an animal, age is therefore perfectly collinear with cumulative task experience and with anything else that changed between epochs; session-level p-values above are pseudoreplicated relative to this structure.",
+    "R6_epoch_level_tests": "Epoch as the unit of replication (epoch means ~ age + C(animal), epochs with >= 5 sessions), unadjusted partial r for age (p) and then with the epoch's condition-mix proportions as covariates: P(high-prob): +0.48 (p=0.156) -> +0.22 (p=0.603), df=8/6; P(rewarded): +0.67 (p=0.033) -> +0.30 (p=0.469), df=8/6; Exploit occ.: +0.60 (p=0.065) -> +0.17 (p=0.689), df=8/6; Win-stay: +0.35 (p=0.328) -> +0.05 (p=0.914), df=8/6; P(switch): -0.33 (p=0.349) -> -0.10 (p=0.821), df=8/6; PC1 (aging axis): +0.53 (p=0.115) -> +0.20 (p=0.634), df=8/6. 1/6 metrics significant unadjusted, 0/6 after adjusting for condition mix.",
+    "R6_mixed_model": "Session-level linear mixed model per metric (metric ~ age + C(prob_Condition), animal random intercept + epoch variance component, REML), age coefficient per year +/- SE (p): P(high-prob) +0.009803 +/- 0.0175 (p=0.574); P(rewarded) +0.008245 +/- 0.0119 (p=0.490); Exploit occ. +0.01294 +/- 0.0131 (p=0.321); Win-stay +0.007349 +/- 0.0159 (p=0.644); P(switch) -0.006155 +/- 0.00473 (p=0.193); PC1 (aging axis) +0.2999 +/- 0.502 (p=0.551). 0/6 significant. The epoch variance component is of the same order as the residual (session) variance for every metric (see manifest['mixed_model_age_effects']), confirming that sessions within an epoch are not independent replicates.",
+    "R6_interpretation": "What the age effect is, as established here: in a minority of animals (those with a significant condition-adjusted within-animal trend on the aging axis, listed above) behavior on the reversal task becomes more exploitative and efficient over that animal's own recorded history -- accuracy, reward rate, Exploit occupancy and win-stay rise, switching falls. It is NOT a cohort-level effect: with the animal as the unit, or the epoch as the unit, or in the mixed model, no metric's age effect is significant once condition mix is controlled. Because each animal's sessions fall in 2-5 discrete epochs, within-animal age is inseparable from cumulative task experience and from anything else that changed between epochs; the pattern is exactly a task-mastery signature, so 'improvement with practice' is the more parsimonious reading than 'aging'. No metric shows a decline with age in any animal, including the only animal reaching the colony's conventional 'aged' range (Fiona, to 10.5 yr). Across-animal (n=5) comparisons are descriptive only: age is confounded with animal identity, and Sonic/Knuckles are likely littermates (identical recorded birth date, adjacent facility IDs)."
+  }
+}

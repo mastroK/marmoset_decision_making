@@ -787,6 +787,48 @@ def qdiff_range_matched_slope_comparison(df_q, tier_col="Accuracy_Tier", low_tie
     return qdiff_cap, d_matched, animal_df, summary_df, comparison, mean_abs_qdiff_check
 
 
+# ---------------------------------------------------------------------------
+# Reviewer-response addition (RA1_exploration_states.ipynb, R1-s closeout,
+# item 2 -- label-leakage control): `state_features.build_state_features_df`
+# computes Rolling_Accuracy/Rolling_PRight/Rolling_Switch_Rate via plain
+# `.rolling(window=W).mean()` with NO `.shift()` -- pandas' default trailing
+# window ENDS AT AND INCLUDES the current row, so trial t's own
+# choice/outcome/switch contributes to the feature that classifies trial t.
+# This does NOT modify build_state_features_df or classify_state_v7 (per
+# explicit instruction: this is a control, not a change to the canonical
+# classifier) -- it takes build_state_features_df's own output and
+# overwrites just the 5 rolling-derived columns with a shift(1) version
+# (window [t-W, ..., t-1], excluding t), so classify_state_v7 can be reused
+# completely unchanged on this leakage-controlled input.
+# ---------------------------------------------------------------------------
+
+def rebuild_rolling_features_excluding_current_trial(df_with_features, rolling_window):
+    """Control-only recomputation of Rolling_Accuracy/Rolling_Accuracy_High_Prob/
+    Rolling_PRight/Rolling_Switch_Rate/Signed_Deviation/Choice_Deviation with
+    each trial's own choice/outcome/switch excluded from its own window.
+    `df_with_features` must already be `state_features.build_state_features_df`'s
+    output (needs Outcome_Binary/High_Prob/Choice_Binary/PhysicalSwitch/
+    Expected_PRight already present, session-sorted). Returns a copy with
+    those 6 columns overwritten -- everything else (including the original
+    Behavioral_State, if present) is left as-is; the caller reclassifies
+    with `classify_state_v7` on this copy to get the leakage-controlled labels.
+    """
+    d = df_with_features.copy()
+
+    def _shifted_roll(col):
+        return d.groupby("Session_ID")[col].transform(
+            lambda x: x.shift(1).rolling(window=rolling_window, min_periods=3).mean()
+        )
+
+    d["Rolling_Accuracy"] = _shifted_roll("Outcome_Binary")
+    d["Rolling_Accuracy_High_Prob"] = _shifted_roll("High_Prob")
+    d["Rolling_PRight"] = _shifted_roll("Choice_Binary")
+    d["Rolling_Switch_Rate"] = _shifted_roll("PhysicalSwitch")
+    d["Signed_Deviation"] = d["Rolling_PRight"] - d["Expected_PRight"]
+    d["Choice_Deviation"] = d["Signed_Deviation"].abs()
+    return d
+
+
 def slope_ci_excludes(summary_df, state_a, state_b, state_col="Behavioral_State"):
     """Whether state_a's 95% CI and state_b's 95% CI (from
     `psychometric_slope_by_state`'s summary_df) are non-overlapping -- the
@@ -802,3 +844,165 @@ def slope_ci_excludes(summary_df, state_a, state_b, state_col="Behavioral_State"
         state_b: {"mean_slope": float(row_b["mean_slope"]), "ci95": [float(row_b["ci95_low"]), float(row_b["ci95_high"])]},
         "cis_non_overlapping": bool(excludes),
     }
+
+
+# ---------------------------------------------------------------------------
+# Reviewer-response addition (RA1_exploration_states.ipynb, R1-C1/R2-1/R1-s
+# leakage-control adjudication, item 0): episode/run-length structure of
+# the canonical state labels -- sets the plausible magnitude of
+# boundary-smearing contamination for any window-based relabeling control
+# (trailing-exclusive, centered-exclusive), run BEFORE those controls are
+# built or adjudicated, per explicit instruction.
+# ---------------------------------------------------------------------------
+
+def episode_run_lengths(df, state_col="Behavioral_State", session_col="Session_ID", animal_col="Animal_Name",
+                         trial_col="Trial"):
+    """Contiguous same-state episode run-length encoding. Episodes never
+    span a session boundary (each session's trials are treated as their
+    own sequence, sorted by `trial_col`). Returns one row per episode:
+    Animal_Name, Session_ID, state, length (n trials), start_idx/end_idx
+    (0-indexed position within that state-run, i.e. start_idx is always 0).
+    """
+    d = df.sort_values([session_col, trial_col])
+    rows = []
+    for (animal, session), g in d.groupby([animal_col, session_col], sort=False, observed=True):
+        states = g[state_col].to_numpy()
+        n = len(states)
+        if n == 0:
+            continue
+        run_start = 0
+        for i in range(1, n + 1):
+            if i == n or states[i] != states[run_start]:
+                rows.append({
+                    animal_col: animal, session_col: session,
+                    "state": states[run_start], "length": int(i - run_start),
+                })
+                run_start = i
+    return pd.DataFrame(rows)
+
+
+def episode_length_summary(episodes_df, state_col="state", by_animal_col=None):
+    """Median/IQR/mean/n_episodes of episode length, per state (and per
+    animal too if `by_animal_col` is given -- pass the same column name
+    `episode_run_lengths` used, e.g. "Animal_Name"). `full_histogram` is
+    the raw sorted length array per group, for exact disclosure (not just
+    summary statistics).
+    """
+    group_cols = [by_animal_col, state_col] if by_animal_col else [state_col]
+
+    def _agg(g):
+        lengths = g["length"].to_numpy()
+        return pd.Series({
+            "n_episodes": int(len(lengths)),
+            "median": float(np.median(lengths)),
+            "q1": float(np.percentile(lengths, 25)),
+            "q3": float(np.percentile(lengths, 75)),
+            "mean": float(lengths.mean()),
+            "full_histogram": sorted(int(x) for x in lengths),
+        })
+
+    return episodes_df.groupby(group_cols, observed=True).apply(_agg, include_groups=False).reset_index()
+
+
+def episode_boundary_fraction(episodes_df, state, window=5, state_col="state"):
+    """Fraction of `state`-labeled trials sitting within `window` trials
+    of their own episode's entry or exit boundary (i.e. susceptible to a
+    W-trial window reaching across the episode boundary into a
+    neighboring, differently-labeled episode). For an episode of length
+    L, the count of boundary-adjacent trials is exactly `min(L, 2*window)`
+    (closed form: interior, non-boundary trials number
+    `max(0, L - 2*window)`; boundary trials are everything else).
+
+    Returns (fraction, n_trials_total, n_trials_near_boundary).
+    """
+    sub = episodes_df[episodes_df[state_col] == state]
+    if sub.empty:
+        return float("nan"), 0, 0
+    lengths = sub["length"].to_numpy()
+    n_total = int(lengths.sum())
+    n_near = int(np.minimum(lengths, 2 * window).sum())
+    return (n_near / n_total if n_total else float("nan")), n_total, n_near
+
+
+# ---------------------------------------------------------------------------
+# Reviewer-response addition (RA1 leakage-control adjudication addendum 2,
+# item D): episode-fragmentation diagnostics -- behavioral truth vs.
+# classifier plumbing. Two relabelings, each answering a distinct
+# question about whether Random Exploration's median-1-trial episode
+# length (item 0) is a mechanical artifact of the classifier's own
+# bookkeeping rather than genuine rapid behavioral switching. Neither
+# touches the canonical Behavioral_State column.
+# ---------------------------------------------------------------------------
+
+def bridge_across_adaptation_interruptions(df, state_col="Behavioral_State", session_col="Session_ID",
+                                            trial_col="Trial",
+                                            adapting_states=("Adapting (fast)", "Adapting (slow)")):
+    """Item D(i): within each session, whenever a run of Adapting(fast)/
+    (slow) trials is immediately preceded AND followed by the SAME
+    steady-state label, relabels that Adapting run as that steady-state
+    label too (bridging the interruption) before episode run-lengths are
+    recomputed. Tests whether adaptation annotations are artificially
+    fragmenting what would otherwise be one continuous steady-state run.
+    Returns a copy of `df` with a new column, `Behavioral_State_Bridged`
+    (canonical `state_col` is untouched).
+    """
+    d = df.sort_values([session_col, trial_col]).copy()
+    bridged_parts = []
+    for _, g in d.groupby(session_col, sort=False):
+        states = g[state_col].to_numpy().copy()
+        n = len(states)
+        i = 0
+        while i < n:
+            if states[i] in adapting_states:
+                j = i
+                while j < n and states[j] in adapting_states:
+                    j += 1
+                if i > 0 and j < n and states[i - 1] == states[j]:
+                    states[i:j] = states[i - 1]
+                i = j
+            else:
+                i += 1
+        bridged_parts.append(pd.Series(states, index=g.index))
+    d["Behavioral_State_Bridged"] = pd.concat(bridged_parts)
+    return d
+
+
+def apply_hysteresis(df, enter_col, stay_col, session_col="Session_ID", trial_col="Trial",
+                      min_consecutive_to_exit=2):
+    """Item D(ii): sequential hysteresis pass over two ALREADY-COMPUTED
+    label columns -- `enter_col` (classify_state_v7 under the canonical,
+    strict thresholds) and `stay_col` (classify_state_v7 under thresholds
+    widened by the caller's own offset, e.g. +0.05 on the two exploration
+    accuracy thresholds -- making it easier to remain in a state once
+    already in it than to freshly enter it; computing that widened
+    labeling is the caller's job, this function only does the sequential
+    run-persistence logic). Within each session: starts in that session's
+    own first-trial ENTER label; at each subsequent trial, stays in the
+    current state unless the STAY label has disagreed with the current
+    state for `min_consecutive_to_exit` consecutive trials in a row (a
+    single blip does not end the run), in which case it switches to that
+    trial's own ENTER label. Returns a copy of `df` with a new column,
+    `Behavioral_State_Hysteresis`.
+    """
+    d = df.sort_values([session_col, trial_col]).copy()
+    out_parts = []
+    for _, g in d.groupby(session_col, sort=False):
+        enter = g[enter_col].to_numpy()
+        stay = g[stay_col].to_numpy()
+        n = len(enter)
+        result = np.empty(n, dtype=object)
+        current = enter[0]
+        result[0] = current
+        consecutive_mismatch = 0
+        for i in range(1, n):
+            if stay[i] != current:
+                consecutive_mismatch += 1
+            else:
+                consecutive_mismatch = 0
+            if consecutive_mismatch >= min_consecutive_to_exit:
+                current = enter[i]
+                consecutive_mismatch = 0
+            result[i] = current
+        out_parts.append(pd.Series(result, index=g.index))
+    d["Behavioral_State_Hysteresis"] = pd.concat(out_parts)
+    return d

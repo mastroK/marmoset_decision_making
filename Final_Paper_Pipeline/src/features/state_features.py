@@ -108,14 +108,22 @@ def build_state_features_df(df, task_type, prob_condition, rolling_window):
     )
     df_filtered["Outcome_Binary"] = df_filtered["Outcome"].astype(int)
 
-    # Block-level variables
-    df_filtered["High_Prob"] = df_filtered["ProbReward"].map({0.8: 1, 0.2: 0})
+    # Block-level variables. High/low ProbReward values are derived from
+    # this call's own filtered data (its max/min), not hardcoded to 0.8/0.2
+    # -- this function is called once per prob_Condition (RA6 addition:
+    # also called with "90-10"/"100-0", not just "80-20" as every existing
+    # caller does), and those conditions' own high/low values are 0.9/0.1
+    # and 1.0/0.0 respectively. For the existing "80-20" callers this
+    # resolves to exactly 0.8/0.2 -- identical behavior, no change.
+    high_prob_value = df_filtered["ProbReward"].max()
+    low_prob_value = df_filtered["ProbReward"].min()
+    df_filtered["High_Prob"] = df_filtered["ProbReward"].map({high_prob_value: 1, low_prob_value: 0})
     df_filtered["Trial_in_Block"] = (
         df_filtered.groupby(["Session_ID", "BlockCount"]).cumcount()
     )
     df_filtered["High_Prob_Is_Right"] = df_filtered.apply(
-        lambda row: (row["ProbReward"] == 0.8 and row["Choice_Binary"] == 1)
-        or (row["ProbReward"] == 0.2 and row["Choice_Binary"] == 0),
+        lambda row: (row["ProbReward"] == high_prob_value and row["Choice_Binary"] == 1)
+        or (row["ProbReward"] == low_prob_value and row["Choice_Binary"] == 0),
         axis=1,
     )
     df_filtered["Block_Transition"] = (
@@ -156,7 +164,9 @@ def build_state_features_df(df, task_type, prob_condition, rolling_window):
         df_filtered.groupby("Session_ID")["Choice_Binary"]
         .transform(lambda x: x.rolling(window=rolling_window, min_periods=3).mean())
     )
-    df_filtered["Expected_PRight"] = df_filtered["High_Prob_Is_Right"].map({True: 0.8, False: 0.2})
+    df_filtered["Expected_PRight"] = df_filtered["High_Prob_Is_Right"].map(
+        {True: high_prob_value, False: low_prob_value}
+    )
     df_filtered["Rolling_Switch_Rate"] = (
         df_filtered.groupby("Session_ID")["PhysicalSwitch"]
         .transform(lambda x: x.rolling(window=rolling_window, min_periods=3).mean())

@@ -192,9 +192,10 @@ def plot_cluster_stability_by_k(stability_summary_df, k_used, out_path):
 
 def plot_k3_crosstab(crosstab, out_path):
     """PAPER candidate. True-state (Behavioral_State_v3) x K-Means-at-k=3
-    cluster-id heatmap (row-normalized), the comparison artifact showing
-    whether k=3 merges Left Bias and Right Bias into one cluster while
-    preserving Engaged/Exploration."""
+    cluster-id heatmap (row-normalized) -- the comparison artifact
+    supporting k=4 as a recovery criterion: at k=3, Left Bias and Right
+    Bias each remain their own pure cluster, while Exploration fails to
+    form a distinct cluster and disperses across all three."""
     row_sums = crosstab.values.sum(axis=1, keepdims=True)
     norm = crosstab.values / row_sums
 

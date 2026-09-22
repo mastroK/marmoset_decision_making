@@ -20,7 +20,7 @@ from scipy.optimize import linear_sum_assignment
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from sklearn.mixture import GaussianMixture
-from sklearn.metrics import adjusted_rand_score, silhouette_score
+from sklearn.metrics import adjusted_rand_score, silhouette_score, silhouette_samples
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from hmmlearn import hmm as hmmlearn
@@ -509,11 +509,18 @@ def bootstrap_cluster_stability(df, features, k_range, seed, n_bootstrap=50, ses
     to every other replicate is computed first, and the mean +/- 95% CI
     is taken ACROSS THOSE `n_bootstrap` (genuinely independent) values.
 
-    Returns (detail_df, summary_df):
+    Returns (detail_df, summary_df, partitions_by_k, resampled_session_lists):
       - detail_df: one row per (k, bootstrap_i, bootstrap_j, ari) -- full
         pairwise disclosure.
       - summary_df: one row per k with mean_pairwise_ari, ci95_low/high,
         n_bootstrap.
+      - partitions_by_k: {k: [full-dataset cluster-label array per
+        bootstrap replicate]} -- for inspecting actual resampled
+        solutions directly (e.g. cross-tabbing two replicates' partitions
+        against each other), not just their summarized ARI.
+      - resampled_session_lists: the `n_bootstrap` resampled session-ID
+        arrays themselves (same for every k) -- for checking the
+        resampling actually produces diverse session sets.
     """
     from itertools import combinations
     from scipy import stats as scipy_stats
@@ -527,7 +534,7 @@ def bootstrap_cluster_stability(df, features, k_range, seed, n_bootstrap=50, ses
         rng_b = np.random.default_rng(seed + b)
         resampled_session_lists.append(rng_b.choice(sessions_all, size=n_sessions, replace=True))
 
-    detail_rows, summary_rows = [], []
+    detail_rows, summary_rows, partitions_by_k = [], [], {}
     for k in k_range:
         partitions = []
         for b, boot_sessions in enumerate(resampled_session_lists):
@@ -538,6 +545,7 @@ def bootstrap_cluster_stability(df, features, k_range, seed, n_bootstrap=50, ses
             km = KMeans(n_clusters=k, random_state=seed + b, n_init=10)
             km.fit(X_train)
             partitions.append(km.predict(X_full))
+        partitions_by_k[k] = partitions
 
         pair_matrix = np.full((n_bootstrap, n_bootstrap), np.nan)
         for i, j in combinations(range(n_bootstrap), 2):
@@ -555,7 +563,11 @@ def bootstrap_cluster_stability(df, features, k_range, seed, n_bootstrap=50, ses
             "n_bootstrap": n_bootstrap,
         })
 
-    return pd.DataFrame(detail_rows), pd.DataFrame(summary_rows)
+    # partitions_by_k/resampled_session_lists are returned (not just the
+    # summary) so a k=4 sanity/diversity check can inspect the actual
+    # resampled solutions and session sets directly, rather than trusting
+    # the mean pairwise ARI alone (R2-Maj1 closeout, items 1-2).
+    return pd.DataFrame(detail_rows), pd.DataFrame(summary_rows), partitions_by_k, resampled_session_lists
 
 
 # ---------------------------------------------------------------------------
@@ -563,9 +575,11 @@ def bootstrap_cluster_stability(df, features, k_range, seed, n_bootstrap=50, ses
 # revision): the k=3-vs-k=4 comparison artifact -- a single K-Means fit on
 # the FULL canonical dataset (no train/test split; this is a descriptive
 # "shown for comparison" figure, not a held-out generalization check),
-# cross-tabulated against the rule-based target to show directly whether
-# reducing k merges Left Bias and Right Bias into one cluster while
-# preserving the Engaged/Exploration split.
+# cross-tabulated against the rule-based target. VERIFIED result (not the
+# originally hypothesized one): at k=3, Left Bias and Right Bias each stay
+# perfectly pure in their own cluster; it is Exploration that fails to form
+# a distinct cluster, splitting across all three. k=4 is the minimum k at
+# which all four rule-based categories are recovered as distinct clusters.
 # ---------------------------------------------------------------------------
 
 def fit_kmeans_and_crosstab(df, target_col, features, k, seed):
@@ -581,3 +595,42 @@ def fit_kmeans_and_crosstab(df, target_col, features, k, seed):
     d["_cluster"] = km.fit_predict(X)
     crosstab = pd.crosstab(d[target_col], d["_cluster"])
     return crosstab, d["_cluster"]
+
+
+# ---------------------------------------------------------------------------
+# Reviewer-response addition (RA2_validation_statistics.ipynb, R2-Maj1
+# closeout, item 5): direct quantitative check of which rule-based category
+# is least compact/separable in this feature space at k=4 -- substantiates
+# the firewall sentence's "Exploration is the least compact state" claim
+# with a real per-sample silhouette measurement (grouped by TRUE label, not
+# predicted cluster) rather than just inferring it from the k=3 crosstab's
+# qualitative pattern (Exploration dispersing at k=3 is suggestive, not the
+# same thing as a direct compactness measurement at k=4 itself).
+# ---------------------------------------------------------------------------
+
+def per_class_silhouette_at_k(df, target_col, features, k, seed, sample_size=5000):
+    """Fits K-Means at `k` on the full (non-split) dataset (same
+    convention as `fit_kmeans_and_crosstab`), then computes per-sample
+    silhouette (`sklearn.metrics.silhouette_samples`) on a seeded
+    `sample_size`-point subsample (same disclosed convention as the
+    k-selection silhouette above -- full pairwise silhouette on ~36k
+    trials is not what was done anywhere else in this notebook and is
+    unnecessarily expensive), averaged by each sample's TRUE
+    `target_col` label. Returns a DataFrame sorted ascending by mean
+    silhouette -- the state at the top is the least compact/separable in
+    this feature space, regardless of which cluster it ends up assigned to.
+    """
+    d = df.loc[df[target_col] != "Unknown"].dropna(subset=features + [target_col]).reset_index(drop=True).copy()
+    scaler = StandardScaler()
+    X = scaler.fit_transform(d[features])
+    km = KMeans(n_clusters=k, random_state=seed, n_init=10)
+    cluster_labels = km.fit_predict(X)
+
+    rng = np.random.default_rng(seed)
+    idx = rng.choice(len(d), size=min(sample_size, len(d)), replace=False)
+    sample_silhouette = silhouette_samples(X[idx], cluster_labels[idx])
+
+    d_sample = d.iloc[idx].copy()
+    d_sample["_silhouette"] = sample_silhouette
+    summary = d_sample.groupby(target_col)["_silhouette"].agg(mean="mean", std="std", n="count").reset_index()
+    return summary.sort_values("mean").reset_index(drop=True)
