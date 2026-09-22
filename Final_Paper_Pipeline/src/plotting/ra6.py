@@ -27,16 +27,29 @@ def _binned_means(g, metric, age_col, n_bins):
     return np.array(out)
 
 
-def _session_panel(ax, g, metric, color, age_col, n_bins, annotate=True):
+def _session_panel(ax, g, metric, color, age_col, n_bins, annotate=True, fit_kind="linear"):
     """One animal x one metric: faint session points (no connecting
     lines -- those encode session-to-session noise, not trend), OLS fit
-    with 95% CI band, equal-count binned means +/- SEM, and r/p/n."""
+    with 95% CI band, equal-count binned means +/- SEM, and an
+    annotation. `fit_kind="linear"`: straight-line fit, annotated with
+    r/p/n (as before). `fit_kind="quadratic"`: adds an age^2 term --
+    curvature within THIS animal's own tested window, unconfounded by
+    animal identity but limited to that window (see
+    `age_statistics.per_animal_nonlinear_trends`) -- annotated with the
+    quadratic coefficient's sign/p (the curvature test itself) and the
+    AIC improvement over the linear fit."""
     g = g.dropna(subset=[metric, age_col]).sort_values(age_col)
     ax.scatter(g[age_col], g[metric], s=6, color=color, alpha=0.30, edgecolor="none", zorder=1)
-    if len(g) < 3:
+    if len(g) < 3 or (fit_kind == "quadratic" and len(g) < 5):
         clean_axes(ax)
         return
-    fit = smf.ols(f"Q('{metric}') ~ Q('{age_col}')", data=g).fit()
+    age_term = f"Q('{age_col}')"
+    if fit_kind == "quadratic":
+        quad_term = f"I({age_term} ** 2)"
+        fit = smf.ols(f"Q('{metric}') ~ {age_term} + {quad_term}", data=g).fit()
+        fit_lin = smf.ols(f"Q('{metric}') ~ {age_term}", data=g).fit()
+    else:
+        fit = smf.ols(f"Q('{metric}') ~ {age_term}", data=g).fit()
     xg = np.linspace(g[age_col].min(), g[age_col].max(), 50)
     pred = fit.get_prediction(pd.DataFrame({age_col: xg})).summary_frame(alpha=0.05)
     ax.fill_between(xg, pred["mean_ci_lower"], pred["mean_ci_upper"], color=color, alpha=0.18, linewidth=0, zorder=2)
@@ -45,30 +58,37 @@ def _session_panel(ax, g, metric, color, age_col, n_bins, annotate=True):
     ax.errorbar(b[:, 0], b[:, 1], yerr=b[:, 2], fmt="o", color="black", markerfacecolor=color, markersize=3.8,
                 elinewidth=0.7, capsize=1.5, zorder=4)
     if annotate:
-        term = f"Q('{age_col}')"
-        r = np.sign(fit.params[term]) * np.sqrt(fit.rsquared)
-        p = fit.pvalues[term]
-        ptxt = "p<0.001" if p < 0.001 else f"p={p:.3f}"
-        ax.text(0.03, 0.97, f"r={r:+.2f}\n{ptxt}\nn={len(g)}", transform=ax.transAxes, fontsize=GRID_FONT - 1,
-                va="top", ha="left")
+        if fit_kind == "quadratic":
+            p = fit.pvalues[quad_term]
+            ptxt = "p<0.001" if p < 0.001 else f"p={p:.3f}"
+            dAIC = fit_lin.aic - fit.aic
+            ax.text(0.03, 0.97, f"quad {ptxt}\nΔAIC={dAIC:+.1f}\nn={len(g)}", transform=ax.transAxes,
+                    fontsize=GRID_FONT - 1, va="top", ha="left")
+        else:
+            r = np.sign(fit.params[age_term]) * np.sqrt(fit.rsquared)
+            p = fit.pvalues[age_term]
+            ptxt = "p<0.001" if p < 0.001 else f"p={p:.3f}"
+            ax.text(0.03, 0.97, f"r={r:+.2f}\n{ptxt}\nn={len(g)}", transform=ax.transAxes, fontsize=GRID_FONT - 1,
+                    va="top", ha="left")
     clean_axes(ax)
 
 
 def plot_metric_grid_vs_age(session_df, metrics, animals, animal_colors, out_path, age_col="Age_Years",
-                            animal_col="Animal_Name", n_bins=8):
+                            animal_col="Animal_Name", n_bins=8, fit_kind="linear"):
     """Small multiples: rows = metrics (list of (column, short label)),
     columns = animals, each panel via `_session_panel`. Shared y per row
     with robust (1st-99th percentile) limits so a few outlier sessions
     don't flatten the bulk of the data. Each animal gets its own age
     range on x -- animals are NOT overlaid, which is what made the
-    single-panel version unreadable."""
+    single-panel version unreadable. `fit_kind="quadratic"` reuses this
+    same grid layout for the within-animal curvature figure."""
     fig, axes = plt.subplots(len(metrics), len(animals), figsize=(2.1 * len(animals), 1.75 * len(metrics)),
                              sharey="row", squeeze=False)
     for i, (metric, label) in enumerate(metrics):
         for j, animal in enumerate(animals):
             ax = axes[i, j]
             _session_panel(ax, session_df[session_df[animal_col] == animal], metric, animal_colors.get(animal, "#888"),
-                           age_col, n_bins)
+                           age_col, n_bins, fit_kind=fit_kind)
             if i == 0:
                 ax.set_title(animal, fontsize=GRID_FONT + 1, color=animal_colors.get(animal, "#888"))
             if j == 0:
@@ -190,6 +210,91 @@ def plot_epoch_means(epoch_df, metrics, animals, animal_colors, out_path, age_co
     add_animal_legend(axes[0], animals, animal_colors, loc="best")
     fig.suptitle(f"epoch mean +/- 95% CI; hollow = epoch with < {min_sessions} sessions (excluded from the regressions)",
                  fontsize=GRID_FONT, y=1.01)
+    plt.tight_layout(h_pad=0.6, w_pad=0.5)
+    plt.savefig(out_path, bbox_inches="tight", dpi=300)
+    plt.close(fig)
+
+
+def _low_coverage_mask(age_grid, coverage_df, min_animals=2, animal_col="Animal_Name"):
+    """For each point in `age_grid`, count how many animals' own
+    [age_min, age_max] window contains it; return a boolean mask where
+    that count is below `min_animals` -- the region any pooled curve is
+    really extrapolating from a single animal (or none), not a
+    cohort-supported pattern."""
+    n_covering = np.zeros(len(age_grid), dtype=int)
+    for _, row in coverage_df.iterrows():
+        n_covering += (age_grid >= row["age_min"]) & (age_grid <= row["age_max"])
+    return n_covering < min_animals
+
+
+def plot_age_coverage(coverage_df, epoch_summary_df, animal_colors, out_path, animal_col="Animal_Name",
+                      min_animals=2):
+    """Swimlane: one horizontal bar per animal spanning its own tested
+    age window (`coverage_df` from `age_effects.age_coverage_by_animal`),
+    animals ordered by age_min so the cohort's staircase of windows is
+    visible at a glance. Tick marks show each animal's individual testing
+    EPOCH boundaries (`epoch_summary_df` from `age_effects.assign_epochs`)
+    so within-animal gaps are visible too. The region covered by fewer
+    than `min_animals` animals is shaded -- any pooled curve there is
+    reporting what one animal (or none) did, not a cohort pattern; this
+    is the same shading convention `plot_pooled_nonlinear_fit` uses."""
+    order = coverage_df.sort_values("age_min")[animal_col].tolist()
+    fig, ax = plt.subplots(figsize=(5.0, 0.45 * len(order) + 0.8))
+    age_grid = np.linspace(coverage_df["age_min"].min(), coverage_df["age_max"].max(), 300)
+    low = _low_coverage_mask(age_grid, coverage_df, min_animals=min_animals)
+    ax.fill_between(age_grid, -0.5, len(order) - 0.5, where=low, color="#cccccc", alpha=0.4, step="mid", zorder=0)
+    for i, animal in enumerate(order):
+        row = coverage_df[coverage_df[animal_col] == animal].iloc[0]
+        color = animal_colors.get(animal, "#888888")
+        ax.plot([row["age_min"], row["age_max"]], [i, i], color=color, linewidth=5, solid_capstyle="round", zorder=2)
+        if epoch_summary_df is not None and len(epoch_summary_df):
+            eg = epoch_summary_df[epoch_summary_df[animal_col] == animal]
+            for _, erow in eg.iterrows():
+                ax.plot([erow["age_min"], erow["age_min"]], [i - 0.3, i + 0.3], color="black", linewidth=1.0, zorder=3)
+    ax.set_yticks(range(len(order)))
+    ax.set_yticklabels(order, fontsize=FONTSIZE)
+    ax.set_xlabel("Age (yr)", fontsize=FONTSIZE)
+    ax.set_ylim(-0.6, len(order) - 0.4)
+    ax.set_title(f"shaded = fewer than {min_animals} animals tested at that age; black ticks = epoch boundaries",
+                 fontsize=GRID_FONT)
+    clean_axes(ax)
+    plt.tight_layout()
+    plt.savefig(out_path, bbox_inches="tight", dpi=300)
+    plt.close(fig)
+
+
+def plot_pooled_nonlinear_fit(session_df, metrics, coverage_df, curve_df, animal_colors, out_path,
+                              age_col="Age_Years", animal_col="Animal_Name", ncol=3, min_animals=2):
+    """One panel per metric: pooled session points (colored by animal --
+    NOT adjusted for animal identity, matching `curve_df`'s descriptive
+    pooled spline fit from `age_statistics.pooled_nonlinear_age_effects`)
+    with the fitted curve + 95% CI, and the same low-coverage shading as
+    `plot_age_coverage` so a viewer never reads a shape in a region only
+    one animal contributed to as a cohort finding."""
+    nrow = int(np.ceil(len(metrics) / ncol))
+    fig, axes_grid = plt.subplots(nrow, ncol, figsize=(2.6 * ncol, 2.4 * nrow), squeeze=False)
+    axes = axes_grid.ravel()
+    for ax in axes[len(metrics):]:
+        ax.axis("off")
+    age_grid = np.linspace(session_df[age_col].min(), session_df[age_col].max(), 300)
+    low = _low_coverage_mask(age_grid, coverage_df, min_animals=min_animals)
+    for ax, (metric, label) in zip(axes, metrics):
+        for animal, g in session_df.groupby(animal_col, observed=True):
+            ax.scatter(g[age_col], g[metric], s=5, color=animal_colors.get(animal, "#888"), alpha=0.35,
+                      edgecolor="none", zorder=1)
+        c = curve_df[curve_df["metric"] == metric].sort_values(age_col)
+        y0, y1 = ax.get_ylim()
+        ax.fill_between(age_grid, y0, y1, where=low, color="#cccccc", alpha=0.35, step="mid", zorder=0)
+        ax.set_ylim(y0, y1)
+        ax.fill_between(c[age_col], c["ci_lo"], c["ci_hi"], color="black", alpha=0.15, linewidth=0, zorder=2)
+        ax.plot(c[age_col], c["pred"], color="black", linewidth=1.6, zorder=3)
+        ax.set_title(label, fontsize=GRID_FONT + 0.5)
+        ax.set_xlabel("Age (yr)", fontsize=GRID_FONT)
+        ax.tick_params(labelsize=GRID_FONT - 1)
+        clean_axes(ax)
+    add_animal_legend(axes[0], sorted(session_df[animal_col].unique()), animal_colors, loc="best")
+    fig.suptitle(f"pooled, NOT animal-adjusted (descriptive only); shaded = fewer than {min_animals} animals at that age",
+                 fontsize=GRID_FONT, y=1.02)
     plt.tight_layout(h_pad=0.6, w_pad=0.5)
     plt.savefig(out_path, bbox_inches="tight", dpi=300)
     plt.close(fig)

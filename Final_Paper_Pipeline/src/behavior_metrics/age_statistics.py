@@ -156,6 +156,139 @@ def epoch_level_tests(epoch_df, metrics, animal_col="Animal_Name", age_col="Age_
     return pd.DataFrame(rows), pd.DataFrame(per_animal_rows)
 
 
+def per_animal_nonlinear_trends(session_df, metrics, animal_col="Animal_Name", age_col="Age_Years",
+                                min_sessions=15, min_age_span_years=1.5):
+    """Per (animal, metric): does adding a quadratic age term improve on
+    the straight-line fit WITHIN that animal's own tested window? This is
+    unconfounded by animal identity (same animal throughout) but is
+    necessarily a narrower question than a full-lifespan shape, since
+    each animal's own window is only ~3-4 years wide.
+
+    The quadratic term's own coefficient p-value (from `metric ~ age +
+    age^2`) IS the curvature test -- same convention as
+    `per_animal_age_trends`'s adjusted model, which already reads
+    `.pvalues` directly off the richer model rather than a separate
+    F-test. `delta_aic = aic_linear - aic_quad` (positive => quadratic
+    fits better). `vertex_age` (parabola turning point) is reported only
+    when it falls inside that animal's own observed age range --
+    otherwise the "curve" is just a monotonic bend and the vertex itself
+    is an extrapolation, not a finding.
+
+    Animals/metrics with fewer than `min_sessions` sessions or a span
+    under `min_age_span_years` get `estimable=False` and NaN stats
+    (curvature isn't identifiable in a narrow window) -- reported, not
+    silently dropped.
+    """
+    rows = []
+    for metric, label in metrics:
+        for animal, g in session_df.groupby(animal_col, observed=True):
+            g = g.dropna(subset=[metric, age_col])
+            span = float(g[age_col].max() - g[age_col].min()) if len(g) else 0.0
+            estimable = len(g) >= min_sessions and span >= min_age_span_years
+            row = dict(metric=metric, label=label, animal=animal, n_sessions=int(len(g)),
+                       age_span=span, estimable=bool(estimable))
+            if not estimable:
+                row.update(quad_coef=np.nan, quad_p=np.nan, aic_linear=np.nan, aic_quad=np.nan,
+                           delta_aic=np.nan, vertex_age=np.nan, vertex_in_range=False)
+                rows.append(row)
+                continue
+            quad_term = f"I({age_col} ** 2)"
+            m0 = smf.ols(f"Q('{metric}') ~ {age_col}", data=g).fit()
+            m1 = smf.ols(f"Q('{metric}') ~ {age_col} + {quad_term}", data=g).fit()
+            b1, b2 = m1.params[age_col], m1.params[quad_term]
+            vertex = -b1 / (2 * b2) if b2 != 0 else np.nan
+            in_range = bool(pd.notna(vertex) and g[age_col].min() <= vertex <= g[age_col].max())
+            row.update(
+                quad_coef=float(b2), quad_p=float(m1.pvalues[quad_term]),
+                aic_linear=float(m0.aic), aic_quad=float(m1.aic), delta_aic=float(m0.aic - m1.aic),
+                vertex_age=float(vertex) if in_range else np.nan, vertex_in_range=in_range,
+            )
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def pooled_nonlinear_age_effects(session_df, epoch_df, metrics, animal_col="Animal_Name", age_col="Age_Years",
+                                 condition_col="prob_Condition", spline_df=3, grid_n=100):
+    """Cohort-level test of whether a flexible (curved) age term fits the
+    pooled data better than a straight line, at two levels:
+    - EPOCH level (primary, non-pseudoreplicated): `y ~ age + C(animal)`
+      vs `+ I(age**2)` vs `+ cr(age, df=spline_df)` (a natural cubic
+      spline -- linear beyond its boundary knots, so it doesn't
+      extrapolate wildly into Fiona's unshared old-age tail), same
+      animal-fixed-effects convention as `epoch_level_tests`.
+    - SESSION level (secondary, reported for consistency with the
+      session-level checks elsewhere in RA6 but pseudoreplicated -- not
+      the headline result): the same three age specs, animal- AND
+      condition-adjusted.
+    Both levels use plain OLS with animal fixed effects rather than
+    `mixed_model_age_effects`'s random-intercept + epoch-variance-
+    component structure. That combination was tried here and found
+    numerically fragile (a flexible age term plus a per-animal epoch
+    variance component is often nearly singular, because within one
+    animal "which epoch" and "how old" carry almost the same
+    information) -- animal fixed effects test the same "does curvature
+    survive accounting for who the animal is" question without that
+    instability, at the cost of not decomposing within- vs. between-
+    epoch variance the way the linear mixed model does.
+
+    Model comparison per level: AIC of all 3 specs (lower = better fit)
+    plus a nested likelihood-ratio test (linear->quadratic,
+    quadratic->spline; chi2 on the difference in fitted-parameter count).
+
+    Also fits one purely DESCRIPTIVE pooled spline (no animal or
+    condition adjustment at all) over an age grid spanning the cohort's
+    full observed range, for the display curve -- like the pooled PCA
+    elsewhere in RA6, this is the animal-identity-confounded baseline,
+    not an adjusted result, and must be read together with the
+    age-coverage plot rather than on its own.
+
+    Returns (summary_df, curve_df). `curve_df`: metric, age_col, pred,
+    ci_lo, ci_hi (95%% CI) over the grid.
+    """
+    def _lrt(m_small, m_big):
+        lr = 2 * (m_big.llf - m_small.llf)
+        df = len(m_big.params) - len(m_small.params)
+        p = float(stats.chi2.sf(lr, df)) if df > 0 and lr >= 0 else np.nan
+        return p
+
+    def _fit3(data, y_expr, suffix):
+        m_lin = smf.ols(f"{y_expr} ~ {age_col}{suffix}", data=data).fit()
+        m_quad = smf.ols(f"{y_expr} ~ {age_col} + I({age_col}**2){suffix}", data=data).fit()
+        m_spl = smf.ols(f"{y_expr} ~ cr({age_col}, df={spline_df}){suffix}", data=data).fit()
+        return m_lin, m_quad, m_spl
+
+    rows, curve_rows = [], []
+    age_grid = np.linspace(session_df[age_col].min(), session_df[age_col].max(), grid_n)
+    for metric, label in metrics:
+        y_expr = f"Q('{metric}')"
+
+        de = epoch_df.dropna(subset=[metric, age_col]).copy()
+        e_lin, e_quad, e_spl = _fit3(de, y_expr, f" + C({animal_col})")
+
+        ds = session_df.dropna(subset=[metric, age_col, condition_col]).copy()
+        s_lin, s_quad, s_spl = _fit3(ds, y_expr, f" + C({animal_col}) + C({condition_col})")
+
+        rows.append(dict(
+            metric=metric, label=label, n_epochs=int(len(de)), n_sessions=int(len(ds)),
+            epoch_aic_linear=float(e_lin.aic), epoch_aic_quad=float(e_quad.aic), epoch_aic_spline=float(e_spl.aic),
+            epoch_lin_to_quad_p=_lrt(e_lin, e_quad), epoch_quad_to_spline_p=_lrt(e_quad, e_spl),
+            session_aic_linear=float(s_lin.aic), session_aic_quad=float(s_quad.aic), session_aic_spline=float(s_spl.aic),
+            session_lin_to_quad_p=_lrt(s_lin, s_quad), session_quad_to_spline_p=_lrt(s_quad, s_spl),
+        ))
+
+        d_pool = session_df.dropna(subset=[metric, age_col]).copy()
+        m_pool_spl = smf.ols(f"{y_expr} ~ cr({age_col}, df={spline_df})", data=d_pool).fit()
+        pred = m_pool_spl.get_prediction(pd.DataFrame({age_col: age_grid})).summary_frame(alpha=0.05)
+        curve_rows.append(pd.DataFrame({
+            "metric": metric, age_col: age_grid, "pred": pred["mean"].to_numpy(),
+            "ci_lo": pred["mean_ci_lower"].to_numpy(), "ci_hi": pred["mean_ci_upper"].to_numpy(),
+        }))
+
+    summary_df = pd.DataFrame(rows)
+    curve_df = pd.concat(curve_rows, ignore_index=True) if curve_rows else pd.DataFrame()
+    return summary_df, curve_df
+
+
 def mixed_model_age_effects(session_df, metrics, animal_col="Animal_Name", age_col="Age_Years",
                             epoch_col="Epoch", condition_col="prob_Condition"):
     """Session-level linear mixed model per metric:

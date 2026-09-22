@@ -1082,3 +1082,17 @@ ra6:
       - "Right Bias"
     n_components_report: 5
     seed: 42
+
+  # Non-linear (curved) age effects: is a straight line the right model at
+  # all, or does a metric rise/plateau/change shape over the animal's
+  # lifespan? Tested two ways -- within an animal's own tested window
+  # (quadratic, robust but limited to that ~3yr window) and pooled across
+  # the cohort's staircase of largely non-overlapping age windows
+  # (natural cubic spline, animal fixed effects, LRT vs. linear/quadratic).
+  # See age_statistics.per_animal_nonlinear_trends/pooled_nonlinear_age_effects.
+  nonlinear:
+    min_sessions_per_animal: 15   # below this, a quadratic term isn't identifiable
+    min_age_span_years: 1.5       # below this, "curvature" within the window is not meaningful
+    spline_df: 3                  # natural cubic spline degrees of freedom (~1 interior knot)
+    min_animals_for_coverage: 2   # age region covered by fewer animals than this is flagged/shaded as not cohort-supported
+    prediction_grid_n: 100        # points in the age grid used for the pooled fitted-curve plot

@@ -198,6 +198,20 @@ def assign_age_terciles(df, labels, session_col="Session_ID", animal_col="Animal
     return d, bin_summary_df
 
 
+def age_coverage_by_animal(session_df, animal_col="Animal_Name", age_col="Age_Years"):
+    """One row per animal: age_min/age_max/n_sessions of its OWN tested
+    window. This is the honest denominator for any cohort-wide non-linear
+    age claim -- the 5 animals' windows form a staircase (each overlapping
+    only its neighbors) rather than all spanning the full range, so a
+    curve shape at either end of the pooled age axis is really just
+    "what that one animal happens to do," not evidence of a cohort-level
+    pattern. Feeds `plotting.plot_age_coverage` and the manifest directly.
+    """
+    g = session_df.groupby(animal_col, observed=True)[age_col]
+    out = g.agg(age_min="min", age_max="max", n_sessions="count").reset_index()
+    return out.sort_values("age_min").reset_index(drop=True)
+
+
 def flag_point_outside_ci(param_df, params, animal_col="Animal_Name", age_bin_col="Age_Bin"):
     """Diagnostic: rows of `param_df` (from `qlearning_beta_by_age_bin`)
     where a param's own point estimate falls outside its bootstrap
