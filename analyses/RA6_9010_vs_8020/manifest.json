@@ -1,0 +1,2358 @@
+{
+  "seed": 42,
+  "min_sessions_stable": 5,
+  "qlearn_bounds": {
+    "alpha": [
+      0.0001,
+      0.9999
+    ],
+    "beta": [
+      0.001,
+      50.0
+    ],
+    "kappa": [
+      -10.0,
+      10.0
+    ]
+  },
+  "figures": {
+    "species_comparison_9010_8020": "figures/species_comparison_9010_8020.svg",
+    "performance_comparison_9010_8020": "figures/performance_comparison_9010_8020.svg",
+    "block_length_histogram": "figures/block_length_histogram.svg",
+    "accuracy_by_block_position": "figures/accuracy_by_block_position.svg",
+    "qdiff_dissociation_marmoset_8020": "figures/qdiff_dissociation_marmoset_8020.svg",
+    "mouse_vs_marmoset_axis": "figures/mouse_vs_marmoset_axis.svg"
+  },
+  "out_of_cohort_marmosets_excluded": [
+    "Coral",
+    "Raven",
+    "Tuna"
+  ],
+  "session_trial_counts_marmoset": [
+    {
+      "Animal_Name": "Fiona",
+      "prob_Condition": "100-0",
+      "n_sessions": 18,
+      "n_trials": 5463,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Fiona",
+      "prob_Condition": "80-20",
+      "n_sessions": 32,
+      "n_trials": 11723,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Fiona",
+      "prob_Condition": "90-10",
+      "n_sessions": 40,
+      "n_trials": 12247,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "prob_Condition": "100-0",
+      "n_sessions": 15,
+      "n_trials": 6506,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "prob_Condition": "80-20",
+      "n_sessions": 38,
+      "n_trials": 20135,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "prob_Condition": "90-10",
+      "n_sessions": 15,
+      "n_trials": 8107,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Sonic",
+      "prob_Condition": "100-0",
+      "n_sessions": 16,
+      "n_trials": 3646,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Sonic",
+      "prob_Condition": "80-20",
+      "n_sessions": 29,
+      "n_trials": 10194,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Sonic",
+      "prob_Condition": "90-10",
+      "n_sessions": 15,
+      "n_trials": 3486,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "prob_Condition": "100-0",
+      "n_sessions": 14,
+      "n_trials": 3755,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "prob_Condition": "80-20",
+      "n_sessions": 50,
+      "n_trials": 15307,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "prob_Condition": "90-10",
+      "n_sessions": 15,
+      "n_trials": 4776,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Zazu",
+      "prob_Condition": "100-0",
+      "n_sessions": 19,
+      "n_trials": 6952,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Zazu",
+      "prob_Condition": "80-20",
+      "n_sessions": 31,
+      "n_trials": 8819,
+      "unstable": false
+    },
+    {
+      "Animal_Name": "Zazu",
+      "prob_Condition": "90-10",
+      "n_sessions": 33,
+      "n_trials": 9336,
+      "unstable": false
+    }
+  ],
+  "session_trial_counts_mouse": [
+    {
+      "Mouse": "m1",
+      "Condition": "70-30",
+      "n_sessions": 33,
+      "n_trials": 28053,
+      "unstable": false
+    },
+    {
+      "Mouse": "m1",
+      "Condition": "80-20",
+      "n_sessions": 29,
+      "n_trials": 22477,
+      "unstable": false
+    },
+    {
+      "Mouse": "m1",
+      "Condition": "90-10",
+      "n_sessions": 30,
+      "n_trials": 18716,
+      "unstable": false
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "70-30",
+      "n_sessions": 41,
+      "n_trials": 29034,
+      "unstable": false
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "80-20",
+      "n_sessions": 30,
+      "n_trials": 19932,
+      "unstable": false
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "90-10",
+      "n_sessions": 29,
+      "n_trials": 16864,
+      "unstable": false
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "70-30",
+      "n_sessions": 39,
+      "n_trials": 31732,
+      "unstable": false
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "80-20",
+      "n_sessions": 30,
+      "n_trials": 23916,
+      "unstable": false
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "90-10",
+      "n_sessions": 25,
+      "n_trials": 15902,
+      "unstable": false
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "70-30",
+      "n_sessions": 40,
+      "n_trials": 29170,
+      "unstable": false
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "80-20",
+      "n_sessions": 26,
+      "n_trials": 19084,
+      "unstable": false
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "90-10",
+      "n_sessions": 23,
+      "n_trials": 16557,
+      "unstable": false
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "70-30",
+      "n_sessions": 41,
+      "n_trials": 31884,
+      "unstable": false
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "80-20",
+      "n_sessions": 19,
+      "n_trials": 14000,
+      "unstable": false
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "90-10",
+      "n_sessions": 29,
+      "n_trials": 19422,
+      "unstable": false
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "70-30",
+      "n_sessions": 6,
+      "n_trials": 4999,
+      "unstable": false
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "80-20",
+      "n_sessions": 25,
+      "n_trials": 17925,
+      "unstable": false
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "90-10",
+      "n_sessions": 30,
+      "n_trials": 18684,
+      "unstable": false
+    }
+  ],
+  "occupancy_marmoset": [
+    {
+      "Animal_Name": "Fiona",
+      "prob_Condition": "100-0",
+      "Exploitation": 0.6067809102634973,
+      "Directed Exploration": 0.1205085682697623,
+      "Random Exploration": 0.004975124378109453,
+      "Left Bias": 0.14777962041643633,
+      "Right Bias": 0.11995577667219458,
+      "Bias_Total": 0.2677353970886309
+    },
+    {
+      "Animal_Name": "Fiona",
+      "prob_Condition": "80-20",
+      "Exploitation": 0.45424135860708464,
+      "Directed Exploration": 0.24307402007033194,
+      "Random Exploration": 0.05961060125225148,
+      "Left Bias": 0.18406381336306715,
+      "Right Bias": 0.05901020670726478,
+      "Bias_Total": 0.24307402007033194
+    },
+    {
+      "Animal_Name": "Fiona",
+      "prob_Condition": "90-10",
+      "Exploitation": 0.5305334100435605,
+      "Directed Exploration": 0.1499958905235473,
+      "Random Exploration": 0.010109312073641819,
+      "Left Bias": 0.16495438481137503,
+      "Right Bias": 0.1444070025478754,
+      "Bias_Total": 0.30936138735925045
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "prob_Condition": "100-0",
+      "Exploitation": 0.6216800494132181,
+      "Directed Exploration": 0.12831995058678197,
+      "Random Exploration": 0.004169240271772699,
+      "Left Bias": 0.1349598517603459,
+      "Right Bias": 0.1108709079678814,
+      "Bias_Total": 0.2458307597282273
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "prob_Condition": "80-20",
+      "Exploitation": 0.3948850889874869,
+      "Directed Exploration": 0.33436362729946656,
+      "Random Exploration": 0.06914601924323246,
+      "Left Bias": 0.1182511590807119,
+      "Right Bias": 0.08335410538910215,
+      "Bias_Total": 0.20160526446981406
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "prob_Condition": "90-10",
+      "Exploitation": 0.49275721183607774,
+      "Directed Exploration": 0.19858858487062028,
+      "Random Exploration": 0.01485700136189179,
+      "Left Bias": 0.1602079980190665,
+      "Right Bias": 0.1335892039123437,
+      "Bias_Total": 0.2937972019314102
+    },
+    {
+      "Animal_Name": "Sonic",
+      "prob_Condition": "100-0",
+      "Exploitation": 0.6657443276148313,
+      "Directed Exploration": 0.09214167127836193,
+      "Random Exploration": 0.001936912008854455,
+      "Left Bias": 0.11621472053126729,
+      "Right Bias": 0.12396236856668512,
+      "Bias_Total": 0.2401770890979524
+    },
+    {
+      "Animal_Name": "Sonic",
+      "prob_Condition": "80-20",
+      "Exploitation": 0.43232044198895025,
+      "Directed Exploration": 0.2571033938437253,
+      "Random Exploration": 0.06777821625887924,
+      "Left Bias": 0.15509076558800317,
+      "Right Bias": 0.08770718232044199,
+      "Bias_Total": 0.24279794790844517
+    },
+    {
+      "Animal_Name": "Sonic",
+      "prob_Condition": "90-10",
+      "Exploitation": 0.5205439814814815,
+      "Directed Exploration": 0.16087962962962962,
+      "Random Exploration": 0.009259259259259259,
+      "Left Bias": 0.14293981481481483,
+      "Right Bias": 0.16637731481481483,
+      "Bias_Total": 0.30931712962962965
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "prob_Condition": "100-0",
+      "Exploitation": 0.6705124765226724,
+      "Directed Exploration": 0.11161792326267776,
+      "Random Exploration": 0.004024684733029246,
+      "Left Bias": 0.10464180305876039,
+      "Right Bias": 0.10920311242286021,
+      "Bias_Total": 0.2138449154816206
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "prob_Condition": "80-20",
+      "Exploitation": 0.4205300190701651,
+      "Directed Exploration": 0.33320181495363976,
+      "Random Exploration": 0.06714013283356349,
+      "Left Bias": 0.048201486157690536,
+      "Right Bias": 0.13092654698494113,
+      "Bias_Total": 0.17912803314263168
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "prob_Condition": "90-10",
+      "Exploitation": 0.550779603876949,
+      "Directed Exploration": 0.1934260429835651,
+      "Random Exploration": 0.012220817530552043,
+      "Left Bias": 0.1000842815002107,
+      "Right Bias": 0.14348925410872312,
+      "Bias_Total": 0.24357353560893383
+    },
+    {
+      "Animal_Name": "Zazu",
+      "prob_Condition": "100-0",
+      "Exploitation": 0.6193231125253109,
+      "Directed Exploration": 0.10066531674862597,
+      "Random Exploration": 0.00506219265258895,
+      "Left Bias": 0.13118310673994793,
+      "Right Bias": 0.14376627133352618,
+      "Bias_Total": 0.2749493780734741
+    },
+    {
+      "Animal_Name": "Zazu",
+      "prob_Condition": "80-20",
+      "Exploitation": 0.48258536028320204,
+      "Directed Exploration": 0.2595637775493891,
+      "Random Exploration": 0.052871988123786684,
+      "Left Bias": 0.06783144912641316,
+      "Right Bias": 0.13714742491720908,
+      "Bias_Total": 0.20497887404362225
+    },
+    {
+      "Animal_Name": "Zazu",
+      "prob_Condition": "90-10",
+      "Exploitation": 0.5276159654800432,
+      "Directed Exploration": 0.14638619201725997,
+      "Random Exploration": 0.015857605177993526,
+      "Left Bias": 0.16213592233009708,
+      "Right Bias": 0.14800431499460626,
+      "Bias_Total": 0.3101402373247033
+    }
+  ],
+  "marmoset_deltas_9010_to_8020": [
+    {
+      "Animal_Name": "Fiona",
+      "Exploitation": -0.07629205143647583,
+      "Directed Exploration": 0.09307812954678463,
+      "Random Exploration": 0.049501289178609666,
+      "Left Bias": 0.01910942855169212,
+      "Right Bias": -0.0853967958406106,
+      "Bias_Total": -0.06628736728891851
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Exploitation": -0.09787212284859081,
+      "Directed Exploration": 0.13577504242884628,
+      "Random Exploration": 0.054289017881340676,
+      "Left Bias": -0.041956838938354585,
+      "Right Bias": -0.05023509852324154,
+      "Bias_Total": -0.09219193746159612
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Exploitation": -0.08822353949253126,
+      "Directed Exploration": 0.0962237642140957,
+      "Random Exploration": 0.05851895699961998,
+      "Left Bias": 0.01215095077318834,
+      "Right Bias": -0.07867013249437284,
+      "Bias_Total": -0.06651918172118448
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Exploitation": -0.13024958480678395,
+      "Directed Exploration": 0.13977577197007465,
+      "Random Exploration": 0.054919315303011446,
+      "Left Bias": -0.05188279534252017,
+      "Right Bias": -0.012562707123781991,
+      "Bias_Total": -0.06444550246630215
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Exploitation": -0.045030605196841156,
+      "Directed Exploration": 0.11317758553212912,
+      "Random Exploration": 0.03701438294579316,
+      "Left Bias": -0.09430447320368392,
+      "Right Bias": -0.01085689007739718,
+      "Bias_Total": -0.10516136328108106
+    }
+  ],
+  "marmoset_test_9010_to_8020": [
+    {
+      "state": "Exploitation",
+      "n": 5,
+      "n_pos": 0,
+      "n_neg": 5,
+      "n_zero": 0,
+      "mean_delta": -0.0875335807562446,
+      "t": -6.2968149705507255,
+      "p_ttest": 0.0032505661925598707,
+      "p_wilcoxon": 0.0625
+    },
+    {
+      "state": "Directed Exploration",
+      "n": 5,
+      "n_pos": 5,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.11560605873838607,
+      "t": 11.923723365245541,
+      "p_ttest": 0.00028340595810621554,
+      "p_wilcoxon": 0.0625
+    },
+    {
+      "state": "Random Exploration",
+      "n": 5,
+      "n_pos": 5,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.05084859246167499,
+      "t": 13.579135106534741,
+      "p_ttest": 0.00017026366097290792,
+      "p_wilcoxon": 0.0625
+    },
+    {
+      "state": "Left Bias",
+      "n": 5,
+      "n_pos": 2,
+      "n_neg": 3,
+      "n_zero": 0,
+      "mean_delta": -0.03137674563193564,
+      "t": -1.4844137629847622,
+      "p_ttest": 0.21186648398880334,
+      "p_wilcoxon": 0.3125
+    },
+    {
+      "state": "Right Bias",
+      "n": 5,
+      "n_pos": 0,
+      "n_neg": 5,
+      "n_zero": 0,
+      "mean_delta": -0.047544324811880825,
+      "t": -3.0134387514727874,
+      "p_ttest": 0.03941673638030477,
+      "p_wilcoxon": 0.0625
+    },
+    {
+      "state": "Bias_Total",
+      "n": 5,
+      "n_pos": 0,
+      "n_neg": 5,
+      "n_zero": 0,
+      "mean_delta": -0.07892107044381647,
+      "t": -9.474829400961578,
+      "p_ttest": 0.0006922823845496053,
+      "p_wilcoxon": 0.0625
+    }
+  ],
+  "marmoset_deltas_1000_to_9010": [
+    {
+      "Animal_Name": "Fiona",
+      "Exploitation": -0.07624750021993687,
+      "Directed Exploration": 0.029487322253785003,
+      "Random Exploration": 0.005134187695532366,
+      "Left Bias": 0.017174764394938702,
+      "Right Bias": 0.024451225875680813,
+      "Bias_Total": 0.04162599027061953
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Exploitation": -0.12892283757714035,
+      "Directed Exploration": 0.07026863428383831,
+      "Random Exploration": 0.010687761090119091,
+      "Left Bias": 0.0252481462587206,
+      "Right Bias": 0.022718295944462286,
+      "Bias_Total": 0.047966442203182885
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Exploitation": -0.14520034613334976,
+      "Directed Exploration": 0.0687379583512677,
+      "Random Exploration": 0.0073223472504048035,
+      "Left Bias": 0.026725094283547537,
+      "Right Bias": 0.042414946248129706,
+      "Bias_Total": 0.06914004053167724
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Exploitation": -0.11973287264572341,
+      "Directed Exploration": 0.08180811972088735,
+      "Random Exploration": 0.008196132797522796,
+      "Left Bias": -0.0045575215585496875,
+      "Right Bias": 0.034286141685862914,
+      "Bias_Total": 0.029728620127313227
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Exploitation": -0.09170714704526772,
+      "Directed Exploration": 0.045720875268634,
+      "Random Exploration": 0.010795412525404577,
+      "Left Bias": 0.030952815590149146,
+      "Right Bias": 0.0042380436610800765,
+      "Bias_Total": 0.03519085925122922
+    }
+  ],
+  "marmoset_test_1000_to_9010": [
+    {
+      "state": "Exploitation",
+      "n": 5,
+      "n_pos": 0,
+      "n_neg": 5,
+      "n_zero": 0,
+      "mean_delta": -0.11236214072428363,
+      "t": -8.970578001283297,
+      "p_ttest": 0.0008545163288944486,
+      "p_wilcoxon": 0.0625
+    },
+    {
+      "state": "Directed Exploration",
+      "n": 5,
+      "n_pos": 5,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.05920458197568247,
+      "t": 6.259615124017466,
+      "p_ttest": 0.0033224520914136666,
+      "p_wilcoxon": 0.0625
+    },
+    {
+      "state": "Random Exploration",
+      "n": 5,
+      "n_pos": 5,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.008427168271796726,
+      "t": 7.886440821401284,
+      "p_ttest": 0.0013978249526099445,
+      "p_wilcoxon": 0.0625
+    },
+    {
+      "state": "Left Bias",
+      "n": 5,
+      "n_pos": 4,
+      "n_neg": 1,
+      "n_zero": 0,
+      "mean_delta": 0.019108659793761258,
+      "t": 3.0216928843213315,
+      "p_ttest": 0.03909814525758831,
+      "p_wilcoxon": 0.125
+    },
+    {
+      "state": "Right Bias",
+      "n": 5,
+      "n_pos": 5,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.02562173068304316,
+      "t": 3.991363959131027,
+      "p_ttest": 0.01624645651347697,
+      "p_wilcoxon": 0.0625
+    },
+    {
+      "state": "Bias_Total",
+      "n": 5,
+      "n_pos": 5,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.044730390476804424,
+      "t": 6.5525544089772865,
+      "p_ttest": 0.002804880746383052,
+      "p_wilcoxon": 0.0625
+    }
+  ],
+  "occupancy_mouse": [
+    {
+      "Mouse": "m1",
+      "Condition": "70-30",
+      "Exploitation": 0.697823989709508,
+      "Directed Exploration": 0.04884410619216065,
+      "Random Exploration": 0.0047522063815342835,
+      "Left Bias": 0.13684925143816773,
+      "Right Bias": 0.11173044627862937,
+      "Bias_Total": 0.2485796977167971
+    },
+    {
+      "Mouse": "m1",
+      "Condition": "80-20",
+      "Exploitation": 0.773718720727954,
+      "Directed Exploration": 0.047192113832017483,
+      "Random Exploration": 0.002007226013649137,
+      "Left Bias": 0.10022748561488024,
+      "Right Bias": 0.07685445381149918,
+      "Bias_Total": 0.1770819394263794
+    },
+    {
+      "Mouse": "m1",
+      "Condition": "90-10",
+      "Exploitation": 0.8092838765008576,
+      "Directed Exploration": 0.045990566037735846,
+      "Random Exploration": 0.0018760720411663807,
+      "Left Bias": 0.07177315608919382,
+      "Right Bias": 0.07107632933104631,
+      "Bias_Total": 0.14284948542024012
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "70-30",
+      "Exploitation": 0.6589527493782813,
+      "Directed Exploration": 0.06966703509256701,
+      "Random Exploration": 0.00490466979828682,
+      "Left Bias": 0.09598646034816248,
+      "Right Bias": 0.1704890853827024,
+      "Bias_Total": 0.2664755457308649
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "80-20",
+      "Exploitation": 0.7532709339774557,
+      "Directed Exploration": 0.06506642512077294,
+      "Random Exploration": 0.0021638486312399357,
+      "Left Bias": 0.08559782608695653,
+      "Right Bias": 0.09390096618357488,
+      "Bias_Total": 0.1794987922705314
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "90-10",
+      "Exploitation": 0.770379626323932,
+      "Directed Exploration": 0.06563132214685231,
+      "Random Exploration": 0.0019040818755206475,
+      "Left Bias": 0.08788527906699987,
+      "Right Bias": 0.07419969058669523,
+      "Bias_Total": 0.16208496965369512
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "70-30",
+      "Exploitation": 0.6413407468250458,
+      "Directed Exploration": 0.07648322486889493,
+      "Random Exploration": 0.0043596385922790165,
+      "Left Bias": 0.13521197952865358,
+      "Right Bias": 0.14260441018512668,
+      "Bias_Total": 0.27781638971378025
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "80-20",
+      "Exploitation": 0.7438799463447351,
+      "Directed Exploration": 0.04975687458081824,
+      "Random Exploration": 0.003227699530516432,
+      "Left Bias": 0.08379443326626425,
+      "Right Bias": 0.119341046277666,
+      "Bias_Total": 0.20313547954393024
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "90-10",
+      "Exploitation": 0.7677895533686601,
+      "Directed Exploration": 0.0696442089326268,
+      "Random Exploration": 0.0016401715871814282,
+      "Left Bias": 0.08257633106232652,
+      "Right Bias": 0.07834973504920514,
+      "Bias_Total": 0.16092606611153165
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "70-30",
+      "Exploitation": 0.6685802681333791,
+      "Directed Exploration": 0.05551735991749742,
+      "Random Exploration": 0.004778274321072534,
+      "Left Bias": 0.1674458576830526,
+      "Right Bias": 0.10367823994499828,
+      "Bias_Total": 0.2711240976280509
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "80-20",
+      "Exploitation": 0.780264817150063,
+      "Directed Exploration": 0.04266498528793611,
+      "Random Exploration": 0.0025220680958385876,
+      "Left Bias": 0.09736233711643548,
+      "Right Bias": 0.07718579234972678,
+      "Bias_Total": 0.17454812946616227
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "90-10",
+      "Exploitation": 0.8004360729210829,
+      "Directed Exploration": 0.04530313124583611,
+      "Random Exploration": 0.002059233238447096,
+      "Left Bias": 0.07734237780873357,
+      "Right Bias": 0.07485918478590031,
+      "Bias_Total": 0.15220156259463388
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "70-30",
+      "Exploitation": 0.6822212439469216,
+      "Directed Exploration": 0.028645997107100182,
+      "Random Exploration": 0.0060059115778881835,
+      "Left Bias": 0.1990755298408905,
+      "Right Bias": 0.08405131752719955,
+      "Bias_Total": 0.28312684736809
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "80-20",
+      "Exploitation": 0.7738146397364275,
+      "Directed Exploration": 0.0335195530726257,
+      "Random Exploration": 0.003509525855894571,
+      "Left Bias": 0.10442629995702621,
+      "Right Bias": 0.08472998137802606,
+      "Bias_Total": 0.18915628133505227
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "90-10",
+      "Exploitation": 0.7853232803139847,
+      "Directed Exploration": 0.055825242718446605,
+      "Random Exploration": 0.001807477793844247,
+      "Left Bias": 0.08123321627762858,
+      "Right Bias": 0.07581078289609584,
+      "Bias_Total": 0.1570439991737244
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "70-30",
+      "Exploitation": 0.6344495688790857,
+      "Directed Exploration": 0.0322839382394225,
+      "Random Exploration": 0.006617204732303991,
+      "Left Bias": 0.043513134148786846,
+      "Right Bias": 0.28313615400040104,
+      "Bias_Total": 0.32664928814918787
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "80-20",
+      "Exploitation": 0.7403076923076923,
+      "Directed Exploration": 0.06925874125874126,
+      "Random Exploration": 0.002965034965034965,
+      "Left Bias": 0.0692027972027972,
+      "Right Bias": 0.11826573426573427,
+      "Bias_Total": 0.18746853146853149
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "90-10",
+      "Exploitation": 0.782860824742268,
+      "Directed Exploration": 0.06577534364261169,
+      "Random Exploration": 0.0018792955326460482,
+      "Left Bias": 0.07565506872852233,
+      "Right Bias": 0.07382946735395189,
+      "Bias_Total": 0.14948453608247422
+    }
+  ],
+  "mouse_deltas_9010_to_8020": [
+    {
+      "Mouse": "m1",
+      "Exploitation": -0.035565155772903645,
+      "Directed Exploration": 0.0012015477942816377,
+      "Random Exploration": 0.00013115397248275617,
+      "Left Bias": 0.02845432952568641,
+      "Right Bias": 0.0057781244804528675,
+      "Bias_Total": 0.03423245400613928
+    },
+    {
+      "Mouse": "m2",
+      "Exploitation": -0.017108692346476273,
+      "Directed Exploration": -0.0005648970260793695,
+      "Random Exploration": 0.0002597667557192882,
+      "Left Bias": -0.0022874529800433474,
+      "Right Bias": 0.019701275596879647,
+      "Bias_Total": 0.017413822616836272
+    },
+    {
+      "Mouse": "m3",
+      "Exploitation": -0.023909607023924973,
+      "Directed Exploration": -0.019887334351808554,
+      "Random Exploration": 0.001587527943335004,
+      "Left Bias": 0.0012181022039377265,
+      "Right Bias": 0.04099131122846085,
+      "Bias_Total": 0.04220941343239859
+    },
+    {
+      "Mouse": "m4",
+      "Exploitation": -0.020171255771019858,
+      "Directed Exploration": -0.002638145957900004,
+      "Random Exploration": 0.00046283485739149165,
+      "Left Bias": 0.02001995930770191,
+      "Right Bias": 0.002326607563826466,
+      "Bias_Total": 0.02234656687152839
+    },
+    {
+      "Mouse": "m5",
+      "Exploitation": -0.011508640577557183,
+      "Directed Exploration": -0.022305689645820907,
+      "Random Exploration": 0.0017020480620503237,
+      "Left Bias": 0.023193083679397625,
+      "Right Bias": 0.008919198481930221,
+      "Bias_Total": 0.03211228216132786
+    },
+    {
+      "Mouse": "m6",
+      "Exploitation": -0.0425531324345757,
+      "Directed Exploration": 0.003483397616129577,
+      "Random Exploration": 0.001085739432388917,
+      "Left Bias": -0.006452271525725126,
+      "Right Bias": 0.044436266911782374,
+      "Bias_Total": 0.03798399538605726
+    }
+  ],
+  "mouse_test_9010_to_8020": [
+    {
+      "state": "Exploitation",
+      "n": 6,
+      "n_pos": 0,
+      "n_neg": 6,
+      "n_zero": 0,
+      "mean_delta": -0.025136080654409605,
+      "t": -5.247249679885034,
+      "p_ttest": 0.0033337940577860283,
+      "p_wilcoxon": 0.03125
+    },
+    {
+      "state": "Directed Exploration",
+      "n": 6,
+      "n_pos": 2,
+      "n_neg": 4,
+      "n_zero": 0,
+      "mean_delta": -0.006785186928532937,
+      "t": -1.4717128898998093,
+      "p_ttest": 0.20107298895646356,
+      "p_wilcoxon": 0.4375
+    },
+    {
+      "state": "Random Exploration",
+      "n": 6,
+      "n_pos": 6,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.0008715118372279633,
+      "t": 3.1220198634323593,
+      "p_ttest": 0.026192385473152727,
+      "p_wilcoxon": 0.03125
+    },
+    {
+      "state": "Left Bias",
+      "n": 6,
+      "n_pos": 4,
+      "n_neg": 2,
+      "n_zero": 0,
+      "mean_delta": 0.010690958368492534,
+      "t": 1.7568427580014527,
+      "p_ttest": 0.13928879525711355,
+      "p_wilcoxon": 0.3125
+    },
+    {
+      "state": "Right Bias",
+      "n": 6,
+      "n_pos": 6,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.02035879737722207,
+      "t": 2.725041045945609,
+      "p_ttest": 0.041524769648588644,
+      "p_wilcoxon": 0.03125
+    },
+    {
+      "state": "Bias_Total",
+      "n": 6,
+      "n_pos": 6,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.03104975574571461,
+      "t": 8.056818931347758,
+      "p_ttest": 0.00047681199063742046,
+      "p_wilcoxon": 0.03125
+    }
+  ],
+  "performance_marmoset": [
+    {
+      "Animal_Name": "Fiona",
+      "prob_Condition": "100-0",
+      "Accuracy": 0.7611202635914333,
+      "Reward_Rate": 0.7611202635914333
+    },
+    {
+      "Animal_Name": "Fiona",
+      "prob_Condition": "80-20",
+      "Accuracy": 0.681224942420882,
+      "Reward_Rate": 0.5989081293184338
+    },
+    {
+      "Animal_Name": "Fiona",
+      "prob_Condition": "90-10",
+      "Accuracy": 0.7340573201600392,
+      "Reward_Rate": 0.6830244141422389
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "prob_Condition": "100-0",
+      "Accuracy": 0.7858899477405472,
+      "Reward_Rate": 0.7858899477405472
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "prob_Condition": "80-20",
+      "Accuracy": 0.672262229947852,
+      "Reward_Rate": 0.589967717904147
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "prob_Condition": "90-10",
+      "Accuracy": 0.7254224744048353,
+      "Reward_Rate": 0.6781793511779943
+    },
+    {
+      "Animal_Name": "Sonic",
+      "prob_Condition": "100-0",
+      "Accuracy": 0.8008776741634668,
+      "Reward_Rate": 0.8008776741634668
+    },
+    {
+      "Animal_Name": "Sonic",
+      "prob_Condition": "80-20",
+      "Accuracy": 0.6631351775554247,
+      "Reward_Rate": 0.583284284873455
+    },
+    {
+      "Animal_Name": "Sonic",
+      "prob_Condition": "90-10",
+      "Accuracy": 0.7251864601262191,
+      "Reward_Rate": 0.6729776247848537
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "prob_Condition": "100-0",
+      "Accuracy": 0.8191744340878828,
+      "Reward_Rate": 0.8191744340878828
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "prob_Condition": "80-20",
+      "Accuracy": 0.6998105441954662,
+      "Reward_Rate": 0.6095250538969099
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "prob_Condition": "90-10",
+      "Accuracy": 0.7849664991624791,
+      "Reward_Rate": 0.7188023450586265
+    },
+    {
+      "Animal_Name": "Zazu",
+      "prob_Condition": "100-0",
+      "Accuracy": 0.7833716915995397,
+      "Reward_Rate": 0.7833716915995397
+    },
+    {
+      "Animal_Name": "Zazu",
+      "prob_Condition": "80-20",
+      "Accuracy": 0.7118720943417621,
+      "Reward_Rate": 0.6264882639755074
+    },
+    {
+      "Animal_Name": "Zazu",
+      "prob_Condition": "90-10",
+      "Accuracy": 0.7193658954584404,
+      "Reward_Rate": 0.6687017994858612
+    }
+  ],
+  "performance_mouse": [
+    {
+      "Mouse": "m1",
+      "Condition": "70-30",
+      "Accuracy": 0.7662282108865363,
+      "Reward_Rate": 0.6080989555484262
+    },
+    {
+      "Mouse": "m1",
+      "Condition": "80-20",
+      "Accuracy": 0.8391244383147217,
+      "Reward_Rate": 0.7025848645281844
+    },
+    {
+      "Mouse": "m1",
+      "Condition": "90-10",
+      "Accuracy": 0.8683479375935029,
+      "Reward_Rate": 0.788256037614875
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "70-30",
+      "Accuracy": 0.7403733553764552,
+      "Reward_Rate": 0.5978852379968314
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "80-20",
+      "Accuracy": 0.8295705398354405,
+      "Reward_Rate": 0.6999297611880393
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "90-10",
+      "Accuracy": 0.8445208728652751,
+      "Reward_Rate": 0.7753202087286527
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "70-30",
+      "Accuracy": 0.7316904071599647,
+      "Reward_Rate": 0.594919954619942
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "80-20",
+      "Accuracy": 0.811841445057702,
+      "Reward_Rate": 0.68732229469811
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "90-10",
+      "Accuracy": 0.8439190038988806,
+      "Reward_Rate": 0.7728587599044145
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "70-30",
+      "Accuracy": 0.7402468289338361,
+      "Reward_Rate": 0.5914295509084676
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "80-20",
+      "Accuracy": 0.8431670509327185,
+      "Reward_Rate": 0.7017920771326766
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "90-10",
+      "Accuracy": 0.8635622395361479,
+      "Reward_Rate": 0.7777375128344507
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "70-30",
+      "Accuracy": 0.7290176891230711,
+      "Reward_Rate": 0.5883515242754986
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "80-20",
+      "Accuracy": 0.8310714285714286,
+      "Reward_Rate": 0.6926428571428571
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "90-10",
+      "Accuracy": 0.8585624549479971,
+      "Reward_Rate": 0.7836988981567294
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "70-30",
+      "Accuracy": 0.6811362272454491,
+      "Reward_Rate": 0.5797159431886377
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "80-20",
+      "Accuracy": 0.814839609483961,
+      "Reward_Rate": 0.6904323570432357
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "90-10",
+      "Accuracy": 0.8557589381288804,
+      "Reward_Rate": 0.7889102975808178
+    }
+  ],
+  "performance_test_marmoset_9010_8020": [
+    {
+      "state": "Accuracy",
+      "n": 5,
+      "n_pos": 0,
+      "n_neg": 5,
+      "n_zero": 0,
+      "mean_delta": -0.05213873217012521,
+      "t": -4.132862860559844,
+      "p_ttest": 0.014460180328687544,
+      "p_wilcoxon": 0.0625
+    },
+    {
+      "state": "Reward_Rate",
+      "n": 5,
+      "n_pos": 0,
+      "n_neg": 5,
+      "n_zero": 0,
+      "mean_delta": -0.0827024169362243,
+      "t": -7.507865422574845,
+      "p_ttest": 0.0016841884257458714,
+      "p_wilcoxon": 0.0625
+    }
+  ],
+  "performance_test_mouse_9010_8020": [
+    {
+      "state": "Accuracy",
+      "n": 6,
+      "n_pos": 0,
+      "n_neg": 6,
+      "n_zero": 0,
+      "mean_delta": -0.02750948912911864,
+      "t": -7.423483933919508,
+      "p_ttest": 0.0006987625692175006,
+      "p_wilcoxon": 0.03125
+    },
+    {
+      "state": "Reward_Rate",
+      "n": 6,
+      "n_pos": 0,
+      "n_neg": 6,
+      "n_zero": 0,
+      "mean_delta": -0.08534625051447285,
+      "t": -23.589935032137983,
+      "p_ttest": 2.5488519290568294e-06,
+      "p_wilcoxon": 0.03125
+    }
+  ],
+  "block_length_marmoset_summary": {
+    "count": 6665.0,
+    "mean": 20.0112528132033,
+    "std": 0.4107199559363346,
+    "min": 20.0,
+    "25%": 20.0,
+    "50%": 20.0,
+    "75%": 20.0,
+    "max": 35.0
+  },
+  "block_length_mouse_summary": {
+    "count": 8060.0,
+    "mean": 47.5227047146402,
+    "std": 46.63827326028465,
+    "min": 1.0,
+    "25%": 14.0,
+    "50%": 33.0,
+    "75%": 66.0,
+    "max": 447.0
+  },
+  "marmoset_blockcount_glitch_trials_dropped": 352,
+  "accuracy_by_position_marmoset": [
+    {
+      "position": 0,
+      "accuracy": 0.3536127384707826,
+      "sem": 0.004143548049083262,
+      "n_trials": 13314,
+      "n_blocks": 6664
+    },
+    {
+      "position": 2,
+      "accuracy": 0.6408843948083308,
+      "sem": 0.004167567669237828,
+      "n_trials": 13252,
+      "n_blocks": 6635
+    },
+    {
+      "position": 4,
+      "accuracy": 0.7635535307517084,
+      "sem": 0.003702625285692592,
+      "n_trials": 13170,
+      "n_blocks": 6598
+    },
+    {
+      "position": 6,
+      "accuracy": 0.7905999235766145,
+      "sem": 0.0035571037645507676,
+      "n_trials": 13085,
+      "n_blocks": 6547
+    },
+    {
+      "position": 8,
+      "accuracy": 0.7907834101382488,
+      "sem": 0.003564823407383491,
+      "n_trials": 13020,
+      "n_blocks": 6521
+    },
+    {
+      "position": 10,
+      "accuracy": 0.7857087678640402,
+      "sem": 0.003606606396694929,
+      "n_trials": 12945,
+      "n_blocks": 6481
+    },
+    {
+      "position": 12,
+      "accuracy": 0.7751010258004352,
+      "sem": 0.003680732387344547,
+      "n_trials": 12868,
+      "n_blocks": 6445
+    },
+    {
+      "position": 14,
+      "accuracy": 0.7727983732207101,
+      "sem": 0.0037058552489504983,
+      "n_trials": 12786,
+      "n_blocks": 6403
+    },
+    {
+      "position": 16,
+      "accuracy": 0.7674144037780402,
+      "sem": 0.0037483154975211782,
+      "n_trials": 12705,
+      "n_blocks": 6361
+    },
+    {
+      "position": 18,
+      "accuracy": 0.7637271214642263,
+      "sem": 0.0037813455436889135,
+      "n_trials": 12621,
+      "n_blocks": 6317
+    }
+  ],
+  "accuracy_by_position_mouse": [
+    {
+      "position": 0.0,
+      "accuracy": 0.35386446683645223,
+      "sem": 0.0025158710897253598,
+      "n_trials": 36124,
+      "n_blocks": 7558
+    },
+    {
+      "position": 5.0,
+      "accuracy": 0.6542305334150827,
+      "sem": 0.002633439849992746,
+      "n_trials": 32620,
+      "n_blocks": 6846
+    },
+    {
+      "position": 10.0,
+      "accuracy": 0.7640565489639145,
+      "sem": 0.002412231581672313,
+      "n_trials": 30982,
+      "n_blocks": 6554
+    },
+    {
+      "position": 15.0,
+      "accuracy": 0.8083638561928808,
+      "sem": 0.0023471156915420258,
+      "n_trials": 28121,
+      "n_blocks": 5888
+    },
+    {
+      "position": 20.0,
+      "accuracy": 0.8366225034605498,
+      "sem": 0.0023250805260838963,
+      "n_trials": 25285,
+      "n_blocks": 5274
+    },
+    {
+      "position": 25.0,
+      "accuracy": 0.8531953155840168,
+      "sem": 0.0023439363458055544,
+      "n_trials": 22799,
+      "n_blocks": 4750
+    },
+    {
+      "position": 30.0,
+      "accuracy": 0.8652900209418984,
+      "sem": 0.0023826766242988776,
+      "n_trials": 20533,
+      "n_blocks": 4269
+    },
+    {
+      "position": 35.0,
+      "accuracy": 0.8682725694444444,
+      "sem": 0.0024911030946815483,
+      "n_trials": 18432,
+      "n_blocks": 3847
+    },
+    {
+      "position": 40.0,
+      "accuracy": 0.8836717428087987,
+      "sem": 0.0024924615147709534,
+      "n_trials": 16548,
+      "n_blocks": 3466
+    },
+    {
+      "position": 45.0,
+      "accuracy": 0.8893304593829988,
+      "sem": 0.0025748713571102466,
+      "n_trials": 14846,
+      "n_blocks": 3090
+    },
+    {
+      "position": 50.0,
+      "accuracy": 0.8932735426008969,
+      "sem": 0.0026694172073849346,
+      "n_trials": 13380,
+      "n_blocks": 2804
+    },
+    {
+      "position": 55.0,
+      "accuracy": 0.8961352657004831,
+      "sem": 0.0027844521513739344,
+      "n_trials": 12006,
+      "n_blocks": 2501
+    },
+    {
+      "position": 60.0,
+      "accuracy": 0.8993908067195865,
+      "sem": 0.0028901386893806147,
+      "n_trials": 10834,
+      "n_blocks": 2266
+    },
+    {
+      "position": 65.0,
+      "accuracy": 0.9058089588872981,
+      "sem": 0.002954066699160257,
+      "n_trials": 9778,
+      "n_blocks": 2033
+    },
+    {
+      "position": 70.0,
+      "accuracy": 0.9062889518413598,
+      "sem": 0.003102387135686024,
+      "n_trials": 8825,
+      "n_blocks": 1831
+    },
+    {
+      "position": 75.0,
+      "accuracy": 0.8972892315344442,
+      "sem": 0.0033854716869753734,
+      "n_trials": 8042,
+      "n_blocks": 1666
+    },
+    {
+      "position": 80.0,
+      "accuracy": 0.9017285967061386,
+      "sem": 0.0034731699772378504,
+      "n_trials": 7347,
+      "n_blocks": 1520
+    },
+    {
+      "position": 85.0,
+      "accuracy": 0.9022910028827189,
+      "sem": 0.0036576141091031198,
+      "n_trials": 6591,
+      "n_blocks": 1380
+    },
+    {
+      "position": 90.0,
+      "accuracy": 0.9053224155578301,
+      "sem": 0.003824189111307847,
+      "n_trials": 5862,
+      "n_blocks": 1228
+    },
+    {
+      "position": 95.0,
+      "accuracy": 0.9129593810444874,
+      "sem": 0.003920879063495572,
+      "n_trials": 5170,
+      "n_blocks": 1084
+    },
+    {
+      "position": 100.0,
+      "accuracy": 0.9274019819043515,
+      "sem": 0.0038088213949889144,
+      "n_trials": 4642,
+      "n_blocks": 963
+    },
+    {
+      "position": 105.0,
+      "accuracy": 0.9305319407335438,
+      "sem": 0.00396296779000513,
+      "n_trials": 4117,
+      "n_blocks": 867
+    },
+    {
+      "position": 110.0,
+      "accuracy": 0.9167342525006759,
+      "sem": 0.004543300560958971,
+      "n_trials": 3699,
+      "n_blocks": 767
+    },
+    {
+      "position": 115.0,
+      "accuracy": 0.9164170161773517,
+      "sem": 0.004791013608710231,
+      "n_trials": 3338,
+      "n_blocks": 694
+    },
+    {
+      "position": 120.0,
+      "accuracy": 0.9061142666221182,
+      "sem": 0.0053322498551775606,
+      "n_trials": 2993,
+      "n_blocks": 627
+    },
+    {
+      "position": 125.0,
+      "accuracy": 0.9116647791619479,
+      "sem": 0.005514746421708753,
+      "n_trials": 2649,
+      "n_blocks": 555
+    },
+    {
+      "position": 130.0,
+      "accuracy": 0.9196086771586559,
+      "sem": 0.005608828832625074,
+      "n_trials": 2351,
+      "n_blocks": 491
+    },
+    {
+      "position": 135.0,
+      "accuracy": 0.9133556725706079,
+      "sem": 0.006156371024587881,
+      "n_trials": 2089,
+      "n_blocks": 435
+    },
+    {
+      "position": 140.0,
+      "accuracy": 0.9186422413793104,
+      "sem": 0.006347471162007012,
+      "n_trials": 1856,
+      "n_blocks": 389
+    },
+    {
+      "position": 145.0,
+      "accuracy": 0.914756025867137,
+      "sem": 0.006772671686178506,
+      "n_trials": 1701,
+      "n_blocks": 354
+    },
+    {
+      "position": 150.0,
+      "accuracy": 0.9321028345418589,
+      "sem": 0.006461124887811028,
+      "n_trials": 1517,
+      "n_blocks": 316
+    },
+    {
+      "position": 155.0,
+      "accuracy": 0.9245283018867925,
+      "sem": 0.007259524470764507,
+      "n_trials": 1325,
+      "n_blocks": 277
+    },
+    {
+      "position": 160.0,
+      "accuracy": 0.9362244897959183,
+      "sem": 0.007128498066409264,
+      "n_trials": 1176,
+      "n_blocks": 250
+    },
+    {
+      "position": 165.0,
+      "accuracy": 0.9293320425943853,
+      "sem": 0.007977317480690218,
+      "n_trials": 1033,
+      "n_blocks": 218
+    },
+    {
+      "position": 170.0,
+      "accuracy": 0.9134199134199135,
+      "sem": 0.009256427311553581,
+      "n_trials": 924,
+      "n_blocks": 192
+    },
+    {
+      "position": 175.0,
+      "accuracy": 0.9058240396530359,
+      "sem": 0.010287845392909096,
+      "n_trials": 807,
+      "n_blocks": 171
+    },
+    {
+      "position": 180.0,
+      "accuracy": 0.8801089918256131,
+      "sem": 0.011998019068722087,
+      "n_trials": 734,
+      "n_blocks": 153
+    },
+    {
+      "position": 185.0,
+      "accuracy": 0.9038167938931297,
+      "sem": 0.01152924727670418,
+      "n_trials": 655,
+      "n_blocks": 134
+    },
+    {
+      "position": 190.0,
+      "accuracy": 0.9285714285714286,
+      "sem": 0.010505250300711885,
+      "n_trials": 602,
+      "n_blocks": 124
+    },
+    {
+      "position": 195.0,
+      "accuracy": 0.927536231884058,
+      "sem": 0.011044602727697802,
+      "n_trials": 552,
+      "n_blocks": 114
+    },
+    {
+      "position": 200.0,
+      "accuracy": 0.9716981132075472,
+      "sem": 0.016183733749086875,
+      "n_trials": 106,
+      "n_blocks": 106
+    }
+  ],
+  "rl_fits_marmoset": [
+    {
+      "Animal_Name": "Fiona",
+      "prob_Condition": "80-20",
+      "alpha": 0.6895760983788114,
+      "beta": 0.8445826684652182,
+      "kappa": 1.678195979519778,
+      "nll": 4622.22503759831,
+      "n_trials": 11723,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Animal_Name": "Fiona",
+      "prob_Condition": "90-10",
+      "alpha": 0.7366434239316321,
+      "beta": 1.061470238534557,
+      "kappa": 1.6080642816995458,
+      "nll": 4479.612346918087,
+      "n_trials": 12247,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "prob_Condition": "80-20",
+      "alpha": 0.6706308491614722,
+      "beta": 1.0190918372765938,
+      "kappa": 0.9650553092620868,
+      "nll": 10517.745789809702,
+      "n_trials": 20135,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "prob_Condition": "90-10",
+      "alpha": 0.8244355845620608,
+      "beta": 1.0054096098566017,
+      "kappa": 1.105686442185769,
+      "nll": 3779.935110584628,
+      "n_trials": 8107,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Animal_Name": "Sonic",
+      "prob_Condition": "80-20",
+      "alpha": 0.8115769531572162,
+      "beta": 0.8941285357701211,
+      "kappa": 1.516747927374735,
+      "nll": 4235.053215657466,
+      "n_trials": 10194,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Animal_Name": "Sonic",
+      "prob_Condition": "90-10",
+      "alpha": 0.9984538924632728,
+      "beta": 0.9412971607842708,
+      "kappa": 1.5030220161194312,
+      "nll": 1342.8273850334554,
+      "n_trials": 3486,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "prob_Condition": "80-20",
+      "alpha": 0.9279041921860478,
+      "beta": 1.3918544013393146,
+      "kappa": 0.8935445690624624,
+      "nll": 7032.921192539367,
+      "n_trials": 15307,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "prob_Condition": "90-10",
+      "alpha": 0.9999,
+      "beta": 1.6698653610463687,
+      "kappa": 0.9607704297771034,
+      "nll": 1758.4232933170297,
+      "n_trials": 4776,
+      "converged": true,
+      "at_bound": "alpha"
+    },
+    {
+      "Animal_Name": "Zazu",
+      "prob_Condition": "80-20",
+      "alpha": 0.8081047242599938,
+      "beta": 1.2606182148597052,
+      "kappa": 1.3992190691674284,
+      "nll": 3453.539362280845,
+      "n_trials": 8819,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Animal_Name": "Zazu",
+      "prob_Condition": "90-10",
+      "alpha": 0.8044852360933133,
+      "beta": 1.0326858531699314,
+      "kappa": 1.727157940320514,
+      "nll": 3213.3576213114115,
+      "n_trials": 9336,
+      "converged": true,
+      "at_bound": NaN
+    }
+  ],
+  "rl_fits_mouse": [
+    {
+      "Mouse": "m1",
+      "Condition": "80-20",
+      "alpha": 0.5149491897639424,
+      "beta": 2.8355804593198344,
+      "kappa": 1.7408060452341976,
+      "nll": 4229.298305827916,
+      "n_trials": 22477,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "m1",
+      "Condition": "90-10",
+      "alpha": 0.6509063279601573,
+      "beta": 2.042683137777928,
+      "kappa": 1.685964902390392,
+      "nll": 3917.4121559667497,
+      "n_trials": 18716,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "80-20",
+      "alpha": 0.6494737456361679,
+      "beta": 2.4863504729074046,
+      "kappa": 1.5155161810691793,
+      "nll": 4511.262125407193,
+      "n_trials": 19932,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "90-10",
+      "alpha": 0.6634921009301219,
+      "beta": 1.849541905394335,
+      "kappa": 1.5429505663430554,
+      "nll": 4231.7999415550985,
+      "n_trials": 16864,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "80-20",
+      "alpha": 0.4425731647320675,
+      "beta": 2.142545218668944,
+      "kappa": 2.121794726163879,
+      "nll": 4805.183361850961,
+      "n_trials": 23916,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "90-10",
+      "alpha": 0.6937070849293786,
+      "beta": 1.8304602798771756,
+      "kappa": 1.4861392468063916,
+      "nll": 4140.744686485573,
+      "n_trials": 15902,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "80-20",
+      "alpha": 0.509815683306224,
+      "beta": 3.072520910342533,
+      "kappa": 1.8211173685399908,
+      "nll": 3162.8781368887885,
+      "n_trials": 19084,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "90-10",
+      "alpha": 0.5128338595387405,
+      "beta": 2.40278935984745,
+      "kappa": 1.5783505227735788,
+      "nll": 3355.548646705575,
+      "n_trials": 16557,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "80-20",
+      "alpha": 0.4474037841388025,
+      "beta": 3.4641906052675453,
+      "kappa": 2.1651496970014894,
+      "nll": 1679.2782516459342,
+      "n_trials": 14000,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "90-10",
+      "alpha": 0.6835497209893175,
+      "beta": 2.190396402407751,
+      "kappa": 1.6582515266735107,
+      "nll": 3825.796203324368,
+      "n_trials": 19422,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "80-20",
+      "alpha": 0.6115618610707168,
+      "beta": 2.210631904069563,
+      "kappa": 1.5458114287643858,
+      "nll": 4586.087110779759,
+      "n_trials": 17925,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "90-10",
+      "alpha": 0.6848410848609929,
+      "beta": 2.0100466773543713,
+      "kappa": 1.3889355452687764,
+      "nll": 4666.077197043506,
+      "n_trials": 18684,
+      "converged": true,
+      "at_bound": NaN
+    }
+  ],
+  "rl_deltas_marmoset": [
+    {
+      "Animal_Name": "Fiona",
+      "alpha": -0.04706732555282067,
+      "beta": -0.21688757006933868,
+      "kappa": 0.07013169782023221
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "alpha": -0.1538047354005886,
+      "beta": 0.013682227419992143,
+      "kappa": -0.14063113292368223
+    },
+    {
+      "Animal_Name": "Sonic",
+      "alpha": -0.18687693930605653,
+      "beta": -0.047168625014149757,
+      "kappa": 0.013725911255303869
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "alpha": -0.0719958078139522,
+      "beta": -0.27801095970705414,
+      "kappa": -0.06722586071464098
+    },
+    {
+      "Animal_Name": "Zazu",
+      "alpha": 0.0036194881666804513,
+      "beta": 0.2279323616897737,
+      "kappa": -0.3279388711530855
+    }
+  ],
+  "rl_deltas_marmoset_test": [
+    {
+      "param": "alpha",
+      "n": 5,
+      "n_pos": 1,
+      "n_neg": 4,
+      "mean_delta": -0.09122506398134751,
+      "t": -2.6128019001265717,
+      "p_ttest": 0.05924534155861149,
+      "p_wilcoxon": 0.125
+    },
+    {
+      "param": "beta",
+      "n": 5,
+      "n_pos": 2,
+      "n_neg": 3,
+      "mean_delta": -0.06009051313615534,
+      "t": -0.6704901949149401,
+      "p_ttest": 0.5392693053271429,
+      "p_wilcoxon": 0.625
+    },
+    {
+      "param": "kappa",
+      "n": 5,
+      "n_pos": 2,
+      "n_neg": 3,
+      "mean_delta": -0.09038765114317453,
+      "t": -1.303971000812483,
+      "p_ttest": 0.2622203486508863,
+      "p_wilcoxon": 0.4375
+    }
+  ],
+  "rl_deltas_mouse": [
+    {
+      "Mouse": "m1",
+      "alpha": -0.1359571381962149,
+      "beta": 0.7928973215419064,
+      "kappa": 0.05484114284380559
+    },
+    {
+      "Mouse": "m2",
+      "alpha": -0.01401835529395401,
+      "beta": 0.6368085675130697,
+      "kappa": -0.027434385273876094
+    },
+    {
+      "Mouse": "m3",
+      "alpha": -0.2511339201973111,
+      "beta": 0.31208493879176835,
+      "kappa": 0.6356554793574876
+    },
+    {
+      "Mouse": "m4",
+      "alpha": -0.003018176232516545,
+      "beta": 0.6697315504950829,
+      "kappa": 0.24276684576641205
+    },
+    {
+      "Mouse": "m5",
+      "alpha": -0.23614593685051505,
+      "beta": 1.2737942028597944,
+      "kappa": 0.5068981703279787
+    },
+    {
+      "Mouse": "m6",
+      "alpha": -0.07327922379027618,
+      "beta": 0.20058522671519174,
+      "kappa": 0.15687588349560944
+    }
+  ],
+  "rl_deltas_mouse_test": [
+    {
+      "param": "alpha",
+      "n": 6,
+      "n_pos": 0,
+      "n_neg": 6,
+      "mean_delta": -0.11892545842679797,
+      "t": -2.7039369117767036,
+      "p_ttest": 0.04258331690751383,
+      "p_wilcoxon": 0.03125
+    },
+    {
+      "param": "beta",
+      "n": 6,
+      "n_pos": 6,
+      "n_neg": 0,
+      "mean_delta": 0.6476503013194689,
+      "t": 4.1625965099382505,
+      "p_ttest": 0.008801910539034383,
+      "p_wilcoxon": 0.03125
+    },
+    {
+      "param": "kappa",
+      "n": 6,
+      "n_pos": 5,
+      "n_neg": 1,
+      "mean_delta": 0.26160052275290285,
+      "t": 2.4656606477954375,
+      "p_ttest": 0.05683213535677965,
+      "p_wilcoxon": 0.0625
+    }
+  ],
+  "qdiff_dissociation_marmoset_8020": [
+    {
+      "state": "Directed Exploration",
+      "slope": -0.37509287770048194,
+      "intercept": 0.5661947560837095,
+      "r": -0.28572042992973423,
+      "p": 0.0,
+      "n_trials": 19487
+    },
+    {
+      "state": "Random Exploration",
+      "slope": -0.15806499893639014,
+      "intercept": 0.5188247242776244,
+      "r": -0.10778363723640426,
+      "p": 1.820489582279175e-12,
+      "n_trials": 4253
+    }
+  ],
+  "qdiff_interaction_test": {
+    "coef": -0.21702787876409213,
+    "p": 1.6635422366283467e-21
+  },
+  "bootstrap_group_marmoset": [
+    {
+      "state": "Exploitation",
+      "boot_mean": -0.0872906878305058,
+      "ci_lo": -0.0987774733497086,
+      "ci_hi": -0.0763000474563248,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Directed Exploration",
+      "boot_mean": 0.1154955742560412,
+      "ci_lo": 0.1061394941619603,
+      "ci_hi": 0.1245341888424626,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Random Exploration",
+      "boot_mean": 0.0508291324194857,
+      "ci_lo": 0.0478704192694584,
+      "ci_hi": 0.0538867809697491,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Left Bias",
+      "boot_mean": -0.0319450869696446,
+      "ci_lo": -0.0419129399684586,
+      "ci_hi": -0.0222543174732004,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Right Bias",
+      "boot_mean": -0.0470889318753765,
+      "ci_lo": -0.0565857300671032,
+      "ci_hi": -0.0376012418440304,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Bias_Total",
+      "boot_mean": -0.0790340188450211,
+      "ci_lo": -0.0884599824222,
+      "ci_hi": -0.0694448368024248,
+      "ci_excludes_zero": true
+    }
+  ],
+  "bootstrap_group_mouse": [
+    {
+      "state": "Exploitation",
+      "boot_mean": -0.0249317140071692,
+      "ci_lo": -0.034586585597591,
+      "ci_hi": -0.0152694459153654,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Directed Exploration",
+      "boot_mean": -0.0068191556473992,
+      "ci_lo": -0.0098799267195583,
+      "ci_hi": -0.00373902798785,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Random Exploration",
+      "boot_mean": 0.0008736781243343,
+      "ci_lo": 0.0004429265304784,
+      "ci_hi": 0.0012728276315003,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Left Bias",
+      "boot_mean": 0.0105874271379082,
+      "ci_lo": 0.0055308106618345,
+      "ci_hi": 0.015813500228148,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Right Bias",
+      "boot_mean": 0.0202897643923258,
+      "ci_lo": 0.0150171142153823,
+      "ci_hi": 0.026008245037806,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Bias_Total",
+      "boot_mean": 0.0308771915302341,
+      "ci_lo": 0.0229291146474499,
+      "ci_hi": 0.0390067985065779,
+      "ci_excludes_zero": true
+    }
+  ],
+  "loo_sign_flips_marmoset": 0,
+  "loo_sign_flips_mouse": 0,
+  "sensitivity_mouse_calibrated_test": [
+    {
+      "state": "Exploitation",
+      "n": 6,
+      "n_pos": 4,
+      "n_neg": 2,
+      "n_zero": 0,
+      "mean_delta": 0.002578360559984875,
+      "t": 0.26668234811605673,
+      "p_ttest": 0.8003627510235459,
+      "p_wilcoxon": 0.84375
+    },
+    {
+      "state": "Directed Exploration",
+      "n": 6,
+      "n_pos": 0,
+      "n_neg": 6,
+      "n_zero": 0,
+      "mean_delta": -0.037422197538266165,
+      "t": -3.4101708909023802,
+      "p_ttest": 0.019039823572480703,
+      "p_wilcoxon": 0.03125
+    },
+    {
+      "state": "Random Exploration",
+      "n": 6,
+      "n_pos": 3,
+      "n_neg": 3,
+      "n_zero": 0,
+      "mean_delta": 0.001089507363977708,
+      "t": 0.4516228800733954,
+      "p_ttest": 0.6704558353953358,
+      "p_wilcoxon": 0.84375
+    },
+    {
+      "state": "Left Bias",
+      "n": 6,
+      "n_pos": 4,
+      "n_neg": 2,
+      "n_zero": 0,
+      "mean_delta": 0.009343933485061831,
+      "t": 1.1333554587520915,
+      "p_ttest": 0.3084657526202071,
+      "p_wilcoxon": 0.3125
+    },
+    {
+      "state": "Right Bias",
+      "n": 6,
+      "n_pos": 6,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.024410396129241743,
+      "t": 2.8195213031267023,
+      "p_ttest": 0.03712953957813803,
+      "p_wilcoxon": 0.03125
+    },
+    {
+      "state": "Bias_Total",
+      "n": 6,
+      "n_pos": 6,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.033754329614303566,
+      "t": 5.9870121809802885,
+      "p_ttest": 0.0018641244543395612,
+      "p_wilcoxon": 0.03125
+    }
+  ],
+  "mouse_vs_marmoset_axis_points": [
+    {
+      "id": "Fiona",
+      "x": -0.0660837548799222,
+      "xerr_lo": 0.019202814175097102,
+      "xerr_hi": 0.019261765320077402,
+      "y": 0.0934420376926878,
+      "yerr_lo": 0.016248460820272495,
+      "yerr_hi": 0.015414967361302101,
+      "label": "Marmoset",
+      "color": "#1f77b4"
+    },
+    {
+      "id": "Knuckles",
+      "x": -0.0922501394861798,
+      "xerr_lo": 0.011404319705597105,
+      "xerr_hi": 0.011949445036056897,
+      "y": 0.1353490778597611,
+      "yerr_lo": 0.014523051761021213,
+      "yerr_hi": 0.014100528684365593,
+      "label": "Marmoset",
+      "color": "#1f77b4"
+    },
+    {
+      "id": "Sonic",
+      "x": -0.0672762057406234,
+      "xerr_lo": 0.028686672298544005,
+      "xerr_hi": 0.026356413842552703,
+      "y": 0.0962570209570726,
+      "yerr_lo": 0.024905330137343903,
+      "yerr_hi": 0.0225546512441904,
+      "label": "Marmoset",
+      "color": "#1f77b4"
+    },
+    {
+      "id": "Sunflower",
+      "x": -0.064209052943347,
+      "xerr_lo": 0.0126233645560824,
+      "xerr_hi": 0.013932952151851703,
+      "y": 0.1392405576235108,
+      "yerr_lo": 0.022292200642240412,
+      "yerr_hi": 0.023246712699828392,
+      "label": "Marmoset",
+      "color": "#1f77b4"
+    },
+    {
+      "id": "Zazu",
+      "x": -0.1053509411750332,
+      "xerr_lo": 0.025113362910753487,
+      "xerr_hi": 0.025748853982133793,
+      "y": 0.1131891771471735,
+      "yerr_lo": 0.0195013630210793,
+      "yerr_hi": 0.019994509066371596,
+      "label": "Marmoset",
+      "color": "#1f77b4"
+    },
+    {
+      "id": "m1",
+      "x": 0.0339461335187149,
+      "xerr_lo": 0.018047250552882702,
+      "xerr_hi": 0.0174705645884937,
+      "y": 0.0010508501608958,
+      "yerr_lo": 0.00699607724968,
+      "yerr_hi": 0.0064623703848738,
+      "label": "Beron mouse",
+      "color": "#d62728"
+    },
+    {
+      "id": "m2",
+      "x": 0.0176866945074744,
+      "xerr_lo": 0.020389192609118197,
+      "xerr_hi": 0.020334423830316098,
+      "y": -0.0005106290809368,
+      "yerr_lo": 0.007973779041450801,
+      "yerr_hi": 0.0079345732118426,
+      "label": "Beron mouse",
+      "color": "#d62728"
+    },
+    {
+      "id": "m3",
+      "x": 0.0418165640407756,
+      "xerr_lo": 0.0195977934076376,
+      "xerr_hi": 0.0194436383758513,
+      "y": -0.0201748024272654,
+      "yerr_lo": 0.008517744741598603,
+      "yerr_hi": 0.009361696785105999,
+      "label": "Beron mouse",
+      "color": "#d62728"
+    },
+    {
+      "id": "m4",
+      "x": 0.0221615755959274,
+      "xerr_lo": 0.0179960179980792,
+      "xerr_hi": 0.017355405703289098,
+      "y": -0.0026065309438934,
+      "yerr_lo": 0.0064077656615545,
+      "yerr_hi": 0.006010283824411,
+      "label": "Beron mouse",
+      "color": "#d62728"
+    },
+    {
+      "id": "m5",
+      "x": 0.0318565595887664,
+      "xerr_lo": 0.019820859940003203,
+      "xerr_hi": 0.019570266539722297,
+      "y": -0.0222491880217586,
+      "yerr_lo": 0.0088982618988649,
+      "yerr_hi": 0.008431472995243102,
+      "label": "Beron mouse",
+      "color": "#d62728"
+    },
+    {
+      "id": "m6",
+      "x": 0.0377956219297457,
+      "xerr_lo": 0.021013265543230797,
+      "xerr_hi": 0.020394111032364,
+      "y": 0.0035753664285632,
+      "yerr_lo": 0.0077441714326013,
+      "yerr_hi": 0.007344630409598499,
+      "label": "Beron mouse",
+      "color": "#d62728"
+    },
+    {
+      "id": "WCL1",
+      "x": 0.0481775955841966,
+      "xerr_lo": 0.014419431900460196,
+      "xerr_hi": 0.016047967453443,
+      "y": 0.0201681147842336,
+      "yerr_lo": 0.008157560637233099,
+      "yerr_hi": 0.008362976265841,
+      "label": "WCL cohort",
+      "color": "#2ca02c"
+    },
+    {
+      "id": "WCL2",
+      "x": 0.0364096527242099,
+      "xerr_lo": 0.023008988333994403,
+      "xerr_hi": 0.0228801865719237,
+      "y": 0.0032199746664263,
+      "yerr_lo": 0.0104619233951552,
+      "yerr_hi": 0.0105041970389158,
+      "label": "WCL cohort",
+      "color": "#2ca02c"
+    },
+    {
+      "id": "WCL3",
+      "x": 0.0399496520790345,
+      "xerr_lo": 0.021287066086980302,
+      "xerr_hi": 0.022434751510570797,
+      "y": -0.0102813728210707,
+      "yerr_lo": 0.011109404306053701,
+      "yerr_hi": 0.0104695803211292,
+      "label": "WCL cohort",
+      "color": "#2ca02c"
+    },
+    {
+      "id": "WCL4",
+      "x": 0.0479291534402045,
+      "xerr_lo": 0.0213349765787323,
+      "xerr_hi": 0.020931786027838295,
+      "y": 0.0011228844966425,
+      "yerr_lo": 0.0119566246212265,
+      "yerr_hi": 0.011291187369032202,
+      "label": "WCL cohort",
+      "color": "#2ca02c"
+    },
+    {
+      "id": "WCL5",
+      "x": 0.0310754318933545,
+      "xerr_lo": 0.0260864051299387,
+      "xerr_hi": 0.0241766042276448,
+      "y": 0.0227182023915955,
+      "yerr_lo": 0.0171299139681965,
+      "yerr_hi": 0.0166021554251495,
+      "label": "WCL cohort",
+      "color": "#2ca02c"
+    },
+    {
+      "id": "WCL6",
+      "x": 0.0593198600046637,
+      "xerr_lo": 0.031057683605789702,
+      "xerr_hi": 0.031201189757080194,
+      "y": 0.0040240724357327,
+      "yerr_lo": 0.0163960206648547,
+      "yerr_hi": 0.0176267914692359,
+      "label": "WCL cohort",
+      "color": "#2ca02c"
+    },
+    {
+      "id": "WCL7",
+      "x": 0.0686448893507773,
+      "xerr_lo": 0.0234118699948572,
+      "xerr_hi": 0.0235594376566145,
+      "y": 0.0052299711894426,
+      "yerr_lo": 0.0138354725619005,
+      "yerr_hi": 0.0129499520136084,
+      "label": "WCL cohort",
+      "color": "#2ca02c"
+    }
+  ],
+  "response_manifest": {
+    "R_session_coverage": "Marmoset: 380 sessions across 5 animals x 3 conditions (0 (animal, condition) cells below the N=5-session stability threshold). Mouse: 525 sessions across 6 mice x 3 conditions (0 cells below threshold). Out-of-cohort marmosets excluded: ['Coral', 'Raven', 'Tuna'] (older/sparse animals in the raw merge, not part of this 5-animal cohort).",
+    "R_marmoset_9010_8020_occupancy": "Marmoset 90-10 -> 80-20, per-animal deltas and paired tests (n=5): Exploitation mean\u0394=-0.088 (0+/5-, t-test p=0.003, Wilcoxon p=0.062); Directed Exploration mean\u0394=+0.116 (5+/0-, t-test p<0.001, Wilcoxon p=0.062); Random Exploration mean\u0394=+0.051 (5+/0-, t-test p<0.001, Wilcoxon p=0.062); Left Bias mean\u0394=-0.031 (2+/3-, t-test p=0.212, Wilcoxon p=0.312); Right Bias mean\u0394=-0.048 (0+/5-, t-test p=0.039, Wilcoxon p=0.062); Bias_Total mean\u0394=-0.079 (0+/5-, t-test p<0.001, Wilcoxon p=0.062). Exploitation and Bias_Total fall 5/5; Directed and Random Exploration rise 5/5.",
+    "R_mouse_9010_8020_occupancy": "Mouse 90-10 -> 80-20, per-mouse deltas and paired tests (n=6): Exploitation mean\u0394=-0.025 (0+/6-, t-test p=0.003, Wilcoxon p=0.031); Directed Exploration mean\u0394=-0.007 (2+/4-, t-test p=0.201, Wilcoxon p=0.438); Random Exploration mean\u0394=+0.001 (6+/0-, t-test p=0.026, Wilcoxon p=0.031); Left Bias mean\u0394=+0.011 (4+/2-, t-test p=0.139, Wilcoxon p=0.312); Right Bias mean\u0394=+0.020 (6+/0-, t-test p=0.042, Wilcoxon p=0.031); Bias_Total mean\u0394=+0.031 (6+/0-, t-test p<0.001, Wilcoxon p=0.031). Exploitation falls 6/6 and Bias_Total rises 6/6; Directed Exploration is not consistent (2 up/4 down, ns) and Random Exploration's rise, though 6/6 in sign, is two orders of magnitude smaller than the marmoset Random Exploration change and should be read as effectively flat.",
+    "R_raw_performance": "Raw task performance (not occupancy), 90-10 -> 80-20: both species get objectively worse, similarly, at this step -- the occupancy/RL divergence reported above is about HOW each species copes with that shared difficulty increase, not a difference in whether the task got harder. Marmoset: accuracy -0.052 (5/5 down, p=0.014), reward rate -0.083 (5/5 down, p=0.002). Mouse: accuracy -0.028 (6/6 down, p<0.001), reward rate -0.085 (6/6 down, p<0.001).",
+    "R_block_length": "Block length (one row per actual block, native BlockLength/blockLength field, pooled across conditions): marmoset median=20 trials (mean=20.0, essentially fixed -- std=0.41, range [20, 35]); mouse median=33 trials (mean=47.5, strongly right-skewed -- std=46.6, range [1, 447], verified as a genuine task feature and not a block-detection artifact: the longest block (447 trials) has a monotonic blockTrial counter with zero resets and a constant high-reward side throughout). Mouse blocks ARE typically longer (median 33 vs. 20) and can be dramatically longer in the tail. Accuracy-by-position confirms this contributes to (not just correlates with) mice's higher raw accuracy: marmoset accuracy rises fast (0.35 at position 0 to a plateau of ~0.79 by position ~6-8) then mildly declines toward the end of its ~20-trial block; mouse accuracy rises more slowly but keeps climbing far beyond where marmosets have already plateaued, reaching ~0.93 by position 100 and still edging up from there. Because mouse blocks are long enough for many trials to fall in this late, high-accuracy regime -- one marmosets structurally never reach, given their rigid ~20-trial blocks -- this late-block mass pulls mice's overall average accuracy up. Marmosets are FASTER within-block learners; mice's advantage is having much more room to keep improving.",
+    "R_rl_params": "Sticky Q-learning, 90-10 -> 80-20 (100-0 excluded), n=5 marmosets / n=6 mice, all 22 fits converged; one parameter at its bound (Sunflower's alpha at 90-10, pinned near the 1-1e-4 ceiling -- her 80-20->90-10 alpha delta should be read as a lower bound on the true change, not a free estimate). Marmoset: alpha -0.091 (4/5 down, p=0.059), beta/kappa not consistent in sign. Mouse: alpha -0.119 (6/6 down, p=0.043), beta +0.648 (6/6 up, p=0.009) -- a robust mouse-specific RL signature (lower learning rate, higher choice-value sensitivity) not seen as cleanly in marmosets.",
+    "R_qdiff_dissociation": "Marmoset 80-20, pooled across animals: Directed Exploration slope=-0.375 (p<0.001, n=19487), Random Exploration slope=-0.158 (p<0.001, n=4253). Random Exploration is NOT perfectly flat (small but significant negative slope, likely classifier-boundary bleed given the very large n), but a formal slope-difference (interaction) test confirms Directed's slope is significantly steeper (-0.217, p<0.001) -- 'value-sensitive exploration' remains a defensible label for what marmosets reallocate into at this step.",
+    "R_sensitivity": "Bootstrap (n=1000, session-resampled): marmoset 90-10->80-20 CIs exclude zero for all 6 states (same directions as the paired test); mouse likewise. Leave-one-out: 0/30 marmoset and 0/36 mouse state-level group means flip sign when any single animal/mouse is removed -- the effect is not driven by one individual in either species. Threshold-set sensitivity (mouse_calibrated cutoffs instead of marmoset cutoffs, mouse side only): Directed Exploration falls 6/6 (p=0.019) and Bias_Total rises 6/6 (p=0.002) -- the qualitative mouse pattern (no exploration rise, Bias rises) is robust to the threshold-set choice.",
+    "R_mouse_vs_marmoset_axis": "Plotting every animal's Delta Bias vs. Delta Directed Exploration (90-10 -> 80-20) together, with a unity line separating 'more exploration than bias' (marmoset-like) from 'more bias than exploration' (mouse-like): all 5 marmosets fall above the line (negative Bias delta, positive Directed Exploration delta); all 6 Beron mice and all 7 WCL-cohort mice fall below it (positive Bias delta, near-zero or slightly negative Directed Exploration delta), with the two mouse cohorts overlapping each other despite their block-length difference. Clean species separation, no overlap between marmosets and either mouse cohort, error bars small relative to the between-species gap.",
+    "R_verdict": "H1 (species difference), not H2 (conserved trajectory), at the discriminating 90-10 -> 80-20 step. Marmosets: Bias_Total falls 5/5 while Directed and Random Exploration both rise 5/5 -- exploration keeps rising and Bias does not rise; if anything it reverses relative to the 100-0->90-10 reference step, where Bias rose alongside exploration. Mice: Bias_Total rises 6/6 while neither exploration category rises (Directed is inconsistent/ns, Random's rise is trivial in magnitude) -- exactly opposite to marmosets at the identical step, not a milder version of the same trend. H2 predicts marmoset Bias should START rising and exploration should flatten at this step, mirroring mice; the data show the reverse for both quantities. This divergence in STRATEGY is not explained by one species simply finding the step harder than the other: raw performance falls by a similar amount in both -- marmoset accuracy -0.052 (5/5 down, p=0.014) and reward rate -0.083 (5/5 down, p=0.002); mouse accuracy -0.028 (6/6 down, p<0.001) and reward rate -0.085 (6/6 down, p<0.001) -- so the task got objectively harder for both species by a comparable amount, and the two diverge in HOW they cope with that shared difficulty increase, not in whether they experienced it as harder. This is not a mixed result requiring hedged confidence -- every one of the required checks (paired tests, bootstrap CI, leave-one-out, two independent threshold sets for the mouse classifier) agrees. Confidence: HIGH for stating that marmosets and mice diverge in kind (not just in degree) at this step; caveats worth keeping in a talk: n=5/n=6 animals, and RL-parameter-level species differences (mouse alpha/beta) add a second, independent line of evidence but were not the primary test."
+  }
+}
