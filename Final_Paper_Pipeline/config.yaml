@@ -1096,3 +1096,32 @@ ra6:
     spline_df: 3                  # natural cubic spline degrees of freedom (~1 interior knot)
     min_animals_for_coverage: 2   # age region covered by fewer animals than this is flagged/shaded as not cohort-supported
     prediction_grid_n: 100        # points in the age grid used for the pooled fitted-curve plot
+
+# ---------------------------------------------------------------------------
+# RA7 -- reviewer-response validity checks for Fig 8's 80-20 vs. 100-0
+# comparison. Three independent comments: (1) the two conditions' own
+# canonical snapshots are built differently (cued-transition sessions
+# dropped entirely for 80-20, retained/pseudo-split for 100-0) and their
+# task statistics (block length) were never directly compared; (2) the
+# `classify_updated` thresholds were fit on 80-20 only and reused
+# unchanged -- a task-statistics null (fixed-parameter agent, real
+# schedule) is needed to show the observed occupancy shift exceeds what
+# the classifier alone would produce; (3) state definitions are validated
+# against two variables that were never used to define them (ITI,
+# bout-termination hazard). Data source (REBUILT 2026-09-22): the 2026
+# fully-uncued cohort via `cross_condition_3way.load_and_classify_3way`
+# (restricted to Date >= 2026-01-01, see the notebook's own intro cell for
+# why -- not Fig 8's own two dedicated snapshots, and not RA4's own
+# filename-based Cohort tag). `rolling_window`/`states_full`/thresholds
+# below reuse `state_taxonomy`'s own values (accessed via `st_cfg` in the
+# notebook) for everything not listed here.
+ra7:
+  rolling_window: 5   # same as fig8/state_taxonomy
+  states_full: ["Exploit", "Directed Exploration", "Random Exploration", "Left Bias", "Right Bias",
+                "Adapting (fast)", "Adapting (slow)"]
+  null_simulation:
+    n_sims: 200
+    seed: 42
+  bout_hazard:
+    max_bout_length: 10
+    bout_positions_for_test: [1, 3, 5]   # representative bout positions for the paired cross-state comparison

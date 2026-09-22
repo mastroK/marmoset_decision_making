@@ -507,3 +507,31 @@ def compute_cross_bias_rates(df_80, df_100, shared_animals):
         "cross_100_0": out["100-0"],
         "t": float(t), "p": float(p),
     }
+
+
+# ---------------------------------------------------------------------------
+# Reviewer-response addition (RA7_100_0_vs_80_20_validity.ipynb, comment 1):
+# recomputes block length directly from whichever two condition dataframes
+# are passed in, rather than reusing a cached number from a different
+# pipeline/snapshot (e.g. `analyses/RA6_9010_vs_8020/lib.py`'s cached
+# marmoset block-length numbers, computed from yet another snapshot).
+# ---------------------------------------------------------------------------
+
+def block_length_by_condition(df_80, df_100):
+    """Block length (trials/block), computed directly from each
+    condition's OWN native `Session_ID`/`BlockCount` grouping on whichever
+    dataframes are passed in.
+    """
+    records = []
+    for label, df in (("80-20", df_80), ("100-0", df_100)):
+        lengths = df.groupby(["Session_ID", "BlockCount"]).size()
+        for n in lengths.values:
+            records.append({"condition": label, "block_length": int(n)})
+    block_lengths = pd.DataFrame(records)
+
+    summary = block_lengths.groupby("condition")["block_length"].agg(
+        median="median", mean="mean", std="std",
+        q25=lambda x: x.quantile(0.25), q75=lambda x: x.quantile(0.75),
+        n_blocks="count",
+    ).reset_index()
+    return block_lengths, summary

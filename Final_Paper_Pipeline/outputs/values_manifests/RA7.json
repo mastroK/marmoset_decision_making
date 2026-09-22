@@ -1,0 +1,2525 @@
+{
+  "_stage": "RA7 -- validity checks for Fig 8's 80-20 vs 100-0 comparison, rebuilt on the 2026 fully-uncued cohort",
+  "figures": {
+    "block_length_comparison": "../../outputs/figures/reviewer_analyses/RA7/RA7_block_length_comparison.svg",
+    "null_vs_observed_shift": "../../outputs/figures/reviewer_analyses/RA7/RA7_null_vs_observed_shift.svg",
+    "iti_by_state": "../../outputs/figures/reviewer_analyses/RA7/RA7_iti_by_state.svg",
+    "bout_hazard_80-20": "../../outputs/figures/reviewer_analyses/RA7/RA7_bout_hazard_by_state_80_20.svg",
+    "bout_hazard_100-0": "../../outputs/figures/reviewer_analyses/RA7/RA7_bout_hazard_by_state_100_0.svg"
+  },
+  "overlapping_animals_2026": [
+    "Fiona",
+    "Knuckles",
+    "Sonic",
+    "Sunflower",
+    "Zazu"
+  ],
+  "n_trials_80_20": 29442,
+  "n_sessions_80_20": 75,
+  "n_trials_100_0": 23840,
+  "n_sessions_100_0": 73,
+  "state_distributions": {
+    "80-20": {
+      "Exploit": 38.703,
+      "Directed Exploration": 21.897,
+      "Adapting (fast)": 12.187,
+      "Adapting (slow)": 12.047,
+      "Left Bias": 6.127,
+      "Random Exploration": 4.531,
+      "Right Bias": 3.998,
+      "Unknown": 0.509
+    },
+    "100-0": {
+      "Exploit": 57.802,
+      "Adapting (fast)": 15.671,
+      "Directed Exploration": 8.691,
+      "Adapting (slow)": 8.272,
+      "Left Bias": 4.492,
+      "Right Bias": 4.459,
+      "Unknown": 0.612
+    }
+  },
+  "observed_shift_by_state": {
+    "Exploit": 0.19098999999999994,
+    "Directed Exploration": -0.13206,
+    "Random Exploration": -0.045309999999999996,
+    "Left Bias": -0.016349999999999996,
+    "Right Bias": 0.004609999999999996,
+    "Adapting (fast)": 0.034839999999999996,
+    "Adapting (slow)": -0.037750000000000006
+  },
+  "pct_cued_transitions_2026": {
+    "80-20": 0.0,
+    "100-0": 0.0
+  },
+  "block_length_summary": [
+    {
+      "condition": "100-0",
+      "median": 20.0,
+      "mean": 19.524979524979525,
+      "std": 2.8682101753944345,
+      "q25": 20.0,
+      "q75": 20.0,
+      "n_blocks": 1221
+    },
+    {
+      "condition": "80-20",
+      "median": 20.0,
+      "mean": 19.51093439363817,
+      "std": 2.4625941098101665,
+      "q25": 20.0,
+      "q75": 20.0,
+      "n_blocks": 1509
+    }
+  ],
+  "block_length_max": {
+    "100-0": 43,
+    "80-20": 20
+  },
+  "block_length_n_over_50": {},
+  "curriculum_order": [
+    {
+      "animal": "Fiona",
+      "median_date_80_20": "2026-08-19",
+      "median_date_100_0": "2026-06-26",
+      "100_0_before_80_20": true
+    },
+    {
+      "animal": "Knuckles",
+      "median_date_80_20": "2026-08-19",
+      "median_date_100_0": "2026-06-27",
+      "100_0_before_80_20": true
+    },
+    {
+      "animal": "Sonic",
+      "median_date_80_20": "2026-08-19",
+      "median_date_100_0": "2026-06-25",
+      "100_0_before_80_20": true
+    },
+    {
+      "animal": "Sunflower",
+      "median_date_80_20": "2026-08-19",
+      "median_date_100_0": "2026-06-27",
+      "100_0_before_80_20": true
+    },
+    {
+      "animal": "Zazu",
+      "median_date_80_20": "2026-08-19",
+      "median_date_100_0": "2026-06-27",
+      "100_0_before_80_20": true
+    }
+  ],
+  "null_sim_fitted_params_80_20": [
+    {
+      "animal": "Fiona",
+      "alpha": 0.882469794625483,
+      "beta": 0.7728005705725828,
+      "kappa": 1.4759557317844287,
+      "nll": 2802.7133209566236
+    },
+    {
+      "animal": "Knuckles",
+      "alpha": 0.6246449397754388,
+      "beta": 0.823987220894663,
+      "kappa": 0.8079575672995013,
+      "nll": 5222.847466905659
+    },
+    {
+      "animal": "Sonic",
+      "alpha": 0.7771447726809293,
+      "beta": 1.0555266021214347,
+      "kappa": 1.6555751780682497,
+      "nll": 1127.762338773851
+    },
+    {
+      "animal": "Sunflower",
+      "alpha": 0.9999,
+      "beta": 1.5369439320231546,
+      "kappa": 1.0061083220231493,
+      "nll": 2221.6023424640784
+    },
+    {
+      "animal": "Zazu",
+      "alpha": 0.853124096866381,
+      "beta": 1.7978781031675661,
+      "kappa": 1.2484244998114613,
+      "nll": 1895.723262994095
+    }
+  ],
+  "adaptation_window_cost": {
+    "80-20": {
+      "n_trials": 29442,
+      "pct_in_adaptation_window": 25.507778004211673,
+      "pct_rolling_window_straddles_transition": 20.42660145370559,
+      "pct_adapting_labeled": 24.234087358195776
+    },
+    "100-0": {
+      "n_trials": 23840,
+      "pct_in_adaptation_window": 25.46560402684564,
+      "pct_rolling_window_straddles_transition": 20.40687919463087,
+      "pct_adapting_labeled": 23.942953020134226
+    }
+  },
+  "null_shift_test": [
+    {
+      "state": "Exploit",
+      "observed_shift": 0.19098999999999994,
+      "null_mean_shift": 0.1592494788366431,
+      "null_std_shift": 0.009277890380112478,
+      "n_null_sims": 200,
+      "p_empirical": 0.0
+    },
+    {
+      "state": "Directed Exploration",
+      "observed_shift": -0.13206,
+      "null_mean_shift": -0.12104369084002879,
+      "null_std_shift": 0.0051729450539968625,
+      "n_null_sims": 200,
+      "p_empirical": 0.0
+    },
+    {
+      "state": "Random Exploration",
+      "observed_shift": -0.045309999999999996,
+      "null_mean_shift": -0.03582881118420483,
+      "null_std_shift": 0.0022499955135112625,
+      "n_null_sims": 200,
+      "p_empirical": 0.0
+    },
+    {
+      "state": "Left Bias",
+      "observed_shift": -0.016349999999999996,
+      "null_mean_shift": -0.004122100941473164,
+      "null_std_shift": 0.005418682844340892,
+      "n_null_sims": 200,
+      "p_empirical": 0.0
+    },
+    {
+      "state": "Right Bias",
+      "observed_shift": 0.004609999999999996,
+      "null_mean_shift": 0.0036770666116197766,
+      "null_std_shift": 0.005308602327965583,
+      "n_null_sims": 200,
+      "p_empirical": 0.475
+    },
+    {
+      "state": "Adapting (fast)",
+      "observed_shift": 0.034839999999999996,
+      "null_mean_shift": 0.0006304366687136987,
+      "null_std_shift": 0.005486121803335047,
+      "n_null_sims": 200,
+      "p_empirical": 0.0
+    },
+    {
+      "state": "Adapting (slow)",
+      "observed_shift": -0.037750000000000006,
+      "null_mean_shift": -0.003283764965820256,
+      "null_std_shift": 0.005486121803335047,
+      "n_null_sims": 200,
+      "p_empirical": 0.0
+    }
+  ],
+  "iti_by_state": {
+    "80-20": [
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "mean": 8.612659706740924,
+        "sem": 2.5301937441622315,
+        "n": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "mean": 11.165865886132583,
+        "sem": 2.8678781051481814,
+        "n": 5
+      },
+      {
+        "Behavioral_State": "Directed Exploration",
+        "mean": 11.647887228160133,
+        "sem": 3.2629797402410423,
+        "n": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "mean": 6.666043663692207,
+        "sem": 1.1249866333028276,
+        "n": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "mean": 5.680355502782958,
+        "sem": 0.7707839558326757,
+        "n": 5
+      },
+      {
+        "Behavioral_State": "Random Exploration",
+        "mean": 11.582111628830097,
+        "sem": 1.8666850385915281,
+        "n": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "mean": 23.549718190546695,
+        "sem": 10.165450504898693,
+        "n": 5
+      }
+    ],
+    "100-0": [
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "mean": 8.227355781210665,
+        "sem": 1.100154429777726,
+        "n": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "mean": 21.69216042923725,
+        "sem": 3.4971132957923268,
+        "n": 5
+      },
+      {
+        "Behavioral_State": "Directed Exploration",
+        "mean": 20.877803153672566,
+        "sem": 2.661015221588163,
+        "n": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "mean": 22.00607301556451,
+        "sem": 13.812270286264777,
+        "n": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "mean": 29.507834806677998,
+        "sem": 8.831150112349967,
+        "n": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "mean": 55.69304651281203,
+        "sem": 19.936505780512565,
+        "n": 5
+      }
+    ]
+  },
+  "latency_skipped_reason": "ReactionTime/StartTimes/EndTimes already disclosed elsewhere in this pipeline as unreliable; only AbsoluteTrialStartTime (used for ITI above) is trusted.",
+  "bout_hazard_summary": {
+    "80-20": [
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 0,
+        "hazard_mean": 0.1411569110093362,
+        "hazard_sem": 0.05315936833855081,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 1,
+        "hazard_mean": 0.12290793178188135,
+        "hazard_sem": 0.024614372050188814,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 2,
+        "hazard_mean": 0.10004521404521405,
+        "hazard_sem": 0.014088301057707009,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 3,
+        "hazard_mean": 0.10658297258297258,
+        "hazard_sem": 0.018652897985164042,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 4,
+        "hazard_mean": 0.11213756613756613,
+        "hazard_sem": 0.006800698720971133,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 5,
+        "hazard_mean": 0.14965079365079365,
+        "hazard_sem": 0.011058537753411986,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 6,
+        "hazard_mean": 0.2194017094017094,
+        "hazard_sem": 0.06258059891808918,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 7,
+        "hazard_mean": 0.17867132867132868,
+        "hazard_sem": 0.037447948744871395,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 8,
+        "hazard_mean": 0.21643772893772892,
+        "hazard_sem": 0.08647828692611473,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 9,
+        "hazard_mean": 0.31916666666666665,
+        "hazard_sem": 0.12737739202856996,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 0,
+        "hazard_mean": 0.2348835961529531,
+        "hazard_sem": 0.07152682788600788,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 1,
+        "hazard_mean": 0.2345010915010915,
+        "hazard_sem": 0.050243370506628506,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 2,
+        "hazard_mean": 0.21964247921390778,
+        "hazard_sem": 0.04329080035740258,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 3,
+        "hazard_mean": 0.2839682539682539,
+        "hazard_sem": 0.03505399319480572,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 4,
+        "hazard_mean": 0.3181782291782292,
+        "hazard_sem": 0.04813200880643693,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 5,
+        "hazard_mean": 0.3092193520764949,
+        "hazard_sem": 0.02098094864092919,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 6,
+        "hazard_mean": 0.2325925925925926,
+        "hazard_sem": 0.054502480720274776,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 7,
+        "hazard_mean": 0.2990417915417915,
+        "hazard_sem": 0.03569225142055387,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 8,
+        "hazard_mean": 0.2617463092463092,
+        "hazard_sem": 0.05340539879142154,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 9,
+        "hazard_mean": 0.3169139194139194,
+        "hazard_sem": 0.08988775097958379,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Directed Exploration",
+        "Bout_Position": 0,
+        "hazard_mean": 0.25548913806424006,
+        "hazard_sem": 0.055220816727381584,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Directed Exploration",
+        "Bout_Position": 1,
+        "hazard_mean": 0.1990802403848785,
+        "hazard_sem": 0.03150604418213115,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Directed Exploration",
+        "Bout_Position": 2,
+        "hazard_mean": 0.1407500146956929,
+        "hazard_sem": 0.024232096392275342,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Directed Exploration",
+        "Bout_Position": 3,
+        "hazard_mean": 0.1835447049796895,
+        "hazard_sem": 0.044007828767032534,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Directed Exploration",
+        "Bout_Position": 4,
+        "hazard_mean": 0.13688644688644688,
+        "hazard_sem": 0.01789479401074577,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 0,
+        "hazard_mean": 0.19459846289823407,
+        "hazard_sem": 0.058141489722943814,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 1,
+        "hazard_mean": 0.13847149147149146,
+        "hazard_sem": 0.03911567977519702,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 2,
+        "hazard_mean": 0.09421978021978021,
+        "hazard_sem": 0.007388221383787297,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 3,
+        "hazard_mean": 0.055195101195101196,
+        "hazard_sem": 0.005069714506750171,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 4,
+        "hazard_mean": 0.07332317993324185,
+        "hazard_sem": 0.006047172409519797,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 5,
+        "hazard_mean": 0.09666222536231958,
+        "hazard_sem": 0.012192118119250236,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 6,
+        "hazard_mean": 0.07875600018702725,
+        "hazard_sem": 0.008934660428706921,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 7,
+        "hazard_mean": 0.0912776713597147,
+        "hazard_sem": 0.009097799200892315,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 8,
+        "hazard_mean": 0.09950102019297066,
+        "hazard_sem": 0.014324846720324578,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 9,
+        "hazard_mean": 0.08984549111019699,
+        "hazard_sem": 0.0160680933430461,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 0,
+        "hazard_mean": 0.1524602980164967,
+        "hazard_sem": 0.09272642205287299,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 1,
+        "hazard_mean": 0.3636401746401746,
+        "hazard_sem": 0.1190709422695317,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 2,
+        "hazard_mean": 0.35755170755170756,
+        "hazard_sem": 0.0935861416041458,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 3,
+        "hazard_mean": 0.5504731194731194,
+        "hazard_sem": 0.13600408119631344,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 4,
+        "hazard_mean": 0.3338860544217687,
+        "hazard_sem": 0.07041875320881973,
+        "n_animals": 4
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 5,
+        "hazard_mean": 0.30344973544973547,
+        "hazard_sem": 0.14779089142519372,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 6,
+        "hazard_mean": 0.3377777777777778,
+        "hazard_sem": 0.1891044521611284,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 7,
+        "hazard_mean": 0.40200320512820514,
+        "hazard_sem": 0.19944837391271628,
+        "n_animals": 4
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 8,
+        "hazard_mean": 0.36190476190476195,
+        "hazard_sem": 0.03809523809523811,
+        "n_animals": 3
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 9,
+        "hazard_mean": 0.2623015873015873,
+        "hazard_sem": 0.13270887879285256,
+        "n_animals": 3
+      },
+      {
+        "Behavioral_State": "Random Exploration",
+        "Bout_Position": 0,
+        "hazard_mean": 0.2717112695239631,
+        "hazard_sem": 0.04708904180065046,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Random Exploration",
+        "Bout_Position": 1,
+        "hazard_mean": 0.36450096673029,
+        "hazard_sem": 0.07306445591980092,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Random Exploration",
+        "Bout_Position": 2,
+        "hazard_mean": 0.4612962962962963,
+        "hazard_sem": 0.04572191845450596,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Random Exploration",
+        "Bout_Position": 3,
+        "hazard_mean": 0.7333333333333333,
+        "hazard_sem": 0.19436506316151,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Random Exploration",
+        "Bout_Position": 4,
+        "hazard_mean": 0.0,
+        "hazard_sem": NaN,
+        "n_animals": 1
+      },
+      {
+        "Behavioral_State": "Random Exploration",
+        "Bout_Position": 7,
+        "hazard_mean": 0.0,
+        "hazard_sem": NaN,
+        "n_animals": 1
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 0,
+        "hazard_mean": 0.15135714285714283,
+        "hazard_sem": 0.03628118939554843,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 1,
+        "hazard_mean": 0.3792929292929293,
+        "hazard_sem": 0.21577008343422813,
+        "n_animals": 4
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 2,
+        "hazard_mean": 0.248489010989011,
+        "hazard_sem": 0.09727537611341854,
+        "n_animals": 4
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 3,
+        "hazard_mean": 0.31327966742252455,
+        "hazard_sem": 0.05698940722252461,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 4,
+        "hazard_mean": 0.4017222222222222,
+        "hazard_sem": 0.08057061161980913,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 5,
+        "hazard_mean": 0.32892255892255895,
+        "hazard_sem": 0.09891291470385709,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 6,
+        "hazard_mean": 0.5611111111111111,
+        "hazard_sem": 0.17262001053878076,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 7,
+        "hazard_mean": 0.4725,
+        "hazard_sem": 0.18468065530651673,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 8,
+        "hazard_mean": 0.42857142857142855,
+        "hazard_sem": 0.16444092047459052,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 9,
+        "hazard_mean": 0.3619047619047619,
+        "hazard_sem": 0.17934751985968078,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Unknown",
+        "Bout_Position": 0,
+        "hazard_mean": 0.14666666666666667,
+        "hazard_sem": 0.09225568335398698,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Unknown",
+        "Bout_Position": 1,
+        "hazard_mean": 0.09025641025641026,
+        "hazard_sem": 0.07471356656103947,
+        "n_animals": 5
+      }
+    ],
+    "100-0": [
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 0,
+        "hazard_mean": 0.08721613605097768,
+        "hazard_sem": 0.011650940871927463,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 1,
+        "hazard_mean": 0.08198267749382107,
+        "hazard_sem": 0.02113966243180087,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 2,
+        "hazard_mean": 0.10126970172445285,
+        "hazard_sem": 0.0041964448043364695,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 3,
+        "hazard_mean": 0.1422292914655552,
+        "hazard_sem": 0.014266637502952824,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 4,
+        "hazard_mean": 0.17949328449328447,
+        "hazard_sem": 0.028637418835432256,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 5,
+        "hazard_mean": 0.271965811965812,
+        "hazard_sem": 0.04541172160819243,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 6,
+        "hazard_mean": 0.3364393939393939,
+        "hazard_sem": 0.03436180250036921,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 7,
+        "hazard_mean": 0.4902380952380952,
+        "hazard_sem": 0.09629061265859615,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 8,
+        "hazard_mean": 0.32555555555555554,
+        "hazard_sem": 0.1321661879399111,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (fast)",
+        "Bout_Position": 9,
+        "hazard_mean": 0.41785714285714287,
+        "hazard_sem": 0.06570307012641252,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 0,
+        "hazard_mean": 0.11069251566504312,
+        "hazard_sem": 0.017426384091858645,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 1,
+        "hazard_mean": 0.23237932702218417,
+        "hazard_sem": 0.031182487016574962,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 2,
+        "hazard_mean": 0.21307720057720053,
+        "hazard_sem": 0.04527937642177826,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 3,
+        "hazard_mean": 0.25877489177489177,
+        "hazard_sem": 0.058029552836937975,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 4,
+        "hazard_mean": 0.3438239538239538,
+        "hazard_sem": 0.07291696184776511,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 5,
+        "hazard_mean": 0.3864102564102564,
+        "hazard_sem": 0.10329435544054531,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 6,
+        "hazard_mean": 0.17333333333333334,
+        "hazard_sem": 0.05930148958219064,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 7,
+        "hazard_mean": 0.27999999999999997,
+        "hazard_sem": 0.08455767262643882,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 8,
+        "hazard_mean": 0.2561375661375661,
+        "hazard_sem": 0.09170979005051133,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Adapting (slow)",
+        "Bout_Position": 9,
+        "hazard_mean": 0.44142857142857145,
+        "hazard_sem": 0.15423279515732316,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Directed Exploration",
+        "Bout_Position": 0,
+        "hazard_mean": 0.21110261025337004,
+        "hazard_sem": 0.022398801323184028,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Directed Exploration",
+        "Bout_Position": 1,
+        "hazard_mean": 0.3434926215704149,
+        "hazard_sem": 0.022318779951647376,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Directed Exploration",
+        "Bout_Position": 2,
+        "hazard_mean": 0.06929260965543413,
+        "hazard_sem": 0.004177927824885868,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 0,
+        "hazard_mean": 0.25176822372736807,
+        "hazard_sem": 0.02343412739650988,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 1,
+        "hazard_mean": 0.15943857424626656,
+        "hazard_sem": 0.0160051826096798,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 2,
+        "hazard_mean": 0.1236470434327577,
+        "hazard_sem": 0.019031987457614353,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 3,
+        "hazard_mean": 0.09167360119564245,
+        "hazard_sem": 0.010394641430383867,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 4,
+        "hazard_mean": 0.07489642387003481,
+        "hazard_sem": 0.005711258544537991,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 5,
+        "hazard_mean": 0.07599959067213652,
+        "hazard_sem": 0.01424483568838582,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 6,
+        "hazard_mean": 0.05314428002344079,
+        "hazard_sem": 0.014327711265755383,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 7,
+        "hazard_mean": 0.07737912961645468,
+        "hazard_sem": 0.014107974294165436,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 8,
+        "hazard_mean": 0.05370574678184446,
+        "hazard_sem": 0.007085672660319584,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Exploit",
+        "Bout_Position": 9,
+        "hazard_mean": 0.04673699629526697,
+        "hazard_sem": 0.006101619085558862,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 0,
+        "hazard_mean": 0.16609216165098517,
+        "hazard_sem": 0.044062240514961784,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 1,
+        "hazard_mean": 0.2079758336901194,
+        "hazard_sem": 0.03774119159020657,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 2,
+        "hazard_mean": 0.4241668252382538,
+        "hazard_sem": 0.09941403366118629,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 3,
+        "hazard_mean": 0.47833583083583087,
+        "hazard_sem": 0.025831708683606007,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 4,
+        "hazard_mean": 0.4116666666666666,
+        "hazard_sem": 0.1776310158102401,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 5,
+        "hazard_mean": 0.6697916666666667,
+        "hazard_sem": 0.06462532237185875,
+        "n_animals": 4
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 6,
+        "hazard_mean": 0.18452380952380953,
+        "hazard_sem": 0.10752796749872402,
+        "n_animals": 4
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 7,
+        "hazard_mean": 0.6770833333333333,
+        "hazard_sem": 0.12543327686241973,
+        "n_animals": 4
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 8,
+        "hazard_mean": 0.8333333333333334,
+        "hazard_sem": 0.16666666666666666,
+        "n_animals": 3
+      },
+      {
+        "Behavioral_State": "Left Bias",
+        "Bout_Position": 9,
+        "hazard_mean": 0.5833333333333334,
+        "hazard_sem": 0.41666666666666663,
+        "n_animals": 2
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 0,
+        "hazard_mean": 0.16262582328968883,
+        "hazard_sem": 0.033911245495684895,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 1,
+        "hazard_mean": 0.1987884337884338,
+        "hazard_sem": 0.03205789573921865,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 2,
+        "hazard_mean": 0.45885443921158203,
+        "hazard_sem": 0.0603380923954226,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 3,
+        "hazard_mean": 0.4671717171717171,
+        "hazard_sem": 0.12829923143359184,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 4,
+        "hazard_mean": 0.5041666666666667,
+        "hazard_sem": 0.1382555001919755,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 5,
+        "hazard_mean": 0.4270833333333333,
+        "hazard_sem": 0.13217268271301583,
+        "n_animals": 4
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 6,
+        "hazard_mean": 0.375,
+        "hazard_sem": 0.07978559231302818,
+        "n_animals": 4
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 7,
+        "hazard_mean": 0.41666666666666663,
+        "hazard_sem": 0.14433756729740643,
+        "n_animals": 4
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 8,
+        "hazard_mean": 0.25,
+        "hazard_sem": 0.14433756729740643,
+        "n_animals": 4
+      },
+      {
+        "Behavioral_State": "Right Bias",
+        "Bout_Position": 9,
+        "hazard_mean": 0.25,
+        "hazard_sem": 0.25,
+        "n_animals": 4
+      },
+      {
+        "Behavioral_State": "Unknown",
+        "Bout_Position": 0,
+        "hazard_mean": 0.4433928571428572,
+        "hazard_sem": 0.056494367156453416,
+        "n_animals": 5
+      },
+      {
+        "Behavioral_State": "Unknown",
+        "Bout_Position": 1,
+        "hazard_mean": 0.35619047619047617,
+        "hazard_sem": 0.08670590425224539,
+        "n_animals": 5
+      }
+    ]
+  },
+  "bout_hazard_comparisons": {
+    "80-20": [
+      {
+        "bout_position": 1,
+        "state_a": "Exploit",
+        "state_b": "Directed Exploration",
+        "mean_a": 0.13847149147149146,
+        "mean_b": 0.19908024038487854,
+        "n_animals": 5,
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p": 0.0625
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Exploit",
+        "state_b": "Random Exploration",
+        "mean_a": 0.13847149147149146,
+        "mean_b": 0.3645009667302901,
+        "n_animals": 5,
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p": 0.0625
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Exploit",
+        "state_b": "Left Bias",
+        "mean_a": 0.13847149147149146,
+        "mean_b": 0.3636401746401746,
+        "n_animals": 5,
+        "wilcoxon_stat": 1.0,
+        "wilcoxon_p": 0.125
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Exploit",
+        "state_b": "Right Bias",
+        "mean_a": 0.14225603100603101,
+        "mean_b": 0.3792929292929293,
+        "n_animals": 4,
+        "wilcoxon_stat": 2.0,
+        "wilcoxon_p": 0.375
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Directed Exploration",
+        "state_b": "Random Exploration",
+        "mean_a": 0.19908024038487854,
+        "mean_b": 0.3645009667302901,
+        "n_animals": 5,
+        "wilcoxon_stat": 1.0,
+        "wilcoxon_p": 0.125
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Directed Exploration",
+        "state_b": "Left Bias",
+        "mean_a": 0.19908024038487854,
+        "mean_b": 0.3636401746401746,
+        "n_animals": 5,
+        "wilcoxon_stat": 4.0,
+        "wilcoxon_p": 0.4375
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Directed Exploration",
+        "state_b": "Right Bias",
+        "mean_a": 0.21615311405788057,
+        "mean_b": 0.3792929292929293,
+        "n_animals": 4,
+        "wilcoxon_stat": 5.0,
+        "wilcoxon_p": 1.0
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Random Exploration",
+        "state_b": "Left Bias",
+        "mean_a": 0.3645009667302901,
+        "mean_b": 0.3636401746401746,
+        "n_animals": 5,
+        "wilcoxon_stat": 5.0,
+        "wilcoxon_p": 0.625
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Random Exploration",
+        "state_b": "Right Bias",
+        "mean_a": 0.37682329835995254,
+        "mean_b": 0.3792929292929293,
+        "n_animals": 4,
+        "wilcoxon_stat": 4.0,
+        "wilcoxon_p": 0.875
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Left Bias",
+        "state_b": "Right Bias",
+        "mean_a": 0.2670502183002183,
+        "mean_b": 0.3792929292929293,
+        "n_animals": 4,
+        "wilcoxon_stat": 3.0,
+        "wilcoxon_p": 1.0
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Exploit",
+        "state_b": "Directed Exploration",
+        "mean_a": 0.055195101195101196,
+        "mean_b": 0.1835447049796895,
+        "n_animals": 5,
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p": 0.0625
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Exploit",
+        "state_b": "Random Exploration",
+        "mean_a": 0.055195101195101196,
+        "mean_b": 0.7333333333333333,
+        "n_animals": 5,
+        "wilcoxon_stat": 1.0,
+        "wilcoxon_p": 0.125
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Exploit",
+        "state_b": "Left Bias",
+        "mean_a": 0.055195101195101196,
+        "mean_b": 0.5504731194731194,
+        "n_animals": 5,
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p": 0.0625
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Exploit",
+        "state_b": "Right Bias",
+        "mean_a": 0.055195101195101196,
+        "mean_b": 0.31327966742252455,
+        "n_animals": 5,
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p": 0.0625
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Directed Exploration",
+        "state_b": "Random Exploration",
+        "mean_a": 0.1835447049796895,
+        "mean_b": 0.7333333333333333,
+        "n_animals": 5,
+        "wilcoxon_stat": 1.0,
+        "wilcoxon_p": 0.125
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Directed Exploration",
+        "state_b": "Left Bias",
+        "mean_a": 0.1835447049796895,
+        "mean_b": 0.5504731194731194,
+        "n_animals": 5,
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p": 0.0625
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Directed Exploration",
+        "state_b": "Right Bias",
+        "mean_a": 0.1835447049796895,
+        "mean_b": 0.31327966742252455,
+        "n_animals": 5,
+        "wilcoxon_stat": 1.0,
+        "wilcoxon_p": 0.125
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Random Exploration",
+        "state_b": "Left Bias",
+        "mean_a": 0.7333333333333333,
+        "mean_b": 0.5504731194731194,
+        "n_animals": 5,
+        "wilcoxon_stat": 5.0,
+        "wilcoxon_p": 0.625
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Random Exploration",
+        "state_b": "Right Bias",
+        "mean_a": 0.7333333333333333,
+        "mean_b": 0.31327966742252455,
+        "n_animals": 5,
+        "wilcoxon_stat": 1.0,
+        "wilcoxon_p": 0.125
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Left Bias",
+        "state_b": "Right Bias",
+        "mean_a": 0.5504731194731194,
+        "mean_b": 0.31327966742252455,
+        "n_animals": 5,
+        "wilcoxon_stat": 2.0,
+        "wilcoxon_p": 0.1875
+      },
+      {
+        "bout_position": 5,
+        "state_a": "Exploit",
+        "state_b": "Left Bias",
+        "mean_a": 0.09666222536231958,
+        "mean_b": 0.30344973544973547,
+        "n_animals": 5,
+        "wilcoxon_stat": 3.0,
+        "wilcoxon_p": 0.3125
+      },
+      {
+        "bout_position": 5,
+        "state_a": "Exploit",
+        "state_b": "Right Bias",
+        "mean_a": 0.09666222536231958,
+        "mean_b": 0.32892255892255895,
+        "n_animals": 5,
+        "wilcoxon_stat": 1.0,
+        "wilcoxon_p": 0.125
+      },
+      {
+        "bout_position": 5,
+        "state_a": "Left Bias",
+        "state_b": "Right Bias",
+        "mean_a": 0.30344973544973547,
+        "mean_b": 0.32892255892255895,
+        "n_animals": 5,
+        "wilcoxon_stat": 7.0,
+        "wilcoxon_p": 1.0
+      }
+    ],
+    "100-0": [
+      {
+        "bout_position": 1,
+        "state_a": "Exploit",
+        "state_b": "Directed Exploration",
+        "mean_a": 0.15943857424626656,
+        "mean_b": 0.3434926215704149,
+        "n_animals": 5,
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p": 0.0625
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Exploit",
+        "state_b": "Left Bias",
+        "mean_a": 0.15943857424626656,
+        "mean_b": 0.2079758336901194,
+        "n_animals": 5,
+        "wilcoxon_stat": 2.0,
+        "wilcoxon_p": 0.1875
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Exploit",
+        "state_b": "Right Bias",
+        "mean_a": 0.15943857424626656,
+        "mean_b": 0.1987884337884338,
+        "n_animals": 5,
+        "wilcoxon_stat": 2.0,
+        "wilcoxon_p": 0.1875
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Directed Exploration",
+        "state_b": "Left Bias",
+        "mean_a": 0.3434926215704149,
+        "mean_b": 0.2079758336901194,
+        "n_animals": 5,
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p": 0.0625
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Directed Exploration",
+        "state_b": "Right Bias",
+        "mean_a": 0.3434926215704149,
+        "mean_b": 0.1987884337884338,
+        "n_animals": 5,
+        "wilcoxon_stat": 1.0,
+        "wilcoxon_p": 0.125
+      },
+      {
+        "bout_position": 1,
+        "state_a": "Left Bias",
+        "state_b": "Right Bias",
+        "mean_a": 0.2079758336901194,
+        "mean_b": 0.1987884337884338,
+        "n_animals": 5,
+        "wilcoxon_stat": 6.0,
+        "wilcoxon_p": 0.8125
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Exploit",
+        "state_b": "Left Bias",
+        "mean_a": 0.09167360119564245,
+        "mean_b": 0.47833583083583087,
+        "n_animals": 5,
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p": 0.0625
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Exploit",
+        "state_b": "Right Bias",
+        "mean_a": 0.09167360119564245,
+        "mean_b": 0.4671717171717171,
+        "n_animals": 5,
+        "wilcoxon_stat": 1.0,
+        "wilcoxon_p": 0.125
+      },
+      {
+        "bout_position": 3,
+        "state_a": "Left Bias",
+        "state_b": "Right Bias",
+        "mean_a": 0.47833583083583087,
+        "mean_b": 0.4671717171717171,
+        "n_animals": 5,
+        "wilcoxon_stat": 7.0,
+        "wilcoxon_p": 1.0
+      },
+      {
+        "bout_position": 5,
+        "state_a": "Exploit",
+        "state_b": "Left Bias",
+        "mean_a": 0.08211777863874622,
+        "mean_b": 0.6697916666666667,
+        "n_animals": 4,
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p": 0.125
+      },
+      {
+        "bout_position": 5,
+        "state_a": "Exploit",
+        "state_b": "Right Bias",
+        "mean_a": 0.07567823215656033,
+        "mean_b": 0.4270833333333333,
+        "n_animals": 4,
+        "wilcoxon_stat": 1.0,
+        "wilcoxon_p": 0.25
+      },
+      {
+        "bout_position": 5,
+        "state_a": "Left Bias",
+        "state_b": "Right Bias",
+        "mean_a": 0.6597222222222222,
+        "mean_b": 0.3194444444444444,
+        "n_animals": 3,
+        "wilcoxon_stat": 0.0,
+        "wilcoxon_p": 0.25
+      }
+    ]
+  },
+  "response_manifest": {
+    "R7_task_comparison_confound": {
+      "sentence": "RESOLVED by using the 2026 fully-uncued cohort instead of Fig 8's own snapshots: Has_Cued_Transitions is 0.0%/0.0% (80-20/100-0) in this cohort -- confirmed genuinely, symmetrically uncued for both conditions, unlike the first-pass finding on Fig 8's own snapshots (82.7% of 100-0 sessions cued there). Median block length is matched (20.0 vs 20.0 trials). all 5 of Fig 8's 5 animals ran 100-0 in this cohort, matching Fig 8's own n=5. Curriculum-order (session date) comparison is in curriculum_order above.",
+      "pct_cued_transitions_2026": {
+        "80-20": 0.0,
+        "100-0": 0.0
+      },
+      "block_length_summary": [
+        {
+          "condition": "100-0",
+          "median": 20.0,
+          "mean": 19.524979524979525,
+          "std": 2.8682101753944345,
+          "q25": 20.0,
+          "q75": 20.0,
+          "n_blocks": 1221
+        },
+        {
+          "condition": "80-20",
+          "median": 20.0,
+          "mean": 19.51093439363817,
+          "std": 2.4625941098101665,
+          "q25": 20.0,
+          "q75": 20.0,
+          "n_blocks": 1509
+        }
+      ],
+      "overlapping_animals_2026": [
+        "Fiona",
+        "Knuckles",
+        "Sonic",
+        "Sunflower",
+        "Zazu"
+      ]
+    },
+    "R7_task_statistics_null": {
+      "sentence": "Empirical p-values (null_shift_test above) test whether each state's real 100-0-minus-80-20 occupancy shift, on the 2026 uncued cohort, exceeds what a FIXED (80-20-fitted) agent strategy replayed on each condition's own real trial schedule would produce by chance alone. 24.2%/23.9% of 80-20/100-0 trials are Adapting-labeled; 20.4%/20.4% of trials have a rolling window spanning a block boundary. n=5 animals contribute to these p-values (see per-animal fitted params above).",
+      "null_shift_test": [
+        {
+          "state": "Exploit",
+          "observed_shift": 0.19098999999999994,
+          "null_mean_shift": 0.1592494788366431,
+          "null_std_shift": 0.009277890380112478,
+          "n_null_sims": 200,
+          "p_empirical": 0.0
+        },
+        {
+          "state": "Directed Exploration",
+          "observed_shift": -0.13206,
+          "null_mean_shift": -0.12104369084002879,
+          "null_std_shift": 0.0051729450539968625,
+          "n_null_sims": 200,
+          "p_empirical": 0.0
+        },
+        {
+          "state": "Random Exploration",
+          "observed_shift": -0.045309999999999996,
+          "null_mean_shift": -0.03582881118420483,
+          "null_std_shift": 0.0022499955135112625,
+          "n_null_sims": 200,
+          "p_empirical": 0.0
+        },
+        {
+          "state": "Left Bias",
+          "observed_shift": -0.016349999999999996,
+          "null_mean_shift": -0.004122100941473164,
+          "null_std_shift": 0.005418682844340892,
+          "n_null_sims": 200,
+          "p_empirical": 0.0
+        },
+        {
+          "state": "Right Bias",
+          "observed_shift": 0.004609999999999996,
+          "null_mean_shift": 0.0036770666116197766,
+          "null_std_shift": 0.005308602327965583,
+          "n_null_sims": 200,
+          "p_empirical": 0.475
+        },
+        {
+          "state": "Adapting (fast)",
+          "observed_shift": 0.034839999999999996,
+          "null_mean_shift": 0.0006304366687136987,
+          "null_std_shift": 0.005486121803335047,
+          "n_null_sims": 200,
+          "p_empirical": 0.0
+        },
+        {
+          "state": "Adapting (slow)",
+          "observed_shift": -0.037750000000000006,
+          "null_mean_shift": -0.003283764965820256,
+          "null_std_shift": 0.005486121803335047,
+          "n_null_sims": 200,
+          "p_empirical": 0.0
+        }
+      ],
+      "adaptation_window_cost": {
+        "80-20": {
+          "n_trials": 29442,
+          "pct_in_adaptation_window": 25.507778004211673,
+          "pct_rolling_window_straddles_transition": 20.42660145370559,
+          "pct_adapting_labeled": 24.234087358195776
+        },
+        "100-0": {
+          "n_trials": 23840,
+          "pct_in_adaptation_window": 25.46560402684564,
+          "pct_rolling_window_straddles_transition": 20.40687919463087,
+          "pct_adapting_labeled": 23.942953020134226
+        }
+      }
+    },
+    "R7_non_defining_validation": {
+      "sentence": "ITI (Unknown state excluded) and bout-termination hazard, on the 2026 uncued cohort, are reported per state in both conditions -- see iti_by_state/bout_hazard_summary above. Cross-state comparisons (bout_hazard_comparisons) use n=5 animals via paired Wilcoxon signed-rank tests -- see those tables for which comparisons reach significance at that n. Response latency was not attempted (ReactionTime already disclosed elsewhere as unreliable).",
+      "iti_by_state": {
+        "80-20": [
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "mean": 8.612659706740924,
+            "sem": 2.5301937441622315,
+            "n": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "mean": 11.165865886132583,
+            "sem": 2.8678781051481814,
+            "n": 5
+          },
+          {
+            "Behavioral_State": "Directed Exploration",
+            "mean": 11.647887228160133,
+            "sem": 3.2629797402410423,
+            "n": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "mean": 6.666043663692207,
+            "sem": 1.1249866333028276,
+            "n": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "mean": 5.680355502782958,
+            "sem": 0.7707839558326757,
+            "n": 5
+          },
+          {
+            "Behavioral_State": "Random Exploration",
+            "mean": 11.582111628830097,
+            "sem": 1.8666850385915281,
+            "n": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "mean": 23.549718190546695,
+            "sem": 10.165450504898693,
+            "n": 5
+          }
+        ],
+        "100-0": [
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "mean": 8.227355781210665,
+            "sem": 1.100154429777726,
+            "n": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "mean": 21.69216042923725,
+            "sem": 3.4971132957923268,
+            "n": 5
+          },
+          {
+            "Behavioral_State": "Directed Exploration",
+            "mean": 20.877803153672566,
+            "sem": 2.661015221588163,
+            "n": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "mean": 22.00607301556451,
+            "sem": 13.812270286264777,
+            "n": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "mean": 29.507834806677998,
+            "sem": 8.831150112349967,
+            "n": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "mean": 55.69304651281203,
+            "sem": 19.936505780512565,
+            "n": 5
+          }
+        ]
+      },
+      "bout_hazard_summary": {
+        "80-20": [
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 0,
+            "hazard_mean": 0.1411569110093362,
+            "hazard_sem": 0.05315936833855081,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 1,
+            "hazard_mean": 0.12290793178188135,
+            "hazard_sem": 0.024614372050188814,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 2,
+            "hazard_mean": 0.10004521404521405,
+            "hazard_sem": 0.014088301057707009,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 3,
+            "hazard_mean": 0.10658297258297258,
+            "hazard_sem": 0.018652897985164042,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 4,
+            "hazard_mean": 0.11213756613756613,
+            "hazard_sem": 0.006800698720971133,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 5,
+            "hazard_mean": 0.14965079365079365,
+            "hazard_sem": 0.011058537753411986,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 6,
+            "hazard_mean": 0.2194017094017094,
+            "hazard_sem": 0.06258059891808918,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 7,
+            "hazard_mean": 0.17867132867132868,
+            "hazard_sem": 0.037447948744871395,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 8,
+            "hazard_mean": 0.21643772893772892,
+            "hazard_sem": 0.08647828692611473,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 9,
+            "hazard_mean": 0.31916666666666665,
+            "hazard_sem": 0.12737739202856996,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 0,
+            "hazard_mean": 0.2348835961529531,
+            "hazard_sem": 0.07152682788600788,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 1,
+            "hazard_mean": 0.2345010915010915,
+            "hazard_sem": 0.050243370506628506,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 2,
+            "hazard_mean": 0.21964247921390778,
+            "hazard_sem": 0.04329080035740258,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 3,
+            "hazard_mean": 0.2839682539682539,
+            "hazard_sem": 0.03505399319480572,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 4,
+            "hazard_mean": 0.3181782291782292,
+            "hazard_sem": 0.04813200880643693,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 5,
+            "hazard_mean": 0.3092193520764949,
+            "hazard_sem": 0.02098094864092919,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 6,
+            "hazard_mean": 0.2325925925925926,
+            "hazard_sem": 0.054502480720274776,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 7,
+            "hazard_mean": 0.2990417915417915,
+            "hazard_sem": 0.03569225142055387,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 8,
+            "hazard_mean": 0.2617463092463092,
+            "hazard_sem": 0.05340539879142154,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 9,
+            "hazard_mean": 0.3169139194139194,
+            "hazard_sem": 0.08988775097958379,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Directed Exploration",
+            "Bout_Position": 0,
+            "hazard_mean": 0.25548913806424006,
+            "hazard_sem": 0.055220816727381584,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Directed Exploration",
+            "Bout_Position": 1,
+            "hazard_mean": 0.1990802403848785,
+            "hazard_sem": 0.03150604418213115,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Directed Exploration",
+            "Bout_Position": 2,
+            "hazard_mean": 0.1407500146956929,
+            "hazard_sem": 0.024232096392275342,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Directed Exploration",
+            "Bout_Position": 3,
+            "hazard_mean": 0.1835447049796895,
+            "hazard_sem": 0.044007828767032534,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Directed Exploration",
+            "Bout_Position": 4,
+            "hazard_mean": 0.13688644688644688,
+            "hazard_sem": 0.01789479401074577,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 0,
+            "hazard_mean": 0.19459846289823407,
+            "hazard_sem": 0.058141489722943814,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 1,
+            "hazard_mean": 0.13847149147149146,
+            "hazard_sem": 0.03911567977519702,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 2,
+            "hazard_mean": 0.09421978021978021,
+            "hazard_sem": 0.007388221383787297,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 3,
+            "hazard_mean": 0.055195101195101196,
+            "hazard_sem": 0.005069714506750171,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 4,
+            "hazard_mean": 0.07332317993324185,
+            "hazard_sem": 0.006047172409519797,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 5,
+            "hazard_mean": 0.09666222536231958,
+            "hazard_sem": 0.012192118119250236,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 6,
+            "hazard_mean": 0.07875600018702725,
+            "hazard_sem": 0.008934660428706921,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 7,
+            "hazard_mean": 0.0912776713597147,
+            "hazard_sem": 0.009097799200892315,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 8,
+            "hazard_mean": 0.09950102019297066,
+            "hazard_sem": 0.014324846720324578,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 9,
+            "hazard_mean": 0.08984549111019699,
+            "hazard_sem": 0.0160680933430461,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 0,
+            "hazard_mean": 0.1524602980164967,
+            "hazard_sem": 0.09272642205287299,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 1,
+            "hazard_mean": 0.3636401746401746,
+            "hazard_sem": 0.1190709422695317,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 2,
+            "hazard_mean": 0.35755170755170756,
+            "hazard_sem": 0.0935861416041458,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 3,
+            "hazard_mean": 0.5504731194731194,
+            "hazard_sem": 0.13600408119631344,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 4,
+            "hazard_mean": 0.3338860544217687,
+            "hazard_sem": 0.07041875320881973,
+            "n_animals": 4
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 5,
+            "hazard_mean": 0.30344973544973547,
+            "hazard_sem": 0.14779089142519372,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 6,
+            "hazard_mean": 0.3377777777777778,
+            "hazard_sem": 0.1891044521611284,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 7,
+            "hazard_mean": 0.40200320512820514,
+            "hazard_sem": 0.19944837391271628,
+            "n_animals": 4
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 8,
+            "hazard_mean": 0.36190476190476195,
+            "hazard_sem": 0.03809523809523811,
+            "n_animals": 3
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 9,
+            "hazard_mean": 0.2623015873015873,
+            "hazard_sem": 0.13270887879285256,
+            "n_animals": 3
+          },
+          {
+            "Behavioral_State": "Random Exploration",
+            "Bout_Position": 0,
+            "hazard_mean": 0.2717112695239631,
+            "hazard_sem": 0.04708904180065046,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Random Exploration",
+            "Bout_Position": 1,
+            "hazard_mean": 0.36450096673029,
+            "hazard_sem": 0.07306445591980092,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Random Exploration",
+            "Bout_Position": 2,
+            "hazard_mean": 0.4612962962962963,
+            "hazard_sem": 0.04572191845450596,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Random Exploration",
+            "Bout_Position": 3,
+            "hazard_mean": 0.7333333333333333,
+            "hazard_sem": 0.19436506316151,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Random Exploration",
+            "Bout_Position": 4,
+            "hazard_mean": 0.0,
+            "hazard_sem": NaN,
+            "n_animals": 1
+          },
+          {
+            "Behavioral_State": "Random Exploration",
+            "Bout_Position": 7,
+            "hazard_mean": 0.0,
+            "hazard_sem": NaN,
+            "n_animals": 1
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 0,
+            "hazard_mean": 0.15135714285714283,
+            "hazard_sem": 0.03628118939554843,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 1,
+            "hazard_mean": 0.3792929292929293,
+            "hazard_sem": 0.21577008343422813,
+            "n_animals": 4
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 2,
+            "hazard_mean": 0.248489010989011,
+            "hazard_sem": 0.09727537611341854,
+            "n_animals": 4
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 3,
+            "hazard_mean": 0.31327966742252455,
+            "hazard_sem": 0.05698940722252461,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 4,
+            "hazard_mean": 0.4017222222222222,
+            "hazard_sem": 0.08057061161980913,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 5,
+            "hazard_mean": 0.32892255892255895,
+            "hazard_sem": 0.09891291470385709,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 6,
+            "hazard_mean": 0.5611111111111111,
+            "hazard_sem": 0.17262001053878076,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 7,
+            "hazard_mean": 0.4725,
+            "hazard_sem": 0.18468065530651673,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 8,
+            "hazard_mean": 0.42857142857142855,
+            "hazard_sem": 0.16444092047459052,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 9,
+            "hazard_mean": 0.3619047619047619,
+            "hazard_sem": 0.17934751985968078,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Unknown",
+            "Bout_Position": 0,
+            "hazard_mean": 0.14666666666666667,
+            "hazard_sem": 0.09225568335398698,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Unknown",
+            "Bout_Position": 1,
+            "hazard_mean": 0.09025641025641026,
+            "hazard_sem": 0.07471356656103947,
+            "n_animals": 5
+          }
+        ],
+        "100-0": [
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 0,
+            "hazard_mean": 0.08721613605097768,
+            "hazard_sem": 0.011650940871927463,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 1,
+            "hazard_mean": 0.08198267749382107,
+            "hazard_sem": 0.02113966243180087,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 2,
+            "hazard_mean": 0.10126970172445285,
+            "hazard_sem": 0.0041964448043364695,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 3,
+            "hazard_mean": 0.1422292914655552,
+            "hazard_sem": 0.014266637502952824,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 4,
+            "hazard_mean": 0.17949328449328447,
+            "hazard_sem": 0.028637418835432256,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 5,
+            "hazard_mean": 0.271965811965812,
+            "hazard_sem": 0.04541172160819243,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 6,
+            "hazard_mean": 0.3364393939393939,
+            "hazard_sem": 0.03436180250036921,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 7,
+            "hazard_mean": 0.4902380952380952,
+            "hazard_sem": 0.09629061265859615,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 8,
+            "hazard_mean": 0.32555555555555554,
+            "hazard_sem": 0.1321661879399111,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (fast)",
+            "Bout_Position": 9,
+            "hazard_mean": 0.41785714285714287,
+            "hazard_sem": 0.06570307012641252,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 0,
+            "hazard_mean": 0.11069251566504312,
+            "hazard_sem": 0.017426384091858645,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 1,
+            "hazard_mean": 0.23237932702218417,
+            "hazard_sem": 0.031182487016574962,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 2,
+            "hazard_mean": 0.21307720057720053,
+            "hazard_sem": 0.04527937642177826,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 3,
+            "hazard_mean": 0.25877489177489177,
+            "hazard_sem": 0.058029552836937975,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 4,
+            "hazard_mean": 0.3438239538239538,
+            "hazard_sem": 0.07291696184776511,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 5,
+            "hazard_mean": 0.3864102564102564,
+            "hazard_sem": 0.10329435544054531,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 6,
+            "hazard_mean": 0.17333333333333334,
+            "hazard_sem": 0.05930148958219064,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 7,
+            "hazard_mean": 0.27999999999999997,
+            "hazard_sem": 0.08455767262643882,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 8,
+            "hazard_mean": 0.2561375661375661,
+            "hazard_sem": 0.09170979005051133,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Adapting (slow)",
+            "Bout_Position": 9,
+            "hazard_mean": 0.44142857142857145,
+            "hazard_sem": 0.15423279515732316,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Directed Exploration",
+            "Bout_Position": 0,
+            "hazard_mean": 0.21110261025337004,
+            "hazard_sem": 0.022398801323184028,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Directed Exploration",
+            "Bout_Position": 1,
+            "hazard_mean": 0.3434926215704149,
+            "hazard_sem": 0.022318779951647376,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Directed Exploration",
+            "Bout_Position": 2,
+            "hazard_mean": 0.06929260965543413,
+            "hazard_sem": 0.004177927824885868,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 0,
+            "hazard_mean": 0.25176822372736807,
+            "hazard_sem": 0.02343412739650988,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 1,
+            "hazard_mean": 0.15943857424626656,
+            "hazard_sem": 0.0160051826096798,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 2,
+            "hazard_mean": 0.1236470434327577,
+            "hazard_sem": 0.019031987457614353,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 3,
+            "hazard_mean": 0.09167360119564245,
+            "hazard_sem": 0.010394641430383867,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 4,
+            "hazard_mean": 0.07489642387003481,
+            "hazard_sem": 0.005711258544537991,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 5,
+            "hazard_mean": 0.07599959067213652,
+            "hazard_sem": 0.01424483568838582,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 6,
+            "hazard_mean": 0.05314428002344079,
+            "hazard_sem": 0.014327711265755383,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 7,
+            "hazard_mean": 0.07737912961645468,
+            "hazard_sem": 0.014107974294165436,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 8,
+            "hazard_mean": 0.05370574678184446,
+            "hazard_sem": 0.007085672660319584,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Exploit",
+            "Bout_Position": 9,
+            "hazard_mean": 0.04673699629526697,
+            "hazard_sem": 0.006101619085558862,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 0,
+            "hazard_mean": 0.16609216165098517,
+            "hazard_sem": 0.044062240514961784,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 1,
+            "hazard_mean": 0.2079758336901194,
+            "hazard_sem": 0.03774119159020657,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 2,
+            "hazard_mean": 0.4241668252382538,
+            "hazard_sem": 0.09941403366118629,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 3,
+            "hazard_mean": 0.47833583083583087,
+            "hazard_sem": 0.025831708683606007,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 4,
+            "hazard_mean": 0.4116666666666666,
+            "hazard_sem": 0.1776310158102401,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 5,
+            "hazard_mean": 0.6697916666666667,
+            "hazard_sem": 0.06462532237185875,
+            "n_animals": 4
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 6,
+            "hazard_mean": 0.18452380952380953,
+            "hazard_sem": 0.10752796749872402,
+            "n_animals": 4
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 7,
+            "hazard_mean": 0.6770833333333333,
+            "hazard_sem": 0.12543327686241973,
+            "n_animals": 4
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 8,
+            "hazard_mean": 0.8333333333333334,
+            "hazard_sem": 0.16666666666666666,
+            "n_animals": 3
+          },
+          {
+            "Behavioral_State": "Left Bias",
+            "Bout_Position": 9,
+            "hazard_mean": 0.5833333333333334,
+            "hazard_sem": 0.41666666666666663,
+            "n_animals": 2
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 0,
+            "hazard_mean": 0.16262582328968883,
+            "hazard_sem": 0.033911245495684895,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 1,
+            "hazard_mean": 0.1987884337884338,
+            "hazard_sem": 0.03205789573921865,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 2,
+            "hazard_mean": 0.45885443921158203,
+            "hazard_sem": 0.0603380923954226,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 3,
+            "hazard_mean": 0.4671717171717171,
+            "hazard_sem": 0.12829923143359184,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 4,
+            "hazard_mean": 0.5041666666666667,
+            "hazard_sem": 0.1382555001919755,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 5,
+            "hazard_mean": 0.4270833333333333,
+            "hazard_sem": 0.13217268271301583,
+            "n_animals": 4
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 6,
+            "hazard_mean": 0.375,
+            "hazard_sem": 0.07978559231302818,
+            "n_animals": 4
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 7,
+            "hazard_mean": 0.41666666666666663,
+            "hazard_sem": 0.14433756729740643,
+            "n_animals": 4
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 8,
+            "hazard_mean": 0.25,
+            "hazard_sem": 0.14433756729740643,
+            "n_animals": 4
+          },
+          {
+            "Behavioral_State": "Right Bias",
+            "Bout_Position": 9,
+            "hazard_mean": 0.25,
+            "hazard_sem": 0.25,
+            "n_animals": 4
+          },
+          {
+            "Behavioral_State": "Unknown",
+            "Bout_Position": 0,
+            "hazard_mean": 0.4433928571428572,
+            "hazard_sem": 0.056494367156453416,
+            "n_animals": 5
+          },
+          {
+            "Behavioral_State": "Unknown",
+            "Bout_Position": 1,
+            "hazard_mean": 0.35619047619047617,
+            "hazard_sem": 0.08670590425224539,
+            "n_animals": 5
+          }
+        ]
+      }
+    },
+    "R7_verdict": "Comment 1 (task-comparison confound): RESOLVED for this rebuild -- the 2026 cohort is confirmed fully uncued in both conditions and its block lengths are matched, directly fixing the asymmetry found in Fig 8's own snapshots (82.7% of 100-0 sessions cued there), with all 5 of Fig 8's 5 animals contributing (n=5). Comment 2 (definitional circularity): the task-statistics null's per-state p-values (see null_shift_test) are the actual per-state verdict -- not asserted uniformly here. Comment 3 (mild circularity): ITI and bout-hazard are reported by state in both conditions (Unknown state excluded from ITI); see bout_hazard_comparisons for which cross-state differences reach significance at n=5."
+  }
+}
