@@ -106,6 +106,21 @@ def simulate_null_occupancy(df_80, df_100, fitted_params_by_animal, rolling_wind
     return pd.DataFrame(rows)
 
 
+def per_sim_state_shifts(null_occ_df):
+    """The null (100-0 minus 80-20) occupancy shift for each (sim, state)
+    -- one row per simulated realization, averaged across animals first
+    (matching this pipeline's per-animal-then-pooled convention). This is
+    the actual null DISTRIBUTION (e.g. `n_sims` draws per state), not just
+    its mean/std -- used both by `null_shift_test`'s p-value calculation
+    and by the CDF plot, which shows the distribution's full shape rather
+    than collapsing it to a mean+SEM (the shift is not always symmetric).
+    """
+    pivot = null_occ_df.pivot_table(index=["animal", "sim", "state"], columns="condition", values="occupancy")
+    pivot = pivot.reset_index()
+    pivot["shift"] = pivot["100-0"] - pivot["80-20"]
+    return pivot.groupby(["sim", "state"])["shift"].mean().reset_index()
+
+
 def null_shift_test(null_occ_df, observed_shift_by_state, states):
     """Empirical two-sided p-value per state: fraction of null sims whose
     simulated (100-0 minus 80-20) occupancy shift -- averaged across
@@ -113,10 +128,7 @@ def null_shift_test(null_occ_df, observed_shift_by_state, states):
     is at least as extreme as the real observed shift (`observed_shift_
     by_state[state]`, computed from Fig 8's own real classified data).
     """
-    pivot = null_occ_df.pivot_table(index=["animal", "sim", "state"], columns="condition", values="occupancy")
-    pivot = pivot.reset_index()
-    pivot["shift"] = pivot["100-0"] - pivot["80-20"]
-    per_sim_state = pivot.groupby(["sim", "state"])["shift"].mean().reset_index()
+    per_sim_state = per_sim_state_shifts(null_occ_df)
 
     rows = []
     for state in states:

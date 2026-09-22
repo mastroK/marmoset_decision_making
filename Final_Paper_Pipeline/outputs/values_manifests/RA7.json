@@ -164,7 +164,7 @@
     {
       "state": "Exploit",
       "observed_shift": 0.19098999999999994,
-      "null_mean_shift": 0.1592494788366431,
+      "null_mean_shift": 0.15924947883664312,
       "null_std_shift": 0.009277890380112478,
       "n_null_sims": 200,
       "p_empirical": 0.0
@@ -173,30 +173,30 @@
       "state": "Directed Exploration",
       "observed_shift": -0.13206,
       "null_mean_shift": -0.12104369084002879,
-      "null_std_shift": 0.0051729450539968625,
+      "null_std_shift": 0.005172945053996863,
       "n_null_sims": 200,
       "p_empirical": 0.0
     },
     {
       "state": "Random Exploration",
       "observed_shift": -0.045309999999999996,
-      "null_mean_shift": -0.03582881118420483,
-      "null_std_shift": 0.0022499955135112625,
+      "null_mean_shift": -0.03582881118420478,
+      "null_std_shift": 0.0022499955135112646,
       "n_null_sims": 200,
       "p_empirical": 0.0
     },
     {
       "state": "Left Bias",
       "observed_shift": -0.016349999999999996,
-      "null_mean_shift": -0.004122100941473164,
-      "null_std_shift": 0.005418682844340892,
+      "null_mean_shift": -0.004122100941473165,
+      "null_std_shift": 0.0054186828443408925,
       "n_null_sims": 200,
       "p_empirical": 0.0
     },
     {
       "state": "Right Bias",
       "observed_shift": 0.004609999999999996,
-      "null_mean_shift": 0.0036770666116197766,
+      "null_mean_shift": 0.0036770666116197758,
       "null_std_shift": 0.005308602327965583,
       "n_null_sims": 200,
       "p_empirical": 0.475
@@ -204,16 +204,16 @@
     {
       "state": "Adapting (fast)",
       "observed_shift": 0.034839999999999996,
-      "null_mean_shift": 0.0006304366687136987,
-      "null_std_shift": 0.005486121803335047,
+      "null_mean_shift": 0.0006304366687136953,
+      "null_std_shift": 0.005486121803335049,
       "n_null_sims": 200,
       "p_empirical": 0.0
     },
     {
       "state": "Adapting (slow)",
       "observed_shift": -0.037750000000000006,
-      "null_mean_shift": -0.003283764965820256,
-      "null_std_shift": 0.005486121803335047,
+      "null_mean_shift": -0.0032837649658202595,
+      "null_std_shift": 0.005486121803335048,
       "n_null_sims": 200,
       "p_empirical": 0.0
     }
@@ -1532,7 +1532,7 @@
         {
           "state": "Exploit",
           "observed_shift": 0.19098999999999994,
-          "null_mean_shift": 0.1592494788366431,
+          "null_mean_shift": 0.15924947883664312,
           "null_std_shift": 0.009277890380112478,
           "n_null_sims": 200,
           "p_empirical": 0.0
@@ -1541,30 +1541,30 @@
           "state": "Directed Exploration",
           "observed_shift": -0.13206,
           "null_mean_shift": -0.12104369084002879,
-          "null_std_shift": 0.0051729450539968625,
+          "null_std_shift": 0.005172945053996863,
           "n_null_sims": 200,
           "p_empirical": 0.0
         },
         {
           "state": "Random Exploration",
           "observed_shift": -0.045309999999999996,
-          "null_mean_shift": -0.03582881118420483,
-          "null_std_shift": 0.0022499955135112625,
+          "null_mean_shift": -0.03582881118420478,
+          "null_std_shift": 0.0022499955135112646,
           "n_null_sims": 200,
           "p_empirical": 0.0
         },
         {
           "state": "Left Bias",
           "observed_shift": -0.016349999999999996,
-          "null_mean_shift": -0.004122100941473164,
-          "null_std_shift": 0.005418682844340892,
+          "null_mean_shift": -0.004122100941473165,
+          "null_std_shift": 0.0054186828443408925,
           "n_null_sims": 200,
           "p_empirical": 0.0
         },
         {
           "state": "Right Bias",
           "observed_shift": 0.004609999999999996,
-          "null_mean_shift": 0.0036770666116197766,
+          "null_mean_shift": 0.0036770666116197758,
           "null_std_shift": 0.005308602327965583,
           "n_null_sims": 200,
           "p_empirical": 0.475
@@ -1572,16 +1572,16 @@
         {
           "state": "Adapting (fast)",
           "observed_shift": 0.034839999999999996,
-          "null_mean_shift": 0.0006304366687136987,
-          "null_std_shift": 0.005486121803335047,
+          "null_mean_shift": 0.0006304366687136953,
+          "null_std_shift": 0.005486121803335049,
           "n_null_sims": 200,
           "p_empirical": 0.0
         },
         {
           "state": "Adapting (slow)",
           "observed_shift": -0.037750000000000006,
-          "null_mean_shift": -0.003283764965820256,
-          "null_std_shift": 0.005486121803335047,
+          "null_mean_shift": -0.0032837649658202595,
+          "null_std_shift": 0.005486121803335048,
           "n_null_sims": 200,
           "p_empirical": 0.0
         }
