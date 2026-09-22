@@ -1,0 +1,901 @@
+{
+  "seed": 42,
+  "min_sessions_stable": 5,
+  "qlearn_bounds": {
+    "alpha": [
+      0.0001,
+      0.9999
+    ],
+    "beta": [
+      0.001,
+      50.0
+    ],
+    "kappa": [
+      -10.0,
+      10.0
+    ]
+  },
+  "figures": {
+    "three_arm_comparison": "figures/three_arm_comparison.svg"
+  },
+  "pooling_decision": "DCZ+saline and both rounds pooled together, per user 2026-09-22",
+  "session_trial_counts": [
+    {
+      "Mouse": "WCL1",
+      "Condition": "100-0",
+      "n_sessions": 1,
+      "n_trials": 69,
+      "unstable": true
+    },
+    {
+      "Mouse": "WCL1",
+      "Condition": "80-20",
+      "n_sessions": 13,
+      "n_trials": 6786,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL1",
+      "Condition": "90-10",
+      "n_sessions": 22,
+      "n_trials": 9927,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL2",
+      "Condition": "80-20",
+      "n_sessions": 13,
+      "n_trials": 6465,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL2",
+      "Condition": "90-10",
+      "n_sessions": 22,
+      "n_trials": 9385,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL3",
+      "Condition": "100-0",
+      "n_sessions": 3,
+      "n_trials": 780,
+      "unstable": true
+    },
+    {
+      "Mouse": "WCL3",
+      "Condition": "80-20",
+      "n_sessions": 11,
+      "n_trials": 6270,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL3",
+      "Condition": "90-10",
+      "n_sessions": 23,
+      "n_trials": 10690,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL4",
+      "Condition": "80-20",
+      "n_sessions": 14,
+      "n_trials": 7244,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL4",
+      "Condition": "90-10",
+      "n_sessions": 20,
+      "n_trials": 9024,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL5",
+      "Condition": "80-20",
+      "n_sessions": 11,
+      "n_trials": 5010,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL5",
+      "Condition": "90-10",
+      "n_sessions": 24,
+      "n_trials": 9573,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL6",
+      "Condition": "100-0",
+      "n_sessions": 14,
+      "n_trials": 3016,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL6",
+      "Condition": "80-20",
+      "n_sessions": 12,
+      "n_trials": 4066,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL6",
+      "Condition": "90-10",
+      "n_sessions": 20,
+      "n_trials": 6751,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL7",
+      "Condition": "100-0",
+      "n_sessions": 4,
+      "n_trials": 471,
+      "unstable": true
+    },
+    {
+      "Mouse": "WCL7",
+      "Condition": "80-20",
+      "n_sessions": 11,
+      "n_trials": 6074,
+      "unstable": false
+    },
+    {
+      "Mouse": "WCL7",
+      "Condition": "90-10",
+      "n_sessions": 22,
+      "n_trials": 11151,
+      "unstable": false
+    }
+  ],
+  "occupancy": [
+    {
+      "Mouse": "WCL1",
+      "Condition": "100-0",
+      "Exploitation": 0.014925373134328358,
+      "Directed Exploration": 0.208955223880597,
+      "Random Exploration": 0.0,
+      "Left Bias": 0.40298507462686567,
+      "Right Bias": 0.373134328358209,
+      "Bias_Total": 0.7761194029850746
+    },
+    {
+      "Mouse": "WCL1",
+      "Condition": "80-20",
+      "Exploitation": 0.5992603550295857,
+      "Directed Exploration": 0.11937869822485207,
+      "Random Exploration": 0.0010355029585798817,
+      "Left Bias": 0.13920118343195267,
+      "Right Bias": 0.1411242603550296,
+      "Bias_Total": 0.28032544378698226
+    },
+    {
+      "Mouse": "WCL1",
+      "Condition": "90-10",
+      "Exploitation": 0.668015784680765,
+      "Directed Exploration": 0.09936254173833856,
+      "Random Exploration": 0.0007082869574015987,
+      "Left Bias": 0.11626024486491957,
+      "Right Bias": 0.11565314175857533,
+      "Bias_Total": 0.2319133866234949
+    },
+    {
+      "Mouse": "WCL2",
+      "Condition": "80-20",
+      "Exploitation": 0.5966765025625097,
+      "Directed Exploration": 0.10420872806336387,
+      "Random Exploration": 0.0010871253300201895,
+      "Left Bias": 0.1251747165708961,
+      "Right Bias": 0.17285292747321013,
+      "Bias_Total": 0.2980276440441062
+    },
+    {
+      "Mouse": "WCL2",
+      "Condition": "90-10",
+      "Exploitation": 0.6364414944866716,
+      "Directed Exploration": 0.10095278878064447,
+      "Random Exploration": 0.0005352745958676801,
+      "Left Bias": 0.11915212504014559,
+      "Right Bias": 0.1429183170966706,
+      "Bias_Total": 0.2620704421368162
+    },
+    {
+      "Mouse": "WCL3",
+      "Condition": "100-0",
+      "Exploitation": 0.7054263565891473,
+      "Directed Exploration": 0.09302325581395349,
+      "Random Exploration": 0.0,
+      "Left Bias": 0.10465116279069768,
+      "Right Bias": 0.09689922480620156,
+      "Bias_Total": 0.20155038759689925
+    },
+    {
+      "Mouse": "WCL3",
+      "Condition": "80-20",
+      "Exploitation": 0.6182778489116517,
+      "Directed Exploration": 0.07810499359795134,
+      "Random Exploration": 0.0008002560819462228,
+      "Left Bias": 0.15989116517285532,
+      "Right Bias": 0.1429257362355954,
+      "Bias_Total": 0.30281690140845074
+    },
+    {
+      "Mouse": "WCL3",
+      "Condition": "90-10",
+      "Exploitation": 0.6485343855693348,
+      "Directed Exploration": 0.08831266441187524,
+      "Random Exploration": 0.0003757985719654265,
+      "Left Bias": 0.13143555054490794,
+      "Right Bias": 0.13134160090191657,
+      "Bias_Total": 0.2627771514468245
+    },
+    {
+      "Mouse": "WCL4",
+      "Condition": "80-20",
+      "Exploitation": 0.6226441241685144,
+      "Directed Exploration": 0.0975609756097561,
+      "Random Exploration": 0.0016629711751662971,
+      "Left Bias": 0.13428492239467849,
+      "Right Bias": 0.1438470066518847,
+      "Bias_Total": 0.2781319290465632
+    },
+    {
+      "Mouse": "WCL4",
+      "Condition": "90-10",
+      "Exploitation": 0.6728628673196795,
+      "Directed Exploration": 0.09617097061442564,
+      "Random Exploration": 0.0007791629563668745,
+      "Left Bias": 0.11242208370436331,
+      "Right Bias": 0.11776491540516473,
+      "Bias_Total": 0.23018699910952806
+    },
+    {
+      "Mouse": "WCL5",
+      "Condition": "80-20",
+      "Exploitation": 0.6054530874097834,
+      "Directed Exploration": 0.11267040898155574,
+      "Random Exploration": 0.0018043303929430633,
+      "Left Bias": 0.14795509222133119,
+      "Right Bias": 0.13211708099438652,
+      "Bias_Total": 0.2800721732157177
+    },
+    {
+      "Mouse": "WCL5",
+      "Condition": "90-10",
+      "Exploitation": 0.6593175853018373,
+      "Directed Exploration": 0.09007874015748031,
+      "Random Exploration": 0.0014698162729658792,
+      "Left Bias": 0.1378477690288714,
+      "Right Bias": 0.11128608923884514,
+      "Bias_Total": 0.24913385826771653
+    },
+    {
+      "Mouse": "WCL6",
+      "Condition": "100-0",
+      "Exploitation": 0.49464524765729584,
+      "Directed Exploration": 0.10307898259705489,
+      "Random Exploration": 0.025100401606425703,
+      "Left Bias": 0.18440428380187415,
+      "Right Bias": 0.1927710843373494,
+      "Bias_Total": 0.3771753681392236
+    },
+    {
+      "Mouse": "WCL6",
+      "Condition": "80-20",
+      "Exploitation": 0.5675408213755566,
+      "Directed Exploration": 0.10885700148441366,
+      "Random Exploration": 0.0012370113805047005,
+      "Left Bias": 0.14646214745175656,
+      "Right Bias": 0.17590301830776844,
+      "Bias_Total": 0.322365165759525
+    },
+    {
+      "Mouse": "WCL6",
+      "Condition": "90-10",
+      "Exploitation": 0.6319475488004769,
+      "Directed Exploration": 0.10475338995678736,
+      "Random Exploration": 0.00029801817910892565,
+      "Left Bias": 0.13530025331545223,
+      "Right Bias": 0.12770078974817464,
+      "Bias_Total": 0.26300104306362687
+    },
+    {
+      "Mouse": "WCL7",
+      "Condition": "100-0",
+      "Exploitation": 0.23974082073434125,
+      "Directed Exploration": 0.17062634989200864,
+      "Random Exploration": 0.012958963282937365,
+      "Left Bias": 0.2505399568034557,
+      "Right Bias": 0.326133909287257,
+      "Bias_Total": 0.5766738660907127
+    },
+    {
+      "Mouse": "WCL7",
+      "Condition": "80-20",
+      "Exploitation": 0.5986450760079313,
+      "Directed Exploration": 0.09517514871116986,
+      "Random Exploration": 0.0008261731658955717,
+      "Left Bias": 0.17481824190350298,
+      "Right Bias": 0.13053536021150033,
+      "Bias_Total": 0.3053536021150033
+    },
+    {
+      "Mouse": "WCL7",
+      "Condition": "90-10",
+      "Exploitation": 0.67308904294589,
+      "Directed Exploration": 0.09003331232556046,
+      "Random Exploration": 0.00036013324930224183,
+      "Left Bias": 0.12244530476276222,
+      "Right Bias": 0.1140722067164851,
+      "Bias_Total": 0.23651751147924732
+    }
+  ],
+  "occupancy_deltas_9010_to_8020": [
+    {
+      "Mouse": "WCL1",
+      "Exploitation": -0.0687554296511792,
+      "Directed Exploration": 0.020016156486513517,
+      "Random Exploration": 0.000327216001178283,
+      "Left Bias": 0.02294093856703311,
+      "Right Bias": 0.025471118596454262,
+      "Bias_Total": 0.04841205716348737,
+      "virus_group_inferred": "active_dreadd_inferred"
+    },
+    {
+      "Mouse": "WCL2",
+      "Exploitation": -0.03976499192416194,
+      "Directed Exploration": 0.003255939282719403,
+      "Random Exploration": 0.0005518507341525094,
+      "Left Bias": 0.006022591530750507,
+      "Right Bias": 0.029934610376539522,
+      "Bias_Total": 0.035957201907290015,
+      "virus_group_inferred": "control"
+    },
+    {
+      "Mouse": "WCL3",
+      "Exploitation": -0.03025653665768313,
+      "Directed Exploration": -0.010207670813923903,
+      "Random Exploration": 0.00042445750998079625,
+      "Left Bias": 0.02845561462794738,
+      "Right Bias": 0.01158413533367883,
+      "Bias_Total": 0.040039749961626236,
+      "virus_group_inferred": "active_dreadd_inferred"
+    },
+    {
+      "Mouse": "WCL4",
+      "Exploitation": -0.050218743151165035,
+      "Directed Exploration": 0.0013900049953304572,
+      "Random Exploration": 0.0008838082187994226,
+      "Left Bias": 0.021862838690315176,
+      "Right Bias": 0.02608209124671998,
+      "Bias_Total": 0.04794492993703514,
+      "virus_group_inferred": "control"
+    },
+    {
+      "Mouse": "WCL5",
+      "Exploitation": -0.05386449789205383,
+      "Directed Exploration": 0.022591668824075428,
+      "Random Exploration": 0.00033451411997718417,
+      "Left Bias": 0.0101073231924598,
+      "Right Bias": 0.020830991755541373,
+      "Bias_Total": 0.030938314948001172,
+      "virus_group_inferred": "control"
+    },
+    {
+      "Mouse": "WCL6",
+      "Exploitation": -0.06440672742492026,
+      "Directed Exploration": 0.004103611527626297,
+      "Random Exploration": 0.0009389932013957749,
+      "Left Bias": 0.011161894136304334,
+      "Right Bias": 0.0482022285595938,
+      "Bias_Total": 0.059364122695898136,
+      "virus_group_inferred": "control"
+    },
+    {
+      "Mouse": "WCL7",
+      "Exploitation": -0.07444396693795874,
+      "Directed Exploration": 0.005141836385609402,
+      "Random Exploration": 0.0004660399165933299,
+      "Left Bias": 0.05237293714074076,
+      "Right Bias": 0.01646315349501523,
+      "Bias_Total": 0.06883609063575596,
+      "virus_group_inferred": "active_dreadd_inferred"
+    }
+  ],
+  "occupancy_test_9010_to_8020": [
+    {
+      "state": "Exploitation",
+      "n": 7,
+      "n_pos": 0,
+      "n_neg": 7,
+      "n_zero": 0,
+      "mean_delta": -0.054530127662731735,
+      "t": -9.056321852202872,
+      "p_ttest": 0.00010163227789370496,
+      "p_wilcoxon": 0.015625
+    },
+    {
+      "state": "Directed Exploration",
+      "n": 7,
+      "n_pos": 6,
+      "n_neg": 1,
+      "n_zero": 0,
+      "mean_delta": 0.0066130780982786574,
+      "t": 1.5496142665190875,
+      "p_ttest": 0.17220908400622015,
+      "p_wilcoxon": 0.15625
+    },
+    {
+      "state": "Random Exploration",
+      "n": 7,
+      "n_pos": 7,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.0005609828145824715,
+      "t": 5.891654280947535,
+      "p_ttest": 0.0010610820276924452,
+      "p_wilcoxon": 0.015625
+    },
+    {
+      "state": "Left Bias",
+      "n": 7,
+      "n_pos": 7,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.02184630541222158,
+      "t": 3.6813139215362125,
+      "p_ttest": 0.010314564559907787,
+      "p_wilcoxon": 0.015625
+    },
+    {
+      "state": "Right Bias",
+      "n": 7,
+      "n_pos": 7,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.025509761337649,
+      "t": 5.729753357147487,
+      "p_ttest": 0.0012266716105019894,
+      "p_wilcoxon": 0.015625
+    },
+    {
+      "state": "Bias_Total",
+      "n": 7,
+      "n_pos": 7,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.04735606674987058,
+      "t": 9.426201211177421,
+      "p_ttest": 8.1045287823276e-05,
+      "p_wilcoxon": 0.015625
+    }
+  ],
+  "loo_sign_flips": 0,
+  "bootstrap_group": [
+    {
+      "state": "Exploitation",
+      "boot_mean": -0.0545197672623025,
+      "ci_lo": -0.0644109466372291,
+      "ci_hi": -0.0447453390072005,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Directed Exploration",
+      "boot_mean": 0.0066002638775717,
+      "ci_lo": 0.0014946536617454,
+      "ci_hi": 0.0116630246525988,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Random Exploration",
+      "boot_mean": 0.0005614698023819,
+      "ci_lo": 0.0002406657831215,
+      "ci_hi": 0.0008761272113826,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Left Bias",
+      "boot_mean": 0.0217903862058852,
+      "ci_lo": 0.0157940281418314,
+      "ci_hi": 0.0274049196220762,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Right Bias",
+      "boot_mean": 0.0255676473764634,
+      "ci_lo": 0.0189215480316217,
+      "ci_hi": 0.0322350541548679,
+      "ci_excludes_zero": true
+    },
+    {
+      "state": "Bias_Total",
+      "boot_mean": 0.0473580335823487,
+      "ci_lo": 0.0380418060726889,
+      "ci_hi": 0.0560866921970247,
+      "ci_excludes_zero": true
+    }
+  ],
+  "rl_fits": [
+    {
+      "Mouse": "WCL1",
+      "Condition": "80-20",
+      "alpha": 0.8175602961725154,
+      "beta": 2.39966999516712,
+      "kappa": 0.8164737526964829,
+      "nll": 2383.871699204995,
+      "n_trials": 6786,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL1",
+      "Condition": "90-10",
+      "alpha": 0.8429122042276173,
+      "beta": 2.071895419279143,
+      "kappa": 0.8485437746176293,
+      "nll": 3244.3298643005865,
+      "n_trials": 9927,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL2",
+      "Condition": "80-20",
+      "alpha": 0.857982172110239,
+      "beta": 1.8098946130041695,
+      "kappa": 1.170849803547911,
+      "nll": 2269.1654081266392,
+      "n_trials": 6465,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL2",
+      "Condition": "90-10",
+      "alpha": 0.8530167798969139,
+      "beta": 1.5442663096855451,
+      "kappa": 1.288646943394289,
+      "nll": 3170.7120708601765,
+      "n_trials": 9385,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL3",
+      "Condition": "80-20",
+      "alpha": 0.7648089951189455,
+      "beta": 2.5178213223687163,
+      "kappa": 1.4955771833516418,
+      "nll": 1535.9049131813058,
+      "n_trials": 6270,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL3",
+      "Condition": "90-10",
+      "alpha": 0.812058310804004,
+      "beta": 1.8590183524827224,
+      "kappa": 1.2858104713006744,
+      "nll": 3164.111712895689,
+      "n_trials": 10690,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL4",
+      "Condition": "80-20",
+      "alpha": 0.7899364740819856,
+      "beta": 2.4890278703537088,
+      "kappa": 1.027147913765743,
+      "nll": 2231.433301543889,
+      "n_trials": 7244,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL4",
+      "Condition": "90-10",
+      "alpha": 0.8929538386698416,
+      "beta": 2.357491235577055,
+      "kappa": 0.8885816715495235,
+      "nll": 2568.84738404002,
+      "n_trials": 9024,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL5",
+      "Condition": "80-20",
+      "alpha": 0.7468059330642606,
+      "beta": 1.9656983908166905,
+      "kappa": 1.2031173909476474,
+      "nll": 1673.9283072738765,
+      "n_trials": 5010,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL5",
+      "Condition": "90-10",
+      "alpha": 0.8793988324745038,
+      "beta": 1.697046511913877,
+      "kappa": 1.3121812585829795,
+      "nll": 2910.2039648618866,
+      "n_trials": 9573,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL6",
+      "Condition": "80-20",
+      "alpha": 0.767651139754979,
+      "beta": 1.3775845489268712,
+      "kappa": 1.5641526333299265,
+      "nll": 1401.365882655984,
+      "n_trials": 4066,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL6",
+      "Condition": "90-10",
+      "alpha": 0.8094074971494524,
+      "beta": 1.6332873778761867,
+      "kappa": 1.3075562662330955,
+      "nll": 2174.548807154649,
+      "n_trials": 6751,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL7",
+      "Condition": "80-20",
+      "alpha": 0.8460207739737688,
+      "beta": 2.554058673889934,
+      "kappa": 1.1235373256467929,
+      "nll": 1758.863853725302,
+      "n_trials": 6074,
+      "converged": true,
+      "at_bound": NaN
+    },
+    {
+      "Mouse": "WCL7",
+      "Condition": "90-10",
+      "alpha": 0.8701000039371051,
+      "beta": 2.1909271291493657,
+      "kappa": 1.052947560882956,
+      "nll": 3162.5109195516056,
+      "n_trials": 11151,
+      "converged": true,
+      "at_bound": NaN
+    }
+  ],
+  "rl_deltas": [
+    {
+      "Mouse": "WCL1",
+      "alpha": -0.0253519080551019,
+      "beta": 0.3277745758879771,
+      "kappa": -0.032070021921146386
+    },
+    {
+      "Mouse": "WCL2",
+      "alpha": 0.004965392213325037,
+      "beta": 0.2656283033186244,
+      "kappa": -0.11779713984637818
+    },
+    {
+      "Mouse": "WCL3",
+      "alpha": -0.047249315685058524,
+      "beta": 0.6588029698859938,
+      "kappa": 0.20976671205096742
+    },
+    {
+      "Mouse": "WCL4",
+      "alpha": -0.10301736458785593,
+      "beta": 0.13153663477665356,
+      "kappa": 0.1385662422162196
+    },
+    {
+      "Mouse": "WCL5",
+      "alpha": -0.13259289941024321,
+      "beta": 0.2686518789028136,
+      "kappa": -0.10906386763533216
+    },
+    {
+      "Mouse": "WCL6",
+      "alpha": -0.041756357394473365,
+      "beta": -0.2557028289493155,
+      "kappa": 0.256596367096831
+    },
+    {
+      "Mouse": "WCL7",
+      "alpha": -0.024079229963336224,
+      "beta": 0.3631315447405683,
+      "kappa": 0.07058976476383694
+    }
+  ],
+  "rl_test": [
+    {
+      "param": "alpha",
+      "n": 7,
+      "n_pos": 1,
+      "n_neg": 6,
+      "mean_delta": -0.052725954697534876,
+      "t": -2.8924118651718165,
+      "p_ttest": 0.027606488289511105,
+      "p_wilcoxon": 0.03125
+    },
+    {
+      "param": "beta",
+      "n": 7,
+      "n_pos": 6,
+      "n_neg": 1,
+      "mean_delta": 0.2514032969376165,
+      "t": 2.4119225078006186,
+      "p_ttest": 0.05243644975703462,
+      "p_wilcoxon": 0.046875
+    },
+    {
+      "param": "kappa",
+      "n": 7,
+      "n_pos": 4,
+      "n_neg": 3,
+      "mean_delta": 0.059512579532142604,
+      "t": 1.045703757526897,
+      "p_ttest": 0.3359847339998503,
+      "p_wilcoxon": 0.375
+    }
+  ],
+  "performance": [
+    {
+      "Mouse": "WCL1",
+      "Condition": "100-0",
+      "Accuracy": 0.34782608695652173,
+      "Reward_Rate": 0.34782608695652173
+    },
+    {
+      "Mouse": "WCL1",
+      "Condition": "80-20",
+      "Accuracy": 0.7403477748305335,
+      "Reward_Rate": 0.6345417035072207
+    },
+    {
+      "Mouse": "WCL1",
+      "Condition": "90-10",
+      "Accuracy": 0.8012491185655284,
+      "Reward_Rate": 0.7411101037574293
+    },
+    {
+      "Mouse": "WCL2",
+      "Condition": "80-20",
+      "Accuracy": 0.7362722351121423,
+      "Reward_Rate": 0.6414539829853055
+    },
+    {
+      "Mouse": "WCL2",
+      "Condition": "90-10",
+      "Accuracy": 0.7784762919552477,
+      "Reward_Rate": 0.7243473628129995
+    },
+    {
+      "Mouse": "WCL3",
+      "Condition": "100-0",
+      "Accuracy": 0.8051282051282052,
+      "Reward_Rate": 0.8051282051282052
+    },
+    {
+      "Mouse": "WCL3",
+      "Condition": "80-20",
+      "Accuracy": 0.7446570972886762,
+      "Reward_Rate": 0.6513556618819777
+    },
+    {
+      "Mouse": "WCL3",
+      "Condition": "90-10",
+      "Accuracy": 0.7857811038353602,
+      "Reward_Rate": 0.7316183348924228
+    },
+    {
+      "Mouse": "WCL4",
+      "Condition": "80-20",
+      "Accuracy": 0.7540033130866924,
+      "Reward_Rate": 0.6554389839867476
+    },
+    {
+      "Mouse": "WCL4",
+      "Condition": "90-10",
+      "Accuracy": 0.8109485815602837,
+      "Reward_Rate": 0.7470079787234043
+    },
+    {
+      "Mouse": "WCL5",
+      "Condition": "80-20",
+      "Accuracy": 0.7451097804391218,
+      "Reward_Rate": 0.6437125748502994
+    },
+    {
+      "Mouse": "WCL5",
+      "Condition": "90-10",
+      "Accuracy": 0.7886764859500679,
+      "Reward_Rate": 0.7312232320066855
+    },
+    {
+      "Mouse": "WCL6",
+      "Condition": "100-0",
+      "Accuracy": 0.6137267904509284,
+      "Reward_Rate": 0.7808355437665783
+    },
+    {
+      "Mouse": "WCL6",
+      "Condition": "80-20",
+      "Accuracy": 0.7122479094933596,
+      "Reward_Rate": 0.6121495327102804
+    },
+    {
+      "Mouse": "WCL6",
+      "Condition": "90-10",
+      "Accuracy": 0.773959413420234,
+      "Reward_Rate": 0.7167826988594282
+    },
+    {
+      "Mouse": "WCL7",
+      "Condition": "100-0",
+      "Accuracy": 0.4861995753715499,
+      "Reward_Rate": 0.5583864118895966
+    },
+    {
+      "Mouse": "WCL7",
+      "Condition": "80-20",
+      "Accuracy": 0.7323016134343102,
+      "Reward_Rate": 0.6463615409944024
+    },
+    {
+      "Mouse": "WCL7",
+      "Condition": "90-10",
+      "Accuracy": 0.8051295847906017,
+      "Reward_Rate": 0.7478253071473411
+    }
+  ],
+  "performance_test_9010_8020": [
+    {
+      "state": "Accuracy",
+      "n": 7,
+      "n_pos": 0,
+      "n_neg": 7,
+      "n_zero": 0,
+      "mean_delta": -0.05418297948464106,
+      "t": -11.811530663178853,
+      "p_ttest": 2.2255502018269504e-05,
+      "p_wilcoxon": 0.015625
+    },
+    {
+      "state": "Reward_Rate",
+      "n": 7,
+      "n_pos": 0,
+      "n_neg": 7,
+      "n_zero": 0,
+      "mean_delta": -0.0935572910404967,
+      "t": -23.158588288976745,
+      "p_ttest": 4.249584765321416e-07,
+      "p_wilcoxon": 0.015625
+    }
+  ],
+  "block_length_summary": {
+    "count": 3919.0,
+    "mean": 27.785659607042614,
+    "std": 6.834661421816872,
+    "min": 1.0,
+    "25%": 24.0,
+    "50%": 27.0,
+    "75%": 31.0,
+    "max": 66.0
+  },
+  "response_manifest": {
+    "R_data_quality": "Session order is two rounds of 90-10->80-20 per mouse (not one pass); 44/261 sessions are saline (all within the second round of 90-10, never in 80-20); virus_group_inferred (WCL2/4/5/6=control, WCL1/3/7=active-DREADD) is an INFERENCE from a sibling metadata file, not a confirmed label. Per the user's decision, DCZ+saline and both rounds are pooled together for this pass.",
+    "R_occupancy_9010_8020": "This cohort, 90-10 -> 80-20, n=7 mice: Exploitation mean\u0394=-0.055 (0+/7-, t-test p<0.001); Directed Exploration mean\u0394=+0.007 (6+/1-, t-test p=0.172); Random Exploration mean\u0394=+0.001 (7+/0-, t-test p=0.001); Left Bias mean\u0394=+0.022 (7+/0-, t-test p=0.010); Right Bias mean\u0394=+0.026 (7+/0-, t-test p=0.001); Bias_Total mean\u0394=+0.047 (7+/0-, t-test p<0.001). Exploitation falls 7/7, Bias_Total rises 7/7, Random Exploration rises 7/7 but by a trivial amount (mean +0.0006), Directed Exploration is not significant (6/7 up, ns) -- this is the BERON MOUSE pattern (Bias up, exploration flat), not the marmoset pattern (Bias down, exploration up), despite block lengths here (median 27) being much closer to marmoset (20) than to Beron mice (33, long tail to 447).",
+    "R_rl_params": "Sticky Q-learning, 90-10 -> 80-20, all 14 fits converged, no parameter at a bound. alpha -0.053 (6/7 down, p=0.028), beta +0.251 (6/7 up, p=0.052) -- same direction as the Beron mice's RL signature (lower learning rate, higher choice-value sensitivity), not the marmoset one.",
+    "R_performance": "Accuracy -0.054 (7/7 down, p<0.001), reward rate -0.094 (7/7 down, p<0.001) -- the task got objectively harder here too, same as both other arms.",
+    "R_sensitivity": "Bootstrap (n=1000): all 6 states' 95% CI exclude zero, same directions as the paired test. Leave-one-out: 0/42 state-level group means flip sign when any single mouse is dropped -- not driven by one individual.",
+    "R_verdict": "This cohort's 90-10 -> 80-20 reallocation resembles the BERON MOUSE pattern, not the marmoset pattern, despite having marmoset-matched block-length volatility (median 27 here vs. 20 marmoset vs. 33 Beron). That argues for SPECIES over ENVIRONMENT as the driver of the original divergence: if volatility alone explained it, this cohort should have looked marmoset-like once block length was matched, and it did not. Two caveats: (1) all sessions were under DCZ or saline and half the cohort carries an active DREADD, so this pooled result is a first look, not the reference third arm; (2) this cohort is IDENTICAL to the Beron mice in training history, apparatus, and restriction protocol, and neither cohort has implants (corrected by the user 2026-09-22 -- an earlier draft of this disclosure wrongly claimed these differed) -- the one genuine procedural difference from the Beron mice is DCZ exposure and viral injection prior to training. With training/apparatus/restriction/implants ruled out as confounds, 'still looks like Beron mice despite matched volatility' is on firmer ground for pointing at species -- though DCZ/viral-injection exposure itself remains an untested difference, not yet ruled out as a contributor."
+  }
+}
