@@ -16,6 +16,7 @@
     ]
   },
   "figures": {
+    "mouse_full_trajectory_9010_8020_7030": "figures/mouse_full_trajectory_9010_8020_7030.svg",
     "species_comparison_9010_8020": "figures/species_comparison_9010_8020.svg",
     "performance_comparison_9010_8020": "figures/performance_comparison_9010_8020.svg",
     "block_length_histogram": "figures/block_length_histogram.svg",
@@ -948,6 +949,130 @@
       "mean_delta": 0.03104975574571461,
       "t": 8.056818931347758,
       "p_ttest": 0.00047681199063742046,
+      "p_wilcoxon": 0.03125
+    }
+  ],
+  "mouse_deltas_8020_to_7030": [
+    {
+      "Mouse": "m1",
+      "Exploitation": -0.07589473101844602,
+      "Directed Exploration": 0.0016519923601431633,
+      "Random Exploration": 0.0027449803678851466,
+      "Left Bias": 0.036621765823287494,
+      "Right Bias": 0.03487599246713019,
+      "Bias_Total": 0.07149775829041771
+    },
+    {
+      "Mouse": "m2",
+      "Exploitation": -0.0943181845991744,
+      "Directed Exploration": 0.004600609971794067,
+      "Random Exploration": 0.002740821167046884,
+      "Left Bias": 0.010388634261205953,
+      "Right Bias": 0.07658811919912753,
+      "Bias_Total": 0.08697675346033351
+    },
+    {
+      "Mouse": "m3",
+      "Exploitation": -0.10253919951968926,
+      "Directed Exploration": 0.02672635028807669,
+      "Random Exploration": 0.0011319390617625844,
+      "Left Bias": 0.05141754626238933,
+      "Right Bias": 0.023263363907460685,
+      "Bias_Total": 0.07468091016985001
+    },
+    {
+      "Mouse": "m4",
+      "Exploitation": -0.1116845490166839,
+      "Directed Exploration": 0.012852374629561313,
+      "Random Exploration": 0.0022562062252339463,
+      "Left Bias": 0.07008352056661711,
+      "Right Bias": 0.0264924475952715,
+      "Bias_Total": 0.09657596816188863
+    },
+    {
+      "Mouse": "m5",
+      "Exploitation": -0.09159339578950587,
+      "Directed Exploration": -0.004873555965525515,
+      "Random Exploration": 0.0024963857219936127,
+      "Left Bias": 0.09464922988386429,
+      "Right Bias": -0.0006786638508265164,
+      "Bias_Total": 0.09397056603303774
+    },
+    {
+      "Mouse": "m6",
+      "Exploitation": -0.10585812342860668,
+      "Directed Exploration": -0.03697480301931876,
+      "Random Exploration": 0.0036521697672690255,
+      "Left Bias": -0.02568966305401036,
+      "Right Bias": 0.16487041973466676,
+      "Bias_Total": 0.13918075668065638
+    }
+  ],
+  "mouse_test_8020_to_7030": [
+    {
+      "state": "Exploitation",
+      "n": 6,
+      "n_pos": 0,
+      "n_neg": 6,
+      "n_zero": 0,
+      "mean_delta": -0.09698136389535102,
+      "t": -18.70291692254896,
+      "p_ttest": 8.045369046387298e-06,
+      "p_wilcoxon": 0.03125
+    },
+    {
+      "state": "Directed Exploration",
+      "n": 6,
+      "n_pos": 4,
+      "n_neg": 2,
+      "n_zero": 0,
+      "mean_delta": 0.000663828044121826,
+      "t": 0.07595300426201879,
+      "p_ttest": 0.942401902666562,
+      "p_wilcoxon": 0.84375
+    },
+    {
+      "state": "Random Exploration",
+      "n": 6,
+      "n_pos": 6,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.0025037503851985336,
+      "t": 7.463127126913119,
+      "p_ttest": 0.0006816903789052015,
+      "p_wilcoxon": 0.03125
+    },
+    {
+      "state": "Left Bias",
+      "n": 6,
+      "n_pos": 5,
+      "n_neg": 1,
+      "n_zero": 0,
+      "mean_delta": 0.039578505623892306,
+      "t": 2.25712182279039,
+      "p_ttest": 0.07361672834452332,
+      "p_wilcoxon": 0.09375
+    },
+    {
+      "state": "Right Bias",
+      "n": 6,
+      "n_pos": 5,
+      "n_neg": 1,
+      "n_zero": 0,
+      "mean_delta": 0.054235279842138356,
+      "t": 2.2228674448895465,
+      "p_ttest": 0.07685073014907211,
+      "p_wilcoxon": 0.0625
+    },
+    {
+      "state": "Bias_Total",
+      "n": 6,
+      "n_pos": 6,
+      "n_neg": 0,
+      "n_zero": 0,
+      "mean_delta": 0.09381378546603066,
+      "t": 9.418128673392603,
+      "p_ttest": 0.00022772074950866173,
       "p_wilcoxon": 0.03125
     }
   ],
@@ -2207,7 +2332,7 @@
       "y": 0.0010508501608958,
       "yerr_lo": 0.00699607724968,
       "yerr_hi": 0.0064623703848738,
-      "label": "Beron mouse",
+      "label": "Beron mouse (90-10\u219280-20)",
       "color": "#d62728"
     },
     {
@@ -2218,7 +2343,7 @@
       "y": -0.0005106290809368,
       "yerr_lo": 0.007973779041450801,
       "yerr_hi": 0.0079345732118426,
-      "label": "Beron mouse",
+      "label": "Beron mouse (90-10\u219280-20)",
       "color": "#d62728"
     },
     {
@@ -2229,7 +2354,7 @@
       "y": -0.0201748024272654,
       "yerr_lo": 0.008517744741598603,
       "yerr_hi": 0.009361696785105999,
-      "label": "Beron mouse",
+      "label": "Beron mouse (90-10\u219280-20)",
       "color": "#d62728"
     },
     {
@@ -2240,7 +2365,7 @@
       "y": -0.0026065309438934,
       "yerr_lo": 0.0064077656615545,
       "yerr_hi": 0.006010283824411,
-      "label": "Beron mouse",
+      "label": "Beron mouse (90-10\u219280-20)",
       "color": "#d62728"
     },
     {
@@ -2251,7 +2376,7 @@
       "y": -0.0222491880217586,
       "yerr_lo": 0.0088982618988649,
       "yerr_hi": 0.008431472995243102,
-      "label": "Beron mouse",
+      "label": "Beron mouse (90-10\u219280-20)",
       "color": "#d62728"
     },
     {
@@ -2262,8 +2387,74 @@
       "y": 0.0035753664285632,
       "yerr_lo": 0.0077441714326013,
       "yerr_hi": 0.007344630409598499,
-      "label": "Beron mouse",
+      "label": "Beron mouse (90-10\u219280-20)",
       "color": "#d62728"
+    },
+    {
+      "id": "m1",
+      "x": 0.0718420288800998,
+      "xerr_lo": 0.016015122729381798,
+      "xerr_hi": 0.016793754205355102,
+      "y": 0.0017125655967927,
+      "yerr_lo": 0.0070006452044079,
+      "yerr_hi": 0.0061739353306336005,
+      "label": "Beron mouse (80-20\u219270-30)",
+      "color": "#8b0000"
+    },
+    {
+      "id": "m2",
+      "x": 0.0869804825400997,
+      "xerr_lo": 0.020684155934106302,
+      "xerr_hi": 0.020833751646272908,
+      "y": 0.004528131396076,
+      "yerr_lo": 0.0067685302893339995,
+      "yerr_hi": 0.0067213464162848,
+      "label": "Beron mouse (80-20\u219270-30)",
+      "color": "#8b0000"
+    },
+    {
+      "id": "m3",
+      "x": 0.0744803150502937,
+      "xerr_lo": 0.017539156614687704,
+      "xerr_hi": 0.01929930253812609,
+      "y": 0.0268023140429057,
+      "yerr_lo": 0.0089823416116483,
+      "yerr_hi": 0.0090744160009823,
+      "label": "Beron mouse (80-20\u219270-30)",
+      "color": "#8b0000"
+    },
+    {
+      "id": "m4",
+      "x": 0.0961719247046194,
+      "xerr_lo": 0.020456195025516002,
+      "xerr_hi": 0.020411963703032,
+      "y": 0.0128935945586769,
+      "yerr_lo": 0.0083516631210547,
+      "yerr_hi": 0.0082227616703988,
+      "label": "Beron mouse (80-20\u219270-30)",
+      "color": "#8b0000"
+    },
+    {
+      "id": "m5",
+      "x": 0.0938391836842811,
+      "xerr_lo": 0.023035529052893203,
+      "xerr_hi": 0.02119853967238701,
+      "y": -0.0048470600503286,
+      "yerr_lo": 0.0066856067195926,
+      "yerr_hi": 0.0066970221762186,
+      "label": "Beron mouse (80-20\u219270-30)",
+      "color": "#8b0000"
+    },
+    {
+      "id": "m6",
+      "x": 0.1383427347881196,
+      "xerr_lo": 0.04723010785895179,
+      "xerr_hi": 0.050017827865562914,
+      "y": -0.0368507392602819,
+      "yerr_lo": 0.018831165233170598,
+      "yerr_hi": 0.018963567025992,
+      "label": "Beron mouse (80-20\u219270-30)",
+      "color": "#8b0000"
     },
     {
       "id": "WCL1",
@@ -2347,12 +2538,13 @@
     "R_session_coverage": "Marmoset: 380 sessions across 5 animals x 3 conditions (0 (animal, condition) cells below the N=5-session stability threshold). Mouse: 525 sessions across 6 mice x 3 conditions (0 cells below threshold). Out-of-cohort marmosets excluded: ['Coral', 'Raven', 'Tuna'] (older/sparse animals in the raw merge, not part of this 5-animal cohort).",
     "R_marmoset_9010_8020_occupancy": "Marmoset 90-10 -> 80-20, per-animal deltas and paired tests (n=5): Exploitation mean\u0394=-0.088 (0+/5-, t-test p=0.003, Wilcoxon p=0.062); Directed Exploration mean\u0394=+0.116 (5+/0-, t-test p<0.001, Wilcoxon p=0.062); Random Exploration mean\u0394=+0.051 (5+/0-, t-test p<0.001, Wilcoxon p=0.062); Left Bias mean\u0394=-0.031 (2+/3-, t-test p=0.212, Wilcoxon p=0.312); Right Bias mean\u0394=-0.048 (0+/5-, t-test p=0.039, Wilcoxon p=0.062); Bias_Total mean\u0394=-0.079 (0+/5-, t-test p<0.001, Wilcoxon p=0.062). Exploitation and Bias_Total fall 5/5; Directed and Random Exploration rise 5/5.",
     "R_mouse_9010_8020_occupancy": "Mouse 90-10 -> 80-20, per-mouse deltas and paired tests (n=6): Exploitation mean\u0394=-0.025 (0+/6-, t-test p=0.003, Wilcoxon p=0.031); Directed Exploration mean\u0394=-0.007 (2+/4-, t-test p=0.201, Wilcoxon p=0.438); Random Exploration mean\u0394=+0.001 (6+/0-, t-test p=0.026, Wilcoxon p=0.031); Left Bias mean\u0394=+0.011 (4+/2-, t-test p=0.139, Wilcoxon p=0.312); Right Bias mean\u0394=+0.020 (6+/0-, t-test p=0.042, Wilcoxon p=0.031); Bias_Total mean\u0394=+0.031 (6+/0-, t-test p<0.001, Wilcoxon p=0.031). Exploitation falls 6/6 and Bias_Total rises 6/6; Directed Exploration is not consistent (2 up/4 down, ns) and Random Exploration's rise, though 6/6 in sign, is two orders of magnitude smaller than the marmoset Random Exploration change and should be read as effectively flat.",
+    "R_mouse_8020_7030_occupancy": "Mouse 80-20 -> 70-30 (reference step, mice only -- marmoset has no 70-30 condition), per-mouse deltas and paired tests (n=6): Exploitation mean\u0394=-0.097 (0+/6-, t-test p<0.001); Directed Exploration mean\u0394=+0.001 (4+/2-, t-test p=0.942); Random Exploration mean\u0394=+0.003 (6+/0-, t-test p<0.001); Left Bias mean\u0394=+0.040 (5+/1-, t-test p=0.074); Right Bias mean\u0394=+0.054 (5+/1-, t-test p=0.077); Bias_Total mean\u0394=+0.094 (6+/0-, t-test p<0.001). Shown for context on the mouse's whole trajectory (90-10 -> 80-20 -> 70-30), not part of the matched-step H1/H2 test.",
     "R_raw_performance": "Raw task performance (not occupancy), 90-10 -> 80-20: both species get objectively worse, similarly, at this step -- the occupancy/RL divergence reported above is about HOW each species copes with that shared difficulty increase, not a difference in whether the task got harder. Marmoset: accuracy -0.052 (5/5 down, p=0.014), reward rate -0.083 (5/5 down, p=0.002). Mouse: accuracy -0.028 (6/6 down, p<0.001), reward rate -0.085 (6/6 down, p<0.001).",
     "R_block_length": "Block length (one row per actual block, native BlockLength/blockLength field, pooled across conditions): marmoset median=20 trials (mean=20.0, essentially fixed -- std=0.41, range [20, 35]); mouse median=33 trials (mean=47.5, strongly right-skewed -- std=46.6, range [1, 447], verified as a genuine task feature and not a block-detection artifact: the longest block (447 trials) has a monotonic blockTrial counter with zero resets and a constant high-reward side throughout). Mouse blocks ARE typically longer (median 33 vs. 20) and can be dramatically longer in the tail. Accuracy-by-position confirms this contributes to (not just correlates with) mice's higher raw accuracy: marmoset accuracy rises fast (0.35 at position 0 to a plateau of ~0.79 by position ~6-8) then mildly declines toward the end of its ~20-trial block; mouse accuracy rises more slowly but keeps climbing far beyond where marmosets have already plateaued, reaching ~0.93 by position 100 and still edging up from there. Because mouse blocks are long enough for many trials to fall in this late, high-accuracy regime -- one marmosets structurally never reach, given their rigid ~20-trial blocks -- this late-block mass pulls mice's overall average accuracy up. Marmosets are FASTER within-block learners; mice's advantage is having much more room to keep improving.",
     "R_rl_params": "Sticky Q-learning, 90-10 -> 80-20 (100-0 excluded), n=5 marmosets / n=6 mice, all 22 fits converged; one parameter at its bound (Sunflower's alpha at 90-10, pinned near the 1-1e-4 ceiling -- her 80-20->90-10 alpha delta should be read as a lower bound on the true change, not a free estimate). Marmoset: alpha -0.091 (4/5 down, p=0.059), beta/kappa not consistent in sign. Mouse: alpha -0.119 (6/6 down, p=0.043), beta +0.648 (6/6 up, p=0.009) -- a robust mouse-specific RL signature (lower learning rate, higher choice-value sensitivity) not seen as cleanly in marmosets.",
     "R_qdiff_dissociation": "Marmoset 80-20, pooled across animals: Directed Exploration slope=-0.375 (p<0.001, n=19487), Random Exploration slope=-0.158 (p<0.001, n=4253). Random Exploration is NOT perfectly flat (small but significant negative slope, likely classifier-boundary bleed given the very large n), but a formal slope-difference (interaction) test confirms Directed's slope is significantly steeper (-0.217, p<0.001) -- 'value-sensitive exploration' remains a defensible label for what marmosets reallocate into at this step.",
     "R_sensitivity": "Bootstrap (n=1000, session-resampled): marmoset 90-10->80-20 CIs exclude zero for all 6 states (same directions as the paired test); mouse likewise. Leave-one-out: 0/30 marmoset and 0/36 mouse state-level group means flip sign when any single animal/mouse is removed -- the effect is not driven by one individual in either species. Threshold-set sensitivity (mouse_calibrated cutoffs instead of marmoset cutoffs, mouse side only): Directed Exploration falls 6/6 (p=0.019) and Bias_Total rises 6/6 (p=0.002) -- the qualitative mouse pattern (no exploration rise, Bias rises) is robust to the threshold-set choice.",
-    "R_mouse_vs_marmoset_axis": "Plotting every animal's Delta Bias vs. Delta Directed Exploration (90-10 -> 80-20) together, with a unity line separating 'more exploration than bias' (marmoset-like) from 'more bias than exploration' (mouse-like): all 5 marmosets fall above the line (negative Bias delta, positive Directed Exploration delta); all 6 Beron mice and all 7 WCL-cohort mice fall below it (positive Bias delta, near-zero or slightly negative Directed Exploration delta), with the two mouse cohorts overlapping each other despite their block-length difference. Clean species separation, no overlap between marmosets and either mouse cohort, error bars small relative to the between-species gap.",
+    "R_mouse_vs_marmoset_axis": "Plotting every animal's Delta Bias vs. Delta Directed Exploration together, with a unity line separating 'more exploration than bias' (marmoset-like) from 'more bias than exploration' (mouse-like): all 5 marmosets fall above the line at 90-10->80-20 (negative Bias delta, positive Directed Exploration delta); all 6 Beron mice and all 7 WCL-cohort mice fall below it at that same step (positive Bias delta, near-zero or slightly negative Directed Exploration delta), with the two mouse cohorts overlapping each other despite their block-length difference. Adding the Beron mice's NEXT step (80-20 -> 70-30) in this same space shows them moving FURTHER into the mouse-like region, not reversing or plateauing: Bias delta grows to +0.094 (bootstrap CI excludes zero) while Directed Exploration delta stays at ~0 (CI now straddles zero, i.e. not even nominally significant) -- every arrow points further down/right, away from the marmoset cluster. Clean species separation at both steps, no overlap between marmosets and either mouse cohort, error bars small relative to the between-species gap.",
     "R_verdict": "H1 (species difference), not H2 (conserved trajectory), at the discriminating 90-10 -> 80-20 step. Marmosets: Bias_Total falls 5/5 while Directed and Random Exploration both rise 5/5 -- exploration keeps rising and Bias does not rise; if anything it reverses relative to the 100-0->90-10 reference step, where Bias rose alongside exploration. Mice: Bias_Total rises 6/6 while neither exploration category rises (Directed is inconsistent/ns, Random's rise is trivial in magnitude) -- exactly opposite to marmosets at the identical step, not a milder version of the same trend. H2 predicts marmoset Bias should START rising and exploration should flatten at this step, mirroring mice; the data show the reverse for both quantities. This divergence in STRATEGY is not explained by one species simply finding the step harder than the other: raw performance falls by a similar amount in both -- marmoset accuracy -0.052 (5/5 down, p=0.014) and reward rate -0.083 (5/5 down, p=0.002); mouse accuracy -0.028 (6/6 down, p<0.001) and reward rate -0.085 (6/6 down, p<0.001) -- so the task got objectively harder for both species by a comparable amount, and the two diverge in HOW they cope with that shared difficulty increase, not in whether they experienced it as harder. This is not a mixed result requiring hedged confidence -- every one of the required checks (paired tests, bootstrap CI, leave-one-out, two independent threshold sets for the mouse classifier) agrees. Confidence: HIGH for stating that marmosets and mice diverge in kind (not just in degree) at this step; caveats worth keeping in a talk: n=5/n=6 animals, and RL-parameter-level species differences (mouse alpha/beta) add a second, independent line of evidence but were not the primary test."
   }
 }

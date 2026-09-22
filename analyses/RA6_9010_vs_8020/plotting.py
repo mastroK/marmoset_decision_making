@@ -4,6 +4,7 @@ writes only into this analysis's own figures/ directory."""
 
 import matplotlib
 matplotlib.use("Agg")
+matplotlib.rcParams["svg.fonttype"] = "none"  # real, editable <text> in every SVG, not glyph outlines
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -150,21 +151,41 @@ def mouse_like_vs_marmoset_like_points(bootstrap_per_id_path, id_col, label, col
 
 
 def plot_mouse_vs_marmoset_axis(arms_df, out_path, x_label="Δ Bias (pooled), 90-10 → 80-20",
-                                y_label="Δ Directed Exploration, 90-10 → 80-20"):
+                                y_label="Δ Directed Exploration, 90-10 → 80-20", connect_pairs=None,
+                                step_markers=None):
     """`arms_df`: concatenated output of `mouse_like_vs_marmoset_like_points`
-    across cohorts. Unity line (y=x): points above reallocate more into
-    exploration than bias (marmoset-like); points below reallocate more
-    into bias (mouse-like)."""
+    across cohorts/steps. Unity line (y=x): points above reallocate more
+    into exploration than bias (marmoset-like); points below reallocate
+    more into bias (mouse-like).
+
+    `connect_pairs`: optional list of (label_from, label_to) -- for each
+    pair, draws a thin arrow from every id's point in `label_from` to its
+    point in `label_to` (matched by `id`), so the SAME individual's shift
+    across two different steps is visible in this one space, not just two
+    unconnected point clouds. `step_markers`: optional {label: marker}
+    override (default 'o' for every label) -- e.g. a later step can use
+    '^' so it's visually distinct from the step it was connected from."""
     fig, ax = plt.subplots(figsize=(5.5, 5.5))
     lo = min(arms_df["x"].min(), arms_df["y"].min()) - 0.02
     hi = max(arms_df["x"].max(), arms_df["y"].max()) + 0.02
     ax.plot([lo, hi], [lo, hi], "--", color="gray", linewidth=1, zorder=0)
     ax.axhline(0, color="gray", linewidth=0.6, zorder=0)
     ax.axvline(0, color="gray", linewidth=0.6, zorder=0)
+
+    for label_from, label_to in connect_pairs or []:
+        g_from = arms_df[arms_df["label"] == label_from].set_index("id")
+        g_to = arms_df[arms_df["label"] == label_to].set_index("id")
+        for ident in g_from.index.intersection(g_to.index):
+            ax.annotate("", xy=(g_to.loc[ident, "x"], g_to.loc[ident, "y"]),
+                       xytext=(g_from.loc[ident, "x"], g_from.loc[ident, "y"]),
+                       arrowprops=dict(arrowstyle="-|>", color=g_to.loc[ident, "color"], alpha=0.5, linewidth=0.9,
+                                       shrinkA=4, shrinkB=4), zorder=1)
+
+    step_markers = step_markers or {}
     for label, g in arms_df.groupby("label", sort=False):
         ax.errorbar(g["x"], g["y"], xerr=[g["xerr_lo"], g["xerr_hi"]], yerr=[g["yerr_lo"], g["yerr_hi"]],
-                    fmt="o", color=g["color"].iloc[0], label=label, markersize=6, capsize=2, elinewidth=1,
-                    alpha=0.85)
+                    fmt=step_markers.get(label, "o"), color=g["color"].iloc[0], label=label, markersize=6,
+                    capsize=2, elinewidth=1, alpha=0.85)
     ax.set_xlim(lo, hi)
     ax.set_ylim(lo, hi)
     ax.set_xlabel(x_label, fontsize=FONTSIZE)
@@ -173,6 +194,40 @@ def plot_mouse_vs_marmoset_axis(arms_df, out_path, x_label="Δ Bias (pooled), 90
     ax.legend(loc="upper left", frameon=False, fontsize=FONTSIZE - 1)
     ax.set_title("Mouse-like (below unity) vs. marmoset-like (above unity)", fontsize=FONTSIZE)
     _clean(ax)
+    plt.tight_layout()
+    plt.savefig(out_path, bbox_inches="tight", dpi=300)
+    plt.close(fig)
+
+
+def plot_single_species_trajectory(occ_df, id_col, cond_col, conditions, panels, color, out_path,
+                                   species_label="Mouse", n=None):
+    """One panel per state in `panels`: each animal/mouse's occupancy
+    across ALL of `conditions` (in the given order), as a colored line --
+    for a species/arm with more than two conditions (e.g. mouse's
+    90-10 -> 80-20 -> 70-30), where `plot_species_comparison_step`'s
+    two-condition-only design doesn't show the full trajectory."""
+    fig, axes = plt.subplots(1, len(panels), figsize=(3.1 * len(panels), 3.2), sharex=True)
+    if len(panels) == 1:
+        axes = [axes]
+    x = list(range(len(conditions)))
+    piv = occ_df.set_index([id_col, cond_col])
+    ids = sorted({i for (i, c) in piv.index if all((i, cc) in piv.index for cc in conditions)})
+    for ax, (col, label) in zip(axes, panels):
+        for i in ids:
+            y = [piv.loc[(i, c), col] for c in conditions]
+            ax.plot(x, y, "-o", color=color, alpha=0.6, markersize=4, linewidth=1.0, zorder=2)
+        mean_y = [occ_df.loc[occ_df[cond_col] == c, col].mean() for c in conditions]
+        ax.plot(x, mean_y, "-o", color="black", markersize=5.5, linewidth=2.0, zorder=3)
+        ax.set_xticks(x)
+        ax.set_xticklabels(conditions, fontsize=FONTSIZE)
+        ax.set_title(label, fontsize=FONTSIZE + 1)
+        ax.set_xlim(-0.3, len(conditions) - 0.7)
+        ax.tick_params(axis="y", labelsize=FONTSIZE - 1)
+        _clean(ax)
+    axes[0].set_ylabel("Occupancy proportion", fontsize=FONTSIZE)
+    n_label = f" (n={n})" if n else f" (n={len(ids)})"
+    fig.suptitle(f"{species_label}{n_label}: full trajectory {' → '.join(conditions)}",
+                fontsize=FONTSIZE + 1, y=1.03)
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300)
     plt.close(fig)
