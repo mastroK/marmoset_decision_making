@@ -66,6 +66,14 @@ On the specific question of whether mice "increase their bias": the classifier's
 3. If the 80-20 → 90-10 switch is the manipulation, the mouse prediction from the current data is a *reduction* in last-trial coupling at 90-10 and no change in side bias.
 4. Before any cross-species strategy claim, compare species at the level of fitted policy parameters (or residuals from each species' own null), not raw classifier occupancy.
 
+## Addendum: the recommendations, implemented
+
+**1–2. Pre-registration and the one command.** `PREREGISTRATION.md` freezes the plan for the new 80-20 → 90-10 cohort: primary readouts (LR intercept and history weights), directional predictions with reference magnitudes, verdict rules, power, exclusion rules, and the exact command. `analyze_cohort.py` is that command. Given a data file in the lab's own nosepoke export format (or Beron's), it produces the QC, the primary parameter table with prediction verdicts, and the classifier occupancy shift *automatically paired with its fixed-strategy null* — in about two minutes.
+
+**3. Predictions, and a dress rehearsal on our own mice.** Run on the WCL DREADD cohort (7 mice, 80-20 → 90-10, DCZ/saline pooled, laser sessions excluded — the same data the matched-volatility analysis used): every predicted weight moved in the predicted direction (all reward-history and last-choice weights decreased at 90-10), but only b₂ reached significance (−0.19, 7/7 mice, p = 0.005); b₁ (−0.24, 5/7, p = 0.11), b₃ (−0.11, 6/7, p = 0.08) and c₁ (−0.11, 5/7, p = 0.26) were inconclusive, and the intercept did not change (p = 0.39), as predicted. So the *pattern* replicates in our own mice at roughly half the Beron magnitude; with 11–14 sessions per mouse at 80-20 this cohort is under-powered for the individual weights, which is exactly what the pre-registration's power section anticipates. The classifier's Bias_Total shift in these mice (−0.048) is close to its fixed-strategy null (−0.035; residual −0.012) — again, mostly the environment. On the Beron file the command reproduces the numbers in this document exactly.
+
+**4. Species compared at the level of policy, not occupancy.** Per-animal parameter change at 90-10 → 80-20, marmoset vs. mouse, exact permutation test over all 462 relabelings of the 11 animals. The species differ on exactly the parameters the kernel figure suggested: 1-back reward weight (marmoset −0.26 vs. mouse +0.41, p = 0.022), 2-back reward weight (+0.13 vs. +0.38, p = 0.037), 1-back choice repeat (−0.09 vs. +0.32, p = 0.026), and two smaller terms (p = 0.03–0.05). They do **not** differ on side bias (−0.09 vs. +0.09, p = 0.34). Residuals from each species' own null tell the same story: marmoset residuals are zero for every state (z between −1 and +1); mice end up *more* exploitative and *less* biased at 80-20 than a frozen policy would (Exploitation +0.05, Bias_Total −0.02 relative to null). With five and six animals these are small-n tests and should be reported with the permutation p-values, but they are the honest form of the cross-species claim.
+
 ## Where everything is
 
 `analyses/synthetic_bias_identifiability/` in the `marmoset_decision_making` repository (local; not pushed).
@@ -75,5 +83,8 @@ On the specific question of whether mice "increase their bias": the classifier's
 - `figures/reward_kernels_by_species.svg` — fitted policies per animal and their change.
 - `figures/power_curve_bias_readouts.svg`, `figures/power_curve_marmoset_9010_8020.svg` — detectability of an introduced bias.
 - `figures/calibration_real_vs_null_8020.svg`, `figures/calibration_real_vs_null_marmoset_9010.svg` — frozen agent vs. real baseline behavior.
+- `figures/cross_species_param_deltas_9010_8020.svg`, `figures/cross_species_residuals_from_own_null.svg` — the species comparison done properly (policy parameters; residuals from each species' own null).
 - `manifest.json` — all numbers, plus plain-language verdicts (`response_manifest`).
+- `PREREGISTRATION.md` — the frozen analysis plan for the new cohort.
+- `analyze_cohort.py` — the one command for a new data file; `cohort_runs/beron_check/` and `cohort_runs/wcl_8020_9010/` are the two dress rehearsals (each has its own `report.md`).
 - `run_calibration.py`, `run_sweep.py` — reproduce any run: `--species {mouse,marmoset} --from-cond --to-cond --n-mice --n-sessions-80 --n-sessions-90`.

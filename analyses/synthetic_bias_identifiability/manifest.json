@@ -18,7 +18,9 @@
     "two_species_null_vs_real_9010_8020": "figures/two_species_null_vs_real_9010_8020.svg",
     "reward_kernels_by_species": "figures/reward_kernels_by_species.svg",
     "power_curve_marmoset_9010_8020": "figures/power_curve_marmoset_9010_8020.svg",
-    "cohort_whatif_lr_bias_species": "figures/cohort_whatif_lr_bias_species.svg"
+    "cohort_whatif_lr_bias_species": "figures/cohort_whatif_lr_bias_species.svg",
+    "cross_species_param_deltas": "figures/cross_species_param_deltas_9010_8020.svg",
+    "cross_species_residuals_from_own_null": "figures/cross_species_residuals_from_own_null.svg"
   },
   "sweep_meta": {
     "spec": {
@@ -12833,6 +12835,1185 @@
     "lr:bias": 0.07621951219512196,
     "occupancy:Bias_Total": 0.0
   },
+  "cross_species_parameter_level": [
+    {
+      "param": "bias",
+      "marmoset_mean_delta": -0.09448853279096643,
+      "marmoset_n_pos": 2,
+      "mouse_mean_delta": 0.0874647236604044,
+      "mouse_n_pos": 3,
+      "diff_marm_minus_mouse": -0.18195325645137084,
+      "p_welch": 0.36701869877344406,
+      "p_mannwhitney": 0.32900432900432897,
+      "p_permutation_exact": 0.3354978354978355
+    },
+    {
+      "param": "rc_lag1",
+      "marmoset_mean_delta": -0.2552343196428474,
+      "marmoset_n_pos": 2,
+      "mouse_mean_delta": 0.4052914647831059,
+      "mouse_n_pos": 6,
+      "diff_marm_minus_mouse": -0.6605257844259533,
+      "p_welch": 0.03005937377331258,
+      "p_mannwhitney": 0.030303030303030304,
+      "p_permutation_exact": 0.021645021645021644
+    },
+    {
+      "param": "rc_lag2",
+      "marmoset_mean_delta": 0.12672484182795607,
+      "marmoset_n_pos": 3,
+      "mouse_mean_delta": 0.38005871720983625,
+      "mouse_n_pos": 6,
+      "diff_marm_minus_mouse": -0.2533338753818802,
+      "p_welch": 0.06206520867514264,
+      "p_mannwhitney": 0.030303030303030304,
+      "p_permutation_exact": 0.0367965367965368
+    },
+    {
+      "param": "rc_lag3",
+      "marmoset_mean_delta": 0.06741625043466501,
+      "marmoset_n_pos": 2,
+      "mouse_mean_delta": 0.16241168579855933,
+      "mouse_n_pos": 6,
+      "diff_marm_minus_mouse": -0.09499543536389432,
+      "p_welch": 0.4396791307591674,
+      "p_mannwhitney": 0.42857142857142855,
+      "p_permutation_exact": 0.3939393939393939
+    },
+    {
+      "param": "rc_lag4",
+      "marmoset_mean_delta": -0.024812662981169558,
+      "marmoset_n_pos": 3,
+      "mouse_mean_delta": 0.09992265629562651,
+      "mouse_n_pos": 6,
+      "diff_marm_minus_mouse": -0.12473531927679607,
+      "p_welch": 0.13598623234296447,
+      "p_mannwhitney": 0.12554112554112554,
+      "p_permutation_exact": 0.047619047619047616
+    },
+    {
+      "param": "rc_lag5",
+      "marmoset_mean_delta": 0.021010223707228125,
+      "marmoset_n_pos": 2,
+      "mouse_mean_delta": 0.18480802657047848,
+      "mouse_n_pos": 5,
+      "diff_marm_minus_mouse": -0.16379780286325035,
+      "p_welch": 0.28675997599223807,
+      "p_mannwhitney": 0.24675324675324672,
+      "p_permutation_exact": 0.2922077922077922
+    },
+    {
+      "param": "c_lag1",
+      "marmoset_mean_delta": -0.08564692531765121,
+      "marmoset_n_pos": 2,
+      "mouse_mean_delta": 0.3202727526869444,
+      "mouse_n_pos": 6,
+      "diff_marm_minus_mouse": -0.4059196780045956,
+      "p_welch": 0.01800486637561662,
+      "p_mannwhitney": 0.030303030303030304,
+      "p_permutation_exact": 0.025974025974025976
+    },
+    {
+      "param": "c_lag2",
+      "marmoset_mean_delta": 0.07401207282691892,
+      "marmoset_n_pos": 3,
+      "mouse_mean_delta": -0.18477968924745156,
+      "mouse_n_pos": 0,
+      "diff_marm_minus_mouse": 0.2587917620743705,
+      "p_welch": 0.04772068694317967,
+      "p_mannwhitney": 0.030303030303030304,
+      "p_permutation_exact": 0.030303030303030304
+    },
+    {
+      "param": "c_lag3",
+      "marmoset_mean_delta": -0.018740485443893156,
+      "marmoset_n_pos": 2,
+      "mouse_mean_delta": -0.10904949831474336,
+      "mouse_n_pos": 0,
+      "diff_marm_minus_mouse": 0.0903090128708502,
+      "p_welch": 0.30043280106789666,
+      "p_mannwhitney": 0.6623376623376623,
+      "p_permutation_exact": 0.2532467532467532
+    },
+    {
+      "param": "c_lag4",
+      "marmoset_mean_delta": 0.05225297819766771,
+      "marmoset_n_pos": 4,
+      "mouse_mean_delta": 0.02289490869841941,
+      "mouse_n_pos": 5,
+      "diff_marm_minus_mouse": 0.029358069499248296,
+      "p_welch": 0.7117265033746475,
+      "p_mannwhitney": 0.24675324675324672,
+      "p_permutation_exact": 0.7186147186147186
+    },
+    {
+      "param": "c_lag5",
+      "marmoset_mean_delta": -0.006194378449464066,
+      "marmoset_n_pos": 3,
+      "mouse_mean_delta": 0.0069832420034755815,
+      "mouse_n_pos": 4,
+      "diff_marm_minus_mouse": -0.013177620452939649,
+      "p_welch": 0.9161388393592654,
+      "p_mannwhitney": 0.6623376623376623,
+      "p_permutation_exact": 0.9090909090909091
+    }
+  ],
+  "dress_rehearsal_beron_check": {
+    "tag": "beron_check",
+    "data": "../../cross_species_comparison/celia_beron_bandit_data.csv",
+    "schema": "beron",
+    "from_cond": "80-20",
+    "to_cond": "90-10",
+    "notes": {
+      "n_trials_raw": 378351,
+      "n_trials_after_condition_filter": 223479,
+      "first_trial_value": 11,
+      "burn_in_inferred": 10,
+      "mice_excluded": [],
+      "mice_kept": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5",
+        "m6"
+      ]
+    },
+    "qc": [
+      {
+        "Mouse": "m1",
+        "Condition": "80-20",
+        "n_sessions": 29,
+        "n_trials": 22477,
+        "unstable": false
+      },
+      {
+        "Mouse": "m1",
+        "Condition": "90-10",
+        "n_sessions": 30,
+        "n_trials": 18716,
+        "unstable": false
+      },
+      {
+        "Mouse": "m2",
+        "Condition": "80-20",
+        "n_sessions": 30,
+        "n_trials": 19932,
+        "unstable": false
+      },
+      {
+        "Mouse": "m2",
+        "Condition": "90-10",
+        "n_sessions": 29,
+        "n_trials": 16864,
+        "unstable": false
+      },
+      {
+        "Mouse": "m3",
+        "Condition": "80-20",
+        "n_sessions": 30,
+        "n_trials": 23916,
+        "unstable": false
+      },
+      {
+        "Mouse": "m3",
+        "Condition": "90-10",
+        "n_sessions": 25,
+        "n_trials": 15902,
+        "unstable": false
+      },
+      {
+        "Mouse": "m4",
+        "Condition": "80-20",
+        "n_sessions": 26,
+        "n_trials": 19084,
+        "unstable": false
+      },
+      {
+        "Mouse": "m4",
+        "Condition": "90-10",
+        "n_sessions": 23,
+        "n_trials": 16557,
+        "unstable": false
+      },
+      {
+        "Mouse": "m5",
+        "Condition": "80-20",
+        "n_sessions": 19,
+        "n_trials": 14000,
+        "unstable": false
+      },
+      {
+        "Mouse": "m5",
+        "Condition": "90-10",
+        "n_sessions": 29,
+        "n_trials": 19422,
+        "unstable": false
+      },
+      {
+        "Mouse": "m6",
+        "Condition": "80-20",
+        "n_sessions": 25,
+        "n_trials": 17925,
+        "unstable": false
+      },
+      {
+        "Mouse": "m6",
+        "Condition": "90-10",
+        "n_sessions": 30,
+        "n_trials": 18684,
+        "unstable": false
+      }
+    ],
+    "lr_step_test": [
+      {
+        "state": "bias",
+        "n": 6,
+        "n_pos": 3,
+        "n_neg": 3,
+        "n_zero": 0,
+        "mean_delta": -0.0874647236604044,
+        "t": -0.9092442732335824,
+        "p_ttest": 0.4049172099093565,
+        "p_wilcoxon": 0.5625
+      },
+      {
+        "state": "rc_lag1",
+        "n": 6,
+        "n_pos": 0,
+        "n_neg": 6,
+        "n_zero": 0,
+        "mean_delta": -0.4052914647831059,
+        "t": -3.155919562288272,
+        "p_ttest": 0.025210520281321338,
+        "p_wilcoxon": 0.03125
+      },
+      {
+        "state": "rc_lag2",
+        "n": 6,
+        "n_pos": 0,
+        "n_neg": 6,
+        "n_zero": 0,
+        "mean_delta": -0.38005871720983625,
+        "t": -7.655704227347592,
+        "p_ttest": 0.0006054690188245274,
+        "p_wilcoxon": 0.03125
+      },
+      {
+        "state": "rc_lag3",
+        "n": 6,
+        "n_pos": 0,
+        "n_neg": 6,
+        "n_zero": 0,
+        "mean_delta": -0.16241168579855933,
+        "t": -3.112809992958073,
+        "p_ttest": 0.026466517170230713,
+        "p_wilcoxon": 0.03125
+      },
+      {
+        "state": "rc_lag4",
+        "n": 6,
+        "n_pos": 0,
+        "n_neg": 6,
+        "n_zero": 0,
+        "mean_delta": -0.09992265629562651,
+        "t": -11.336715857416127,
+        "p_ttest": 9.339575359984759e-05,
+        "p_wilcoxon": 0.03125
+      },
+      {
+        "state": "rc_lag5",
+        "n": 6,
+        "n_pos": 1,
+        "n_neg": 5,
+        "n_zero": 0,
+        "mean_delta": -0.18480802657047848,
+        "t": -1.8040844965257596,
+        "p_ttest": 0.13106659829730385,
+        "p_wilcoxon": 0.21875
+      },
+      {
+        "state": "c_lag1",
+        "n": 6,
+        "n_pos": 0,
+        "n_neg": 6,
+        "n_zero": 0,
+        "mean_delta": -0.3202727526869444,
+        "t": -2.911674143859623,
+        "p_ttest": 0.03333474234961418,
+        "p_wilcoxon": 0.03125
+      },
+      {
+        "state": "c_lag2",
+        "n": 6,
+        "n_pos": 6,
+        "n_neg": 0,
+        "n_zero": 0,
+        "mean_delta": 0.18477968924745156,
+        "t": 3.8539768169197535,
+        "p_ttest": 0.011952790011124762,
+        "p_wilcoxon": 0.03125
+      },
+      {
+        "state": "c_lag3",
+        "n": 6,
+        "n_pos": 6,
+        "n_neg": 0,
+        "n_zero": 0,
+        "mean_delta": 0.10904949831474336,
+        "t": 2.9993415937501724,
+        "p_ttest": 0.03012202862241514,
+        "p_wilcoxon": 0.03125
+      },
+      {
+        "state": "c_lag4",
+        "n": 6,
+        "n_pos": 1,
+        "n_neg": 5,
+        "n_zero": 0,
+        "mean_delta": -0.02289490869841941,
+        "t": -1.0077743977224893,
+        "p_ttest": 0.3598149775524812,
+        "p_wilcoxon": 0.21875
+      },
+      {
+        "state": "c_lag5",
+        "n": 6,
+        "n_pos": 2,
+        "n_neg": 4,
+        "n_zero": 0,
+        "mean_delta": -0.0069832420034755815,
+        "t": -0.0787538158356608,
+        "p_ttest": 0.940283105734265,
+        "p_wilcoxon": 0.6875
+      }
+    ],
+    "predictions": [
+      {
+        "param": "bias",
+        "predicted_sign": 0,
+        "beron_reference_abs_delta": 0.09,
+        "observed_mean_delta": -0.0874647236604044,
+        "n_pos": 3,
+        "n_neg": 3,
+        "p_ttest": 0.4049172099093565,
+        "verdict": "null_consistent (predicted no change)"
+      },
+      {
+        "param": "rc_lag1",
+        "predicted_sign": -1,
+        "beron_reference_abs_delta": 0.41,
+        "observed_mean_delta": -0.4052914647831059,
+        "n_pos": 0,
+        "n_neg": 6,
+        "p_ttest": 0.025210520281321338,
+        "verdict": "confirmed"
+      },
+      {
+        "param": "rc_lag2",
+        "predicted_sign": -1,
+        "beron_reference_abs_delta": 0.38,
+        "observed_mean_delta": -0.38005871720983625,
+        "n_pos": 0,
+        "n_neg": 6,
+        "p_ttest": 0.0006054690188245274,
+        "verdict": "confirmed"
+      },
+      {
+        "param": "rc_lag3",
+        "predicted_sign": -1,
+        "beron_reference_abs_delta": 0.16,
+        "observed_mean_delta": -0.16241168579855933,
+        "n_pos": 0,
+        "n_neg": 6,
+        "p_ttest": 0.026466517170230713,
+        "verdict": "confirmed"
+      },
+      {
+        "param": "rc_lag4",
+        "predicted_sign": -1,
+        "beron_reference_abs_delta": 0.1,
+        "observed_mean_delta": -0.09992265629562651,
+        "n_pos": 0,
+        "n_neg": 6,
+        "p_ttest": 9.339575359984759e-05,
+        "verdict": "confirmed"
+      },
+      {
+        "param": "c_lag1",
+        "predicted_sign": -1,
+        "beron_reference_abs_delta": 0.32,
+        "observed_mean_delta": -0.3202727526869444,
+        "n_pos": 0,
+        "n_neg": 6,
+        "p_ttest": 0.03333474234961418,
+        "verdict": "confirmed"
+      }
+    ],
+    "occupancy_real_vs_null": [
+      {
+        "threshold_set": "marmoset",
+        "state": "Bias_Total",
+        "null_mean": -0.04579970025261369,
+        "null_sd": 0.003608058167484441,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.03104975574571461,
+        "real_p_ttest": 0.00047681199063742046,
+        "real_minus_null": 0.014749944506899083,
+        "z_vs_null": 4.088056184854366,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "marmoset",
+        "state": "Directed Exploration",
+        "null_mean": -0.015375036176800473,
+        "null_sd": 0.0013172950744195714,
+        "null_frac_p_lt_05": 1.0,
+        "real": 0.006785186928532937,
+        "real_p_ttest": 0.20107298895646356,
+        "real_minus_null": 0.02216022310533341,
+        "z_vs_null": 16.822520280885193,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "marmoset",
+        "state": "Exploitation",
+        "null_mean": 0.06219635799820486,
+        "null_sd": 0.004006830464156162,
+        "null_frac_p_lt_05": 1.0,
+        "real": 0.025136080654409605,
+        "real_p_ttest": 0.0033337940577860283,
+        "real_minus_null": -0.03706027734379526,
+        "z_vs_null": -9.249275125395192,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "marmoset",
+        "state": "Left Bias",
+        "null_mean": -0.02160891209649911,
+        "null_sd": 0.0024749086757246174,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.010690958368492534,
+        "real_p_ttest": 0.13928879525711355,
+        "real_minus_null": 0.010917953728006575,
+        "z_vs_null": 4.411457212581776,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "marmoset",
+        "state": "Random Exploration",
+        "null_mean": -0.0010216215687906898,
+        "null_sd": 0.00023258118567911527,
+        "null_frac_p_lt_05": 0.705,
+        "real": -0.0008715118372279633,
+        "real_p_ttest": 0.026192385473152727,
+        "real_minus_null": 0.00015010973156272646,
+        "z_vs_null": 0.6454078868177583,
+        "null_empirical_p": 0.52
+      },
+      {
+        "threshold_set": "marmoset",
+        "state": "Right Bias",
+        "null_mean": -0.02419078815611459,
+        "null_sd": 0.002541079664169537,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.02035879737722207,
+        "real_p_ttest": 0.041524769648588644,
+        "real_minus_null": 0.0038319907788925203,
+        "z_vs_null": 1.5080167823643862,
+        "null_empirical_p": 0.135
+      },
+      {
+        "threshold_set": "mouse_calibrated",
+        "state": "Bias_Total",
+        "null_mean": -0.03350135056138884,
+        "null_sd": 0.0031331332300803204,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.033754329614303566,
+        "real_p_ttest": 0.0018641244543395612,
+        "real_minus_null": -0.00025297905291472855,
+        "z_vs_null": -0.08074315209003839,
+        "null_empirical_p": 0.93
+      },
+      {
+        "threshold_set": "mouse_calibrated",
+        "state": "Directed Exploration",
+        "null_mean": -0.0315912514928142,
+        "null_sd": 0.0024633253894163,
+        "null_frac_p_lt_05": 1.0,
+        "real": 0.037422197538266165,
+        "real_p_ttest": 0.019039823572480703,
+        "real_minus_null": 0.06901344903108036,
+        "z_vs_null": 28.01637547666146,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated",
+        "state": "Exploitation",
+        "null_mean": 0.07962180104368918,
+        "null_sd": 0.004530655147261442,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.002578360559984875,
+        "real_p_ttest": 0.8003627510235459,
+        "real_minus_null": -0.08220016160367406,
+        "z_vs_null": -18.143107107447808,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated",
+        "state": "Left Bias",
+        "null_mean": -0.015087075697154667,
+        "null_sd": 0.00233507004405833,
+        "null_frac_p_lt_05": 0.915,
+        "real": -0.009343933485061831,
+        "real_p_ttest": 0.3084657526202071,
+        "real_minus_null": 0.005743142212092836,
+        "z_vs_null": 2.4595160332369765,
+        "null_empirical_p": 0.02
+      },
+      {
+        "threshold_set": "mouse_calibrated",
+        "state": "Random Exploration",
+        "null_mean": -0.014529198989486142,
+        "null_sd": 0.0010420933759383664,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.001089507363977708,
+        "real_p_ttest": 0.6704558353953358,
+        "real_minus_null": 0.013439691625508435,
+        "z_vs_null": 12.89682089515874,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated",
+        "state": "Right Bias",
+        "null_mean": -0.01841427486423417,
+        "null_sd": 0.0025080077209526583,
+        "null_frac_p_lt_05": 0.91,
+        "real": -0.024410396129241743,
+        "real_p_ttest": 0.03712953957813803,
+        "real_minus_null": -0.0059961212650075715,
+        "z_vs_null": -2.390790592434845,
+        "null_empirical_p": 0.015
+      },
+      {
+        "threshold_set": "mouse_calibrated_gmm",
+        "state": "Bias_Total",
+        "null_mean": -0.04577574436512885,
+        "null_sd": 0.0036114508883025344,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.031137409004187485,
+        "real_p_ttest": 0.0004888604864736857,
+        "real_minus_null": 0.014638335360941366,
+        "z_vs_null": 4.053311484410556,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated_gmm",
+        "state": "Directed Exploration",
+        "null_mean": -0.03188904225130553,
+        "null_sd": 0.002448145401375967,
+        "null_frac_p_lt_05": 1.0,
+        "real": 0.03529153978097693,
+        "real_p_ttest": 0.021369605256870546,
+        "real_minus_null": 0.06718058203228247,
+        "z_vs_null": 27.44141830567906,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated_gmm",
+        "state": "Exploitation",
+        "null_mean": 0.07973958974566803,
+        "null_sd": 0.00452874106440075,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.002617902112386846,
+        "real_p_ttest": 0.798832395350829,
+        "real_minus_null": -0.08235749185805487,
+        "z_vs_null": -18.18551572874095,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated_gmm",
+        "state": "Left Bias",
+        "null_mean": -0.021597490805764775,
+        "null_sd": 0.0024748447489299063,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.010721174229404313,
+        "real_p_ttest": 0.13720470789622383,
+        "real_minus_null": 0.010876316576360462,
+        "z_vs_null": 4.3947470163788065,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated_gmm",
+        "state": "Random Exploration",
+        "null_mean": -0.0020748031292336594,
+        "null_sd": 0.0003637372154276813,
+        "null_frac_p_lt_05": 0.94,
+        "real": -0.00153622866440261,
+        "real_p_ttest": 0.014484700603686033,
+        "real_minus_null": 0.0005385744648310495,
+        "z_vs_null": 1.4806691259177178,
+        "null_empirical_p": 0.13
+      },
+      {
+        "threshold_set": "mouse_calibrated_gmm",
+        "state": "Right Bias",
+        "null_mean": -0.024178253559364066,
+        "null_sd": 0.002541688874940209,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.02041623477478317,
+        "real_p_ttest": 0.04117619098574636,
+        "real_minus_null": 0.0037620187845808957,
+        "z_vs_null": 1.4801256053298002,
+        "null_empirical_p": 0.155
+      }
+    ],
+    "n_null": 200,
+    "threshold_set_headline": "marmoset",
+    "k_lags": 5,
+    "base_seed": 42,
+    "figures": {
+      "reward_kernels": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/synthetic_bias_identifiability/cohort_runs/beron_check/figures/reward_kernels.svg",
+      "lr_param_deltas": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/synthetic_bias_identifiability/cohort_runs/beron_check/figures/lr_param_deltas_per_mouse.svg",
+      "occupancy_real_vs_null": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/synthetic_bias_identifiability/cohort_runs/beron_check/figures/occupancy_real_vs_null.svg"
+    }
+  },
+  "dress_rehearsal_wcl_8020_9010": {
+    "tag": "wcl_8020_9010",
+    "data": "/Volumes/Neurobio/MICROSCOPE/Kevin/3-Experiments/2-Behavior/3-nosepoke_WL/2-Output/dreadd_1_cohort1.csv",
+    "schema": "wcl",
+    "from_cond": "80-20",
+    "to_cond": "90-10",
+    "notes": {
+      "n_trials_raw": 112752,
+      "n_trials_after_condition_filter": 108416,
+      "laser_sessions_dropped": 2,
+      "first_trial_value": 2,
+      "burn_in_inferred": 1,
+      "mice_excluded": [],
+      "mice_kept": [
+        "WCL1",
+        "WCL2",
+        "WCL3",
+        "WCL4",
+        "WCL5",
+        "WCL6",
+        "WCL7"
+      ]
+    },
+    "qc": [
+      {
+        "Mouse": "WCL1",
+        "Condition": "80-20",
+        "n_sessions": 13,
+        "n_trials": 6786,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL1",
+        "Condition": "90-10",
+        "n_sessions": 22,
+        "n_trials": 9927,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL2",
+        "Condition": "80-20",
+        "n_sessions": 13,
+        "n_trials": 6465,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL2",
+        "Condition": "90-10",
+        "n_sessions": 21,
+        "n_trials": 8973,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL3",
+        "Condition": "80-20",
+        "n_sessions": 11,
+        "n_trials": 6270,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL3",
+        "Condition": "90-10",
+        "n_sessions": 23,
+        "n_trials": 10690,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL4",
+        "Condition": "80-20",
+        "n_sessions": 14,
+        "n_trials": 7244,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL4",
+        "Condition": "90-10",
+        "n_sessions": 20,
+        "n_trials": 9024,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL5",
+        "Condition": "80-20",
+        "n_sessions": 11,
+        "n_trials": 5010,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL5",
+        "Condition": "90-10",
+        "n_sessions": 24,
+        "n_trials": 9573,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL6",
+        "Condition": "80-20",
+        "n_sessions": 12,
+        "n_trials": 4066,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL6",
+        "Condition": "90-10",
+        "n_sessions": 19,
+        "n_trials": 6387,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL7",
+        "Condition": "80-20",
+        "n_sessions": 11,
+        "n_trials": 6074,
+        "unstable": false
+      },
+      {
+        "Mouse": "WCL7",
+        "Condition": "90-10",
+        "n_sessions": 22,
+        "n_trials": 11151,
+        "unstable": false
+      }
+    ],
+    "lr_step_test": [
+      {
+        "state": "bias",
+        "n": 7,
+        "n_pos": 4,
+        "n_neg": 3,
+        "n_zero": 0,
+        "mean_delta": -0.06371800346781954,
+        "t": -0.9204107991530345,
+        "p_ttest": 0.39285988884910883,
+        "p_wilcoxon": 0.578125
+      },
+      {
+        "state": "rc_lag1",
+        "n": 7,
+        "n_pos": 2,
+        "n_neg": 5,
+        "n_zero": 0,
+        "mean_delta": -0.2350439977632451,
+        "t": -1.872337090801092,
+        "p_ttest": 0.1103208070240784,
+        "p_wilcoxon": 0.109375
+      },
+      {
+        "state": "rc_lag2",
+        "n": 7,
+        "n_pos": 0,
+        "n_neg": 7,
+        "n_zero": 0,
+        "mean_delta": -0.18559256078273695,
+        "t": -4.268143988581606,
+        "p_ttest": 0.005273814623277443,
+        "p_wilcoxon": 0.015625
+      },
+      {
+        "state": "rc_lag3",
+        "n": 7,
+        "n_pos": 1,
+        "n_neg": 6,
+        "n_zero": 0,
+        "mean_delta": -0.11212452536172764,
+        "t": -2.0930001275284065,
+        "p_ttest": 0.08126042377000198,
+        "p_wilcoxon": 0.15625
+      },
+      {
+        "state": "rc_lag4",
+        "n": 7,
+        "n_pos": 3,
+        "n_neg": 4,
+        "n_zero": 0,
+        "mean_delta": -0.023669916027219438,
+        "t": -0.5658955950695413,
+        "p_ttest": 0.5919832095901604,
+        "p_wilcoxon": 0.6875
+      },
+      {
+        "state": "rc_lag5",
+        "n": 7,
+        "n_pos": 2,
+        "n_neg": 5,
+        "n_zero": 0,
+        "mean_delta": -0.08309274664677191,
+        "t": -1.2654360396695716,
+        "p_ttest": 0.2526344772133715,
+        "p_wilcoxon": 0.21875
+      },
+      {
+        "state": "c_lag1",
+        "n": 7,
+        "n_pos": 2,
+        "n_neg": 5,
+        "n_zero": 0,
+        "mean_delta": -0.11178110437986881,
+        "t": -1.2560280720017891,
+        "p_ttest": 0.25579833548120984,
+        "p_wilcoxon": 0.21875
+      },
+      {
+        "state": "c_lag2",
+        "n": 7,
+        "n_pos": 4,
+        "n_neg": 3,
+        "n_zero": 0,
+        "mean_delta": 0.054154913002881076,
+        "t": 1.1796467399062376,
+        "p_ttest": 0.2827899280153073,
+        "p_wilcoxon": 0.375
+      },
+      {
+        "state": "c_lag3",
+        "n": 7,
+        "n_pos": 4,
+        "n_neg": 3,
+        "n_zero": 0,
+        "mean_delta": 0.029336890568117075,
+        "t": 0.5836419127427311,
+        "p_ttest": 0.5807226307899559,
+        "p_wilcoxon": 0.578125
+      },
+      {
+        "state": "c_lag4",
+        "n": 7,
+        "n_pos": 3,
+        "n_neg": 4,
+        "n_zero": 0,
+        "mean_delta": -0.02586132229937687,
+        "t": -0.6886350252216336,
+        "p_ttest": 0.5167811640952645,
+        "p_wilcoxon": 0.6875
+      },
+      {
+        "state": "c_lag5",
+        "n": 7,
+        "n_pos": 5,
+        "n_neg": 2,
+        "n_zero": 0,
+        "mean_delta": 0.0489583022043885,
+        "t": 1.6031006442856122,
+        "p_ttest": 0.16003310184668376,
+        "p_wilcoxon": 0.21875
+      }
+    ],
+    "predictions": [
+      {
+        "param": "bias",
+        "predicted_sign": 0,
+        "beron_reference_abs_delta": 0.09,
+        "observed_mean_delta": -0.06371800346781954,
+        "n_pos": 4,
+        "n_neg": 3,
+        "p_ttest": 0.39285988884910883,
+        "verdict": "null_consistent (predicted no change)"
+      },
+      {
+        "param": "rc_lag1",
+        "predicted_sign": -1,
+        "beron_reference_abs_delta": 0.41,
+        "observed_mean_delta": -0.2350439977632451,
+        "n_pos": 2,
+        "n_neg": 5,
+        "p_ttest": 0.1103208070240784,
+        "verdict": "inconclusive (n.s.)"
+      },
+      {
+        "param": "rc_lag2",
+        "predicted_sign": -1,
+        "beron_reference_abs_delta": 0.38,
+        "observed_mean_delta": -0.18559256078273695,
+        "n_pos": 0,
+        "n_neg": 7,
+        "p_ttest": 0.005273814623277443,
+        "verdict": "confirmed"
+      },
+      {
+        "param": "rc_lag3",
+        "predicted_sign": -1,
+        "beron_reference_abs_delta": 0.16,
+        "observed_mean_delta": -0.11212452536172764,
+        "n_pos": 1,
+        "n_neg": 6,
+        "p_ttest": 0.08126042377000198,
+        "verdict": "inconclusive (n.s.)"
+      },
+      {
+        "param": "rc_lag4",
+        "predicted_sign": -1,
+        "beron_reference_abs_delta": 0.1,
+        "observed_mean_delta": -0.023669916027219438,
+        "n_pos": 3,
+        "n_neg": 4,
+        "p_ttest": 0.5919832095901604,
+        "verdict": "inconclusive (n.s.)"
+      },
+      {
+        "param": "c_lag1",
+        "predicted_sign": -1,
+        "beron_reference_abs_delta": 0.32,
+        "observed_mean_delta": -0.11178110437986881,
+        "n_pos": 2,
+        "n_neg": 5,
+        "p_ttest": 0.25579833548120984,
+        "verdict": "inconclusive (n.s.)"
+      }
+    ],
+    "occupancy_real_vs_null": [
+      {
+        "threshold_set": "marmoset",
+        "state": "Bias_Total",
+        "null_mean": -0.03539655392320121,
+        "null_sd": 0.0053481402241156275,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.04755080324641779,
+        "real_p_ttest": 0.00010245182186604211,
+        "real_minus_null": -0.012154249323216584,
+        "z_vs_null": -2.2726123126710687,
+        "null_empirical_p": 0.025
+      },
+      {
+        "threshold_set": "marmoset",
+        "state": "Directed Exploration",
+        "null_mean": -0.023474181849121013,
+        "null_sd": 0.0023490379673058205,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.006441617514258079,
+        "real_p_ttest": 0.18368661837603137,
+        "real_minus_null": 0.017032564334862936,
+        "z_vs_null": 7.250868045525069,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "marmoset",
+        "state": "Exploitation",
+        "null_mean": 0.06077122203028517,
+        "null_sd": 0.005941866433546692,
+        "null_frac_p_lt_05": 1.0,
+        "real": 0.05454746569179038,
+        "real_p_ttest": 0.000118287493125512,
+        "real_minus_null": -0.006223756338494792,
+        "z_vs_null": -1.0474413062125734,
+        "null_empirical_p": 0.28
+      },
+      {
+        "threshold_set": "marmoset",
+        "state": "Left Bias",
+        "null_mean": -0.015861381123375623,
+        "null_sd": 0.0031971147647261436,
+        "null_frac_p_lt_05": 0.965,
+        "real": -0.021756691983967603,
+        "real_p_ttest": 0.010909564631800274,
+        "real_minus_null": -0.0058953108605919805,
+        "z_vs_null": -1.8439472131670436,
+        "null_empirical_p": 0.04
+      },
+      {
+        "threshold_set": "marmoset",
+        "state": "Random Exploration",
+        "null_mean": -0.0019004862579629451,
+        "null_sd": 0.0004385241874791858,
+        "null_frac_p_lt_05": 0.92,
+        "real": -0.0005550449311144862,
+        "real_p_ttest": 0.0010335336500158193,
+        "real_minus_null": 0.001345441326848459,
+        "z_vs_null": 3.06811201129543,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "marmoset",
+        "state": "Right Bias",
+        "null_mean": -0.019535172799825588,
+        "null_sd": 0.0038873294869426634,
+        "null_frac_p_lt_05": 0.96,
+        "real": -0.025794111262450188,
+        "real_p_ttest": 0.0015562816235956706,
+        "real_minus_null": -0.0062589384626246004,
+        "z_vs_null": -1.6100869462308374,
+        "null_empirical_p": 0.11
+      },
+      {
+        "threshold_set": "mouse_calibrated",
+        "state": "Bias_Total",
+        "null_mean": -0.01778251808163202,
+        "null_sd": 0.004561095779617579,
+        "null_frac_p_lt_05": 0.88,
+        "real": -0.03879950159941686,
+        "real_p_ttest": 0.0003449538256452587,
+        "real_minus_null": -0.021016983517784835,
+        "z_vs_null": -4.607880328166883,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated",
+        "state": "Directed Exploration",
+        "null_mean": -0.03603560429627753,
+        "null_sd": 0.004468027020642225,
+        "null_frac_p_lt_05": 1.0,
+        "real": 0.009418240985589394,
+        "real_p_ttest": 0.3611210249228467,
+        "real_minus_null": 0.045453845281866925,
+        "z_vs_null": 10.17313572005513,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated",
+        "state": "Exploitation",
+        "null_mean": 0.07842554231154296,
+        "null_sd": 0.00672317942019944,
+        "null_frac_p_lt_05": 1.0,
+        "real": 0.04603098829273905,
+        "real_p_ttest": 0.001354134872007147,
+        "real_minus_null": -0.03239455401880391,
+        "z_vs_null": -4.818338466689759,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated",
+        "state": "Left Bias",
+        "null_mean": -0.005915734243877052,
+        "null_sd": 0.0030702933702927127,
+        "null_frac_p_lt_05": 0.08,
+        "real": -0.013826634796761097,
+        "real_p_ttest": 0.1185569234361396,
+        "real_minus_null": -0.007910900552884046,
+        "z_vs_null": -2.5765943506987554,
+        "null_empirical_p": 0.01
+      },
+      {
+        "threshold_set": "mouse_calibrated",
+        "state": "Random Exploration",
+        "null_mean": -0.024607419933633405,
+        "null_sd": 0.002178616327249644,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.01664972767891158,
+        "real_p_ttest": 0.00046036307155971376,
+        "real_minus_null": 0.007957692254721826,
+        "z_vs_null": 3.6526359208773007,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated",
+        "state": "Right Bias",
+        "null_mean": -0.01186678383775497,
+        "null_sd": 0.0035932378523596147,
+        "null_frac_p_lt_05": 0.405,
+        "real": -0.024972866802655758,
+        "real_p_ttest": 0.005106047492398713,
+        "real_minus_null": -0.013106082964900788,
+        "z_vs_null": -3.6474298399963305,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated_gmm",
+        "state": "Bias_Total",
+        "null_mean": -0.03539890743439209,
+        "null_sd": 0.0053401862677869925,
+        "null_frac_p_lt_05": 1.0,
+        "real": -0.047598894776929336,
+        "real_p_ttest": 0.0001002038935546418,
+        "real_minus_null": -0.012199987342537244,
+        "z_vs_null": -2.284562135244207,
+        "null_empirical_p": 0.02
+      },
+      {
+        "threshold_set": "mouse_calibrated_gmm",
+        "state": "Directed Exploration",
+        "null_mean": -0.039533804485614256,
+        "null_sd": 0.004337834317653437,
+        "null_frac_p_lt_05": 1.0,
+        "real": 0.0028378423363890587,
+        "real_p_ttest": 0.7685214937404282,
+        "real_minus_null": 0.04237164682200331,
+        "z_vs_null": 9.767926508757109,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated_gmm",
+        "state": "Exploitation",
+        "null_mean": 0.07861922132429426,
+        "null_sd": 0.006704786113364147,
+        "null_frac_p_lt_05": 1.0,
+        "real": 0.04552767798153471,
+        "real_p_ttest": 0.0014401528373823795,
+        "real_minus_null": -0.03309154334275955,
+        "z_vs_null": -4.9355106610784585,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated_gmm",
+        "state": "Left Bias",
+        "null_mean": -0.01587585534315087,
+        "null_sd": 0.0031910723000512717,
+        "null_frac_p_lt_05": 0.965,
+        "real": -0.021692967686749196,
+        "real_p_ttest": 0.011234186470559883,
+        "real_minus_null": -0.005817112343598326,
+        "z_vs_null": -1.8229334206889831,
+        "null_empirical_p": 0.05
+      },
+      {
+        "threshold_set": "mouse_calibrated_gmm",
+        "state": "Random Exploration",
+        "null_mean": -0.0036865094042878976,
+        "null_sd": 0.0007596019853459521,
+        "null_frac_p_lt_05": 0.96,
+        "real": -0.0007666255409944135,
+        "real_p_ttest": 0.011444736507673782,
+        "real_minus_null": 0.0029198838632934843,
+        "z_vs_null": 3.843965549884202,
+        "null_empirical_p": 0.0
+      },
+      {
+        "threshold_set": "mouse_calibrated_gmm",
+        "state": "Right Bias",
+        "null_mean": -0.019523052091241225,
+        "null_sd": 0.0038838383221543003,
+        "null_frac_p_lt_05": 0.96,
+        "real": -0.02590592709018013,
+        "real_p_ttest": 0.001568608657252323,
+        "real_minus_null": -0.006382874998938904,
+        "z_vs_null": -1.6434450843459492,
+        "null_empirical_p": 0.11
+      }
+    ],
+    "n_null": 200,
+    "threshold_set_headline": "marmoset",
+    "k_lags": 5,
+    "base_seed": 42,
+    "figures": {
+      "reward_kernels": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/synthetic_bias_identifiability/cohort_runs/wcl_8020_9010/figures/reward_kernels.svg",
+      "lr_param_deltas": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/synthetic_bias_identifiability/cohort_runs/wcl_8020_9010/figures/lr_param_deltas_per_mouse.svg",
+      "occupancy_real_vs_null": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/synthetic_bias_identifiability/cohort_runs/wcl_8020_9010/figures/occupancy_real_vs_null.svg"
+    }
+  },
   "response_manifest": {
     "R_real_strategy_change": "The real Beron mice DO change strategy between 80-20 and 90-10, but not in side bias: the LR intercept does not move (mean -0.087, 3+/3-, p=0.405), whereas every reward-history weight b_1..b_4 falls in all 6 mice at 90-10 (rc_lag1 -0.405 (p=0.025); rc_lag2 -0.380 (p<0.001); rc_lag3 -0.162 (p=0.026); rc_lag4 -0.100 (p<0.001)). Whatever the real mice do at the switch, an introduced side bias is not what the LR sees.",
     "R_null_artifact": "With strategy held perfectly FIXED and only the reward schedule changed 80-20 -> 90-10, the classifier still reports a Bias_Total shift of -0.045 +/- 0.003 (significant at p<0.05 in 100% of null cohort realizations), Exploitation +0.062, Directed Exploration -0.016 ('marmoset' thresholds). The REAL mice's observed Bias_Total shift for the same step is -0.031 -- i.e. the environment-only artifact is at least as large as the real effect and in the same direction. The same holds under the mouse_calibrated and mouse_calibrated_gmm threshold sets (see table), so it is not specific to the marmoset-derived cutoffs. The classifier's Bias state responds to reward statistics with no change in strategy: on its own, a Bias_Total shift between conditions is NOT evidence that the animal changed strategy.",
@@ -12844,6 +14025,8 @@
     "R_cross_species": "The H1 'species divergence' at 90-10 -> 80-20 does not survive its own fixed-strategy nulls. Marmoset: real = null for every state (no strategy change needed, and the LR finds none). Mouse: the null OVER-predicts the Bias_Total rise (null +0.053 vs real +0.031) and predicts a Directed Exploration RISE (+0.022) the real mice do not show (-0.007); what the real mice change, per the LR, is their reward-history weighting (b_1..b_4 up 6/6 at 80-20), not side bias. The two species' classifier signatures differ because their fixed baseline policies and their own feature pipelines respond differently to the same reward-probability change -- not because one species explores and the other goes biased. At the level of the generative model, the honest cross-species statement is: marmosets show no detectable policy change at this step; mice re-weight reward history. Robust across all three threshold sets (see h1_direction_null_vs_real).",
     "R_reward_kernels": "Baseline (90-10) policies differ in kind: mice are tightly and uniformly reward-locked (b_1 mean 2.06, range 1.97-2.18 across 6 mice), marmosets looser and far more individual (b_1 mean 1.82, range 1.17-3.05; c_1 range -0.09 to +1.20). Response to 90-10 -> 80-20: mice move in unison -- b_1 2.06 -> 2.46, b_2 0.76 -> 1.14, c_1 0.56 -> 0.88 (all 6/6 up) -- coupling harder to the most recent trial; marmosets scatter -- b_1 1.82 -> 1.57 with 2 animals up and 3 down, no weight changing consistently. Neither species' intercept (side bias) changes.",
     "R_marmoset_identifiability": "Marmoset cohort (n=5, theta fit on 90-10, bias injected on the 80-20 side): classifier Bias_Total false-positive rate at delta=0 = 100% (fails the null, as in mice); refitted LR intercept false-positive rate 6%, minimum detectable introduced bias 0.09 logit units (mouse in the same direction: 0.08). Marmosets are noisier and fewer, so the LR needs a larger bias to see it, but it remains a valid instrument; the classifier does not. Note: with n=5 animals the two-sided Wilcoxon signed-rank test cannot reach p<0.05 (its floor is 0.0625), so its power is 0 at every delta by construction -- only the paired t-test is informative for the marmoset cohort.",
+    "R_cross_species_parameter_level": "Species compared on the per-animal change in fitted policy at 90-10 -> 80-20 (exact permutation test on the species difference in mean change, 462 relabelings of 11 animals): parameters differing between species at p<0.05: rc_lag1 (marmoset -0.26 vs mouse +0.41, p=0.022), rc_lag2 (marmoset +0.13 vs mouse +0.38, p=0.037), rc_lag4 (marmoset -0.02 vs mouse +0.10, p=0.048), c_lag1 (marmoset -0.09 vs mouse +0.32, p=0.026), c_lag2 (marmoset +0.07 vs mouse -0.18, p=0.030). Intercept (side bias): marmoset -0.09 vs mouse +0.09, p=0.34 -- neither species changes side preference and they do not differ. Residuals from each species' own fixed-strategy null (real minus null, 90-10 -> 80-20; cross_species_residuals_from_own_null): marmoset Exploitation +0.006 (z=+1), Directed Exploration -0.005 (z=-1), Bias_Total -0.000 (z=-0) -- the fixed policy explains the real marmoset shift; mouse Exploitation +0.052 (z=+10), Directed Exploration -0.029 (z=-20), Bias_Total -0.022 (z=-5) -- real mice end up MORE exploitative and LESS biased at 80-20 than a frozen policy would, consistent with their tighter coupling to recent reward. This is the species comparison the data support; it is small-n (5 vs 6) and should be stated with the permutation p-values, not the classifier.",
+    "R_dress_rehearsal_wcl": "Pre-registered command run on the lab's own WCL DREADD cohort (n=7 mice, 80-20 -> 90-10, DCZ/saline pooled, laser sessions excluded): prediction verdicts -- bias: null_consistent (predicted no change) (\u0394=-0.06, 4+/3-, p=0.393); rc_lag1: inconclusive (n.s.) (\u0394=-0.24, 2+/5-, p=0.110); rc_lag2: confirmed (\u0394=-0.19, 0+/7-, p=0.005); c_lag1: inconclusive (n.s.) (\u0394=-0.11, 2+/5-, p=0.256). Classifier Bias_Total: real -0.048 vs fixed-strategy null -0.035 (residual -0.012, z=-2.3). This is what the report for the new cohort will look like; the Beron rehearsal (dress_rehearsal_beron_check) reproduces Sections 1 and 3 exactly.",
     "R_verdict": "Two readouts, two answers -- now for BOTH species. (1) The refitted history-LR passes the fixed-strategy null in mice and marmosets (intercept unbiased, false-positive rate at nominal) and detects an introduced side bias (MDE: mouse ~0.09 logit units at 6 mice x ~25 sessions/condition; marmoset ~0.09 at 5 animals). It is the instrument to pre-register for the new 80-20-trained cohort. (2) The state-classifier's occupancy FAILS the fixed-strategy null in both species: a marmoset agent that changes nothing reproduces the entire H1 marmoset signature (Bias down, Directed and Random Exploration up, Exploitation down) to within the null's own seed-to-seed spread, and a mouse agent that changes nothing over-produces the H1 mouse Bias rise. The 'marmosets explore, mice go biased' contrast in analyses/RA6_9010_vs_8020 is therefore a property of how each species' feature pipeline + classifier respond to a drop in reward probability, not evidence of a strategy change in either species. Under the generative model that actually fits their choices, real marmosets show NO detectable policy change at 90-10 -> 80-20, and real mice re-weight reward history (b_1..b_4) without changing side bias. Mechanism for the marmoset artifact is identifiable: the marmoset pipeline's Rolling_Accuracy is a rolling reward rate, so lowering reward probability alone lowers 'accuracy' and reclassifies trials out of Exploitation. Recommendations: report every between-condition occupancy shift alongside its fixed-strategy null; for the new cohort pre-register LR intercept and weights as primary; and before any cross-species strategy claim, compare the species at the level of fitted policy parameters (or residuals from each species' own null), not raw classifier occupancy."
   }
 }

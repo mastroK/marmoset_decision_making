@@ -571,3 +571,142 @@ def run_tag(species, from_cond, to_cond, tag=""):
     base = "" if (species == "mouse" and from_cond == "80-20" and to_cond == "90-10") \
         else f"_{species}_{from_cond.replace('-', '')}_{to_cond.replace('-', '')}"
     return base + tag
+
+
+# ---------------------------------------------------------------------------
+# Arbitrary cohort files (the new 80-20-trained mice, the WCL DREADD mice,
+# or any Beron-format export): schema-aware preparation + a SpeciesSpec
+# built from the data itself, so analyze_cohort.py runs the identical
+# machinery on a file it has never seen.
+# ---------------------------------------------------------------------------
+
+def prepare_beron_frame(df):
+    """rp.load_and_prepare's own steps, applied to an arbitrary Beron-schema
+    frame (Mouse/Session/Trial/Decision/Reward/Switch/Target/Condition/
+    blockTrial) instead of the hard-wired Beron CSV path."""
+    df = df.sort_values(["Mouse", "Session", "Trial"]).reset_index(drop=True)
+    df["Choice_Binary"] = df["Decision"].astype(float)
+    df["Outcome_Binary"] = df["Reward"].astype(float)
+    df["PhysicalSwitch"] = df["Switch"].astype(float)
+    df["High_Prob_Is_Right"] = df["Target"].astype(float)
+    df["High_Prob"] = (df["Decision"] == df["Target"]).astype(float)
+    resets = df.groupby(["Mouse", "Session"])["blockTrial"].diff().fillna(1) <= 0
+    df["block_id"] = resets.groupby([df["Mouse"], df["Session"]]).cumsum()
+    df["Trials_Since_Transition"] = df.groupby(["Mouse", "Session", "block_id"]).cumcount()
+    return df
+
+
+def prepare_wcl_frame(df):
+    """The lab's own nosepoke_WL export (columns: Trial, Block Trial,
+    Decision, Reward, Switch, Target, Mouse ID, Session ID, Condition,
+    Block ID, Current Block Length, treatment, laser_stim). Field mapping
+    verified against the raw file in
+    cross_species_comparison/matched_volatility_cohort1/loader.py."""
+    df = df.sort_values(["Mouse ID", "Session ID", "Trial"]).reset_index(drop=True)
+    out = pd.DataFrame({
+        "Mouse": df["Mouse ID"].astype(str), "Session": df["Session ID"].astype(str), "Trial": df["Trial"],
+        "Condition": df["Condition"].astype(str), "blockTrial": df["Block Trial"], "block_id": df["Block ID"],
+        "Decision": df["Decision"], "Reward": df["Reward"], "Switch": df["Switch"], "Target": df["Target"],
+    })
+    for extra in ("Current Block Length", "treatment", "laser_stim", "session_pos"):
+        if extra in df.columns:
+            out[extra.replace(" ", "_")] = df[extra].to_numpy()
+    out["Choice_Binary"] = out["Decision"].astype(float)
+    out["Outcome_Binary"] = out["Reward"].astype(float)
+    out["PhysicalSwitch"] = out["Switch"].astype(float)
+    out["High_Prob_Is_Right"] = out["Target"].astype(float)
+    out["High_Prob"] = (out["Decision"] == out["Target"]).astype(float)
+    out["Trials_Since_Transition"] = out.groupby(["Mouse", "Session", "block_id"]).cumcount()
+    return out
+
+
+SCHEMAS = {"beron": prepare_beron_frame, "wcl": prepare_wcl_frame}
+COHORT_STRUCT_COLS = ["Mouse", "Session", "Trial", "Condition", "blockTrial", "block_id", "Trials_Since_Transition",
+                      "Target", "High_Prob_Is_Right", "treatment", "laser_stim", "Current_Block_Length"]
+
+
+def cohort_spec_from_csv(path, schema, name, conditions, exclude_laser=True, treatment=None, min_sessions=None):
+    """Read + prepare a cohort file once and wrap it as a SpeciesSpec.
+    Filters: `conditions` (kept), laser-stimulation SESSIONS dropped when
+    `exclude_laser` (any laser_stim>0 row marks the whole session),
+    `treatment` (e.g. 'DCZ' or 'saline'; None = pooled, the convention
+    used for the WCL cohort in matched_volatility_cohort1). Burn-in is
+    inferred from the data: sessions that start at Trial t were trimmed of
+    t-1 leading trials upstream, so t-1 burn-in trials are simulated and
+    discarded (Beron: 10, WCL: 1). Returns (spec, qc_df) where qc_df is the
+    per-(mouse, condition) session/trial count with an `unstable` flag
+    (< min_sessions) and a record of what was excluded."""
+    raw = pd.read_csv(path, low_memory=False)
+    df = SCHEMAS[schema](raw)
+    n0 = len(df)
+    notes = {"n_trials_raw": int(n0)}
+    df = df[df["Condition"].isin(conditions)].copy()
+    notes["n_trials_after_condition_filter"] = int(len(df))
+    if exclude_laser and "laser_stim" in df.columns:
+        laser_sessions = df.loc[df["laser_stim"].fillna(0) > 0, ["Mouse", "Session"]].drop_duplicates()
+        key = df["Mouse"] + "|" + df["Session"]
+        drop = set(laser_sessions["Mouse"] + "|" + laser_sessions["Session"])
+        df = df[~key.isin(drop)].copy()
+        notes["laser_sessions_dropped"] = int(len(drop))
+    if treatment is not None and "treatment" in df.columns:
+        df = df[df["treatment"] == treatment].copy()
+        notes["treatment_kept"] = treatment
+    df = df.sort_values(["Mouse", "Session", "Trial"]).reset_index(drop=True)
+    first_trial = int(df.groupby(["Mouse", "Session"])["Trial"].min().min())
+    burn_in = max(first_trial - 1, 0)
+    notes["first_trial_value"] = first_trial
+    notes["burn_in_inferred"] = burn_in
+
+    qc = df.groupby(["Mouse", "Condition"]).agg(n_sessions=("Session", "nunique"), n_trials=("Trial", "size")).reset_index()
+    if min_sessions is not None:
+        qc["unstable"] = qc["n_sessions"] < min_sessions
+        bad = set(qc.loc[qc["unstable"], "Mouse"])
+        both = qc.pivot(index="Mouse", columns="Condition", values="n_sessions").reindex(columns=list(conditions))
+        missing = set(both[both.isna().any(axis=1)].index)
+        excluded = sorted(bad | missing)
+        notes["mice_excluded"] = excluded
+        df = df[~df["Mouse"].isin(excluded)].copy()
+    ids = sorted(df["Mouse"].unique())
+    notes["mice_kept"] = ids
+    struct_cols = [c for c in COHORT_STRUCT_COLS if c in df.columns]
+    frozen = df.reset_index(drop=True)
+    spec = SpeciesSpec(name=name, id_col="Mouse", session_col="Session", cond_col="Condition", ids=ids,
+                       load=lambda: frozen.copy(), add_rolling_features=rp.add_rolling_features, burn_in=burn_in,
+                       struct_cols=struct_cols)
+    return spec, qc, notes
+
+
+# Pre-registered directional predictions for the LR parameters, derived from
+# the Beron mice's own 90-10 -> 80-20 step (b_1..b_4 and c_1 all rise 6/6 when
+# uncertainty INCREASES; intercept does not move). Sign is relative to an
+# uncertainty INCREASE; analyze_cohort flips it for a decrease.
+PREDICTED_SIGN_UNCERTAINTY_UP = {"bias": 0, "rc_lag1": +1, "rc_lag2": +1, "rc_lag3": +1, "rc_lag4": +1, "c_lag1": +1}
+BERON_REFERENCE_DELTA_UNCERTAINTY_UP = {"bias": 0.09, "rc_lag1": 0.41, "rc_lag2": 0.38, "rc_lag3": 0.16, "rc_lag4": 0.10, "c_lag1": 0.32}
+
+
+def uncertainty_direction(from_cond, to_cond):
+    """+1 if the step increases uncertainty (lower high-prob), -1 if it decreases."""
+    return 1 if COND_PROBS[to_cond][0] < COND_PROBS[from_cond][0] else -1
+
+
+def check_predictions(lr_test_df, from_cond, to_cond, alpha=ALPHA):
+    """One row per pre-registered parameter: predicted sign, observed
+    mean delta, p, and a verdict -- confirmed / null_consistent /
+    disconfirmed / inconclusive."""
+    d = uncertainty_direction(from_cond, to_cond)
+    t = lr_test_df.set_index("state")
+    rows = []
+    for p, s in PREDICTED_SIGN_UNCERTAINTY_UP.items():
+        pred = s * d
+        obs, pv, npos, nneg = float(t.loc[p, "mean_delta"]), float(t.loc[p, "p_ttest"]), int(t.loc[p, "n_pos"]), int(t.loc[p, "n_neg"])
+        if pred == 0:
+            verdict = "null_consistent (predicted no change)" if pv >= alpha else "UNEXPECTED change"
+        elif pv < alpha and np.sign(obs) == pred:
+            verdict = "confirmed"
+        elif pv < alpha and np.sign(obs) == -pred:
+            verdict = "DISCONFIRMED (significant, opposite sign)"
+        else:
+            verdict = "inconclusive (n.s.)"
+        rows.append(dict(param=p, predicted_sign=pred, beron_reference_abs_delta=BERON_REFERENCE_DELTA_UNCERTAINTY_UP[p],
+                         observed_mean_delta=obs, n_pos=npos, n_neg=nneg, p_ttest=pv, verdict=verdict))
+    return pd.DataFrame(rows)

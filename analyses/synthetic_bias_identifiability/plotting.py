@@ -261,3 +261,63 @@ def plot_reward_kernels(species_thetas, out_path, conditions=("90-10", "80-20"),
     fig.suptitle("Fitted choice-history kernels (Beron-style logistic regression, 5 lags): "
                  "thin = one animal, bold = mean", fontsize=FONTSIZE + 1, y=1.01)
     _save(fig, out_path)
+
+
+def plot_param_deltas(groups, params, out_path, step_label=STEP_LABEL, seed=0, title=None):
+    """The change itself, per animal, for every LR parameter: one
+    x-position per parameter, one jittered dot per animal (colored by
+    group), group mean +/- SEM as a marker with error bar. `groups`: list of
+    (label, delta_df, color) where delta_df has one row per animal and one
+    column per parameter (lib.lr_step's delta output)."""
+    rng = np.random.default_rng(seed)
+    fig, ax = plt.subplots(figsize=(0.75 * len(params) + 2.2, 3.8))
+    x = np.arange(len(params))
+    n_g = len(groups)
+    offsets = np.linspace(-0.18, 0.18, n_g) if n_g > 1 else [0.0]
+    for (label, d, color), off in zip(groups, offsets):
+        for xi, p in zip(x, params):
+            vals = d[p].to_numpy(dtype=float)
+            ax.scatter(xi + off + rng.normal(0, 0.035, len(vals)), vals, s=16, color=color, alpha=0.55, linewidths=0, zorder=3)
+            sem = vals.std(ddof=1) / np.sqrt(len(vals)) if len(vals) > 1 else 0.0
+            ax.errorbar(xi + off, vals.mean(), yerr=sem, fmt="D", color=color, markersize=6, capsize=3, elinewidth=1.3,
+                        markeredgecolor="black", markeredgewidth=0.5, zorder=5, label=label if xi == 0 else None)
+    ax.axhline(0, color="black", linewidth=0.8)
+    ax.set_xticks(x)
+    ax.set_xticklabels([p.replace("rc_lag", "b").replace("c_lag", "c").replace("bias", "bias\n(side)") for p in params],
+                       fontsize=FONTSIZE - 1)
+    ax.set_ylabel(f"Δ fitted weight, {step_label}\n(dot = animal; diamond = mean ± SEM)", fontsize=FONTSIZE)
+    ax.set_title(title or "Change in fitted choice-model parameters per animal", fontsize=FONTSIZE)
+    ax.legend(fontsize=FONTSIZE - 2, frameon=False, loc="best")
+    ax.tick_params(axis="y", labelsize=FONTSIZE - 1)
+    _clean(ax)
+    _save(fig, out_path)
+
+
+def plot_residuals_by_species(h1_table, states, out_path, step_label="90-10 → 80-20", threshold_set="marmoset"):
+    """Real-minus-null occupancy residual per state, both species side by
+    side (bar = residual, text = z relative to the null's seed-to-seed SD).
+    A residual near zero means the real animals did what a fixed policy
+    would; this is the species comparison AFTER each species' own null."""
+    t = h1_table[h1_table["threshold_set"] == threshold_set]
+    species = list(t["species"].unique())
+    colors = {"Marmoset": "#1f77b4", "Mouse": "#d62728"}
+    fig, ax = plt.subplots(figsize=(6.4, 3.6))
+    x = np.arange(len(states))
+    w = 0.36
+    for i, spn in enumerate(species):
+        g = t[t["species"] == spn].set_index("state").reindex(states)
+        off = (i - (len(species) - 1) / 2) * w
+        ax.bar(x + off, g["real_minus_null"], width=w, color=colors.get(spn, f"C{i}"), alpha=0.8, label=spn,
+               yerr=g["null_sd"], capsize=2, error_kw=dict(elinewidth=0.9))
+        for xi, (s, row) in zip(x, g.iterrows()):
+            ax.text(xi + off, row["real_minus_null"] + (0.003 if row["real_minus_null"] >= 0 else -0.003),
+                    f"z={row['z']:+.0f}", ha="center", va="bottom" if row["real_minus_null"] >= 0 else "top",
+                    fontsize=FONTSIZE - 3, color="dimgray")
+    ax.axhline(0, color="black", linewidth=0.8)
+    ax.set_xticks(x)
+    ax.set_xticklabels([STATE_SHORT.get(s, s) for s in states], fontsize=FONTSIZE - 2)
+    ax.set_ylabel(f"Real − fixed-strategy null, {step_label}\n(Δ occupancy; error bar = null SD)", fontsize=FONTSIZE)
+    ax.set_title("What remains after each species' own null", fontsize=FONTSIZE)
+    ax.legend(fontsize=FONTSIZE - 2, frameon=False)
+    _clean(ax)
+    _save(fig, out_path)
