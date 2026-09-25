@@ -1,0 +1,5 @@
+# Regenerable raw sweep tables (~8-9 MB each, not read by the notebook; rebuild with run_sweep.py).
+# sweep_per_seed*.csv / sweep_summary*.csv / sweep_meta*.json ARE committed: the notebook reloads them.
+sweep_per_mouse*.csv
+__pycache__/
+.DS_Store

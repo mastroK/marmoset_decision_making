@@ -1,0 +1,263 @@
+"""Figures for the synthetic bias-identifiability study. Self-contained;
+writes only into this analysis's own figures/ directory. Every "change"
+plot shows the deltas themselves (per-seed or per-mouse), never a
+before/after slope."""
+
+import matplotlib
+matplotlib.use("Agg")
+matplotlib.rcParams["svg.fonttype"] = "none"  # real, editable <text> in every SVG
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+FONTSIZE = 9
+NULL_COLOR = "#7f7f7f"
+BIAS_COLOR = "#d62728"
+LR_COLOR = "#1f77b4"
+REAL_COLOR = "#2ca02c"
+STEP_LABEL = "80-20 → 90-10"
+STATE_SHORT = {"Exploitation": "Exploit.", "Directed Exploration": "Directed\nExpl.",
+               "Random Exploration": "Random\nExpl.", "Left Bias": "Left\nBias", "Right Bias": "Right\nBias",
+               "Bias_Total": "Bias\nTotal"}
+
+
+def _clean(ax):
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+
+
+def _save(fig, out_path):
+    plt.tight_layout()
+    plt.savefig(out_path, bbox_inches="tight", dpi=300)
+    plt.savefig(out_path.replace(".svg", ".png"), bbox_inches="tight", dpi=200)
+    plt.close(fig)
+
+
+def plot_power_curve(summary, readouts, out_path, mde=None, power_target=0.8, step_label=STEP_LABEL):
+    """Power (fraction of seeds with p<0.05) vs. injected bias delta, one
+    line per readout. The value at delta=0 is the false-positive rate under
+    the environment-only null. `mde`: {readout: minimum detectable delta}."""
+    fig, ax = plt.subplots(figsize=(5.2, 3.6))
+    for readout, label, color in readouts:
+        s = summary[summary["readout"] == readout].sort_values("delta")
+        ax.plot(s["delta"], s["power_ttest"], "-o", color=color, markersize=4.5, linewidth=1.5, label=f"{label} (t-test)")
+        ax.plot(s["delta"], s["power_wilcoxon"], "--s", color=color, markersize=3.5, linewidth=1.0, alpha=0.7,
+                label=f"{label} (Wilcoxon)")
+        if mde and readout in mde and np.isfinite(mde[readout]):
+            ax.axvline(mde[readout], color=color, linestyle=":", linewidth=0.9, alpha=0.7)
+            ax.text(mde[readout], 0.05, f"MDE={mde[readout]:.2f}", color=color, fontsize=FONTSIZE - 2, rotation=90,
+                    va="bottom", ha="right")
+    ax.axhline(power_target, color="black", linestyle="--", linewidth=0.8, alpha=0.6)
+    ax.axhline(0.05, color="black", linestyle=":", linewidth=0.7, alpha=0.5)
+    ax.text(ax.get_xlim()[1], 0.05, " α=0.05", fontsize=FONTSIZE - 2, va="center", ha="left")
+    ax.set_xlabel("Injected bias intercept δ at the switch (logit units)", fontsize=FONTSIZE)
+    ax.set_ylabel("Power: fraction of seeds with p < 0.05", fontsize=FONTSIZE)
+    ax.set_ylim(-0.02, 1.05)
+    ax.set_title(f"Detecting an introduced bias, {step_label}\n(δ=0 is the fixed-strategy null: its power is the false-positive rate)",
+                 fontsize=FONTSIZE)
+    ax.legend(fontsize=FONTSIZE - 2, frameon=False, loc="center right")
+    _clean(ax)
+    _save(fig, out_path)
+
+
+def plot_shift_by_delta(sweep_per_seed, readout, out_path, y_label, real_shift=None, color=BIAS_COLOR, seed=0,
+                        title=None):
+    """The change itself: per-seed cohort-mean shift for `readout`, one
+    x-position per delta (jittered dots), mean +/- SD bar. delta=0 (grey) is
+    the null. Optional horizontal line(s) at the real observed shift."""
+    rng = np.random.default_rng(seed)
+    g = sweep_per_seed[sweep_per_seed["readout"] == readout]
+    deltas = sorted(g["delta"].unique())
+    fig, ax = plt.subplots(figsize=(1.0 * len(deltas) + 1.6, 3.6))
+    x = np.arange(len(deltas))
+    for xi, d in zip(x, deltas):
+        vals = g.loc[g["delta"] == d, "mean_delta"].to_numpy()
+        c = NULL_COLOR if d == 0 else color
+        ax.bar(xi, vals.mean(), width=0.6, color=c, alpha=0.25, edgecolor=c, linewidth=1.2, zorder=2)
+        ax.errorbar(xi, vals.mean(), yerr=vals.std(ddof=1) if len(vals) > 1 else 0, color=c, capsize=3,
+                    elinewidth=1.2, zorder=3)
+        ax.scatter(xi + rng.normal(0, 0.07, len(vals)), vals, s=7, color=c, alpha=0.35, linewidths=0, zorder=4)
+    ax.axhline(0, color="black", linewidth=0.8, zorder=1)
+    if real_shift is not None:
+        ax.axhline(real_shift, color=REAL_COLOR, linestyle="--", linewidth=1.2, zorder=5)
+        ax.axhline(-real_shift, color=REAL_COLOR, linestyle=":", linewidth=1.0, alpha=0.7, zorder=5)
+        ax.text(len(deltas) - 0.5, real_shift, f" real mice {real_shift:+.3f}", color=REAL_COLOR, fontsize=FONTSIZE - 2,
+                va="center", ha="left")
+    ax.set_xticks(x)
+    ax.set_xticklabels([("null\nδ=0" if d == 0 else f"δ={d:g}") for d in deltas], fontsize=FONTSIZE - 1)
+    ax.set_ylabel(y_label, fontsize=FONTSIZE)
+    ax.set_title(title or f"{readout}: cohort-mean shift, {STEP_LABEL} (one dot per seed)", fontsize=FONTSIZE)
+    ax.tick_params(axis="y", labelsize=FONTSIZE - 1)
+    _clean(ax)
+    _save(fig, out_path)
+
+
+def plot_recovered_theta(summary, param_names, out_path):
+    """Mean recovered parameter change (90-10 minus 80-20) vs. injected
+    delta, all LR parameters. The intercept should track the identity line;
+    every other weight should stay flat at zero."""
+    fig, ax = plt.subplots(figsize=(5.2, 3.8))
+    deltas = np.array(sorted(summary["delta"].unique()))
+    ax.plot(deltas, deltas, color="black", linestyle="--", linewidth=0.9, alpha=0.6, label="identity (Δbias = δ)")
+    cmap = plt.get_cmap("tab20")
+    for i, p in enumerate(param_names):
+        s = summary[summary["readout"] == f"lr:{p}"].sort_values("delta")
+        if s.empty:
+            continue
+        is_bias = p == "bias"
+        ax.errorbar(s["delta"], s["mean_of_mean_delta"], yerr=s["sd_of_mean_delta"],
+                    fmt="-o" if is_bias else "-", color=LR_COLOR if is_bias else cmap(i % 20),
+                    linewidth=2.0 if is_bias else 0.9, markersize=4 if is_bias else 0, capsize=2 if is_bias else 0,
+                    alpha=1.0 if is_bias else 0.7, label=p if is_bias else None)
+    ax.plot([], [], color="gray", linewidth=0.9, label="all other weights (b_k, c_k)")
+    ax.axhline(0, color="black", linewidth=0.6)
+    ax.set_xlabel("Injected bias intercept δ (logit units)", fontsize=FONTSIZE)
+    ax.set_ylabel("Recovered parameter change, 90-10 − 80-20\n(mean ± SD across seeds)", fontsize=FONTSIZE)
+    ax.set_title("Refitted logistic regression: only the intercept should move", fontsize=FONTSIZE)
+    ax.legend(fontsize=FONTSIZE - 2, frameon=False, loc="upper left")
+    _clean(ax)
+    _save(fig, out_path)
+
+
+def plot_calibration(calib, metrics, labels, out_path):
+    """Real vs. null-agent 80-20 behavior per mouse, one panel per metric:
+    x = real, y = null-agent mean across seeds (error bar = SD), unity line."""
+    fig, axes = plt.subplots(1, len(metrics), figsize=(2.6 * len(metrics), 2.8))
+    for ax, m, lab in zip(np.atleast_1d(axes), metrics, labels):
+        xr, yn, ys = calib[f"{m}_real"], calib[f"{m}_null_mean"], calib[f"{m}_null_sd"]
+        lo, hi = min(xr.min(), yn.min()), max(xr.max(), yn.max())
+        pad = 0.08 * (hi - lo if hi > lo else 1)
+        ax.plot([lo - pad, hi + pad], [lo - pad, hi + pad], "--", color="gray", linewidth=0.8)
+        ax.errorbar(xr, yn, yerr=ys, fmt="o", color=NULL_COLOR, markersize=5, capsize=2, elinewidth=0.9)
+        for _, r in calib.iterrows():
+            ax.text(r[f"{m}_real"], r[f"{m}_null_mean"], f" {r['Mouse']}", fontsize=FONTSIZE - 3, va="center")
+        ax.set_xlim(lo - pad, hi + pad)
+        ax.set_ylim(lo - pad, hi + pad)
+        ax.set_title(lab, fontsize=FONTSIZE)
+        ax.set_xlabel("real mouse, 80-20", fontsize=FONTSIZE - 1)
+        ax.tick_params(labelsize=FONTSIZE - 2)
+        _clean(ax)
+    np.atleast_1d(axes)[0].set_ylabel("null LR agent, same schedules", fontsize=FONTSIZE - 1)
+    fig.suptitle("Calibration: does the fixed-θ agent reproduce real 80-20 behavior?", fontsize=FONTSIZE, y=1.04)
+    _save(fig, out_path)
+
+
+def plot_null_artifact_by_threshold_set(artifact, real_step, states, out_path, seed=0, panel_col="threshold_set",
+                                        panel_title="threshold set: {}", step_label=STEP_LABEL, real_label="real mice",
+                                        suptitle="Environment-only artifact: occupancy shift with strategy held FIXED",
+                                        sharey=True):
+    """One panel per value of `panel_col` (threshold sets by default; species
+    when the two species' nulls are stacked into one frame): the null
+    agent's from->to shift per state (one dot per seed, bar = mean) with the
+    REAL animals' observed shift as a diamond. Anything non-zero here is
+    produced by the classifier reacting to the schedule change with strategy
+    held fixed."""
+    rng = np.random.default_rng(seed)
+    panels = list(artifact[panel_col].unique())
+    fig, axes = plt.subplots(1, len(panels), figsize=(3.3 * len(panels), 3.6), sharey=sharey)
+    x = np.arange(len(states))
+    for ax, key in zip(np.atleast_1d(axes), panels):
+        a = artifact[artifact[panel_col] == key]
+        r = real_step[real_step[panel_col] == key].set_index("state")["mean_delta"]
+        for xi, s in zip(x, states):
+            vals = a.loc[a["state"] == s, "mean_delta"].to_numpy()
+            ax.bar(xi, vals.mean(), width=0.6, color=NULL_COLOR, alpha=0.3, edgecolor=NULL_COLOR, linewidth=1.1, zorder=2)
+            ax.scatter(xi + rng.normal(0, 0.07, len(vals)), vals, s=9, color=NULL_COLOR, alpha=0.6, linewidths=0, zorder=3)
+            ax.scatter([xi], [r.get(s, np.nan)], marker="D", s=40, color=REAL_COLOR, edgecolor="black", linewidth=0.5,
+                       zorder=5, label=real_label if xi == 0 else None)
+        ax.axhline(0, color="black", linewidth=0.8)
+        ax.set_xticks(x)
+        ax.set_xticklabels([STATE_SHORT.get(s, s) for s in states], fontsize=FONTSIZE - 2)
+        ax.set_title(panel_title.format(key), fontsize=FONTSIZE)
+        _clean(ax)
+    np.atleast_1d(axes)[0].set_ylabel(f"Δ occupancy, {step_label}\n(null agent: grey dots = seeds)", fontsize=FONTSIZE)
+    np.atleast_1d(axes)[0].legend(fontsize=FONTSIZE - 2, frameon=False, loc="best")
+    fig.suptitle(suptitle, fontsize=FONTSIZE, y=1.04)
+    _save(fig, out_path)
+
+
+def plot_cohort_whatif(summaries, readout, out_path, power_target=0.8):
+    """Power curves for one readout across alternative cohort specs.
+    `summaries`: list of (label, summary_df, color)."""
+    fig, ax = plt.subplots(figsize=(5.0, 3.4))
+    for label, summary, color in summaries:
+        s = summary[summary["readout"] == readout].sort_values("delta")
+        ax.plot(s["delta"], s["power_ttest"], "-o", color=color, markersize=4, linewidth=1.4, label=label)
+    ax.axhline(power_target, color="black", linestyle="--", linewidth=0.8, alpha=0.6)
+    ax.axhline(0.05, color="black", linestyle=":", linewidth=0.7, alpha=0.5)
+    ax.set_ylim(-0.02, 1.05)
+    ax.set_xlabel("Injected bias intercept δ (logit units)", fontsize=FONTSIZE)
+    ax.set_ylabel("Power (t-test, p < 0.05)", fontsize=FONTSIZE)
+    ax.set_title(f"{readout}: power by cohort size", fontsize=FONTSIZE)
+    ax.legend(fontsize=FONTSIZE - 2, frameon=False)
+    _clean(ax)
+    _save(fig, out_path)
+
+
+def plot_reward_kernels(species_thetas, out_path, conditions=("90-10", "80-20"), k_lags=5):
+    """Fitted history-LR kernels per animal: reward-history weights b_k
+    (row 1) and choice-history weights c_k (row 2) vs. trials back, one
+    thin line per animal per condition (first condition grey, second in
+    the species color), bold = mean across animals. Last column plots the
+    CHANGE itself (second minus first condition) per animal, both species
+    overlaid. `species_thetas`: list of dict(label, theta_long, id_col,
+    cond_col, color); theta_long is lib.fit_theta_by_id_condition's output."""
+    lags = np.arange(1, k_lags + 1)
+    n_sp = len(species_thetas)
+    fig, axes = plt.subplots(2, n_sp + 1, figsize=(3.3 * (n_sp + 1), 5.8), sharex=True)
+    kernels = [("rc_lag", "Reward-history weight $b_k$\n(follow the side rewarded k trials ago)"),
+               ("c_lag", "Choice-history weight $c_k$\n(repeat the side chosen k trials ago)")]
+    c0, c1 = conditions
+
+    def _piv(spt):
+        return spt["theta_long"].pivot_table(index=[spt["id_col"], spt["cond_col"]], columns="param", values="value")
+
+    for row, (prefix, ylabel) in enumerate(kernels):
+        cols = [f"{prefix}{k}" for k in lags]
+        ylo, yhi = np.inf, -np.inf
+        for col, spt in enumerate(species_thetas):
+            ax = axes[row, col]
+            piv = _piv(spt)
+            for cond in conditions:
+                color = "#555555" if cond == c0 else spt["color"]
+                W = piv.xs(cond, level=spt["cond_col"])[cols].to_numpy()
+                for w in W:
+                    ax.plot(lags, w, "-o", color=color, alpha=0.35, linewidth=1.0, markersize=3)
+                ax.plot(lags, W.mean(0), "-o", color=color, linewidth=2.4, markersize=6, zorder=5,
+                        label=f"{cond} (mean of {len(W)})")
+                ylo, yhi = min(ylo, W.min()), max(yhi, W.max())
+            ax.axhline(0, color="black", linewidth=0.6)
+            if row == 0:
+                ax.set_title(spt["label"], fontsize=FONTSIZE + 1)
+            if col == 0:
+                ax.set_ylabel(ylabel, fontsize=FONTSIZE)
+            ax.legend(fontsize=FONTSIZE - 2, frameon=False, loc="upper right")
+            ax.tick_params(labelsize=FONTSIZE - 1)
+            _clean(ax)
+        pad = 0.06 * (yhi - ylo)
+        for col in range(n_sp):
+            axes[row, col].set_ylim(ylo - pad, yhi + pad)
+
+        ax = axes[row, -1]
+        for spt in species_thetas:
+            piv = _piv(spt)
+            a, b = piv.xs(c0, level=spt["cond_col"]), piv.xs(c1, level=spt["cond_col"])
+            ids = a.index.intersection(b.index)
+            D = (b.loc[ids, cols] - a.loc[ids, cols]).to_numpy()
+            for d in D:
+                ax.plot(lags, d, "-o", color=spt["color"], alpha=0.35, linewidth=1.0, markersize=3)
+            ax.plot(lags, D.mean(0), "-o", color=spt["color"], linewidth=2.4, markersize=6, zorder=5,
+                    label=f"{spt['label']} mean")
+        ax.axhline(0, color="black", linewidth=0.8)
+        if row == 0:
+            ax.set_title(f"Change per animal: {c1} − {c0}", fontsize=FONTSIZE + 1)
+        ax.legend(fontsize=FONTSIZE - 2, frameon=False, loc="best")
+        ax.tick_params(labelsize=FONTSIZE - 1)
+        _clean(ax)
+
+    for ax in axes[-1]:
+        ax.set_xlabel("Trials back (k)", fontsize=FONTSIZE)
+        ax.set_xticks(lags)
+    fig.suptitle("Fitted choice-history kernels (Beron-style logistic regression, 5 lags): "
+                 "thin = one animal, bold = mean", fontsize=FONTSIZE + 1, y=1.01)
+    _save(fig, out_path)
