@@ -1,0 +1,28 @@
+{
+  "species": "mouse",
+  "from_cond": "80-20",
+  "to_cond": "90-10",
+  "spec": {
+    "n_mice": 18,
+    "n_sessions_80": 10,
+    "n_sessions_90": 10,
+    "donor_map": null,
+    "bias_direction": "baseline_sign"
+  },
+  "delta_grid": [
+    0.0,
+    0.05,
+    0.1,
+    0.2,
+    0.3,
+    0.5,
+    0.75,
+    1.0,
+    1.5
+  ],
+  "n_seeds": 100,
+  "threshold_set": "marmoset",
+  "k_lags": 5,
+  "base_seed": 42,
+  "wall_seconds": 159.66732692718506
+}

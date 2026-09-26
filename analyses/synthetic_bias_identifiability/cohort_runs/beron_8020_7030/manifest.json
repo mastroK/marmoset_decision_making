@@ -1,0 +1,520 @@
+{
+  "tag": "beron_8020_7030",
+  "data": "../../cross_species_comparison/celia_beron_bandit_data.csv",
+  "schema": "beron",
+  "from_cond": "80-20",
+  "to_cond": "70-30",
+  "notes": {
+    "n_trials_raw": 378351,
+    "n_trials_after_condition_filter": 272206,
+    "first_trial_value": 11,
+    "burn_in_inferred": 10,
+    "mice_excluded": [],
+    "mice_kept": [
+      "m1",
+      "m2",
+      "m3",
+      "m4",
+      "m5",
+      "m6"
+    ]
+  },
+  "qc": [
+    {
+      "Mouse": "m1",
+      "Condition": "70-30",
+      "n_sessions": 33,
+      "n_trials": 28053,
+      "unstable": false
+    },
+    {
+      "Mouse": "m1",
+      "Condition": "80-20",
+      "n_sessions": 29,
+      "n_trials": 22477,
+      "unstable": false
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "70-30",
+      "n_sessions": 41,
+      "n_trials": 29034,
+      "unstable": false
+    },
+    {
+      "Mouse": "m2",
+      "Condition": "80-20",
+      "n_sessions": 30,
+      "n_trials": 19932,
+      "unstable": false
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "70-30",
+      "n_sessions": 39,
+      "n_trials": 31732,
+      "unstable": false
+    },
+    {
+      "Mouse": "m3",
+      "Condition": "80-20",
+      "n_sessions": 30,
+      "n_trials": 23916,
+      "unstable": false
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "70-30",
+      "n_sessions": 40,
+      "n_trials": 29170,
+      "unstable": false
+    },
+    {
+      "Mouse": "m4",
+      "Condition": "80-20",
+      "n_sessions": 26,
+      "n_trials": 19084,
+      "unstable": false
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "70-30",
+      "n_sessions": 41,
+      "n_trials": 31884,
+      "unstable": false
+    },
+    {
+      "Mouse": "m5",
+      "Condition": "80-20",
+      "n_sessions": 19,
+      "n_trials": 14000,
+      "unstable": false
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "70-30",
+      "n_sessions": 6,
+      "n_trials": 4999,
+      "unstable": false
+    },
+    {
+      "Mouse": "m6",
+      "Condition": "80-20",
+      "n_sessions": 25,
+      "n_trials": 17925,
+      "unstable": false
+    }
+  ],
+  "lr_step_test": [
+    {
+      "state": "bias",
+      "n": 6,
+      "n_pos": 3,
+      "n_neg": 3,
+      "n_zero": 0,
+      "mean_delta": -0.008892766402392916,
+      "t": -0.09980028519110887,
+      "p_ttest": 0.9243808629809631,
+      "p_wilcoxon": 0.84375
+    },
+    {
+      "state": "rc_lag1",
+      "n": 6,
+      "n_pos": 3,
+      "n_neg": 3,
+      "n_zero": 0,
+      "mean_delta": -0.22620915723351065,
+      "t": -1.178827048787525,
+      "p_ttest": 0.29150362305348276,
+      "p_wilcoxon": 0.4375
+    },
+    {
+      "state": "rc_lag2",
+      "n": 6,
+      "n_pos": 3,
+      "n_neg": 3,
+      "n_zero": 0,
+      "mean_delta": -0.05217768229696388,
+      "t": -0.49505775107281164,
+      "p_ttest": 0.641544749249223,
+      "p_wilcoxon": 0.84375
+    },
+    {
+      "state": "rc_lag3",
+      "n": 6,
+      "n_pos": 2,
+      "n_neg": 4,
+      "n_zero": 0,
+      "mean_delta": -0.020632643347828467,
+      "t": -0.27277641900555455,
+      "p_ttest": 0.7959322863951372,
+      "p_wilcoxon": 0.84375
+    },
+    {
+      "state": "rc_lag4",
+      "n": 6,
+      "n_pos": 4,
+      "n_neg": 2,
+      "n_zero": 0,
+      "mean_delta": 0.0460148155491543,
+      "t": 0.8142022651514191,
+      "p_ttest": 0.45254682505394545,
+      "p_wilcoxon": 0.5625
+    },
+    {
+      "state": "rc_lag5",
+      "n": 6,
+      "n_pos": 3,
+      "n_neg": 3,
+      "n_zero": 0,
+      "mean_delta": -0.015795395311381782,
+      "t": -0.6808952379266359,
+      "p_ttest": 0.5261859773368547,
+      "p_wilcoxon": 0.6875
+    },
+    {
+      "state": "c_lag1",
+      "n": 6,
+      "n_pos": 5,
+      "n_neg": 1,
+      "n_zero": 0,
+      "mean_delta": 0.3812488205034324,
+      "t": 2.765255742094912,
+      "p_ttest": 0.03958722499672335,
+      "p_wilcoxon": 0.09375
+    },
+    {
+      "state": "c_lag2",
+      "n": 6,
+      "n_pos": 2,
+      "n_neg": 4,
+      "n_zero": 0,
+      "mean_delta": -0.07069634804470824,
+      "t": -1.133466170101894,
+      "p_ttest": 0.30842342450534116,
+      "p_wilcoxon": 0.3125
+    },
+    {
+      "state": "c_lag3",
+      "n": 6,
+      "n_pos": 5,
+      "n_neg": 1,
+      "n_zero": 0,
+      "mean_delta": 0.11768844446511484,
+      "t": 1.7649165200665897,
+      "p_ttest": 0.13784739553641767,
+      "p_wilcoxon": 0.09375
+    },
+    {
+      "state": "c_lag4",
+      "n": 6,
+      "n_pos": 2,
+      "n_neg": 4,
+      "n_zero": 0,
+      "mean_delta": -0.05772790125902366,
+      "t": -1.294843581394473,
+      "p_ttest": 0.25193989838737846,
+      "p_wilcoxon": 0.3125
+    },
+    {
+      "state": "c_lag5",
+      "n": 6,
+      "n_pos": 5,
+      "n_neg": 1,
+      "n_zero": 0,
+      "mean_delta": 0.04421412261585154,
+      "t": 0.7107008043183455,
+      "p_ttest": 0.509036863076226,
+      "p_wilcoxon": 0.4375
+    }
+  ],
+  "predictions": [
+    {
+      "param": "bias",
+      "predicted_sign": 0,
+      "beron_reference_abs_delta": 0.09,
+      "observed_mean_delta": -0.008892766402392916,
+      "n_pos": 3,
+      "n_neg": 3,
+      "p_ttest": 0.9243808629809631,
+      "verdict": "null_consistent (predicted no change)"
+    },
+    {
+      "param": "rc_lag1",
+      "predicted_sign": 1,
+      "beron_reference_abs_delta": 0.41,
+      "observed_mean_delta": -0.22620915723351065,
+      "n_pos": 3,
+      "n_neg": 3,
+      "p_ttest": 0.29150362305348276,
+      "verdict": "inconclusive (n.s.)"
+    },
+    {
+      "param": "rc_lag2",
+      "predicted_sign": 1,
+      "beron_reference_abs_delta": 0.38,
+      "observed_mean_delta": -0.05217768229696388,
+      "n_pos": 3,
+      "n_neg": 3,
+      "p_ttest": 0.641544749249223,
+      "verdict": "inconclusive (n.s.)"
+    },
+    {
+      "param": "rc_lag3",
+      "predicted_sign": 1,
+      "beron_reference_abs_delta": 0.16,
+      "observed_mean_delta": -0.020632643347828467,
+      "n_pos": 2,
+      "n_neg": 4,
+      "p_ttest": 0.7959322863951372,
+      "verdict": "inconclusive (n.s.)"
+    },
+    {
+      "param": "rc_lag4",
+      "predicted_sign": 1,
+      "beron_reference_abs_delta": 0.1,
+      "observed_mean_delta": 0.0460148155491543,
+      "n_pos": 4,
+      "n_neg": 2,
+      "p_ttest": 0.45254682505394545,
+      "verdict": "inconclusive (n.s.)"
+    },
+    {
+      "param": "c_lag1",
+      "predicted_sign": 1,
+      "beron_reference_abs_delta": 0.32,
+      "observed_mean_delta": 0.3812488205034324,
+      "n_pos": 5,
+      "n_neg": 1,
+      "p_ttest": 0.03958722499672335,
+      "verdict": "confirmed"
+    }
+  ],
+  "occupancy_real_vs_null": [
+    {
+      "threshold_set": "marmoset",
+      "state": "Bias_Total",
+      "null_mean": 0.07851408745501214,
+      "null_sd": 0.0055282630707536445,
+      "null_frac_p_lt_05": 1.0,
+      "real": 0.09381378546603066,
+      "real_p_ttest": 0.00022772074950866173,
+      "real_minus_null": 0.01529969801101852,
+      "z_vs_null": 2.7675415976419475,
+      "null_empirical_p": 0.005
+    },
+    {
+      "threshold_set": "marmoset",
+      "state": "Directed Exploration",
+      "null_mean": 0.01512865965019085,
+      "null_sd": 0.001585408445047281,
+      "null_frac_p_lt_05": 1.0,
+      "real": 0.000663828044121826,
+      "real_p_ttest": 0.942401902666562,
+      "real_minus_null": -0.014464831606069024,
+      "z_vs_null": -9.123725593399147,
+      "null_empirical_p": 0.0
+    },
+    {
+      "threshold_set": "marmoset",
+      "state": "Exploitation",
+      "null_mean": -0.09526024430815937,
+      "null_sd": 0.0058284145929050095,
+      "null_frac_p_lt_05": 1.0,
+      "real": -0.09698136389535102,
+      "real_p_ttest": 8.045369046387298e-06,
+      "real_minus_null": -0.0017211195871916496,
+      "z_vs_null": -0.2952980711575986,
+      "null_empirical_p": 0.765
+    },
+    {
+      "threshold_set": "marmoset",
+      "state": "Left Bias",
+      "null_mean": 0.03711296915420115,
+      "null_sd": 0.0033856102404653545,
+      "null_frac_p_lt_05": 1.0,
+      "real": 0.039578505623892306,
+      "real_p_ttest": 0.07361672834452332,
+      "real_minus_null": 0.0024655364696911583,
+      "z_vs_null": 0.7282399019895062,
+      "null_empirical_p": 0.43
+    },
+    {
+      "threshold_set": "marmoset",
+      "state": "Random Exploration",
+      "null_mean": 0.0016174972029563833,
+      "null_sd": 0.0003097384853313793,
+      "null_frac_p_lt_05": 0.99,
+      "real": 0.0025037503851985336,
+      "real_p_ttest": 0.0006816903789052015,
+      "real_minus_null": 0.0008862531822421502,
+      "z_vs_null": 2.8612950092203633,
+      "null_empirical_p": 0.0
+    },
+    {
+      "threshold_set": "marmoset",
+      "state": "Right Bias",
+      "null_mean": 0.04140111830081098,
+      "null_sd": 0.004065805388237075,
+      "null_frac_p_lt_05": 1.0,
+      "real": 0.054235279842138356,
+      "real_p_ttest": 0.07685073014907211,
+      "real_minus_null": 0.012834161541327375,
+      "z_vs_null": 3.1566099003307784,
+      "null_empirical_p": 0.0
+    },
+    {
+      "threshold_set": "mouse_calibrated",
+      "state": "Bias_Total",
+      "null_mean": 0.06343001347490926,
+      "null_sd": 0.004986433641249646,
+      "null_frac_p_lt_05": 1.0,
+      "real": 0.08961398163611817,
+      "real_p_ttest": 0.002608564594708061,
+      "real_minus_null": 0.02618396816120891,
+      "z_vs_null": 5.251041133808605,
+      "null_empirical_p": 0.0
+    },
+    {
+      "threshold_set": "mouse_calibrated",
+      "state": "Directed Exploration",
+      "null_mean": 0.025277649307735527,
+      "null_sd": 0.0029993913623645387,
+      "null_frac_p_lt_05": 1.0,
+      "real": -0.011718688489525541,
+      "real_p_ttest": 0.6032758981931791,
+      "real_minus_null": -0.03699633779726107,
+      "z_vs_null": -12.334615036063648,
+      "null_empirical_p": 0.0
+    },
+    {
+      "threshold_set": "mouse_calibrated",
+      "state": "Exploitation",
+      "null_mean": -0.10711845373722664,
+      "null_sd": 0.006012907922698644,
+      "null_frac_p_lt_05": 1.0,
+      "real": -0.08827198341422147,
+      "real_p_ttest": 0.0009873979302498605,
+      "real_minus_null": 0.01884647032300517,
+      "z_vs_null": 3.134335427266399,
+      "null_empirical_p": 0.0
+    },
+    {
+      "threshold_set": "mouse_calibrated",
+      "state": "Left Bias",
+      "null_mean": 0.029152365535992972,
+      "null_sd": 0.003213077116214894,
+      "null_frac_p_lt_05": 1.0,
+      "real": 0.03877978424337734,
+      "real_p_ttest": 0.06113470525897399,
+      "real_minus_null": 0.009627418707384365,
+      "z_vs_null": 2.996323573685579,
+      "null_empirical_p": 0.0
+    },
+    {
+      "threshold_set": "mouse_calibrated",
+      "state": "Random Exploration",
+      "null_mean": 0.018410790954581847,
+      "null_sd": 0.001413980983834338,
+      "null_frac_p_lt_05": 1.0,
+      "real": 0.010376690267628852,
+      "real_p_ttest": 0.10975196384049676,
+      "real_minus_null": -0.008034100686952995,
+      "z_vs_null": -5.681901509853876,
+      "null_empirical_p": 0.0
+    },
+    {
+      "threshold_set": "mouse_calibrated",
+      "state": "Right Bias",
+      "null_mean": 0.03427764793891629,
+      "null_sd": 0.004004940065682989,
+      "null_frac_p_lt_05": 1.0,
+      "real": 0.05083419739274083,
+      "real_p_ttest": 0.11813724854259092,
+      "real_minus_null": 0.016556549453824537,
+      "z_vs_null": 4.134031766340813,
+      "null_empirical_p": 0.0
+    },
+    {
+      "threshold_set": "mouse_calibrated_gmm",
+      "state": "Bias_Total",
+      "null_mean": 0.07849750486668382,
+      "null_sd": 0.005528264879706276,
+      "null_frac_p_lt_05": 1.0,
+      "real": 0.09377368845629742,
+      "real_p_ttest": 0.000233021257285276,
+      "real_minus_null": 0.015276183589613607,
+      "z_vs_null": 2.7632872016843826,
+      "null_empirical_p": 0.005
+    },
+    {
+      "threshold_set": "mouse_calibrated_gmm",
+      "state": "Directed Exploration",
+      "null_mean": 0.025385954059338328,
+      "null_sd": 0.0029387059699823585,
+      "null_frac_p_lt_05": 1.0,
+      "real": -0.010537966713690117,
+      "real_p_ttest": 0.6324316054915249,
+      "real_minus_null": -0.035923920773028445,
+      "z_vs_null": -12.22440119562016,
+      "null_empirical_p": 0.0
+    },
+    {
+      "threshold_set": "mouse_calibrated_gmm",
+      "state": "Exploitation",
+      "null_mean": -0.10724154815655053,
+      "null_sd": 0.006005367253567061,
+      "null_frac_p_lt_05": 1.0,
+      "real": -0.08817332627245168,
+      "real_p_ttest": 0.0010292525665068662,
+      "real_minus_null": 0.019068221884098846,
+      "z_vs_null": 3.17519663310728,
+      "null_empirical_p": 0.0
+    },
+    {
+      "threshold_set": "mouse_calibrated_gmm",
+      "state": "Left Bias",
+      "null_mean": 0.03710116624437089,
+      "null_sd": 0.0033855497500952345,
+      "null_frac_p_lt_05": 1.0,
+      "real": 0.039563287996348714,
+      "real_p_ttest": 0.07356101133958667,
+      "real_minus_null": 0.002462121751977825,
+      "z_vs_null": 0.7272442981848269,
+      "null_empirical_p": 0.425
+    },
+    {
+      "threshold_set": "mouse_calibrated_gmm",
+      "state": "Random Exploration",
+      "null_mean": 0.003358089230528395,
+      "null_sd": 0.00047838083721666403,
+      "null_frac_p_lt_05": 1.0,
+      "real": 0.0049376045298443775,
+      "real_p_ttest": 0.0026884792625621783,
+      "real_minus_null": 0.0015795152993159827,
+      "z_vs_null": 3.301794671596769,
+      "null_empirical_p": 0.0
+    },
+    {
+      "threshold_set": "mouse_calibrated_gmm",
+      "state": "Right Bias",
+      "null_mean": 0.041396338622312914,
+      "null_sd": 0.004067003180776986,
+      "null_frac_p_lt_05": 1.0,
+      "real": 0.05421040045994871,
+      "real_p_ttest": 0.07713421757336679,
+      "real_minus_null": 0.012814061837635796,
+      "z_vs_null": 3.150738090936953,
+      "null_empirical_p": 0.0
+    }
+  ],
+  "n_null": 200,
+  "threshold_set_headline": "marmoset",
+  "k_lags": 5,
+  "base_seed": 42,
+  "figures": {
+    "reward_kernels": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/synthetic_bias_identifiability/cohort_runs/beron_8020_7030/figures/reward_kernels.svg",
+    "lr_param_deltas": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/synthetic_bias_identifiability/cohort_runs/beron_8020_7030/figures/lr_param_deltas_per_mouse.svg",
+    "occupancy_real_vs_null": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/synthetic_bias_identifiability/cohort_runs/beron_8020_7030/figures/occupancy_real_vs_null.svg"
+  }
+}

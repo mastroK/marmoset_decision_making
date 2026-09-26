@@ -318,12 +318,29 @@ class CohortSpec:
             and self.n_sessions_90 is None and self.donor_map is None
 
 
-def _pick_sessions(entries, n_wanted, rng):
+def _pick_sessions(entries, n_wanted, rng, session_col=None):
+    """Subsample a donor's sessions. When more sessions are requested than
+    the donor has, sessions are drawn WITH replacement and every repeat gets
+    a UNIQUE session id (suffix '#r<k>', propagated into the structural
+    frame): with a shared id the fitter would sort the two independent
+    realizations together by Trial and interleave them into one bogus
+    sequence -- which silently collapsed b_1 in early power sweeps."""
     if n_wanted is None or n_wanted == len(entries):
         return list(entries)
     replace = n_wanted > len(entries)
-    idx = rng.choice(len(entries), size=n_wanted, replace=replace)
-    return [entries[i] for i in sorted(idx)]
+    idx = sorted(rng.choice(len(entries), size=n_wanted, replace=replace))
+    out, seen = [], {}
+    for i in idx:
+        e = entries[i]
+        k = seen.get(i, 0); seen[i] = k + 1
+        if k == 0:
+            out.append(e); continue
+        sid = f"{e['session']}#r{k}"
+        f = e["frame"].copy()
+        if session_col is not None and session_col in f.columns:
+            f[session_col] = sid
+        out.append(dict(session=sid, n=e["n"], hpr=e["hpr"], frame=f))
+    return out
 
 
 def make_cohort(spec, bank, theta_base, seed, sp=MOUSE, base_cond="80-20", switch_cond="90-10"):
@@ -350,8 +367,8 @@ def make_cohort(spec, bank, theta_base, seed, sp=MOUSE, base_cond="80-20", switc
         cohort.append(dict(
             sid=sid, donor=donor, theta80=theta, theta=theta, direction=direction,
             sessions={
-                base_cond: _pick_sessions(bank[(donor, base_cond)], spec.n_sessions_80, rng_sess),
-                switch_cond: _pick_sessions(bank[(donor, switch_cond)], spec.n_sessions_90, rng_sess),
+                base_cond: _pick_sessions(bank[(donor, base_cond)], spec.n_sessions_80, rng_sess, sp.session_col),
+                switch_cond: _pick_sessions(bank[(donor, switch_cond)], spec.n_sessions_90, rng_sess, sp.session_col),
             },
         ))
     return cohort
