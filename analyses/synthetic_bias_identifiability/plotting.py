@@ -321,3 +321,73 @@ def plot_residuals_by_species(h1_table, states, out_path, step_label="90-10 → 
     ax.legend(fontsize=FONTSIZE - 2, frameon=False)
     _clean(ax)
     _save(fig, out_path)
+
+
+MEASURE_LABELS = {
+    "policy_entropy_bits": "Policy entropy\n(bits)", "lr_loglik_per_trial": "LR log-lik\nper trial",
+    "q_violation_rate": "P(chose\nlower-Q)", "q_violation_lowgap": "P(lower-Q)\nlow-gap tercile", "q_violation_highgap": "P(lower-Q)\nhigh-gap tercile",
+    "q_directedness": "Directedness\n(low \u2212 high gap)", "q_violation_gap_corr": "corr(violate,\n|\u0394Q|)",
+    "win_shift": "Win-shift", "lose_stay": "Lose-stay", "switch_rate": "Switch rate",
+    "alpha_refit": "\u03b1 (refit)", "beta_refit": "\u03b2 (refit)", "kappa_refit": "\u03ba (refit)",
+}
+
+
+def plot_exploration_real_vs_null(panels, measures, out_path, step_label="90-10 → 80-20", seed=0):
+    """One panel per species: for each exploration measure, the frozen-policy
+    null's cohort-mean change (grey dots = seeds, grey bar = mean) and the
+    REAL cohort-mean change (green diamond) with the per-animal real changes
+    (small green dots). `panels`: list of (label, null_step_df, real_delta_df,
+    id_col). Each measure gets its own y-scale (a per-measure inset would hide
+    the comparison), so values are plotted as z-scores relative to the null
+    SD -- the residual in null-SD units is the quantity of interest."""
+    rng = np.random.default_rng(seed)
+    fig, axes = plt.subplots(1, len(panels), figsize=(0.95 * len(measures) + 1.5, 3.9) if len(panels) == 1
+                             else (0.75 * len(measures) * len(panels) + 2, 3.9), sharey=True)
+    axes = np.atleast_1d(axes)
+    x = np.arange(len(measures))
+    for ax, (label, null_step, real_delta, id_col) in zip(axes, panels):
+        for xi, mcol in zip(x, measures):
+            nd = null_step.loc[null_step["measure"] == mcol, "mean_delta"].dropna().to_numpy()
+            if len(nd) < 2 or mcol not in real_delta:
+                continue
+            mu, sd = nd.mean(), nd.std(ddof=1)
+            if sd == 0:
+                continue
+            zn = (nd - mu) / sd
+            ax.scatter(xi + rng.normal(0, 0.07, len(zn)), zn, s=7, color=NULL_COLOR, alpha=0.4, linewidths=0, zorder=2)
+            ra = (real_delta[mcol].to_numpy(float) - mu) / sd
+            ax.scatter(xi + rng.normal(0, 0.05, len(ra)), ra, s=14, color=REAL_COLOR, alpha=0.6, linewidths=0, zorder=3)
+            ax.scatter([xi], [ra.mean()], marker="D", s=55, color=REAL_COLOR, edgecolor="black", linewidth=0.6, zorder=5)
+        ax.axhline(0, color="black", linewidth=0.8)
+        ax.axhspan(-2, 2, color=NULL_COLOR, alpha=0.08, zorder=0)
+        ax.set_xticks(x)
+        ax.set_xticklabels([MEASURE_LABELS.get(m, m) for m in measures], fontsize=FONTSIZE - 2.5)
+        ax.set_title(label, fontsize=FONTSIZE + 1)
+        _clean(ax)
+    axes[0].set_ylabel(f"Change {step_label}, in null-SD units\n(grey = frozen policy; green = real: dots animals, diamond cohort)",
+                       fontsize=FONTSIZE - 1)
+    fig.suptitle("Exploration measured against the animal's own policy/values: what a fixed policy predicts vs. what the animals did",
+                 fontsize=FONTSIZE, y=1.03)
+    _save(fig, out_path)
+
+
+def plot_exploration_levels(levels, measures, out_path, conditions=("90-10", "80-20")):
+    """Baseline levels per species and condition (real data): one panel per
+    measure, x = species, one dot per animal per condition (grey = first
+    condition, colored = second), bold marker = mean."""
+    fig, axes = plt.subplots(1, len(measures), figsize=(2.3 * len(measures) + 0.5, 3.2))
+    for ax, mcol in zip(np.atleast_1d(axes), measures):
+        for si, (label, df, id_col, cond_col, color) in enumerate(levels):
+            for ci, cond in enumerate(conditions):
+                vals = df.loc[df[cond_col] == cond, mcol].to_numpy(float)
+                xx = si + (ci - 0.5) * 0.3
+                c = "#555555" if ci == 0 else color
+                ax.scatter(np.full(len(vals), xx) + np.random.default_rng(si).normal(0, 0.03, len(vals)), vals, s=14, color=c, alpha=0.6, linewidths=0)
+                ax.scatter([xx], [np.nanmean(vals)], marker="_", s=300, color=c, linewidths=2.5, zorder=5)
+        ax.set_xticks(range(len(levels)))
+        ax.set_xticklabels([l[0] for l in levels], fontsize=FONTSIZE - 1)
+        ax.set_title(MEASURE_LABELS.get(mcol, mcol).replace("\n", " "), fontsize=FONTSIZE)
+        ax.tick_params(axis="y", labelsize=FONTSIZE - 2)
+        _clean(ax)
+    fig.suptitle(f"Baseline levels: grey = {conditions[0]}, colored = {conditions[1]}; dash = mean", fontsize=FONTSIZE, y=1.04)
+    _save(fig, out_path)

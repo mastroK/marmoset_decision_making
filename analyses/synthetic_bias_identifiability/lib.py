@@ -710,3 +710,150 @@ def check_predictions(lr_test_df, from_cond, to_cond, alpha=ALPHA):
         rows.append(dict(param=p, predicted_sign=pred, beron_reference_abs_delta=BERON_REFERENCE_DELTA_UNCERTAINTY_UP[p],
                          observed_mean_delta=obs, n_pos=npos, n_neg=nneg, p_ttest=pv, verdict=verdict))
     return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------------------
+# "Exploration proper": three measures defined relative to the animal's own
+# policy/values, not to how often it was paid -- each computable identically
+# on real data and on frozen-policy null data.
+#   M1 policy unpredictability : mean binary entropy of the fitted history-LR's
+#                                predicted P(right) (bits), + log-lik/trial
+#   M2 value-relative          : P(chose the lower-Q option) with (alpha, kappa)
+#                                held FIXED at the animal's base-condition fit;
+#                                its slope vs |Q_right - Q_left| (directed vs
+#                                random); plus a (secondary) beta refit
+#   M3 win-shift               : P(switch_t | reward_{t-1} = 1); lose-stay
+# ---------------------------------------------------------------------------
+
+from scipy.optimize import minimize as _minimize
+
+QGAP_SMALL, QGAP_LARGE = 0.15, 0.40   # fixed |Q_diff| cutoffs so real and null are binned identically
+
+
+def _policy_entropy(df, sp, k_lags=K_LAGS):
+    X, y, valid = history_design(df, k_lags, sp)
+    Xc = sm.add_constant(X[valid], has_constant="add")
+    res = sm.Logit(y[valid], Xc).fit(disp=0, maxiter=200)
+    p = np.clip(res.predict(Xc), 1e-9, 1 - 1e-9)
+    ent = -(p * np.log2(p) + (1 - p) * np.log2(1 - p))
+    return float(ent.mean()), float(res.llf / valid.sum()), int(valid.sum())
+
+
+def _q_violation(df, alpha):
+    """Q-trajectory with FIXED alpha (same recurrence as rp.qlearn_sticky_nll,
+    Q reset at each session start), then P(chose lower-Q option) overall, in
+    the lowest and highest tercile of |Q_diff| for THIS animal-condition
+    (relative bins: robust to species differences in the |Q_diff| scale), the
+    directedness contrast (low-gap minus high-gap violation rate), and the
+    point-biserial correlation between violating and |Q_diff| (bounded in
+    [-1, 1]; negative = fewer violations when values are far apart = directed)."""
+    viol_all, gap_all = [], []
+    for _, s in df.groupby("__sid", sort=False):
+        c = s["Choice_Binary"].to_numpy(int); r = s["Outcome_Binary"].to_numpy(int)
+        Q = np.array([0.5, 0.5]); qd = np.empty(len(c))
+        for t in range(len(c)):
+            qd[t] = Q[1] - Q[0]
+            Q[c[t]] += alpha * (r[t] - Q[c[t]])
+        m = qd != 0
+        chose_higher = ((c == 1) & (qd > 0)) | ((c == 0) & (qd < 0))
+        viol_all.append((~chose_higher)[m].astype(float)); gap_all.append(np.abs(qd[m]))
+    v = np.concatenate(viol_all); g = np.concatenate(gap_all)
+    lo, hi = np.quantile(g, [1 / 3, 2 / 3]) if len(g) > 10 else (np.nan, np.nan)
+    low_rate = float(v[g <= lo].mean()) if len(g) > 10 else np.nan
+    high_rate = float(v[g >= hi].mean()) if len(g) > 10 else np.nan
+    corr = float(np.corrcoef(g, v)[0, 1]) if len(g) > 10 and v.std() > 0 else np.nan
+    return dict(q_violation_rate=float(v.mean()), q_violation_lowgap=low_rate, q_violation_highgap=high_rate,
+                q_directedness=low_rate - high_rate, q_violation_gap_corr=corr, n_q_trials=int(len(v)))
+
+
+def _win_shift(df):
+    g = df.groupby("__sid", sort=False)
+    prev_r = g["Outcome_Binary"].shift(1); sw = df["PhysicalSwitch"].to_numpy(float)
+    win = (prev_r == 1).to_numpy(); lose = (prev_r == 0).to_numpy()
+    return dict(win_shift=float(sw[win].mean()) if win.any() else np.nan,
+                lose_stay=float(1 - sw[lose].mean()) if lose.any() else np.nan,
+                switch_rate=float(np.nanmean(sw)))
+
+
+def _sticky_nll_vectorized(params, C, R, M):
+    """Sticky Q-learning NLL, vectorized across sessions (rows of the padded
+    arrays C/R with mask M), looped over within-session trial index. Same
+    recurrence as rp.qlearn_sticky_nll except Q and the stick reset at each
+    session start (rp fits one concatenated sequence per animal-condition)."""
+    alpha, beta, kappa = params
+    if not (0 < alpha < 1) or beta <= 0:
+        return np.inf
+    S, L = C.shape
+    Q = np.full((S, 2), 0.5); stick = np.zeros(S); nll = 0.0
+    for t in range(L):
+        z = beta * (Q[:, 1] - Q[:, 0]) + kappa * stick
+        p1 = 1.0 / (1.0 + np.exp(-np.clip(z, -50, 50)))
+        c = C[:, t]; r = R[:, t]; m = M[:, t]
+        p = np.where(c == 1, p1, 1.0 - p1)
+        nll -= float(np.sum(np.log(p + 1e-12) * m))
+        Qc = Q[np.arange(S), c]
+        Q[np.arange(S), c] = np.where(m, Qc + alpha * (r - Qc), Qc)
+        stick = np.where(m, np.where(c == 1, 1.0, -1.0), stick)
+    return nll
+
+
+def _pad_sessions(df):
+    groups = [g for _, g in df.groupby("__sid", sort=False)]
+    L = max(len(g) for g in groups); S = len(groups)
+    C = np.zeros((S, L), int); R = np.zeros((S, L), int); M = np.zeros((S, L), bool)
+    for i, g in enumerate(groups):
+        n = len(g); C[i, :n] = g["Choice_Binary"].to_numpy(int); R[i, :n] = g["Outcome_Binary"].to_numpy(int); M[i, :n] = True
+    return C, R, M
+
+
+def fit_sticky_vectorized(df, x0=None, n_restarts=5, seed=0):
+    """Per-session-reset sticky Q-learning fit; warm-started from `x0` plus
+    (n_restarts-1) random starts. Bounds as rp.fit_sticky_model."""
+    C, R, M = _pad_sessions(df)
+    bounds = [(1e-4, 1 - 1e-4), (1e-3, 50.0), (-10.0, 10.0)]
+    rng = np.random.default_rng(seed)
+    # Warm start (if given) + deterministic sensible starts first: random-only
+    # starts let L-BFGS-B settle on a degenerate alpha~0 optimum (Q never
+    # moves, beta unidentified) for some marmosets, with a WORSE likelihood
+    # than the sane fit -- seen for Fiona 90-10 before this guard was added.
+    starts = [np.asarray(x0, float)] if x0 is not None else []
+    starts += [np.array(s) for s in ((0.5, 2.0, 1.0), (0.7, 1.0, 1.5), (0.3, 3.0, 0.5))]
+    while len(starts) < n_restarts:
+        starts.append(np.array([rng.uniform(0.1, 0.9), rng.uniform(0.5, 5.0), rng.uniform(-2.0, 2.0)]))
+    best = None
+    for s in starts:
+        res = _minimize(_sticky_nll_vectorized, x0=s, args=(C, R, M), method="L-BFGS-B", bounds=bounds)
+        if best is None or res.fun < best.fun:
+            best = res
+    x = best.x
+    at_bound = any(abs(x[i] - lo) < 1e-3 or abs(x[i] - hi) < 1e-3 for i, (lo, hi) in enumerate(bounds))
+    return dict(alpha=float(x[0]), beta=float(x[1]), kappa=float(x[2]), nll=float(best.fun),
+                converged=bool(best.success), at_bound=bool(at_bound))
+
+
+def exploration_measures(df, sp, rl_fixed_by_id, refit_beta=False, beta_x0_by_id=None):
+    """One row per (id, condition) with M1/M2/M3. `rl_fixed_by_id`:
+    {id: (alpha, beta, kappa)} held fixed for the Q-violation measure --
+    the animal's own BASE-condition fit, applied identically to both
+    conditions and to real and null data. `refit_beta` additionally refits
+    (alpha, beta, kappa) per (id, condition) with fit_sticky_vectorized."""
+    d = df.sort_values([sp.id_col, sp.session_col, sp.trial_col]).copy()
+    d["__sid"] = d[sp.id_col].astype(str) + "|" + d[sp.session_col].astype(str)
+    rows = []
+    for (ident, cond), g in d.groupby([sp.id_col, sp.cond_col], sort=True):
+        ent, llpt, n = _policy_entropy(g, sp)
+        row = {sp.id_col: ident, sp.cond_col: cond, "policy_entropy_bits": ent, "lr_loglik_per_trial": llpt, "n_lr_trials": n}
+        row.update(_q_violation(g, rl_fixed_by_id[ident][0]))
+        row.update(_win_shift(g))
+        if refit_beta:
+            x0 = beta_x0_by_id.get(ident) if beta_x0_by_id else None
+            fit = fit_sticky_vectorized(g, x0=x0)
+            row.update(alpha_refit=fit["alpha"], beta_refit=fit["beta"], kappa_refit=fit["kappa"], rl_converged=fit["converged"],
+                       rl_at_bound=fit["at_bound"])
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+EXPLORATION_MEASURES = ["policy_entropy_bits", "lr_loglik_per_trial", "q_violation_rate", "q_violation_lowgap",
+                        "q_violation_highgap", "q_directedness", "q_violation_gap_corr", "win_shift", "lose_stay", "switch_rate"]
+BETA_MEASURES = ["alpha_refit", "beta_refit", "kappa_refit"]
