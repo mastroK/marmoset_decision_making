@@ -1,0 +1,121 @@
+{
+ "inputs": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/individual_block_scores.csv"
+ ],
+ "r_age_exposure": 0.7759255280409812,
+ "vif": 2.512944333734686,
+ "age_spread_by_exposure": {
+  "1": {
+   "count": 95,
+   "min": 19.1,
+   "median": 31.5,
+   "max": 90.8,
+   "std": 19.4
+  },
+  "2": {
+   "count": 92,
+   "min": 35.3,
+   "median": 57.4,
+   "max": 106.4,
+   "std": 17.8
+  },
+  "3": {
+   "count": 64,
+   "min": 46.4,
+   "median": 57.5,
+   "max": 96.4,
+   "std": 14.2
+  },
+  "4": {
+   "count": 61,
+   "min": 64.2,
+   "median": 69.5,
+   "max": 114.3,
+   "std": 15.4
+  },
+  "5": {
+   "count": 57,
+   "min": 73.1,
+   "median": 80.5,
+   "max": 123.2,
+   "std": 13.0
+  },
+  "6": {
+   "count": 49,
+   "min": 85.1,
+   "median": 99.8,
+   "max": 135.1,
+   "std": 12.9
+  }
+ },
+ "matched_age_band_wk": [
+  60,
+  90
+ ],
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_deconfound.py"
+ ],
+ "not_built": [],
+ "notes": "age vs exposure deconfounding",
+ "figures": [
+  {
+   "id": "S3_13",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_13_age_vs_exposure_effects.svg",
+   "title": "Age and exposure effects separated",
+   "size_in": "12.5 x 11",
+   "description": "Per measure (z-scored across blocks): mixed-model effect of age per 10 weeks with exposure held fixed (left) and of one re-exposure with age held fixed (right), 95 % CI, random intercept per mouse, sex covariate; small open marker = naive age-only slope.",
+   "data_sources": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/individual_block_scores.csv"
+   ],
+   "key_numbers": [
+    "accuracy: age -0.19 SD/10wk (p 1.8e-06) | exposure +0.33 SD/re-exposure (p 3.8e-10) | naive age +0.04",
+    "reward rate: age -0.17 SD/10wk (p 2.6e-05) | exposure +0.32 SD/re-exposure (p 2.39e-09) | naive age +0.05",
+    "Bias occupancy (L+R): age +0.17 SD/10wk (p 2.51e-05) | exposure -0.28 SD/re-exposure (p 1.78e-07) | naive age -0.02",
+    "Exploitation occupancy: age -0.15 SD/10wk (p 3.69e-05) | exposure +0.34 SD/re-exposure (p 2.08e-11) | naive age +0.07",
+    "win-stay: age -0.12 SD/10wk (p 0.000861) | exposure +0.36 SD/re-exposure (p 1.9e-12) | naive age +0.12",
+    "median trial duration (s): age +0.07 SD/10wk (p 0.0857) | exposure -0.28 SD/re-exposure (p 2.22e-07) | naive age -0.12",
+    "late-block accuracy: age -0.19 SD/10wk (p 8.19e-07) | exposure +0.35 SD/re-exposure (p 4.75e-11) | naive age +0.04",
+    "switch rate: age +0.00 SD/10wk (p 0.977) | exposure -0.12 SD/re-exposure (p 0.0248) | naive age -0.08",
+    "Left-bias occupancy: age +0.10 SD/10wk (p 0.0138) | exposure -0.18 SD/re-exposure (p 0.000699) | naive age -0.03",
+    "lose-switch: age -0.08 SD/10wk (p 0.0331) | exposure +0.06 SD/re-exposure (p 0.277) | naive age -0.04",
+    "switch after 2 same-side losses: age -0.14 SD/10wk (p 0.000576) | exposure +0.19 SD/re-exposure (p 0.000404) | naive age -0.01",
+    "Right-bias occupancy: age -0.02 SD/10wk (p 0.524) | exposure +0.07 SD/re-exposure (p 0.209) | naive age +0.02",
+    "mean run length: age +0.01 SD/10wk (p 0.889) | exposure +0.01 SD/re-exposure (p 0.879) | naive age +0.01",
+    "Random-explore occupancy: age +0.14 SD/10wk (p 0.000385) | exposure -0.26 SD/re-exposure (p 1.62e-06) | naive age -0.03",
+    "sticky-Q \u03ba: age +0.07 SD/10wk (p 0.0686) | exposure -0.04 SD/re-exposure (p 0.506) | naive age +0.05",
+    "state-transition rate: age -0.13 SD/10wk (p 0.00132) | exposure +0.17 SD/re-exposure (p 0.0014) | naive age -0.01",
+    "LR policy entropy (bits): age -0.01 SD/10wk (p 0.725) | exposure -0.07 SD/re-exposure (p 0.167) | naive age -0.07",
+    "Exploitation bout length: age +0.10 SD/10wk (p 0.0147) | exposure -0.11 SD/re-exposure (p 0.0432) | naive age +0.02",
+    "Directed-explore occupancy: age -0.07 SD/10wk (p 0.0682) | exposure +0.04 SD/re-exposure (p 0.511) | naive age -0.05",
+    "LR side bias |b0|: age +0.12 SD/10wk (p 0.00213) | exposure -0.20 SD/re-exposure (p 0.000221) | naive age -0.01",
+    "Exploration bout length: age +0.10 SD/10wk (p 0.0109) | exposure -0.30 SD/re-exposure (p 8.86e-09) | naive age -0.10",
+    "median ITI (s): age -0.12 SD/10wk (p 0.00102) | exposure -0.10 SD/re-exposure (p 0.033) | naive age -0.19",
+    "LR reward weight lag 1: age -0.18 SD/10wk (p 3.32e-07) | exposure +0.37 SD/re-exposure (p 4.21e-14) | naive age +0.06",
+    "LR choice weight lag 1: age -0.10 SD/10wk (p 0.0064) | exposure +0.33 SD/re-exposure (p 8.68e-10) | naive age +0.12"
+   ],
+   "caveats": [
+    "Exposure entered linearly over re-exposures 1-6; retrain 0 (acquisition) excluded.",
+    "Individual (within-animal) slopes cannot be deconfounded: age and exposure are collinear within a mouse.",
+    "Robustness (cache/deconfound_robustness.csv): the age effects keep their sign and size when cohort is added as a factor and when the model is fit within the KM cohort alone (37 mice, 181 blocks, start ages 10-82 wk, r(age, exposure) = 0.64), so they are not a between-cohort batch effect. Within KM, kappa rises with age (+0.16 SD/10 wk, p = 0.008) and ITI falls with age but not with exposure."
+   ]
+  },
+  {
+   "id": "S3_14",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_14_matched_exposure_and_age.svg",
+   "title": "Matched exposure and matched age",
+   "size_in": "13 x 7.6",
+   "description": "Top: first re-exposure only (one block per mouse), value vs age with OLS line and Spearman rho. Bottom: blocks from mice aged 60-90 weeks, value vs re-exposure number, mean \u00b1 SEM per level.",
+   "data_sources": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/individual_block_scores.csv"
+   ],
+   "key_numbers": [
+    "matched-age band 60-90 wk: 142 blocks; exposure levels {1: 8, 2: 18, 3: 17, 4: 54, 5: 38, 6: 7}",
+    "first re-exposure blocks: 95 mice"
+   ],
+   "caveats": [
+    "Model-free views; sex/cohort still covary with age in the top row.",
+    "Robustness (cache/deconfound_robustness.csv): the age effects keep their sign and size when cohort is added as a factor and when the model is fit within the KM cohort alone (37 mice, 181 blocks, start ages 10-82 wk, r(age, exposure) = 0.64), so they are not a between-cohort batch effect. Within KM, kappa rises with age (+0.16 SD/10 wk, p = 0.008) and ITI falls with age but not with exposure."
+   ]
+  }
+ ]
+}

@@ -496,7 +496,7 @@ Builder notes:
 
 ## Section 3 — States across the mouse lifespan
 
-Scripts: `build_section3_individual.py`
+Scripts: `build_section3_deconfound.py`, `build_section3_individual.py`
 
 ### S3_01 — Age coverage of the longitudinal and cross-sectional mice
 `section3_lifespan/figures/S3_01_age_coverage.svg`  (10 x 8)
@@ -847,12 +847,64 @@ Caveats:
 - Sticky-Q parameters come from cache/sticky_fits_by_block.csv (3 restarts); LR = 5-lag Beron-style history logistic regression per block.
 - The first-5-sessions window and the first5 - last5 re-acquisition cost were screened separately (explore_within_animal_tracking.py) and were not reliable at the individual level, which is why whole-block scores are used here.
 
+### S3_13 — Age and exposure effects separated
+`section3_lifespan/figures/S3_13_age_vs_exposure_effects.svg`  (12.5 x 11)
+
+Per measure (z-scored across blocks): mixed-model effect of age per 10 weeks with exposure held fixed (left) and of one re-exposure with age held fixed (right), 95 % CI, random intercept per mouse, sex covariate; small open marker = naive age-only slope.
+
+Data: `section3_lifespan/cache/individual_block_scores.csv`
+
+Key numbers:
+- accuracy: age -0.19 SD/10wk (p 1.8e-06) | exposure +0.33 SD/re-exposure (p 3.8e-10) | naive age +0.04
+- reward rate: age -0.17 SD/10wk (p 2.6e-05) | exposure +0.32 SD/re-exposure (p 2.39e-09) | naive age +0.05
+- Bias occupancy (L+R): age +0.17 SD/10wk (p 2.51e-05) | exposure -0.28 SD/re-exposure (p 1.78e-07) | naive age -0.02
+- Exploitation occupancy: age -0.15 SD/10wk (p 3.69e-05) | exposure +0.34 SD/re-exposure (p 2.08e-11) | naive age +0.07
+- win-stay: age -0.12 SD/10wk (p 0.000861) | exposure +0.36 SD/re-exposure (p 1.9e-12) | naive age +0.12
+- median trial duration (s): age +0.07 SD/10wk (p 0.0857) | exposure -0.28 SD/re-exposure (p 2.22e-07) | naive age -0.12
+- late-block accuracy: age -0.19 SD/10wk (p 8.19e-07) | exposure +0.35 SD/re-exposure (p 4.75e-11) | naive age +0.04
+- switch rate: age +0.00 SD/10wk (p 0.977) | exposure -0.12 SD/re-exposure (p 0.0248) | naive age -0.08
+- Left-bias occupancy: age +0.10 SD/10wk (p 0.0138) | exposure -0.18 SD/re-exposure (p 0.000699) | naive age -0.03
+- lose-switch: age -0.08 SD/10wk (p 0.0331) | exposure +0.06 SD/re-exposure (p 0.277) | naive age -0.04
+- switch after 2 same-side losses: age -0.14 SD/10wk (p 0.000576) | exposure +0.19 SD/re-exposure (p 0.000404) | naive age -0.01
+- Right-bias occupancy: age -0.02 SD/10wk (p 0.524) | exposure +0.07 SD/re-exposure (p 0.209) | naive age +0.02
+- mean run length: age +0.01 SD/10wk (p 0.889) | exposure +0.01 SD/re-exposure (p 0.879) | naive age +0.01
+- Random-explore occupancy: age +0.14 SD/10wk (p 0.000385) | exposure -0.26 SD/re-exposure (p 1.62e-06) | naive age -0.03
+- sticky-Q κ: age +0.07 SD/10wk (p 0.0686) | exposure -0.04 SD/re-exposure (p 0.506) | naive age +0.05
+- state-transition rate: age -0.13 SD/10wk (p 0.00132) | exposure +0.17 SD/re-exposure (p 0.0014) | naive age -0.01
+- LR policy entropy (bits): age -0.01 SD/10wk (p 0.725) | exposure -0.07 SD/re-exposure (p 0.167) | naive age -0.07
+- Exploitation bout length: age +0.10 SD/10wk (p 0.0147) | exposure -0.11 SD/re-exposure (p 0.0432) | naive age +0.02
+- Directed-explore occupancy: age -0.07 SD/10wk (p 0.0682) | exposure +0.04 SD/re-exposure (p 0.511) | naive age -0.05
+- LR side bias |b0|: age +0.12 SD/10wk (p 0.00213) | exposure -0.20 SD/re-exposure (p 0.000221) | naive age -0.01
+- Exploration bout length: age +0.10 SD/10wk (p 0.0109) | exposure -0.30 SD/re-exposure (p 8.86e-09) | naive age -0.10
+- median ITI (s): age -0.12 SD/10wk (p 0.00102) | exposure -0.10 SD/re-exposure (p 0.033) | naive age -0.19
+- LR reward weight lag 1: age -0.18 SD/10wk (p 3.32e-07) | exposure +0.37 SD/re-exposure (p 4.21e-14) | naive age +0.06
+- LR choice weight lag 1: age -0.10 SD/10wk (p 0.0064) | exposure +0.33 SD/re-exposure (p 8.68e-10) | naive age +0.12
+
+Caveats:
+- Separation relies on between-cohort differences in start age; cohort, sex and schedule covary (KM = males, Female_aging mostly female, PT = young males at retrain 0 only, so PT contributes nothing here).
+- Exposure entered linearly over re-exposures 1-6; retrain 0 (acquisition) excluded.
+- Individual (within-animal) slopes cannot be deconfounded: age and exposure are collinear within a mouse.
+
+### S3_14 — Matched exposure and matched age
+`section3_lifespan/figures/S3_14_matched_exposure_and_age.svg`  (13 x 7.6)
+
+Top: first re-exposure only (one block per mouse), value vs age with OLS line and Spearman rho. Bottom: blocks from mice aged 60-90 weeks, value vs re-exposure number, mean ± SEM per level.
+
+Data: `section3_lifespan/cache/individual_block_scores.csv`
+
+Key numbers:
+- matched-age band 60-90 wk: 142 blocks; exposure levels {1: 8, 2: 18, 3: 17, 4: 54, 5: 38, 6: 7}
+- first re-exposure blocks: 95 mice
+
+Caveats:
+- Model-free views; sex/cohort still covary with age in the top row.
+
 Builder notes:
+- manifest_deconfound.json: age vs exposure deconfounding
 - manifest_individual.json: individual-trajectory analysis
 
-## Individual-trajectory analysis (added 2026-10-03)
+## Age vs exposure (added 2026-10-03)
 
-- `build_section3_individual.py` screens 35 candidate measures per (mouse, retrain) block on all 80-20 sessions (565 blocks, 147 mice; 64 mice with ≥ 3 re-exposures for slopes). Selection: split-half reliability of each mouse's age slope (odd vs even blocks) p < 0.05, ICC ≥ 0.3, permutation p < 0.05. 21 measures pass; the most reliable are accuracy (ρ 0.68), reward rate (0.64), Bias occupancy (0.63), Exploitation occupancy (0.60), win-stay (0.60), trial duration (0.56). Rejected: post-reversal accuracy, trials per session, pause rate, within-session drift, session-to-session SD, post-error slowing, sticky-Q α and β, ITI variability. Median ITI and the LR reward/choice weights have reliable individual slopes but their spread does not exceed the within-mouse permutation null (shared, population-wide drift rather than individual divergence).
-- The first-5-session window and the first5 − last5 re-acquisition cost were screened in `section3_lifespan/explore_within_animal_tracking.py` and are not reliable at the individual level (ICC 0.07–0.13 for the cost), so whole-block scores are used.
-- Figures S3_09 (screen), S3_10 (odd vs even slopes), S3_11 (fingerprint heatmap, 12 most reliable measures), S3_12 (example animals). Tables: `section3_lifespan/cache/individual_measure_screen.csv`, `individual_slopes_per_mouse.csv`, `individual_block_scores.csv`.
-- Caveat for all four: within an animal, age and task exposure (retrain number) are confounded, so an individual slope is a slope over age-and-practice; differences in direction between animals are not explained by shared practice effects.
+- `build_section3_deconfound.py`: mixed model per measure on the 418 re-exposure blocks (95 mice; retrain 1–6), `y ~ age/10 wk + exposure + sex`, random intercept per mouse, y z-scored. Age and exposure correlate r = 0.78 across blocks (VIF 2.5) but are separable because start age differs by cohort (age at first re-exposure 19–91 wk). Figures S3_13 (coefficients) and S3_14 (matched exposure = first re-exposure only; matched age = 60–90 wk band). Table: `section3_lifespan/cache/deconfound_mixed_models.csv`.
+- Headline: the naive age slopes near zero hide two opposing effects. Holding exposure fixed, age LOWERS accuracy (−0.19 SD per 10 wk), reward rate, Exploitation occupancy, win-stay, lag-1 reward weight and switching after two losses, and RAISES side-bias occupancy and random exploration; each re-exposure does the opposite (+0.33 SD accuracy). Trial duration and κ show no age effect once exposure is controlled. ITI falls with both.
+- Robustness: the age effects keep sign and size with cohort as a factor and within the KM cohort alone (37 mice, 181 blocks, start ages 10–82 wk, r(age, exposure) = 0.64), so they are not a cohort/batch artefact (`section3_lifespan/cache/deconfound_robustness.csv`). Within KM, κ rises with age (+0.16 SD/10 wk) and ITI falls with age but not exposure; trial duration is practice only. The young cohort (start 6–16 wk) has only two re-exposures so far; PT has none yet.
