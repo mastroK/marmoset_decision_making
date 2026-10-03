@@ -1,0 +1,43 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_artifact_control.py"
+ ],
+ "not_built": [],
+ "notes": "classifier-artifact control for the aging signature",
+ "figures": [
+  {
+   "id": "S3_15",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_15_artifact_control.svg",
+   "title": "Is the aging state signature lower accuracy relabeled?",
+   "size_in": "11.5 x 7.2",
+   "description": "Age effect per state measure: as fitted; with block accuracy as a covariate; and for a frozen young policy (5-lag history LR fit on each mouse's first re-exposure) replayed with its own history through the real schedules of all its blocks and classified identically (5 seeds).",
+   "data_sources": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/individual_block_scores.csv",
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet"
+   ],
+   "key_numbers": [
+    "Exploitation occupancy: raw age -0.15 (p 3.69e-05) | accuracy-adjusted -0.02 (p 0.444) | frozen replay -0.01 (p 0.758)",
+    "Bias occupancy (L+R): raw age +0.17 (p 2.51e-05) | accuracy-adjusted -0.01 (p 0.0509) | frozen replay +0.03 (p 0.464)",
+    "Left-bias occupancy: raw age +0.10 (p 0.0138) | accuracy-adjusted -0.00 (p 0.978) | frozen replay -0.01 (p 0.478)",
+    "Right-bias occupancy: raw age -0.02 (p 0.524) | accuracy-adjusted -0.01 (p 0.857) | frozen replay +0.02 (p 0.159)",
+    "Directed-explore occupancy: raw age -0.07 (p 0.0682) | accuracy-adjusted +0.05 (p 0.12) | frozen replay +0.01 (p 0.413)",
+    "Random-explore occupancy: raw age +0.14 (p 0.000385) | accuracy-adjusted -0.00 (p 0.814) | frozen replay -0.09 (p 0.0145)",
+    "state-transition rate: raw age -0.13 (p 0.00132) | accuracy-adjusted +0.01 (p 0.607)",
+    "Exploitation bout length: raw age +0.10 (p 0.0147) | accuracy-adjusted -0.01 (p 0.755)",
+    "Exploration bout length: raw age +0.10 (p 0.0109) | accuracy-adjusted +0.10 (p 0.00666)",
+    "LR reward weight lag 1: raw age -0.18 (p 3.32e-07) | accuracy-adjusted -0.08 (p 0.00366)",
+    "LR choice weight lag 1: raw age -0.10 (p 0.0064) | accuracy-adjusted -0.14 (p 0.000121)",
+    "LR side bias |b0|: raw age +0.12 (p 0.00213) | accuracy-adjusted +0.02 (p 0.581)",
+    "win-stay: raw age -0.12 (p 0.000861) | accuracy-adjusted -0.12 (p 0.0016)",
+    "switch after 2 same-side losses: raw age -0.14 (p 0.000576) | accuracy-adjusted +0.03 (p 0.103)",
+    "sticky-Q \u03ba: raw age +0.07 (p 0.0686) | accuracy-adjusted -0.05 (p 0.0433)",
+    "median ITI (s): raw age -0.12 (p 0.00102) | accuracy-adjusted -0.13 (p 0.000418)"
+   ],
+   "caveats": [
+    "Replay: 65 mice with >= 3 re-exposure blocks; policy fit on the first re-exposure block only; rewards 80-20 Bernoulli on the real per-session Target sequences.",
+    "Accuracy adjustment removes any age effect that is a linear function of accuracy; residual age effects on state measures are not relabeling of performance.",
+    "Frozen agent cannot age: its age coefficient measures what schedules/environment alone produce."
+   ]
+  }
+ ]
+}

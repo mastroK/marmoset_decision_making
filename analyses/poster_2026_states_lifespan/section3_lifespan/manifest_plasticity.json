@@ -1,0 +1,42 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_plasticity.py"
+ ],
+ "not_built": [],
+ "notes": "age x exposure interaction",
+ "figures": [
+  {
+   "id": "S3_16",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_16_practice_by_age.svg",
+   "title": "Practice gains by age",
+   "size_in": "12.5 x 7.2",
+   "description": "Left: age \u00d7 exposure interaction per measure (mixed model y ~ age*exposure + sex, mouse random intercept; centred). Right: model-implied curves across re-exposures at 30, 60 and 100 weeks for accuracy and the lag-1 reward weight.",
+   "data_sources": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/individual_block_scores.csv"
+   ],
+   "key_numbers": [
+    "accuracy: interaction -0.013 SD per (10 wk \u00d7 re-exposure), p 0.0862; age -0.20, exposure +0.36",
+    "reward rate: interaction -0.018 SD per (10 wk \u00d7 re-exposure), p 0.0312; age -0.19, exposure +0.36",
+    "Exploitation occupancy: interaction -0.020 SD per (10 wk \u00d7 re-exposure), p 0.0271; age -0.17, exposure +0.38",
+    "Bias occupancy (L+R): interaction +0.009 SD per (10 wk \u00d7 re-exposure), p 0.254; age +0.18, exposure -0.30",
+    "win-stay: interaction -0.031 SD per (10 wk \u00d7 re-exposure), p 0.000216; age -0.16, exposure +0.42",
+    "lose-switch: interaction +0.005 SD per (10 wk \u00d7 re-exposure), p 0.538; age -0.08, exposure +0.05",
+    "switch after 2 same-side losses: interaction -0.004 SD per (10 wk \u00d7 re-exposure), p 0.596; age -0.14, exposure +0.20",
+    "LR reward weight lag 1: interaction -0.026 SD per (10 wk \u00d7 re-exposure), p 0.00107; age -0.21, exposure +0.43",
+    "LR choice weight lag 1: interaction -0.020 SD per (10 wk \u00d7 re-exposure), p 0.0198; age -0.13, exposure +0.37",
+    "LR side bias |b0|: interaction -0.013 SD per (10 wk \u00d7 re-exposure), p 0.145; age +0.11, exposure -0.17",
+    "sticky-Q \u03ba: interaction -0.006 SD per (10 wk \u00d7 re-exposure), p 0.448; age +0.06, exposure -0.02",
+    "median ITI (s): interaction +0.004 SD per (10 wk \u00d7 re-exposure), p 0.555; age -0.11, exposure -0.11",
+    "median trial duration (s): interaction +0.031 SD per (10 wk \u00d7 re-exposure), p 2.62e-05; age +0.11, exposure -0.35",
+    "accuracy: Spearman(start age, own practice slope) rho +0.01, p 0.919, n 64",
+    "LR reward weight lag 1: Spearman(start age, own practice slope) rho +0.13, p 0.311, n 64",
+    "win-stay: Spearman(start age, own practice slope) rho +0.11, p 0.396, n 64",
+    "Exploitation occupancy: Spearman(start age, own practice slope) rho +0.02, p 0.897, n 64"
+   ],
+   "caveats": [
+    "Interaction estimated on 418 re-exposure blocks; age and exposure centred at their means, so main effects are evaluated at the average block.",
+    "Within-animal practice slopes vs start age use mice with >= 3 re-exposure blocks."
+   ]
+  }
+ ]
+}

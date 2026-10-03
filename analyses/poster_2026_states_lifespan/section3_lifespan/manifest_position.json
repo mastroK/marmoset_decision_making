@@ -1,0 +1,32 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_block_position.py"
+ ],
+ "not_built": [],
+ "notes": "where in the block aging acts",
+ "figures": [
+  {
+   "id": "S3_19",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_19_block_position.svg",
+   "title": "Aging acts in steady state, not at the reversal",
+   "size_in": "13 x 6.2",
+   "description": "Left: mixed-model age and exposure effects on P(high side) in block-position bins and on trials-to-criterion. Right: reversal-aligned accuracy for age terciles among first- and second-re-exposure blocks.",
+   "data_sources": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet"
+   ],
+   "key_numbers": [
+    "1-2: age +0.15 SD/10 wk (p 4.04e-05); exposure -0.32 SD (p 9.66e-10); n 425",
+    "3-5: age -0.06 SD/10 wk (p 0.112); exposure +0.13 SD (p 0.016); n 425",
+    "6-10: age -0.19 SD/10 wk (p 1.22e-06); exposure +0.34 SD (p 7.53e-11); n 425",
+    "11-20: age -0.19 SD/10 wk (p 9.61e-07); exposure +0.34 SD (p 4.86e-11); n 425",
+    "21+: age -0.16 SD/10 wk (p 7.23e-05); exposure +0.29 SD (p 5.7e-08); n 425",
+    "trials to criterion: age +0.17 SD/10 wk (p 1.25e-05); exposure -0.30 SD (p 1.53e-08); n 425",
+    "terciles: {'min': {'middle': 37.0, 'old': 57.0, 'young': 18.0}, 'max': {'middle': 57.0, 'old': 106.0, 'young': 37.0}, 'size': {'middle': 63, 'old': 63, 'young': 63}}"
+   ],
+   "caveats": [
+    "Trials-to-criterion = first position with running 5-trial accuracy >= 0.8, capped at 30 for blocks that never reach it (blocks with < 10 trials excluded).",
+    "Right panel is descriptive (not exposure-adjusted beyond restricting to re-exposures 1-2)."
+   ]
+  }
+ ]
+}

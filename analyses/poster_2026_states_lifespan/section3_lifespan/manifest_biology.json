@@ -1,0 +1,30 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_fingerprint_biology.py"
+ ],
+ "not_built": [],
+ "notes": "fingerprint x biology",
+ "figures": [
+  {
+   "id": "S3_17",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_17_fingerprint_vs_biology.svg",
+   "title": "Aging fingerprints vs serum biology",
+   "size_in": "13 x 7.4",
+   "description": "PC1 of the fingerprint (z-scored age slopes, 12 measures) with loadings; PC1 vs serum Hr (primary); exploratory grid of measure slopes x log2 markers, partial Spearman adjusted for age at collection and sex.",
+   "data_sources": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/individual_slopes_per_mouse.csv",
+    "/Users/kevinmastro/Documents/Github/thyroid_aging_behavior/data/processed/animal_table.csv"
+   ],
+   "key_numbers": [
+    "Hr (log2): partial rho -0.07, p 0.678, Holm 1.000, n 36",
+    "inflammation score: partial rho +0.10, p 0.571, Holm 1.000, n 36",
+    "thyroid-target score: partial rho -0.18, p 0.296, Holm 0.887, n 36",
+    "secondary grid 84 tests, min FDR q 0.02, 8 nominal p<0.05"
+   ],
+   "caveats": [
+    "ELISA markers were measured at the end of life, after the behaviour; collection batch is confounded with sex/cohort (thyroid repo decisions.md).",
+    "n is small (ELISA mice with >= 3 re-exposure blocks); treat as hypothesis-generating."
+   ]
+  }
+ ]
+}

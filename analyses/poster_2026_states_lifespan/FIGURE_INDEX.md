@@ -496,7 +496,7 @@ Builder notes:
 
 ## Section 3 — States across the mouse lifespan
 
-Scripts: `build_section3_deconfound.py`, `build_section3_individual.py`
+Scripts: `build_section3_artifact_control.py`, `build_section3_block_position.py`, `build_section3_deconfound.py`, `build_section3_fingerprint_biology.py`, `build_section3_individual.py`, `build_section3_plasticity.py`, `build_section3_sex_within_schedule.py`
 
 ### S3_01 — Age coverage of the longitudinal and cross-sectional mice
 `section3_lifespan/figures/S3_01_age_coverage.svg`  (10 x 8)
@@ -881,9 +881,9 @@ Key numbers:
 - LR choice weight lag 1: age -0.10 SD/10wk (p 0.0064) | exposure +0.33 SD/re-exposure (p 8.68e-10) | naive age +0.12
 
 Caveats:
-- Separation relies on between-cohort differences in start age; cohort, sex and schedule covary (KM = males, Female_aging mostly female, PT = young males at retrain 0 only, so PT contributes nothing here).
 - Exposure entered linearly over re-exposures 1-6; retrain 0 (acquisition) excluded.
 - Individual (within-animal) slopes cannot be deconfounded: age and exposure are collinear within a mouse.
+- Robustness (cache/deconfound_robustness.csv): the age effects keep their sign and size when cohort is added as a factor and when the model is fit within the KM cohort alone (37 mice, 181 blocks, start ages 10-82 wk, r(age, exposure) = 0.64), so they are not a between-cohort batch effect. Within KM, kappa rises with age (+0.16 SD/10 wk, p = 0.008) and ITI falls with age but not with exposure.
 
 ### S3_14 — Matched exposure and matched age
 `section3_lifespan/figures/S3_14_matched_exposure_and_age.svg`  (13 x 7.6)
@@ -898,13 +898,137 @@ Key numbers:
 
 Caveats:
 - Model-free views; sex/cohort still covary with age in the top row.
+- Robustness (cache/deconfound_robustness.csv): the age effects keep their sign and size when cohort is added as a factor and when the model is fit within the KM cohort alone (37 mice, 181 blocks, start ages 10-82 wk, r(age, exposure) = 0.64), so they are not a between-cohort batch effect. Within KM, kappa rises with age (+0.16 SD/10 wk, p = 0.008) and ITI falls with age but not with exposure.
+
+### S3_15 — Is the aging state signature lower accuracy relabeled?
+`section3_lifespan/figures/S3_15_artifact_control.svg`  (11.5 x 7.2)
+
+Age effect per state measure: as fitted; with block accuracy as a covariate; and for a frozen young policy (5-lag history LR fit on each mouse's first re-exposure) replayed with its own history through the real schedules of all its blocks and classified identically (5 seeds).
+
+Data: `section3_lifespan/cache/individual_block_scores.csv`; `section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet`
+
+Key numbers:
+- Exploitation occupancy: raw age -0.15 (p 3.69e-05) | accuracy-adjusted -0.02 (p 0.444) | frozen replay -0.01 (p 0.758)
+- Bias occupancy (L+R): raw age +0.17 (p 2.51e-05) | accuracy-adjusted -0.01 (p 0.0509) | frozen replay +0.03 (p 0.464)
+- Left-bias occupancy: raw age +0.10 (p 0.0138) | accuracy-adjusted -0.00 (p 0.978) | frozen replay -0.01 (p 0.478)
+- Right-bias occupancy: raw age -0.02 (p 0.524) | accuracy-adjusted -0.01 (p 0.857) | frozen replay +0.02 (p 0.159)
+- Directed-explore occupancy: raw age -0.07 (p 0.0682) | accuracy-adjusted +0.05 (p 0.12) | frozen replay +0.01 (p 0.413)
+- Random-explore occupancy: raw age +0.14 (p 0.000385) | accuracy-adjusted -0.00 (p 0.814) | frozen replay -0.09 (p 0.0145)
+- state-transition rate: raw age -0.13 (p 0.00132) | accuracy-adjusted +0.01 (p 0.607)
+- Exploitation bout length: raw age +0.10 (p 0.0147) | accuracy-adjusted -0.01 (p 0.755)
+- Exploration bout length: raw age +0.10 (p 0.0109) | accuracy-adjusted +0.10 (p 0.00666)
+- LR reward weight lag 1: raw age -0.18 (p 3.32e-07) | accuracy-adjusted -0.08 (p 0.00366)
+- LR choice weight lag 1: raw age -0.10 (p 0.0064) | accuracy-adjusted -0.14 (p 0.000121)
+- LR side bias |b0|: raw age +0.12 (p 0.00213) | accuracy-adjusted +0.02 (p 0.581)
+- win-stay: raw age -0.12 (p 0.000861) | accuracy-adjusted -0.12 (p 0.0016)
+- switch after 2 same-side losses: raw age -0.14 (p 0.000576) | accuracy-adjusted +0.03 (p 0.103)
+- sticky-Q κ: raw age +0.07 (p 0.0686) | accuracy-adjusted -0.05 (p 0.0433)
+- median ITI (s): raw age -0.12 (p 0.00102) | accuracy-adjusted -0.13 (p 0.000418)
+
+Caveats:
+- Replay: 65 mice with >= 3 re-exposure blocks; policy fit on the first re-exposure block only; rewards 80-20 Bernoulli on the real per-session Target sequences.
+- Accuracy adjustment removes any age effect that is a linear function of accuracy; residual age effects on state measures are not relabeling of performance.
+- Frozen agent cannot age: its age coefficient measures what schedules/environment alone produce.
+
+### S3_16 — Practice gains by age
+`section3_lifespan/figures/S3_16_practice_by_age.svg`  (12.5 x 7.2)
+
+Left: age × exposure interaction per measure (mixed model y ~ age*exposure + sex, mouse random intercept; centred). Right: model-implied curves across re-exposures at 30, 60 and 100 weeks for accuracy and the lag-1 reward weight.
+
+Data: `section3_lifespan/cache/individual_block_scores.csv`
+
+Key numbers:
+- accuracy: interaction -0.013 SD per (10 wk × re-exposure), p 0.0862; age -0.20, exposure +0.36
+- reward rate: interaction -0.018 SD per (10 wk × re-exposure), p 0.0312; age -0.19, exposure +0.36
+- Exploitation occupancy: interaction -0.020 SD per (10 wk × re-exposure), p 0.0271; age -0.17, exposure +0.38
+- Bias occupancy (L+R): interaction +0.009 SD per (10 wk × re-exposure), p 0.254; age +0.18, exposure -0.30
+- win-stay: interaction -0.031 SD per (10 wk × re-exposure), p 0.000216; age -0.16, exposure +0.42
+- lose-switch: interaction +0.005 SD per (10 wk × re-exposure), p 0.538; age -0.08, exposure +0.05
+- switch after 2 same-side losses: interaction -0.004 SD per (10 wk × re-exposure), p 0.596; age -0.14, exposure +0.20
+- LR reward weight lag 1: interaction -0.026 SD per (10 wk × re-exposure), p 0.00107; age -0.21, exposure +0.43
+- LR choice weight lag 1: interaction -0.020 SD per (10 wk × re-exposure), p 0.0198; age -0.13, exposure +0.37
+- LR side bias |b0|: interaction -0.013 SD per (10 wk × re-exposure), p 0.145; age +0.11, exposure -0.17
+- sticky-Q κ: interaction -0.006 SD per (10 wk × re-exposure), p 0.448; age +0.06, exposure -0.02
+- median ITI (s): interaction +0.004 SD per (10 wk × re-exposure), p 0.555; age -0.11, exposure -0.11
+- median trial duration (s): interaction +0.031 SD per (10 wk × re-exposure), p 2.62e-05; age +0.11, exposure -0.35
+- accuracy: Spearman(start age, own practice slope) rho +0.01, p 0.919, n 64
+- LR reward weight lag 1: Spearman(start age, own practice slope) rho +0.13, p 0.311, n 64
+- win-stay: Spearman(start age, own practice slope) rho +0.11, p 0.396, n 64
+- Exploitation occupancy: Spearman(start age, own practice slope) rho +0.02, p 0.897, n 64
+
+Caveats:
+- Interaction estimated on 418 re-exposure blocks; age and exposure centred at their means, so main effects are evaluated at the average block.
+- Within-animal practice slopes vs start age use mice with >= 3 re-exposure blocks.
+
+### S3_17 — Aging fingerprints vs serum biology
+`section3_lifespan/figures/S3_17_fingerprint_vs_biology.svg`  (13 x 7.4)
+
+PC1 of the fingerprint (z-scored age slopes, 12 measures) with loadings; PC1 vs serum Hr (primary); exploratory grid of measure slopes x log2 markers, partial Spearman adjusted for age at collection and sex.
+
+Data: `section3_lifespan/cache/individual_slopes_per_mouse.csv`; `/Users/kevinmastro/Documents/Github/thyroid_aging_behavior/data/processed/animal_table.csv`
+
+Key numbers:
+- Hr (log2): partial rho -0.07, p 0.678, Holm 1.000, n 36
+- inflammation score: partial rho +0.10, p 0.571, Holm 1.000, n 36
+- thyroid-target score: partial rho -0.18, p 0.296, Holm 0.887, n 36
+- secondary grid 84 tests, min FDR q 0.02, 8 nominal p<0.05
+
+Caveats:
+- ELISA markers were measured at the end of life, after the behaviour; collection batch is confounded with sex/cohort (thyroid repo decisions.md).
+- n is small (ELISA mice with >= 3 re-exposure blocks); treat as hypothesis-generating.
+
+### S3_18 — Sex versus schedule
+`section3_lifespan/figures/S3_18_sex_within_schedule.svg`  (16 x 6.6)
+
+Left: fingerprint PC1 for KM males, Female_aging males and Female_aging females. Middle: PC1 vs age at first re-exposure. Right: male minus female difference in the age slope within the Female_aging cohort (mixed model y ~ age*sex + exposure).
+
+Data: `section3_lifespan/cache/individual_slopes_per_mouse.csv`; `section3_lifespan/cache/individual_block_scores.csv`
+
+Key numbers:
+- PC1 vs age at first re-exposure: Spearman rho -0.06, p 0.6634, n 64; within KM males rho -0.27
+- PC1 medians: {'FC female': 0.54, 'FC male': 0.87, 'KM male': -0.94}
+- Mann-Whitney: {'FC male vs FC female': 0.7480059388685767, 'FC male vs KM male': 0.011923593472716099, 'FC female vs KM male': 0.002122947249675116}
+- Fisher sex x cluster within FC p = 0.294
+- cluster crosstab: {1: {'FC female': 24, 'FC male': 9, 'KM male': 30}, 2: {'FC female': 0, 'FC male': 1, 'KM male': 0}}
+- accuracy: male-female age-slope difference -0.00 SD/10 wk (p 0.955); female age slope -0.17 (p 0.19)
+- Bias occupancy (L+R): male-female age-slope difference -0.01 SD/10 wk (p 0.917); female age slope +0.05 (p 0.683)
+- Exploitation occupancy: male-female age-slope difference -0.02 SD/10 wk (p 0.65); female age slope -0.15 (p 0.204)
+- win-stay: male-female age-slope difference -0.12 SD/10 wk (p 0.0147); female age slope -0.30 (p 0.00973)
+- LR reward weight lag 1: male-female age-slope difference -0.03 SD/10 wk (p 0.505); female age slope -0.35 (p 0.00482)
+- switch after 2 same-side losses: male-female age-slope difference +0.03 SD/10 wk (p 0.562); female age slope -0.06 (p 0.648)
+- sticky-Q κ: male-female age-slope difference -0.03 SD/10 wk (p 0.604); female age slope -0.09 (p 0.482)
+- median ITI (s): male-female age-slope difference +0.12 SD/10 wk (p 0.00348); female age slope -0.25 (p 0.0328)
+- median trial duration (s): male-female age-slope difference +0.12 SD/10 wk (p 0.00949); female age slope +0.20 (p 0.128)
+
+Caveats:
+- Only 12 FC males; the within-cohort sex test is low-powered.
+- KM males started at a wide range of ages; FC started at 11-30 wk.
+
+### S3_19 — Aging acts in steady state, not at the reversal
+`section3_lifespan/figures/S3_19_block_position.svg`  (13 x 6.2)
+
+Left: mixed-model age and exposure effects on P(high side) in block-position bins and on trials-to-criterion. Right: reversal-aligned accuracy for age terciles among first- and second-re-exposure blocks.
+
+Data: `section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet`
+
+Key numbers:
+- 1-2: age +0.15 SD/10 wk (p 4.04e-05); exposure -0.32 SD (p 9.66e-10); n 425
+- 3-5: age -0.06 SD/10 wk (p 0.112); exposure +0.13 SD (p 0.016); n 425
+- 6-10: age -0.19 SD/10 wk (p 1.22e-06); exposure +0.34 SD (p 7.53e-11); n 425
+- 11-20: age -0.19 SD/10 wk (p 9.61e-07); exposure +0.34 SD (p 4.86e-11); n 425
+- 21+: age -0.16 SD/10 wk (p 7.23e-05); exposure +0.29 SD (p 5.7e-08); n 425
+- trials to criterion: age +0.17 SD/10 wk (p 1.25e-05); exposure -0.30 SD (p 1.53e-08); n 425
+- terciles: {'min': {'middle': 37.0, 'old': 57.0, 'young': 18.0}, 'max': {'middle': 57.0, 'old': 106.0, 'young': 37.0}, 'size': {'middle': 63, 'old': 63, 'young': 63}}
+
+Caveats:
+- Trials-to-criterion = first position with running 5-trial accuracy >= 0.8, capped at 30 for blocks that never reach it (blocks with < 10 trials excluded).
+- Right panel is descriptive (not exposure-adjusted beyond restricting to re-exposures 1-2).
 
 Builder notes:
+- manifest_artifact.json: classifier-artifact control for the aging signature
+- manifest_biology.json: fingerprint x biology
 - manifest_deconfound.json: age vs exposure deconfounding
 - manifest_individual.json: individual-trajectory analysis
-
-## Age vs exposure (added 2026-10-03)
-
-- `build_section3_deconfound.py`: mixed model per measure on the 418 re-exposure blocks (95 mice; retrain 1–6), `y ~ age/10 wk + exposure + sex`, random intercept per mouse, y z-scored. Age and exposure correlate r = 0.78 across blocks (VIF 2.5) but are separable because start age differs by cohort (age at first re-exposure 19–91 wk). Figures S3_13 (coefficients) and S3_14 (matched exposure = first re-exposure only; matched age = 60–90 wk band). Table: `section3_lifespan/cache/deconfound_mixed_models.csv`.
-- Headline: the naive age slopes near zero hide two opposing effects. Holding exposure fixed, age LOWERS accuracy (−0.19 SD per 10 wk), reward rate, Exploitation occupancy, win-stay, lag-1 reward weight and switching after two losses, and RAISES side-bias occupancy and random exploration; each re-exposure does the opposite (+0.33 SD accuracy). Trial duration and κ show no age effect once exposure is controlled. ITI falls with both.
-- Robustness: the age effects keep sign and size with cohort as a factor and within the KM cohort alone (37 mice, 181 blocks, start ages 10–82 wk, r(age, exposure) = 0.64), so they are not a cohort/batch artefact (`section3_lifespan/cache/deconfound_robustness.csv`). Within KM, κ rises with age (+0.16 SD/10 wk) and ITI falls with age but not exposure; trial duration is practice only. The young cohort (start 6–16 wk) has only two re-exposures so far; PT has none yet.
+- manifest_plasticity.json: age x exposure interaction
+- manifest_position.json: where in the block aging acts
+- manifest_sex.json: sex vs schedule

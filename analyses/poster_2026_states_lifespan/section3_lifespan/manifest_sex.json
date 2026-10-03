@@ -1,0 +1,40 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_sex_within_schedule.py"
+ ],
+ "not_built": [],
+ "notes": "sex vs schedule",
+ "figures": [
+  {
+   "id": "S3_18",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_18_sex_within_schedule.svg",
+   "title": "Sex versus schedule",
+   "size_in": "16 x 6.6",
+   "description": "Left: fingerprint PC1 for KM males, Female_aging males and Female_aging females. Middle: PC1 vs age at first re-exposure. Right: male minus female difference in the age slope within the Female_aging cohort (mixed model y ~ age*sex + exposure).",
+   "data_sources": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/individual_slopes_per_mouse.csv",
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/individual_block_scores.csv"
+   ],
+   "key_numbers": [
+    "PC1 vs age at first re-exposure: Spearman rho -0.06, p 0.6634, n 64; within KM males rho -0.27",
+    "PC1 medians: {'FC female': 0.54, 'FC male': 0.87, 'KM male': -0.94}",
+    "Mann-Whitney: {'FC male vs FC female': 0.7480059388685767, 'FC male vs KM male': 0.011923593472716099, 'FC female vs KM male': 0.002122947249675116}",
+    "Fisher sex x cluster within FC p = 0.294",
+    "cluster crosstab: {1: {'FC female': 24, 'FC male': 9, 'KM male': 30}, 2: {'FC female': 0, 'FC male': 1, 'KM male': 0}}",
+    "accuracy: male-female age-slope difference -0.00 SD/10 wk (p 0.955); female age slope -0.17 (p 0.19)",
+    "Bias occupancy (L+R): male-female age-slope difference -0.01 SD/10 wk (p 0.917); female age slope +0.05 (p 0.683)",
+    "Exploitation occupancy: male-female age-slope difference -0.02 SD/10 wk (p 0.65); female age slope -0.15 (p 0.204)",
+    "win-stay: male-female age-slope difference -0.12 SD/10 wk (p 0.0147); female age slope -0.30 (p 0.00973)",
+    "LR reward weight lag 1: male-female age-slope difference -0.03 SD/10 wk (p 0.505); female age slope -0.35 (p 0.00482)",
+    "switch after 2 same-side losses: male-female age-slope difference +0.03 SD/10 wk (p 0.562); female age slope -0.06 (p 0.648)",
+    "sticky-Q \u03ba: male-female age-slope difference -0.03 SD/10 wk (p 0.604); female age slope -0.09 (p 0.482)",
+    "median ITI (s): male-female age-slope difference +0.12 SD/10 wk (p 0.00348); female age slope -0.25 (p 0.0328)",
+    "median trial duration (s): male-female age-slope difference +0.12 SD/10 wk (p 0.00949); female age slope +0.20 (p 0.128)"
+   ],
+   "caveats": [
+    "Only 12 FC males; the within-cohort sex test is low-powered.",
+    "KM males started at a wide range of ages; FC started at 11-30 wk."
+   ]
+  }
+ ]
+}
