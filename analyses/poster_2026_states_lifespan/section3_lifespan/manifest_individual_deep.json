@@ -1,0 +1,407 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_individual_deep.py"
+ ],
+ "not_built": [],
+ "notes": "individual trajectories, deeper",
+ "figures": [
+  {
+   "id": "S3_21",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_21_individual_deep.svg",
+   "title": "Individual aging trajectories: variance, significance, predictors, shape",
+   "size_in": "18 x 11",
+   "description": "A-B: one line per mouse, win-stay and accuracy across age with the practice effect removed; red = significant individual decline (exact permutation), dashed = population average. C: number of mice with a significant change per measure, dotted = chance. D-E: mice grouped by their first-exposure block converge with age (win-stay, ITI). F: first-block ITI predicts later win-stay decline. Model statistics are in cache/individual_deep_*.csv.",
+   "data_sources": [
+    "cache/individual_block_scores.csv"
+   ],
+   "key_numbers": {
+    "random_slopes": {
+     "accuracy": {
+      "fixed_age": -0.184,
+      "fixed_exp": 0.328,
+      "slope_sd": 0.119,
+      "intercept_sd": 0.747,
+      "corr_int_slope": -0.169,
+      "lrt": 25.979,
+      "p": 0.0,
+      "n_mice": 95
+     },
+     "win-stay": {
+      "fixed_age": -0.109,
+      "fixed_exp": 0.353,
+      "slope_sd": 0.15,
+      "intercept_sd": 0.606,
+      "corr_int_slope": -0.297,
+      "lrt": 45.571,
+      "p": 0.0,
+      "n_mice": 95
+     },
+     "lose-switch": {
+      "fixed_age": -0.087,
+      "fixed_exp": 0.059,
+      "slope_sd": 0.116,
+      "intercept_sd": 0.805,
+      "corr_int_slope": -0.18,
+      "lrt": 23.317,
+      "p": 0.0,
+      "n_mice": 95
+     },
+     "LR reward weight lag 1": {
+      "fixed_age": -0.181,
+      "fixed_exp": 0.379,
+      "slope_sd": 0.085,
+      "intercept_sd": 0.597,
+      "corr_int_slope": -0.158,
+      "lrt": 6.524,
+      "p": 0.024,
+      "n_mice": 95
+     },
+     "Bias occupancy (L+R)": {
+      "fixed_age": 0.161,
+      "fixed_exp": -0.272,
+      "slope_sd": 0.111,
+      "intercept_sd": 0.734,
+      "corr_int_slope": -0.218,
+      "lrt": 18.391,
+      "p": 0.0,
+      "n_mice": 95
+     },
+     "Exploitation occupancy": {
+      "fixed_age": -0.14,
+      "fixed_exp": 0.328,
+      "slope_sd": 0.115,
+      "intercept_sd": 0.567,
+      "corr_int_slope": -0.169,
+      "lrt": 14.962,
+      "p": 0.0,
+      "n_mice": 95
+     },
+     "median ITI (s)": {
+      "fixed_age": -0.136,
+      "fixed_exp": -0.059,
+      "slope_sd": 0.113,
+      "intercept_sd": 0.769,
+      "corr_int_slope": -0.672,
+      "lrt": 58.714,
+      "p": 0.0,
+      "n_mice": 95
+     },
+     "sticky-Q \u03ba": {
+      "fixed_age": 0.073,
+      "fixed_exp": -0.03,
+      "slope_sd": 0.115,
+      "intercept_sd": 0.794,
+      "corr_int_slope": -0.164,
+      "lrt": 20.438,
+      "p": 0.0,
+      "n_mice": 95
+     }
+    },
+    "counts": {
+     "accuracy": [
+      21,
+      40,
+      1
+     ],
+     "win-stay": [
+      21,
+      41,
+      0
+     ],
+     "lose-switch": [
+      12,
+      47,
+      3
+     ],
+     "LR reward weight lag 1": [
+      16,
+      46,
+      0
+     ],
+     "Bias occupancy (L+R)": [
+      1,
+      45,
+      16
+     ],
+     "Exploitation occupancy": [
+      13,
+      49,
+      0
+     ],
+     "median ITI (s)": [
+      18,
+      43,
+      1
+     ],
+     "sticky-Q \u03ba": [
+      2,
+      50,
+      10
+     ]
+    },
+    "level_vs_slope": {
+     "accuracy": [
+      -0.264,
+      0.0383
+     ],
+     "win-stay": [
+      -0.529,
+      0.0
+     ],
+     "lose-switch": [
+      -0.217,
+      0.0906
+     ],
+     "LR reward weight lag 1": [
+      -0.331,
+      0.0086
+     ],
+     "Bias occupancy (L+R)": [
+      -0.215,
+      0.0932
+     ],
+     "Exploitation occupancy": [
+      -0.316,
+      0.0123
+     ],
+     "median ITI (s)": [
+      -0.51,
+      0.0
+     ],
+     "sticky-Q \u03ba": [
+      -0.182,
+      0.157
+     ]
+    },
+    "early_predictors_q_lt_0_1": [
+     {
+      "predictor_first_exposure": "win-stay",
+      "later_slope_of": "accuracy",
+      "rho": -0.454,
+      "q_fdr": 0.002
+     },
+     {
+      "predictor_first_exposure": "LR reward weight lag 1",
+      "later_slope_of": "accuracy",
+      "rho": -0.341,
+      "q_fdr": 0.02
+     },
+     {
+      "predictor_first_exposure": "win-stay",
+      "later_slope_of": "win-stay",
+      "rho": -0.534,
+      "q_fdr": 0.0
+     },
+     {
+      "predictor_first_exposure": "median ITI (s)",
+      "later_slope_of": "win-stay",
+      "rho": -0.56,
+      "q_fdr": 0.0
+     },
+     {
+      "predictor_first_exposure": "LR reward weight lag 1",
+      "later_slope_of": "win-stay",
+      "rho": -0.437,
+      "q_fdr": 0.002
+     },
+     {
+      "predictor_first_exposure": "median ITI (s)",
+      "later_slope_of": "lose-switch",
+      "rho": 0.297,
+      "q_fdr": 0.044
+     },
+     {
+      "predictor_first_exposure": "accuracy",
+      "later_slope_of": "LR reward weight lag 1",
+      "rho": -0.303,
+      "q_fdr": 0.042
+     },
+     {
+      "predictor_first_exposure": "win-stay",
+      "later_slope_of": "LR reward weight lag 1",
+      "rho": -0.359,
+      "q_fdr": 0.017
+     },
+     {
+      "predictor_first_exposure": "median ITI (s)",
+      "later_slope_of": "LR reward weight lag 1",
+      "rho": -0.343,
+      "q_fdr": 0.02
+     },
+     {
+      "predictor_first_exposure": "Bias occupancy (L+R)",
+      "later_slope_of": "LR reward weight lag 1",
+      "rho": 0.279,
+      "q_fdr": 0.061
+     },
+     {
+      "predictor_first_exposure": "LR reward weight lag 1",
+      "later_slope_of": "LR reward weight lag 1",
+      "rho": -0.45,
+      "q_fdr": 0.002
+     },
+     {
+      "predictor_first_exposure": "win-stay",
+      "later_slope_of": "Bias occupancy (L+R)",
+      "rho": 0.349,
+      "q_fdr": 0.019
+     },
+     {
+      "predictor_first_exposure": "LR reward weight lag 1",
+      "later_slope_of": "Bias occupancy (L+R)",
+      "rho": 0.31,
+      "q_fdr": 0.038
+     },
+     {
+      "predictor_first_exposure": "age_wk",
+      "later_slope_of": "Bias occupancy (L+R)",
+      "rho": 0.296,
+      "q_fdr": 0.044
+     },
+     {
+      "predictor_first_exposure": "win-stay",
+      "later_slope_of": "Exploitation occupancy",
+      "rho": -0.533,
+      "q_fdr": 0.0
+     },
+     {
+      "predictor_first_exposure": "median ITI (s)",
+      "later_slope_of": "Exploitation occupancy",
+      "rho": -0.375,
+      "q_fdr": 0.012
+     },
+     {
+      "predictor_first_exposure": "LR reward weight lag 1",
+      "later_slope_of": "Exploitation occupancy",
+      "rho": -0.462,
+      "q_fdr": 0.001
+     },
+     {
+      "predictor_first_exposure": "age_wk",
+      "later_slope_of": "Exploitation occupancy",
+      "rho": -0.333,
+      "q_fdr": 0.023
+     },
+     {
+      "predictor_first_exposure": "median ITI (s)",
+      "later_slope_of": "median ITI (s)",
+      "rho": -0.433,
+      "q_fdr": 0.002
+     },
+     {
+      "predictor_first_exposure": "median ITI (s)",
+      "later_slope_of": "sticky-Q \u03ba",
+      "rho": -0.352,
+      "q_fdr": 0.019
+     }
+    ],
+    "quadratic": {
+     "accuracy": [
+      -0.004,
+      0.3054
+     ],
+     "win-stay": [
+      -0.01,
+      0.0222
+     ],
+     "lose-switch": [
+      0.002,
+      0.5712
+     ],
+     "LR reward weight lag 1": [
+      -0.006,
+      0.1321
+     ],
+     "Bias occupancy (L+R)": [
+      0.003,
+      0.4872
+     ],
+     "Exploitation occupancy": [
+      -0.007,
+      0.1621
+     ],
+     "median ITI (s)": [
+      0.003,
+      0.3637
+     ],
+     "sticky-Q \u03ba": [
+      -0.003,
+      0.5222
+     ]
+    },
+    "level_to_slope_adjusted": [
+     {
+      "measure": "accuracy",
+      "n_mice": 64,
+      "rho_raw": -0.193,
+      "p_raw": 0.127,
+      "rho_partial": -0.079,
+      "p_partial": 0.533,
+      "rho_within_Aging_Cohort_KM": -0.003,
+      "p_within_Aging_Cohort_KM": 0.988,
+      "n_Aging_Cohort_KM": 30,
+      "rho_within_Female_aging": -0.142,
+      "p_within_Female_aging": 0.422,
+      "n_Female_aging": 34
+     },
+     {
+      "measure": "win-stay",
+      "n_mice": 64,
+      "rho_raw": -0.534,
+      "p_raw": 0.0,
+      "rho_partial": -0.313,
+      "p_partial": 0.012,
+      "rho_within_Aging_Cohort_KM": -0.24,
+      "p_within_Aging_Cohort_KM": 0.202,
+      "n_Aging_Cohort_KM": 30,
+      "rho_within_Female_aging": -0.378,
+      "p_within_Female_aging": 0.028,
+      "n_Female_aging": 34
+     },
+     {
+      "measure": "LR reward weight lag 1",
+      "n_mice": 64,
+      "rho_raw": -0.45,
+      "p_raw": 0.0,
+      "rho_partial": -0.134,
+      "p_partial": 0.291,
+      "rho_within_Aging_Cohort_KM": -0.115,
+      "p_within_Aging_Cohort_KM": 0.543,
+      "n_Aging_Cohort_KM": 30,
+      "rho_within_Female_aging": -0.197,
+      "p_within_Female_aging": 0.264,
+      "n_Female_aging": 34
+     },
+     {
+      "measure": "Bias occupancy (L+R)",
+      "n_mice": 64,
+      "rho_raw": -0.131,
+      "p_raw": 0.304,
+      "rho_partial": -0.046,
+      "p_partial": 0.715,
+      "rho_within_Aging_Cohort_KM": 0.116,
+      "p_within_Aging_Cohort_KM": 0.542,
+      "n_Aging_Cohort_KM": 30,
+      "rho_within_Female_aging": -0.09,
+      "p_within_Female_aging": 0.613,
+      "n_Female_aging": 34
+     },
+     {
+      "measure": "median ITI (s)",
+      "n_mice": 64,
+      "rho_raw": -0.433,
+      "p_raw": 0.0,
+      "rho_partial": -0.372,
+      "p_partial": 0.002,
+      "rho_within_Aging_Cohort_KM": -0.265,
+      "p_within_Aging_Cohort_KM": 0.156,
+      "n_Aging_Cohort_KM": 30,
+      "rho_within_Female_aging": -0.468,
+      "p_within_Female_aging": 0.005,
+      "n_Female_aging": 34
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -496,7 +496,7 @@ Builder notes:
 
 ## Section 3 — States across the mouse lifespan
 
-Scripts: `build_section3_artifact_control.py`, `build_section3_block_position.py`, `build_section3_deconfound.py`, `build_section3_fingerprint_biology.py`, `build_section3_individual.py`, `build_section3_plasticity.py`, `build_section3_sex_within_schedule.py`
+Scripts: `build_section3_artifact_control.py`, `build_section3_block_position.py`, `build_section3_deconfound.py`, `build_section3_fingerprint_biology.py`, `build_section3_individual.py`, `build_section3_individual_deep.py`, `build_section3_plasticity.py`, `build_section3_policy_deep.py`, `build_section3_sex_within_schedule.py`
 
 ### S3_01 — Age coverage of the longitudinal and cross-sectional mice
 `section3_lifespan/figures/S3_01_age_coverage.svg`  (10 x 8)
@@ -1024,11 +1024,47 @@ Caveats:
 - Trials-to-criterion = first position with running 5-trial accuracy >= 0.8, capped at 30 for blocks that never reach it (blocks with < 10 trials excluded).
 - Right panel is descriptive (not exposure-adjusted beyond restricting to re-exposures 1-2).
 
+### S3_20 — Which part of the policy ages
+`section3_lifespan/figures/S3_20_policy_anatomy.svg`  (18 x 11)
+
+Same-animal comparison: each mouse's earliest vs latest re-exposure block with the population practice effect removed, real units, mean ± SEM across mice. A: weight given to a reward k trials back. B: P(stay) after 1-3 rewards in a row. C: P(switch) after 1-3 losses in a row. D-E: accuracy and win-stay by session third. F: real accuracy vs each mouse's fitted policy replayed on identical schedules. Mixed-model statistics are in cache/policy_deep_*.csv.
+
+Data: `cache/individual_block_scores.csv`; `cache/trials_classified_marmoset_thresholds.parquet`
+
+Key numbers:
+- reward_weight_age_effects_lag1_5
+- choice_weight_age_effects_lag1_5
+- stay_after_3_rewarded_age
+- stay_after_3_rewarded_p
+- accuracy_age_by_third
+- winstay_age_by_third
+- timing_adjusted
+- policy_implied_age_pp_per_10wk
+- policy_implied_exposure_pp
+- sticky_Q
+
+### S3_21 — Individual aging trajectories: variance, significance, predictors, shape
+`section3_lifespan/figures/S3_21_individual_deep.svg`  (18 x 11)
+
+A-B: one line per mouse, win-stay and accuracy across age with the practice effect removed; red = significant individual decline (exact permutation), dashed = population average. C: number of mice with a significant change per measure, dotted = chance. D-E: mice grouped by their first-exposure block converge with age (win-stay, ITI). F: first-block ITI predicts later win-stay decline. Model statistics are in cache/individual_deep_*.csv.
+
+Data: `cache/individual_block_scores.csv`
+
+Key numbers:
+- random_slopes
+- counts
+- level_vs_slope
+- early_predictors_q_lt_0_1
+- quadratic
+- level_to_slope_adjusted
+
 Builder notes:
 - manifest_artifact.json: classifier-artifact control for the aging signature
 - manifest_biology.json: fingerprint x biology
 - manifest_deconfound.json: age vs exposure deconfounding
 - manifest_individual.json: individual-trajectory analysis
+- manifest_individual_deep.json: individual trajectories, deeper
 - manifest_plasticity.json: age x exposure interaction
+- manifest_policy_deep.json: anatomy of the policy-level aging effect
 - manifest_position.json: where in the block aging acts
 - manifest_sex.json: sex vs schedule

@@ -1,0 +1,94 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_policy_deep.py"
+ ],
+ "not_built": [],
+ "notes": "anatomy of the policy-level aging effect",
+ "figures": [
+  {
+   "id": "S3_20",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_20_policy_anatomy.svg",
+   "title": "Which part of the policy ages",
+   "size_in": "18 x 11",
+   "description": "Same-animal comparison: each mouse's earliest vs latest re-exposure block with the population practice effect removed, real units, mean \u00b1 SEM across mice. A: weight given to a reward k trials back. B: P(stay) after 1-3 rewards in a row. C: P(switch) after 1-3 losses in a row. D-E: accuracy and win-stay by session third. F: real accuracy vs each mouse's fitted policy replayed on identical schedules. Mixed-model statistics are in cache/policy_deep_*.csv.",
+   "data_sources": [
+    "cache/individual_block_scores.csv",
+    "cache/trials_classified_marmoset_thresholds.parquet"
+   ],
+   "key_numbers": {
+    "reward_weight_age_effects_lag1_5": [
+     -0.184,
+     -0.062,
+     -0.037,
+     0.003,
+     0.032
+    ],
+    "choice_weight_age_effects_lag1_5": [
+     -0.107,
+     0.103,
+     0.057,
+     0.088,
+     0.001
+    ],
+    "stay_after_3_rewarded_age": -0.057,
+    "stay_after_3_rewarded_p": 0.14449269627237218,
+    "accuracy_age_by_third": [
+     -0.198,
+     -0.144,
+     -0.153
+    ],
+    "winstay_age_by_third": [
+     -0.054,
+     -0.101,
+     -0.161
+    ],
+    "timing_adjusted": {
+     "accuracy": [
+      -0.186,
+      -0.189
+     ],
+     "win-stay": [
+      -0.122,
+      -0.091
+     ],
+     "LR reward weight lag 1": [
+      -0.184,
+      -0.147
+     ],
+     "Exploitation occupancy": [
+      -0.15,
+      -0.129
+     ],
+     "Bias occupancy (L+R)": [
+      0.165,
+      0.167
+     ]
+    },
+    "policy_implied_age_pp_per_10wk": -0.96,
+    "policy_implied_exposure_pp": 1.68,
+    "sticky_Q": {
+     "intercept": [
+      -0.072,
+      0.06394091583115759
+     ],
+     "sticky-Q \u03b1": [
+      -0.03,
+      0.3995889923258338
+     ],
+     "sticky-Q \u03b2": [
+      0.028,
+      0.36363551157915486
+     ],
+     "sticky-Q \u03ba": [
+      0.072,
+      0.06863615055748755
+     ],
+     "LR policy entropy (bits)": [
+      -0.014,
+      0.7253591274715314
+     ]
+    }
+   }
+  }
+ ]
+}
