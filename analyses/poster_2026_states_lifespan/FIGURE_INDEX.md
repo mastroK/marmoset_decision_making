@@ -496,6 +496,8 @@ Builder notes:
 
 ## Section 3 — States across the mouse lifespan
 
+Scripts: `build_section3_individual.py`
+
 ### S3_01 — Age coverage of the longitudinal and cross-sectional mice
 `section3_lifespan/figures/S3_01_age_coverage.svg`  (10 x 8)
 
@@ -693,8 +695,164 @@ Caveats:
 - The male LOWESS for P(high) and P(switch) after two losses is inverted-U (highest at ~10-30 wk, lower at 2-5 wk and 60+ wk), which a monotone Spearman test does not capture; the 60+ wk group has 9 males.
 - Notebook 05 of the thyroid repo found no male age trend surviving multiple-comparison correction except trial duration (rho 0.50, FDR-BH p_adj 2.8e-05; the Holm-corrected primary family p_high/tau/p_switch_aa/beta was all n.s.). In females p_switch_AA and p_switch_aA reached FDR p_adj 0.04 but flip under leave-one-animal-out, so NB05 treats them as fragile. The Spearman values here are the same descriptive statistics, uncorrected.
 
-## Notes added after the build (2026-10-02)
+### S3_09 — Candidate screen: which measures track an individual
+`section3_lifespan/figures/S3_09_measure_screen.svg`  (see svg)
 
-- Section 3 final data: full aging export (115 WT mice, 77 M / 38 F; cohorts Aging_Cohort_KM, Aging_Cohort_WCL, Female_aging, young_cohort) plus the new all-male PT2026 cohort (40 mice, first exposure Aug–Sep 2026) = 155 mice, 7,476 80-20 sessions, 3.1 M trials; 576 mouse × retrain blocks, all with sticky-Q κ fits. Sex and birth dates come from the exports' own columns (the "Female_aging" cohort contains 12 males by that record). S3_01's first-exposure histogram and S3_08's first-exposure measures are now computed from these data (retrain-0 block; S3_08 uses 80-20 sessions 6–10, 142 mice with ≥ 3 sessions), not from the thyroid repo's 113-mouse table.
-- QA status: Sections 1a (S1_03–S1_08), 2a, 2b and 3a (37-mouse build) passed an independent visual + numeric check; the S2_06 annotation overlap, the S2_03 title, the S1_08 matrix text colour and the orange accuracy traces in S1_03 / S3_02 were fixed afterwards. S1_01, S1_02, S1_04, S1_09–S1_11 and the final Section 3 figures were checked by eye only.
-- S2_06 (species divergence, ΔBias vs ΔDirected Exploration) is the classifier-based "marmosets explore, mice go biased" result. Use with care: see the author's internal notes on the frozen-policy control before presenting it as a strategy difference.
+Lollipops for every candidate measure: split-half reliability of each mouse's age slope (left) and ICC between mice (right); filled = significant / selected; colour = measure family.
+
+Data: `section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet`; `section3_lifespan/cache/sticky_fits_by_block.csv`
+
+Key numbers:
+- accuracy: ICC 0.59, split-half rho 0.68 (p 8.3e-08), median slope +0.0020/10 wk, 64% positive
+- reward rate: ICC 0.50, split-half rho 0.64 (p 1.15e-06), median slope +0.0021/10 wk, 62% positive
+- Bias occupancy (L+R): ICC 0.58, split-half rho 0.63 (p 1.95e-06), median slope -0.0009/10 wk, 44% positive
+- Exploitation occupancy: ICC 0.42, split-half rho 0.60 (p 7.56e-06), median slope +0.0038/10 wk, 67% positive
+- win-stay: ICC 0.41, split-half rho 0.60 (p 8.08e-06), median slope +0.0031/10 wk, 83% positive
+- median trial duration (s): ICC 0.55, split-half rho 0.56 (p 2.99e-05), median slope -0.0044/10 wk, 19% positive
+- late-block accuracy: ICC 0.56, split-half rho 0.55 (p 4.62e-05), median slope +0.0055/10 wk, 56% positive
+- switch rate: ICC 0.57, split-half rho 0.50 (p 0.000299), median slope -0.0034/10 wk, 31% positive
+- Left-bias occupancy: ICC 0.66, split-half rho 0.48 (p 0.000542), median slope -0.0020/10 wk, 47% positive
+- lose-switch: ICC 0.63, split-half rho 0.47 (p 0.000723), median slope -0.0039/10 wk, 41% positive
+- switch after 2 same-side losses: ICC 0.61, split-half rho 0.44 (p 0.00167), median slope -0.0022/10 wk, 42% positive
+- Right-bias occupancy: ICC 0.72, split-half rho 0.44 (p 0.00189), median slope +0.0004/10 wk, 52% positive
+- mean run length: ICC 0.39, split-half rho 0.43 (p 0.00213), median slope +0.2236/10 wk, 67% positive
+- Random-explore occupancy: ICC 0.55, split-half rho 0.43 (p 0.00225), median slope -0.0003/10 wk, 39% positive
+- sticky-Q κ: ICC 0.62, split-half rho 0.43 (p 0.00252), median slope +0.0281/10 wk, 64% positive
+- state-transition rate: ICC 0.62, split-half rho 0.41 (p 0.00353), median slope -0.0008/10 wk, 44% positive
+- LR policy entropy (bits): ICC 0.61, split-half rho 0.41 (p 0.00474), median slope -0.0079/10 wk, 31% positive
+- Exploitation bout length: ICC 0.62, split-half rho 0.40 (p 0.00528), median slope +0.0735/10 wk, 62% positive
+- Directed-explore occupancy: ICC 0.61, split-half rho 0.39 (p 0.00682), median slope -0.0008/10 wk, 38% positive
+- LR side bias |b0|: ICC 0.52, split-half rho 0.38 (p 0.00768), median slope -0.0026/10 wk, 48% positive
+- Exploration bout length: ICC 0.34, split-half rho 0.38 (p 0.00743), median slope -0.0194/10 wk, 23% positive
+
+Caveats:
+- Unit = one (mouse, retrain) block scored on all its 80-20 sessions (>= 5 sessions); slopes need >= 3 blocks at retrain >= 1, so the trajectory analyses cover the re-exposed subset of mice only.
+- Age and task exposure (retrain number) are confounded within animal; a within-animal slope is a slope over age-and-practice. Direction differences BETWEEN animals (the fingerprint) are not explained by shared practice effects.
+- Split-half reliability uses odd vs even blocks in age order; permutation null shuffles ages within mouse (200 permutations).
+- Selection rule: split-half p < 0.05 and ICC >= 0.3 and permutation p < 0.05; ranked by split-half rho.
+- Sticky-Q parameters come from cache/sticky_fits_by_block.csv (3 restarts); LR = 5-lag Beron-style history logistic regression per block.
+- The first-5-sessions window and the first5 - last5 re-acquisition cost were screened separately (explore_within_animal_tracking.py) and were not reliable at the individual level, which is why whole-block scores are used here.
+
+### S3_10 — Individual age slopes are reproducible
+`section3_lifespan/figures/S3_10_individual_slope_reliability.svg`  (see svg)
+
+For the top measures, each mouse's slope vs age from its odd-numbered blocks against the slope from its even-numbered blocks; ρ across mice; identity line; sex colour.
+
+Data: `section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet`; `section3_lifespan/cache/sticky_fits_by_block.csv`
+
+Key numbers:
+- accuracy: ICC 0.59, split-half rho 0.68 (p 8.3e-08), median slope +0.0020/10 wk, 64% positive
+- reward rate: ICC 0.50, split-half rho 0.64 (p 1.15e-06), median slope +0.0021/10 wk, 62% positive
+- Bias occupancy (L+R): ICC 0.58, split-half rho 0.63 (p 1.95e-06), median slope -0.0009/10 wk, 44% positive
+- Exploitation occupancy: ICC 0.42, split-half rho 0.60 (p 7.56e-06), median slope +0.0038/10 wk, 67% positive
+- win-stay: ICC 0.41, split-half rho 0.60 (p 8.08e-06), median slope +0.0031/10 wk, 83% positive
+- median trial duration (s): ICC 0.55, split-half rho 0.56 (p 2.99e-05), median slope -0.0044/10 wk, 19% positive
+- late-block accuracy: ICC 0.56, split-half rho 0.55 (p 4.62e-05), median slope +0.0055/10 wk, 56% positive
+- switch rate: ICC 0.57, split-half rho 0.50 (p 0.000299), median slope -0.0034/10 wk, 31% positive
+- Left-bias occupancy: ICC 0.66, split-half rho 0.48 (p 0.000542), median slope -0.0020/10 wk, 47% positive
+- lose-switch: ICC 0.63, split-half rho 0.47 (p 0.000723), median slope -0.0039/10 wk, 41% positive
+- switch after 2 same-side losses: ICC 0.61, split-half rho 0.44 (p 0.00167), median slope -0.0022/10 wk, 42% positive
+- Right-bias occupancy: ICC 0.72, split-half rho 0.44 (p 0.00189), median slope +0.0004/10 wk, 52% positive
+- mean run length: ICC 0.39, split-half rho 0.43 (p 0.00213), median slope +0.2236/10 wk, 67% positive
+- Random-explore occupancy: ICC 0.55, split-half rho 0.43 (p 0.00225), median slope -0.0003/10 wk, 39% positive
+- sticky-Q κ: ICC 0.62, split-half rho 0.43 (p 0.00252), median slope +0.0281/10 wk, 64% positive
+- state-transition rate: ICC 0.62, split-half rho 0.41 (p 0.00353), median slope -0.0008/10 wk, 44% positive
+- LR policy entropy (bits): ICC 0.61, split-half rho 0.41 (p 0.00474), median slope -0.0079/10 wk, 31% positive
+- Exploitation bout length: ICC 0.62, split-half rho 0.40 (p 0.00528), median slope +0.0735/10 wk, 62% positive
+- Directed-explore occupancy: ICC 0.61, split-half rho 0.39 (p 0.00682), median slope -0.0008/10 wk, 38% positive
+- LR side bias |b0|: ICC 0.52, split-half rho 0.38 (p 0.00768), median slope -0.0026/10 wk, 48% positive
+- Exploration bout length: ICC 0.34, split-half rho 0.38 (p 0.00743), median slope -0.0194/10 wk, 23% positive
+
+Caveats:
+- Unit = one (mouse, retrain) block scored on all its 80-20 sessions (>= 5 sessions); slopes need >= 3 blocks at retrain >= 1, so the trajectory analyses cover the re-exposed subset of mice only.
+- Age and task exposure (retrain number) are confounded within animal; a within-animal slope is a slope over age-and-practice. Direction differences BETWEEN animals (the fingerprint) are not explained by shared practice effects.
+- Split-half reliability uses odd vs even blocks in age order; permutation null shuffles ages within mouse (200 permutations).
+- Selection rule: split-half p < 0.05 and ICC >= 0.3 and permutation p < 0.05; ranked by split-half rho.
+- Sticky-Q parameters come from cache/sticky_fits_by_block.csv (3 restarts); LR = 5-lag Beron-style history logistic regression per block.
+- The first-5-sessions window and the first5 - last5 re-acquisition cost were screened separately (explore_within_animal_tracking.py) and were not reliable at the individual level, which is why whole-block scores are used here.
+
+### S3_11 — Aging fingerprints
+`section3_lifespan/figures/S3_11_trajectory_fingerprints.svg`  (see svg)
+
+Heatmap of z-scored age slopes (mice × the 12 most reliable measures), hierarchically clustered; sex bar on the left. Red = measure rises with that mouse's age, blue = falls.
+
+Data: `section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet`; `section3_lifespan/cache/sticky_fits_by_block.csv`
+
+Key numbers:
+- accuracy: ICC 0.59, split-half rho 0.68 (p 8.3e-08), median slope +0.0020/10 wk, 64% positive
+- reward rate: ICC 0.50, split-half rho 0.64 (p 1.15e-06), median slope +0.0021/10 wk, 62% positive
+- Bias occupancy (L+R): ICC 0.58, split-half rho 0.63 (p 1.95e-06), median slope -0.0009/10 wk, 44% positive
+- Exploitation occupancy: ICC 0.42, split-half rho 0.60 (p 7.56e-06), median slope +0.0038/10 wk, 67% positive
+- win-stay: ICC 0.41, split-half rho 0.60 (p 8.08e-06), median slope +0.0031/10 wk, 83% positive
+- median trial duration (s): ICC 0.55, split-half rho 0.56 (p 2.99e-05), median slope -0.0044/10 wk, 19% positive
+- late-block accuracy: ICC 0.56, split-half rho 0.55 (p 4.62e-05), median slope +0.0055/10 wk, 56% positive
+- switch rate: ICC 0.57, split-half rho 0.50 (p 0.000299), median slope -0.0034/10 wk, 31% positive
+- Left-bias occupancy: ICC 0.66, split-half rho 0.48 (p 0.000542), median slope -0.0020/10 wk, 47% positive
+- lose-switch: ICC 0.63, split-half rho 0.47 (p 0.000723), median slope -0.0039/10 wk, 41% positive
+- switch after 2 same-side losses: ICC 0.61, split-half rho 0.44 (p 0.00167), median slope -0.0022/10 wk, 42% positive
+- Right-bias occupancy: ICC 0.72, split-half rho 0.44 (p 0.00189), median slope +0.0004/10 wk, 52% positive
+- mean run length: ICC 0.39, split-half rho 0.43 (p 0.00213), median slope +0.2236/10 wk, 67% positive
+- Random-explore occupancy: ICC 0.55, split-half rho 0.43 (p 0.00225), median slope -0.0003/10 wk, 39% positive
+- sticky-Q κ: ICC 0.62, split-half rho 0.43 (p 0.00252), median slope +0.0281/10 wk, 64% positive
+- state-transition rate: ICC 0.62, split-half rho 0.41 (p 0.00353), median slope -0.0008/10 wk, 44% positive
+- LR policy entropy (bits): ICC 0.61, split-half rho 0.41 (p 0.00474), median slope -0.0079/10 wk, 31% positive
+- Exploitation bout length: ICC 0.62, split-half rho 0.40 (p 0.00528), median slope +0.0735/10 wk, 62% positive
+- Directed-explore occupancy: ICC 0.61, split-half rho 0.39 (p 0.00682), median slope -0.0008/10 wk, 38% positive
+- LR side bias |b0|: ICC 0.52, split-half rho 0.38 (p 0.00768), median slope -0.0026/10 wk, 48% positive
+- Exploration bout length: ICC 0.34, split-half rho 0.38 (p 0.00743), median slope -0.0194/10 wk, 23% positive
+
+Caveats:
+- Unit = one (mouse, retrain) block scored on all its 80-20 sessions (>= 5 sessions); slopes need >= 3 blocks at retrain >= 1, so the trajectory analyses cover the re-exposed subset of mice only.
+- Age and task exposure (retrain number) are confounded within animal; a within-animal slope is a slope over age-and-practice. Direction differences BETWEEN animals (the fingerprint) are not explained by shared practice effects.
+- Split-half reliability uses odd vs even blocks in age order; permutation null shuffles ages within mouse (200 permutations).
+- Selection rule: split-half p < 0.05 and ICC >= 0.3 and permutation p < 0.05; ranked by split-half rho.
+- Sticky-Q parameters come from cache/sticky_fits_by_block.csv (3 restarts); LR = 5-lag Beron-style history logistic regression per block.
+- The first-5-sessions window and the first5 - last5 re-acquisition cost were screened separately (explore_within_animal_tracking.py) and were not reliable at the individual level, which is why whole-block scores are used here.
+
+### S3_12 — Example animals
+`section3_lifespan/figures/S3_12_example_trajectories.svg`  (see svg)
+
+Per-block trajectories vs age for the four mice with the most extreme validated slopes on 'accuracy', shown for the top three measures, over all mice in grey.
+
+Data: `section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet`; `section3_lifespan/cache/sticky_fits_by_block.csv`
+
+Key numbers:
+- accuracy: ICC 0.59, split-half rho 0.68 (p 8.3e-08), median slope +0.0020/10 wk, 64% positive
+- reward rate: ICC 0.50, split-half rho 0.64 (p 1.15e-06), median slope +0.0021/10 wk, 62% positive
+- Bias occupancy (L+R): ICC 0.58, split-half rho 0.63 (p 1.95e-06), median slope -0.0009/10 wk, 44% positive
+- Exploitation occupancy: ICC 0.42, split-half rho 0.60 (p 7.56e-06), median slope +0.0038/10 wk, 67% positive
+- win-stay: ICC 0.41, split-half rho 0.60 (p 8.08e-06), median slope +0.0031/10 wk, 83% positive
+- median trial duration (s): ICC 0.55, split-half rho 0.56 (p 2.99e-05), median slope -0.0044/10 wk, 19% positive
+- late-block accuracy: ICC 0.56, split-half rho 0.55 (p 4.62e-05), median slope +0.0055/10 wk, 56% positive
+- switch rate: ICC 0.57, split-half rho 0.50 (p 0.000299), median slope -0.0034/10 wk, 31% positive
+- Left-bias occupancy: ICC 0.66, split-half rho 0.48 (p 0.000542), median slope -0.0020/10 wk, 47% positive
+- lose-switch: ICC 0.63, split-half rho 0.47 (p 0.000723), median slope -0.0039/10 wk, 41% positive
+- switch after 2 same-side losses: ICC 0.61, split-half rho 0.44 (p 0.00167), median slope -0.0022/10 wk, 42% positive
+- Right-bias occupancy: ICC 0.72, split-half rho 0.44 (p 0.00189), median slope +0.0004/10 wk, 52% positive
+- mean run length: ICC 0.39, split-half rho 0.43 (p 0.00213), median slope +0.2236/10 wk, 67% positive
+- Random-explore occupancy: ICC 0.55, split-half rho 0.43 (p 0.00225), median slope -0.0003/10 wk, 39% positive
+- sticky-Q κ: ICC 0.62, split-half rho 0.43 (p 0.00252), median slope +0.0281/10 wk, 64% positive
+- state-transition rate: ICC 0.62, split-half rho 0.41 (p 0.00353), median slope -0.0008/10 wk, 44% positive
+- LR policy entropy (bits): ICC 0.61, split-half rho 0.41 (p 0.00474), median slope -0.0079/10 wk, 31% positive
+- Exploitation bout length: ICC 0.62, split-half rho 0.40 (p 0.00528), median slope +0.0735/10 wk, 62% positive
+- Directed-explore occupancy: ICC 0.61, split-half rho 0.39 (p 0.00682), median slope -0.0008/10 wk, 38% positive
+- LR side bias |b0|: ICC 0.52, split-half rho 0.38 (p 0.00768), median slope -0.0026/10 wk, 48% positive
+- Exploration bout length: ICC 0.34, split-half rho 0.38 (p 0.00743), median slope -0.0194/10 wk, 23% positive
+
+Caveats:
+- Unit = one (mouse, retrain) block scored on all its 80-20 sessions (>= 5 sessions); slopes need >= 3 blocks at retrain >= 1, so the trajectory analyses cover the re-exposed subset of mice only.
+- Age and task exposure (retrain number) are confounded within animal; a within-animal slope is a slope over age-and-practice. Direction differences BETWEEN animals (the fingerprint) are not explained by shared practice effects.
+- Split-half reliability uses odd vs even blocks in age order; permutation null shuffles ages within mouse (200 permutations).
+- Selection rule: split-half p < 0.05 and ICC >= 0.3 and permutation p < 0.05; ranked by split-half rho.
+- Sticky-Q parameters come from cache/sticky_fits_by_block.csv (3 restarts); LR = 5-lag Beron-style history logistic regression per block.
+- The first-5-sessions window and the first5 - last5 re-acquisition cost were screened separately (explore_within_animal_tracking.py) and were not reliable at the individual level, which is why whole-block scores are used here.
+
+Builder notes:
+- manifest_individual.json: individual-trajectory analysis
+
+## Individual-trajectory analysis (added 2026-10-03)
+
+- `build_section3_individual.py` screens 35 candidate measures per (mouse, retrain) block on all 80-20 sessions (565 blocks, 147 mice; 64 mice with ≥ 3 re-exposures for slopes). Selection: split-half reliability of each mouse's age slope (odd vs even blocks) p < 0.05, ICC ≥ 0.3, permutation p < 0.05. 21 measures pass; the most reliable are accuracy (ρ 0.68), reward rate (0.64), Bias occupancy (0.63), Exploitation occupancy (0.60), win-stay (0.60), trial duration (0.56). Rejected: post-reversal accuracy, trials per session, pause rate, within-session drift, session-to-session SD, post-error slowing, sticky-Q α and β, ITI variability. Median ITI and the LR reward/choice weights have reliable individual slopes but their spread does not exceed the within-mouse permutation null (shared, population-wide drift rather than individual divergence).
+- The first-5-session window and the first5 − last5 re-acquisition cost were screened in `section3_lifespan/explore_within_animal_tracking.py` and are not reliable at the individual level (ICC 0.07–0.13 for the cost), so whole-block scores are used.
+- Figures S3_09 (screen), S3_10 (odd vs even slopes), S3_11 (fingerprint heatmap, 12 most reliable measures), S3_12 (example animals). Tables: `section3_lifespan/cache/individual_measure_screen.csv`, `individual_slopes_per_mouse.csv`, `individual_block_scores.csv`.
+- Caveat for all four: within an animal, age and task exposure (retrain number) are confounded, so an individual slope is a slope over age-and-practice; differences in direction between animals are not explained by shared practice effects.
