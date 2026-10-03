@@ -1,0 +1,148 @@
+{
+  "section": "section3_lifespan",
+  "part": "states",
+  "script": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/build_section3_states.py",
+  "data": [
+    "/Volumes/Neurobio/MICROSCOPE/Kevin/3-Experiments/2-Behavior/3-Nosepoke_Aging/2-Output/Updated_11102025/ALL_merged_df.csv",
+    "/Volumes/Neurobio/MICROSCOPE/Kevin/3-Experiments/2-Behavior/3-Nosepoke_KLA/2-Output/PT/PT_cohort_merged_df.csv"
+  ],
+  "hochbaum_helpers": "import thyroid_behavior.hochbaum",
+  "figures": [
+    {
+      "id": "S3_01",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_01_age_coverage.svg",
+      "title": "Age coverage of the longitudinal and cross-sectional mice",
+      "size_in": "10 x 8",
+      "description": "Bottom: one row per longitudinal mouse (n = 151; males above, females below, each sorted by first age), one tick per 80-20 session at the mouse's age (weeks) in that session; grey bars alternate shading across retraining blocks (retrain 0-6). Top: stacked histogram of first-exposure age for the 151-mouse cross-sectional set (5-week bins).",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/thyroid_aging_behavior/data/interim/bandit_trials_subset.parquet",
+        "/Users/kevinmastro/Documents/Github/thyroid_aging_behavior/data/processed/animal_table.csv"
+      ],
+      "key_numbers": [
+        "longitudinal mice: 113 M, 38 F; sessions plotted: 7476 (trials cache)",
+        "session ages span 5.4-136.3 wk; first-exposure age 5.4-100.7 wk (trials cache)",
+        "cross-sectional set: 151 mice (113 M, 38 F), first-exposure age 5.4-100.7 wk, median 15.4 (per_animal_measures.csv)"
+      ],
+      "caveats": []
+    },
+    {
+      "id": "S3_02",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_02_young_old_sessions.svg",
+      "title": "Same mouse, young and old: a session colored by state",
+      "size_in": "12 x 8",
+      "description": "Two 80-20 sessions from KM male CR (the KM male with the widest age span, 77 wk): top CR_112923 at 30.1 wk (retrain 1, 358 trials), bottom CR_030625 at 96.3 wk (retrain 6, 440 trials). Rows: block high-reward side, choices (filled = rewarded), 5-trial rolling accuracy, trial-by-trial state (marmoset thresholds). Both sessions share the trial axis.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet"
+      ],
+      "key_numbers": [
+        "young session occupancy (5-state denominator): {'Exploitation': 0.5, 'Directed Exploration': 0.093, 'Random Exploration': 0.008, 'Left Bias': 0.14, 'Right Bias': 0.258} (trials cache)",
+        "old session occupancy: {'Exploitation': 0.555, 'Directed Exploration': 0.053, 'Random Exploration': 0.009, 'Left Bias': 0.075, 'Right Bias': 0.308} (trials cache)",
+        "young: 20 blocks, accuracy 0.69; old: 24 blocks, accuracy 0.66"
+      ],
+      "caveats": [
+        "Session choice rule: the KM male with the widest session-age span; young = earliest retrain>=1 session with 300-500 trials; old = last session of the last retrain block with 300-500 trials. All KM males have ~77 wk spans (same calendar), so the tie was broken by max span then alphabetical order.",
+        "Layout follows Final_Paper_Pipeline/src/plotting/fig7.plot_panel_a (block strip, rolling accuracy, state strip) with a choices/rewards row added; the Section 1 builder's S1_03 may differ in detail."
+      ]
+    },
+    {
+      "id": "S3_03",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_03_occupancy_vs_age.svg",
+      "title": "State occupancy vs age (marmoset thresholds)",
+      "size_in": "12 x 7.5",
+      "description": "Six panels (5 states + Left+Right Bias): occupancy (%, denominator = trials in the 5 named states) per (mouse, retrain block) vs mean age of the block. Thin lines connect each mouse's blocks (colored by sex); heavy points = mean +/- SEM per sex within age bins ['<30', '30\u201350', '50\u201370', '70\u201390', '90\u2013110', '\u2265110'] wk (x = mean block age in bin, males/females offset by +/-1 wk). Classifier: run_pipeline add_rolling_features + classify_state_updated_noAdapting with THRESHOLD_SETS['marmoset']. n = 565 blocks, 147 mice.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/block_summary_marmoset.csv",
+        "/Users/kevinmastro/Documents/Github/thyroid_aging_behavior/data/interim/bandit_trials_subset.parquet",
+        "/Users/kevinmastro/Documents/Github/thyroid_aging_behavior/data/processed/animal_table.csv"
+      ],
+      "key_numbers": [
+        "blocks plotted: 565 ({'F': 204, 'M': 361} by sex); excluded <5 sessions: 11 (block_summary_marmoset.csv)",
+        "age bins (wk) ['<30', '30\u201350', '50\u201370', '70\u201390', '90\u2013110', '\u2265110']; blocks per bin M=[99, 68, 73, 60, 45, 16], F=[51, 41, 53, 32, 21, 6]",
+        "thresholds marmoset: {'bias_dev_floor': 0.4, 'bias_pright_lo': 0.4, 'bias_pright_hi': 0.6, 'random_acc_ceiling': 0.4, 'directed_acc_ceiling': 0.6, 'directed_switch_floor': 0.2}",
+        "Spearman occupancy vs age, Exploitation: males rho=-0.068 p=0.195 (n=361); females rho=+0.280 p=0.0001 (n=204) -- descriptive, uncorrected, blocks within a mouse not independent",
+        "Spearman occupancy vs age, Directed Exploration: males rho=-0.261 p=0 (n=361); females rho=-0.408 p=0 (n=204) -- descriptive, uncorrected, blocks within a mouse not independent",
+        "Spearman occupancy vs age, Random Exploration: males rho=+0.213 p=0 (n=361); females rho=+0.056 p=0.424 (n=204) -- descriptive, uncorrected, blocks within a mouse not independent",
+        "Spearman occupancy vs age, Left Bias: males rho=+0.025 p=0.638 (n=361); females rho=+0.037 p=0.598 (n=204) -- descriptive, uncorrected, blocks within a mouse not independent",
+        "Spearman occupancy vs age, Right Bias: males rho=+0.011 p=0.832 (n=361); females rho=-0.010 p=0.882 (n=204) -- descriptive, uncorrected, blocks within a mouse not independent",
+        "Spearman occupancy vs age, Bias_Total: males rho=+0.196 p=0.0002 (n=361); females rho=+0.088 p=0.211 (n=204) -- descriptive, uncorrected, blocks within a mouse not independent",
+        "mean occupancy (%) across blocks by sex: {'F': {'Exploitation': 48.0, 'Directed Exploration': 8.8, 'Random Exploration': 1.3, 'Left Bias': 23.6, 'Right Bias': 18.2, 'Bias_Total': 41.8}, 'M': {'Exploitation': 49.9, 'Directed Exploration': 8.7, 'Random Exploration': 1.2, 'Left Bias': 22.5, 'Right Bias': 17.7, 'Bias_Total': 40.2}}"
+      ],
+      "caveats": [
+        "This is the 37-animal local subset (bandit_trials_subset.parquet) of the 95-mouse longitudinal cohort; the full ALL_merged_df.csv on /Volumes/Neurobio was offline, so the script takes --data to re-run on it.",
+        "The bandit repo's own 4-state analysis (mastro_mouse_bandit_analysis NB07, 192 mouse x retrain rows) found no occupancy trend with age: Pearson r = -0.007 for Exploitation and r = 0.031 for Exploration (verified in the notebook output).",
+        "Spearman values are descriptive and uncorrected; blocks from the same mouse are not independent and age is confounded with task exposure (retrain number) and with cohort/sex (KM cohort = males only).",
+        "Occupancy denominator excludes 'Unknown' trials (first two trials of each session, rolling min_periods = 3), following RA6_9010_vs_8020/lib.occupancy_by_id_condition rather than run_pipeline main's all-trials normalization.",
+        "? kept sessions have < 30 trials and ? have median ITI > 3 s (thyroid-repo 'qualifying' rules); they were kept here because the spec pipeline only excludes 100-0 and mirrored sessions (per-block counts are in block_summary_*.csv).",
+        "Same classifier, very different mice: pooled all-trial fractions here (Exploitation nan, Left+Right Bias 0.00) vs Beron 80-20 in Section 2 (Exploitation 0.76, Bias 0.18; state_proportions_by_condition.csv); Beron 80-20 accuracy 0.83 vs nan here. With Expected_PRight = 1/0 and a deviation floor of 0.4, any 5-trial window with <= 2 high-side choices is labelled Bias, so lower accuracy maps directly onto Bias occupancy."
+      ]
+    },
+    {
+      "id": "S3_03b",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_03b_occupancy_vs_age_mouse_calibrated.svg",
+      "title": "State occupancy vs age (mouse-calibrated thresholds)",
+      "size_in": "12 x 7.5",
+      "description": "Six panels (5 states + Left+Right Bias): occupancy (%, denominator = trials in the 5 named states) per (mouse, retrain block) vs mean age of the block. Thin lines connect each mouse's blocks (colored by sex); heavy points = mean +/- SEM per sex within age bins ['<30', '30\u201350', '50\u201370', '70\u201390', '90\u2013110', '\u2265110'] wk (x = mean block age in bin, males/females offset by +/-1 wk). Classifier: run_pipeline add_rolling_features + classify_state_updated_noAdapting with THRESHOLD_SETS['mouse_calibrated']. n = 565 blocks, 147 mice.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/block_summary_mouse_calibrated.csv",
+        "/Users/kevinmastro/Documents/Github/thyroid_aging_behavior/data/interim/bandit_trials_subset.parquet",
+        "/Users/kevinmastro/Documents/Github/thyroid_aging_behavior/data/processed/animal_table.csv"
+      ],
+      "key_numbers": [
+        "blocks plotted: 565 ({'F': 204, 'M': 361} by sex); excluded <5 sessions: 11 (block_summary_mouse_calibrated.csv)",
+        "age bins (wk) ['<30', '30\u201350', '50\u201370', '70\u201390', '90\u2013110', '\u2265110']; blocks per bin M=[99, 68, 73, 60, 45, 16], F=[51, 41, 53, 32, 21, 6]",
+        "thresholds mouse_calibrated: {'bias_dev_floor': 0.63, 'bias_pright_lo': 0.4, 'bias_pright_hi': 0.6, 'random_acc_ceiling': 0.55, 'directed_acc_ceiling': 0.82, 'directed_switch_floor': 0.16}",
+        "Spearman occupancy vs age, Exploitation: males rho=+0.181 p=0.0006 (n=361); females rho=+0.502 p=0 (n=204) -- descriptive, uncorrected, blocks within a mouse not independent",
+        "Spearman occupancy vs age, Directed Exploration: males rho=-0.289 p=0 (n=361); females rho=-0.423 p=0 (n=204) -- descriptive, uncorrected, blocks within a mouse not independent",
+        "Spearman occupancy vs age, Random Exploration: males rho=-0.147 p=0.005 (n=361); females rho=-0.431 p=0 (n=204) -- descriptive, uncorrected, blocks within a mouse not independent",
+        "Spearman occupancy vs age, Left Bias: males rho=+0.036 p=0.501 (n=361); females rho=+0.092 p=0.193 (n=204) -- descriptive, uncorrected, blocks within a mouse not independent",
+        "Spearman occupancy vs age, Right Bias: males rho=+0.027 p=0.61 (n=361); females rho=+0.052 p=0.458 (n=204) -- descriptive, uncorrected, blocks within a mouse not independent",
+        "Spearman occupancy vs age, Bias_Total: males rho=+0.221 p=0 (n=361); females rho=+0.255 p=0.0002 (n=204) -- descriptive, uncorrected, blocks within a mouse not independent",
+        "mean occupancy (%) across blocks by sex: {'F': {'Exploitation': 38.2, 'Directed Exploration': 18.5, 'Random Exploration': 10.1, 'Left Bias': 19.7, 'Right Bias': 13.5, 'Bias_Total': 33.2}, 'M': {'Exploitation': 40.0, 'Directed Exploration': 18.6, 'Random Exploration': 9.6, 'Left Bias': 18.6, 'Right Bias': 13.2, 'Bias_Total': 31.7}}"
+      ],
+      "caveats": [
+        "This is the 37-animal local subset (bandit_trials_subset.parquet) of the 95-mouse longitudinal cohort; the full ALL_merged_df.csv on /Volumes/Neurobio was offline, so the script takes --data to re-run on it.",
+        "The bandit repo's own 4-state analysis (mastro_mouse_bandit_analysis NB07, 192 mouse x retrain rows) found no occupancy trend with age: Pearson r = -0.007 for Exploitation and r = 0.031 for Exploration (verified in the notebook output).",
+        "Spearman values are descriptive and uncorrected; blocks from the same mouse are not independent and age is confounded with task exposure (retrain number) and with cohort/sex (KM cohort = males only).",
+        "Occupancy denominator excludes 'Unknown' trials (first two trials of each session, rolling min_periods = 3), following RA6_9010_vs_8020/lib.occupancy_by_id_condition rather than run_pipeline main's all-trials normalization.",
+        "? kept sessions have < 30 trials and ? have median ITI > 3 s (thyroid-repo 'qualifying' rules); they were kept here because the spec pipeline only excludes 100-0 and mirrored sessions (per-block counts are in block_summary_*.csv).",
+        "Same classifier, very different mice: pooled all-trial fractions here (Exploitation nan, Left+Right Bias 0.00) vs Beron 80-20 in Section 2 (Exploitation 0.69, Bias 0.14; state_proportions_by_condition.csv); Beron 80-20 accuracy 0.83 vs nan here. With Expected_PRight = 1/0 and a deviation floor of 0.63, any 5-trial window with <= 2 high-side choices is labelled Bias, so lower accuracy maps directly onto Bias occupancy."
+      ]
+    },
+    {
+      "id": "S3_04",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_04_first_exposure_by_age_group.svg",
+      "title": "First-exposure state occupancy by age at first exposure",
+      "size_in": "12 x 7.5",
+      "description": "Retrain-0 (first 80-20 exposure) occupancy per mouse, grouped by age at the first 80-20 session (tick label = group median; group ranges ['5.4-12.0', '14.0-17.0', '18.1-22.3', '28.3-32.6', '59.1-99.0'] wk; edges [0, 12, 18, 25, 40, 100]), points colored by sex, horizontal bars = mean +/- SEM per sex where a group has >= 3 mice of that sex. n = 146 mice ({'F': 38, 'M': 108}). Marmoset thresholds.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/block_summary_marmoset.csv"
+      ],
+      "key_numbers": [
+        "mice per group: {'9': 51, '15': 34, '20': 22, '29': 23, '70': 16}; by sex: {Interval(0, 12, closed='right'): {'F': 15, 'M': 36}, Interval(12, 18, closed='right'): {'F': 15, 'M': 19}, Interval(18, 25, closed='right'): {'F': 0, 'M': 22}, Interval(25, 40, closed='right'): {'F': 8, 'M': 15}, Interval(40, 100, closed='right'): {'F': 0, 'M': 16}}",
+        "mean occupancy (%) by group x sex: [{'grp': '(0, 12]', 'sex': 'F', 'Exploitation': 48.8, 'Directed Exploration': 11.4, 'Random Exploration': 1.0, 'Left Bias': 21.8, 'Right Bias': 16.9, 'Bias_Total': 38.8}, {'grp': '(0, 12]', 'sex': 'M', 'Exploitation': 50.1, 'Directed Exploration': 10.3, 'Random Exploration': 1.1, 'Left Bias': 22.0, 'Right Bias': 16.6, 'Bias_Total': 38.6}, {'grp': '(12, 18]', 'sex': 'F', 'Exploitation': 47.1, 'Directed Exploration': 12.0, 'Random Exploration': 1.1, 'Left Bias': 20.6, 'Right Bias': 19.2, 'Bias_Total': 39.8}, {'grp': '(12, 18]', 'sex': 'M', 'Exploitation': 49.5, 'Directed Exploration': 10.6, 'Random Exploration': 1.1, 'Left Bias': 21.7, 'Right Bias': 17.2, 'Bias_Total': 38.8}, {'grp': '(18, 25]', 'sex': 'M', 'Exploitation': 50.8, 'Directed Exploration': 10.0, 'Random Exploration': 1.1, 'Left Bias': 22.6, 'Right Bias': 15.5, 'Bias_Total': 38.1}, {'grp': '(25, 40]', 'sex': 'F', 'Exploitation': 45.6, 'Directed Exploration': 12.5, 'Random Exploration': 1.3, 'Left Bias': 22.6, 'Right Bias': 18.0, 'Bias_Total': 40.6}, {'grp': '(25, 40]', 'sex': 'M', 'Exploitation': 49.0, 'Directed Exploration': 10.6, 'Random Exploration': 1.2, 'Left Bias': 22.4, 'Right Bias': 16.8, 'Bias_Total': 39.3}, {'grp': '(40, 100]', 'sex': 'M', 'Exploitation': 48.7, 'Directed Exploration': 9.1, 'Random Exploration': 1.4, 'Left Bias': 22.0, 'Right Bias': 18.8, 'Bias_Total': 40.8}]"
+      ],
+      "caveats": [
+        "Age groups are the natural clusters of first-exposure age in this subset (cohorts started the task together), so group = cohort/sex to a large extent: the 20 wk and 59-60 wk groups are KM males only.",
+        "Retrain-0 blocks include the first 80-20 sessions after 100-0 shaping, i.e. task acquisition, not steady-state behavior."
+      ]
+    }
+  ],
+  "not_built": [],
+  "cache_files": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/block_summary_marmoset.csv",
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/block_summary_mouse_calibrated.csv",
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/sticky_fits_by_block.csv",
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/sticky_fits_log.json",
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet",
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/trials_classified_mouse_calibrated_thresholds.parquet"
+  ],
+  "log": {
+    "first_exposure_group_counts": {
+      "(0, 12]": 51,
+      "(12, 18]": 34,
+      "(18, 25]": 22,
+      "(25, 40]": 23,
+      "(40, 100]": 16
+    }
+  }
+}

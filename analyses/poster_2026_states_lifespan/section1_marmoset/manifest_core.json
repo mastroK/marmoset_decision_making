@@ -1,0 +1,189 @@
+{
+  "figures": [
+    {
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_03_example_session.svg",
+      "id": "S1_03",
+      "title": "Representative 2-ABT session colored by the 7 states",
+      "description": "One Knuckles 80-20 session (524 trials, 27 blocks; the session Fig 7a uses, chosen by the pipeline's rule 'first Knuckles session with > 150 trials'). Rows: which side carried the 80 % option per block; the 5-trial rolling accuracy the classifier consumes, with every choice marked (filled = rewarded, hollow = unrewarded; Right/Left rows); and the trial-by-trial classify_state_v7 state strip. Dashed lines mark block reversals.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/_source_archive/data_snapshots/filtered_df_Reversal_80-20_2-ABT_100.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/src",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/outputs/values_manifests/Fig7.json"
+      ],
+      "key_numbers": [
+        "session 2023-09-21_20230921_Knuckles_Reversal3.1, 524 trials (Fig7.json panel_a_example_session)",
+        "states present: Exploitation, Directed Exploration, Random Exploration, Left Bias, Right Bias, Fast Adaptation, Slow Adaptation"
+      ],
+      "caveats": [
+        "All recomputed numbers match Fig6.json / Fig7.json to 1e-4.",
+        "'Rolling accuracy' is the pipeline's reward-based Rolling_Accuracy (5-trial mean of Outcome_Binary, min 3 trials), i.e. the exact feature classify_state_v7 uses; the manuscript's Fig 7a legend calls it rolling accuracy.",
+        "Choice/outcome markers are an addition to the manuscript's 3-row Fig 7a (they follow Fig 6a's marker convention)."
+      ],
+      "size_in": "12.7 x 7.7"
+    },
+    {
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_05_kmeans_pca.svg",
+      "id": "S1_05",
+      "title": "K-means recovers the states (PCA of the held-out test set)",
+      "description": "PC1 vs PC2 and PC1 vs PC3 of the 4 standardized classifier features (Signed_Deviation, Choice_Deviation, Rolling_Accuracy, Rolling_Switch_Rate), PCA and K-means (K = 4) fit on the 80-session training split and projected onto the 20-session held-out test split (n = 7,691 trials). Points are colored by K-means cluster, Hungarian-matched to the 4 rule-based states (Exploitation = internal 'Engaged', merged Exploration, Left Bias, Right Bias). Gaussian jitter sigma = 0.03 as in Fig 6b.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/_source_archive/data_snapshots/filtered_df_Reversal_80-20_2-ABT_100.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/src",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/outputs/values_manifests/Fig6.json"
+      ],
+      "key_numbers": [
+        "ARI train 0.848, test 0.851 (Fig6.json kmeans)",
+        "PCA variance PC1/PC2/PC3 = 37.7%/28.3%/25.0% (Fig6.json)",
+        "n train / test trials = 28,782 / 7,691",
+        "trial-level agreement K-means cluster vs rule-based v3 label = 0.934"
+      ],
+      "caveats": [
+        "All recomputed numbers match Fig6.json / Fig7.json to 1e-4.",
+        "All 7,691 held-out trials are plotted (Fig 6b itself draws a 30-trial-per-session subsample of the same test set); SVG stayed under 8 MB so no rendering subsample was needed.",
+        "Colored by K-means cluster identity (as the manuscript's Fig 6b legend states); the pipeline's own plot_kmeans_pca_scatter colors the same points by the rule-based Behavioral_State_v3 label instead.",
+        "Fig 6's merged 'Exploration' state uses the Directed Exploration color (#f39c12) per poster_style."
+      ],
+      "size_in": "11.4 x 6.4"
+    },
+    {
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_06_occupancy_per_animal.svg",
+      "id": "S1_06",
+      "title": "State occupancy per animal (7 states, stacked)",
+      "description": "Percent of each animal's classified trials in each of the 7 states (Unknown trials excluded from the denominator), pooled over that animal's sessions; segments >= 9 % are labeled. Animals ordered Fiona, Knuckles, Sonic, Sunflower, Zazu; n trials per animal above each bar.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/_source_archive/data_snapshots/filtered_df_Reversal_80-20_2-ABT_100.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/src",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/outputs/values_manifests/Fig7.json"
+      ],
+      "key_numbers": [
+        "Fiona: Exploitation 44.0%, Directed Exploration 18.8%, Random Exploration 4.2%, Left Bias 5.5%, Right Bias 3.1%, Fast Adaptation 10.5%, Slow Adaptation 13.8%",
+        "Knuckles: Exploitation 39.0%, Directed Exploration 24.0%, Random Exploration 4.6%, Left Bias 3.5%, Right Bias 4.6%, Fast Adaptation 12.3%, Slow Adaptation 12.2%",
+        "Sonic: Exploitation 38.6%, Directed Exploration 20.4%, Random Exploration 4.5%, Left Bias 10.5%, Right Bias 1.6%, Fast Adaptation 12.3%, Slow Adaptation 12.2%",
+        "Sunflower: Exploitation 36.5%, Directed Exploration 28.2%, Random Exploration 4.8%, Left Bias 2.1%, Right Bias 4.5%, Fast Adaptation 12.6%, Slow Adaptation 11.3%",
+        "Zazu: Exploitation 38.1%, Directed Exploration 20.7%, Random Exploration 3.4%, Left Bias 3.2%, Right Bias 10.6%, Fast Adaptation 11.6%, Slow Adaptation 12.5%",
+        "n classified trials = 36,473 (Unknown = 200)"
+      ],
+      "caveats": [
+        "All recomputed numbers match Fig6.json / Fig7.json to 1e-4.",
+        "Stacking order follows poster_style.STATES_7 (Exploitation at the bottom, Adaptation states on top), not Fig 7h's internal order."
+      ],
+      "size_in": "11.7 x 6.4"
+    },
+    {
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_07a_win_stay_lose_switch.svg",
+      "id": "S1_07a",
+      "title": "Win-stay and lose-switch probability by state",
+      "description": "Per state: P(stay | previous same-state trial rewarded) and P(switch | previous same-state trial unrewarded), computed per animal on that animal's state-filtered trial sequence (pipeline win_stay_lose_switch_by_state, min 3 trials per animal/bucket). Bars = mean +/- SEM across 5 animals; open circles = individual animals; dashed line = 0.5.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/_source_archive/data_snapshots/filtered_df_Reversal_80-20_2-ABT_100.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/src",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/outputs/values_manifests/Fig7.json"
+      ],
+      "key_numbers": [
+        "win-stay Exploitation 0.947 +/- 0.009",
+        "win-stay Directed Exploration 0.769 +/- 0.015",
+        "win-stay Random Exploration 0.650 +/- 0.033",
+        "win-stay Left Bias 0.824 +/- 0.011",
+        "win-stay Right Bias 0.768 +/- 0.050",
+        "win-stay Fast Adaptation 0.880 +/- 0.010",
+        "win-stay Slow Adaptation 0.865 +/- 0.012",
+        "lose-switch Exploitation 0.071 +/- 0.017",
+        "lose-switch Directed Exploration 0.377 +/- 0.038",
+        "lose-switch Random Exploration 0.405 +/- 0.030",
+        "lose-switch Left Bias 0.348 +/- 0.021",
+        "lose-switch Right Bias 0.308 +/- 0.026",
+        "lose-switch Fast Adaptation 0.402 +/- 0.037",
+        "lose-switch Slow Adaptation 0.259 +/- 0.033"
+      ],
+      "caveats": [
+        "All recomputed numbers match Fig6.json / Fig7.json to 1e-4.",
+        "Lose-switch here (Fig 7e definition: previous trial within the state-filtered sequence) differs from S1_07c's x-axis (Fig 7b definition: next chronological trial after a loss)."
+      ],
+      "size_in": "10.2 x 6.2"
+    },
+    {
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_07b_violation_rate.svg",
+      "id": "S1_07b",
+      "title": "Q-value violation rate by state",
+      "description": "Fraction of trials on which the animal chose the option with the lower fitted sticky-Q value (ties excluded), per state. Light dots = sessions (jittered), black circles = animal means, black bar = mean of the 5 animal means; dashed line = 0.5. Q-values from the per-animal sticky Q-learning fit (alpha, beta, kappa) run forward within session.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/_source_archive/data_snapshots/filtered_df_Reversal_80-20_2-ABT_100.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/src",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/outputs/values_manifests/Fig7.json"
+      ],
+      "key_numbers": [
+        "Exploitation 0.142 +/- 0.014",
+        "Directed Exploration 0.332 +/- 0.011",
+        "Random Exploration 0.493 +/- 0.018",
+        "Left Bias 0.605 +/- 0.019",
+        "Right Bias 0.582 +/- 0.027",
+        "Fast Adaptation 0.397 +/- 0.012",
+        "Slow Adaptation 0.300 +/- 0.009",
+        "sticky-Q params Fiona: alpha 0.589, beta 1.458, kappa 1.438",
+        "sticky-Q params Knuckles: alpha 0.700, beta 1.201, kappa 1.102",
+        "sticky-Q params Sonic: alpha 0.836, beta 0.827, kappa 1.463",
+        "sticky-Q params Sunflower: alpha 0.875, beta 1.347, kappa 0.830",
+        "sticky-Q params Zazu: alpha 0.701, beta 0.764, kappa 1.470"
+      ],
+      "caveats": [
+        "All recomputed numbers match Fig6.json / Fig7.json to 1e-4."
+      ],
+      "size_in": "10.0 x 6.8"
+    },
+    {
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_07c_state_space.svg",
+      "id": "S1_07c",
+      "title": "States in lose-switch x Q-alignment space",
+      "description": "Each state placed by its lose-switch probability (x: P(next trial switches | this trial unrewarded), per session then per animal) and its Q-value alignment (y: P(right | Q_right > Q_left) - P(right | Q_left > Q_right), per session then per animal). Error bars = SEM across 5 animals in both directions.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/_source_archive/data_snapshots/filtered_df_Reversal_80-20_2-ABT_100.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/src",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/outputs/values_manifests/Fig7.json"
+      ],
+      "key_numbers": [
+        "Exploitation: lose-switch 0.249 +/- 0.043, alignment 0.672 +/- 0.038",
+        "Directed Exploration: lose-switch 0.320 +/- 0.037, alignment 0.351 +/- 0.018",
+        "Random Exploration: lose-switch 0.375 +/- 0.034, alignment 0.069 +/- 0.056",
+        "Left Bias: lose-switch 0.456 +/- 0.036, alignment 0.126 +/- 0.012",
+        "Right Bias: lose-switch 0.437 +/- 0.032, alignment 0.116 +/- 0.038",
+        "Fast Adaptation: lose-switch 0.405 +/- 0.034, alignment 0.225 +/- 0.019",
+        "Slow Adaptation: lose-switch 0.299 +/- 0.036, alignment 0.404 +/- 0.021"
+      ],
+      "caveats": [
+        "All recomputed numbers match Fig6.json / Fig7.json to 1e-4.",
+        "Random Exploration's alignment SEM is wide (+/- 0.056 around 0.069); Left and Right Bias overlap near (0.45, 0.12) -- identified by color + legend."
+      ],
+      "size_in": "12.2 x 6.7"
+    },
+    {
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_08_transition_matrix.svg",
+      "id": "S1_08",
+      "title": "Trial-to-trial transition matrix (5 non-adapting states)",
+      "description": "Row-normalized P(state on trial t+1 | state on trial t) over all consecutive trial pairs within a session in which both trials are one of the 5 non-adapting states, pooled across animals and sessions (n = 25,758 pairs). Single-hue sequential colormap; cells annotated to 2 decimals, diagonal in bold.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/_source_archive/data_snapshots/filtered_df_Reversal_80-20_2-ABT_100.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/src",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/outputs/values_manifests/Fig7.json"
+      ],
+      "key_numbers": [
+        "self-transition Exploitation 0.900",
+        "self-transition Directed Exploration 0.685",
+        "self-transition Random Exploration 0.498",
+        "self-transition Left Bias 0.740",
+        "self-transition Right Bias 0.756",
+        "Random -> Directed 0.371; Directed -> Exploit 0.201; Left <-> Right Bias direct = 0.000 / 0.000"
+      ],
+      "caveats": [
+        "All recomputed numbers match Fig6.json / Fig7.json to 1e-4.",
+        "Pooled across animals (as the manuscript's Fig 7d legend specifies), not per-animal averaged.",
+        "Fig 7d uses a diverging RdBu_r colormap; replaced here with a white -> dark sequential ramp because the quantity is a probability."
+      ],
+      "size_in": "8.9 x 7.9"
+    }
+  ],
+  "scripts": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/build_section1_core.py"
+  ],
+  "not_built": [],
+  "notes": "Data path = Fig6.ipynb / Fig7.ipynb via Final_Paper_Pipeline/src on the 80-20 snapshot (36,673 trials, 100 sessions, 5 animals). State distribution: Exploit 14,167, Directed Exploration 8,527, Adapting (slow) 4,448, Adapting (fast) 4,410, Left Bias 1,728, Random Exploration 1,625, Right Bias 1,568, Unknown 200. All checked numbers reproduce Fig6.json/Fig7.json. Intermediates cached in /Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/cache."
+}

@@ -1,0 +1,98 @@
+{
+  "figures": [
+    {
+      "id": "S1_09",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_09_occupancy_8020_vs_1000.svg",
+      "title": "State occupancy, 80-20 vs 100-0 (excluding Adaptation trials)",
+      "description": "Fig 8 panel c rebuilt at poster scale: one panel per non-Adaptation state; the proportion of non-Adaptation trials each animal spent in that state under 80-20 (blue circles) and 100-0 (red squares), paired by grey lines (n = 5 marmosets). Denominator = trials in the 5 non-Adaptation states only. Stars from paired t-tests across animals.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/notebooks/Fig8.ipynb (cells 3, 5, 13: data path reproduced)",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/_source_archive/data_snapshots/filtered_df_Reversal_80-20_2-ABT_100.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/_source_archive/data_snapshots/100_reversal_data_only.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/outputs/values_manifests/Fig8.json (panel_c_state_proportions)"
+      ],
+      "key_numbers": [
+        "Exploit: mean proportion 80-20 = 0.518 -> 100-0 = 0.728; paired t = -14.86, p = 0.00012 (***) [recomputed via cross_condition.compare_state_proportions; Fig8.json panel_c: 0.518 -> 0.728, p = 0.00012]",
+        "Directed Exploration: mean proportion 80-20 = 0.296 -> 100-0 = 0.111; paired t = 8.19, p = 0.0012 (**) [recomputed via cross_condition.compare_state_proportions; Fig8.json panel_c: 0.296 -> 0.111, p = 0.0012]",
+        "Random Exploration: mean proportion 80-20 = 0.057 -> 100-0 = 0.003; paired t = 16.84, p = 7.3e-05 (***) [recomputed via cross_condition.compare_state_proportions; Fig8.json panel_c: 0.057 -> 0.003, p = 7.3e-05]",
+        "Left Bias: mean proportion 80-20 = 0.065 -> 100-0 = 0.084; paired t = -0.66, p = 0.55 (ns) [recomputed via cross_condition.compare_state_proportions; Fig8.json panel_c: 0.065 -> 0.084, p = 0.55]",
+        "Right Bias: mean proportion 80-20 = 0.064 -> 100-0 = 0.074; paired t = -0.44, p = 0.68 (ns) [recomputed via cross_condition.compare_state_proportions; Fig8.json panel_c: 0.064 -> 0.074, p = 0.68]",
+        "80-20: 36,673 trials / 100 sessions; 100-0: 12,791 trials / 349 pseudo-sessions (Fig8.json)"
+      ],
+      "caveats": [
+        "100-0 data are the Fig 8 reconstruction: raw 100-0 reversal sessions split into pseudo-sessions at cued transitions (cross_condition.build_100_0_features_df); rolling features are computed within pseudo-sessions.",
+        "Denominator excludes Fast/Slow Adaptation trials (and 'Unknown' trials with undefined rolling features), per the Fig 8c legend.",
+        "Random/Directed Exploration branch order (Random checked first) is the pipeline's documented, still-open methodological choice (state_classifier.py docstring).",
+        "Per-panel y-axes have different scales (each starts at 0)."
+      ],
+      "size_in": "12.0 x 5.6"
+    },
+    {
+      "id": "S1_10",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_10_occupancy_by_reward_probability.svg",
+      "title": "State occupancy across reward probability (100-0, 90-10, 80-20)",
+      "description": "One panel per state (5-state classifier, no Adaptation state): per-animal occupancy (coloured lines, 5 marmosets) at 100-0, 90-10 and 80-20 with the across-animal mean \u00b1 SEM in black. Values read from the RA6_9010_vs_8020 occupancy table (classify_state_updated_noAdapting with marmoset thresholds, the same classifier used for the mouse comparison), uncued sessions.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/RA6_9010_vs_8020/occupancy_marmoset.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/RA6_9010_vs_8020/manifest.json (occupancy_marmoset, marmoset_test_*, session_trial_counts_marmoset)"
+      ],
+      "key_numbers": [
+        "Exploitation: 100-0 = 0.637 \u00b1 0.013, 90-10 = 0.524 \u00b1 0.009, 80-20 = 0.437 \u00b1 0.015 (mean \u00b1 SEM across 5 animals, occupancy_marmoset.csv)",
+        "Directed Exploration: 100-0 = 0.111 \u00b1 0.007, 90-10 = 0.170 \u00b1 0.011, 80-20 = 0.285 \u00b1 0.020 (mean \u00b1 SEM across 5 animals, occupancy_marmoset.csv)",
+        "Random Exploration: 100-0 = 0.004 \u00b1 0.001, 90-10 = 0.012 \u00b1 0.001, 80-20 = 0.063 \u00b1 0.003 (mean \u00b1 SEM across 5 animals, occupancy_marmoset.csv)",
+        "Left Bias: 100-0 = 0.127 \u00b1 0.008, 90-10 = 0.146 \u00b1 0.012, 80-20 = 0.115 \u00b1 0.026 (mean \u00b1 SEM across 5 animals, occupancy_marmoset.csv)",
+        "Right Bias: 100-0 = 0.122 \u00b1 0.006, 90-10 = 0.147 \u00b1 0.005, 80-20 = 0.100 \u00b1 0.015 (mean \u00b1 SEM across 5 animals, occupancy_marmoset.csv)",
+        "RA6 manifest 100-0 -> 90-10 Exploitation: mean delta = -0.112, paired t p = 0.00085 (manifest.json marmoset_test_1000_to_9010)",
+        "RA6 manifest 100-0 -> 90-10 Directed Exploration: mean delta = +0.059, paired t p = 0.0033 (manifest.json marmoset_test_1000_to_9010)",
+        "RA6 manifest 100-0 -> 90-10 Random Exploration: mean delta = +0.008, paired t p = 0.0014 (manifest.json marmoset_test_1000_to_9010)",
+        "RA6 manifest 100-0 -> 90-10 Left Bias: mean delta = +0.019, paired t p = 0.039 (manifest.json marmoset_test_1000_to_9010)",
+        "RA6 manifest 100-0 -> 90-10 Right Bias: mean delta = +0.026, paired t p = 0.016 (manifest.json marmoset_test_1000_to_9010)",
+        "RA6 manifest 90-10 -> 80-20 Exploitation: mean delta = -0.088, paired t p = 0.0033 (manifest.json marmoset_test_9010_to_8020)",
+        "RA6 manifest 90-10 -> 80-20 Directed Exploration: mean delta = +0.116, paired t p = 0.00028 (manifest.json marmoset_test_9010_to_8020)",
+        "RA6 manifest 90-10 -> 80-20 Random Exploration: mean delta = +0.051, paired t p = 0.00017 (manifest.json marmoset_test_9010_to_8020)",
+        "RA6 manifest 90-10 -> 80-20 Left Bias: mean delta = -0.031, paired t p = 0.21 (manifest.json marmoset_test_9010_to_8020)",
+        "RA6 manifest 90-10 -> 80-20 Right Bias: mean delta = -0.048, paired t p = 0.039 (manifest.json marmoset_test_9010_to_8020)",
+        "Sessions / trials per condition (manifest session_trial_counts_marmoset): 100-0: 82 sessions, 26,322 trials; 90-10: 118 sessions, 37,952 trials; 80-20: 180 sessions, 66,178 trials"
+      ],
+      "caveats": [
+        "Values are read from the RA6 analysis CSV, not recomputed here; the CSV matches manifest.json's occupancy_marmoset records exactly.",
+        "This 5-state classifier has no Adaptation state (all trials classified), so occupancies are not directly comparable with S1_09's non-Adaptation denominator from the 7-state classifier.",
+        "The 100-0 condition here is the mixed 100-0 snapshot used by RA6 (filtered_df_Reversal_100-0_mixed_100), not the Fig 8 pseudo-session reconstruction.",
+        "Per-panel y-axes have different scales (each starts at 0)."
+      ],
+      "size_in": "12.0 x 6.4"
+    },
+    {
+      "id": "S1_11",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_11_switch_vs_losses_exploitation.svg",
+      "title": "Switching after consecutive losses in Exploitation",
+      "description": "Fig 8 panel e at poster scale: probability of switching on an Exploitation trial as a function of the number of consecutive losses immediately preceding it (within the Exploitation-filtered trial sequence), 80-20 (blue dashed, circles) vs 100-0 (red solid, squares). Points = mean across animals, error bars = SEM (n = 5); open markers are streak lengths reached by fewer than 5 animals.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/notebooks/Fig8.ipynb (cell 17)",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/src/behavior_metrics/cross_condition.py (switch_vs_consecutive_losses)",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/outputs/values_manifests/Fig8.json (panel_e_switch_vs_streak)"
+      ],
+      "key_numbers": [
+        "80-20, 0 consecutive losses: P(switch) = 0.054 \u00b1 0.009 SEM, n = 5 animals (recomputed; Fig8.json panel_e 0.054)",
+        "80-20, 1 consecutive losses: P(switch) = 0.075 \u00b1 0.018 SEM, n = 5 animals (recomputed; Fig8.json panel_e 0.075)",
+        "80-20, 2 consecutive losses: P(switch) = 0.041 \u00b1 0.009 SEM, n = 5 animals (recomputed; Fig8.json panel_e 0.041)",
+        "80-20, 3 consecutive losses: P(switch) = 0.067 \u00b1 0.067 SEM, n = 5 animals (recomputed; Fig8.json panel_e 0.067)",
+        "80-20, 4 consecutive losses: P(switch) = 0.000 \u00b1 nan SEM, n = 1 animals (recomputed; Fig8.json panel_e 0.000)",
+        "100-0, 0 consecutive losses: P(switch) = 0.060 \u00b1 0.008 SEM, n = 5 animals (recomputed; Fig8.json panel_e 0.060)",
+        "100-0, 1 consecutive losses: P(switch) = 0.387 \u00b1 0.029 SEM, n = 5 animals (recomputed; Fig8.json panel_e 0.387)",
+        "100-0, 2 consecutive losses: P(switch) = 0.000 \u00b1 0.000 SEM, n = 2 animals (recomputed; Fig8.json panel_e 0.000)"
+      ],
+      "caveats": [
+        "Algorithm (as in Fig8.ipynb / cross_condition.switch_vs_consecutive_losses, corrected 2026-09-17): trials are filtered to Exploitation FIRST, the loss streak is counted within that filtered subsequence per (animal, session) -- gaps from other-state trials are closed, not streak-resetting -- and the filtered trial's own PhysicalSwitch is the outcome. The Fig8_3cond notebook's markdown caveat describes the pre-correction behaviour of this function; the current function reproduces Fig8.json exactly.",
+        "Streak lengths with few animals are unstable: 80-20 at 4 losses has n = 1 animal (SEM undefined, drawn without error bar); 100-0 at 2 losses has n = 2 (both 0). 100-0 streaks beyond 2 do not occur in Exploitation because a loss in 100-0 means the animal chose the unrewarded option.",
+        "Streaks are capped at max_consecutive_losses = 4 (config.yaml fig8)."
+      ],
+      "size_in": "7.5 x 6.4"
+    }
+  ],
+  "scripts": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/build_section1_predictability.py"
+  ],
+  "not_built": [],
+  "notes": "S1_09 and S1_11 re-run the Fig 8 pipeline (classify_state_v7 on the 80-20 snapshot and the 100-0 pseudo-session reconstruction) and reproduce Fig8.json; S1_10 plots the RA6 occupancy CSV."
+}

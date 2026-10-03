@@ -1,0 +1,143 @@
+{
+  "figures": [
+    {
+      "id": "S2_05",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section2_mouse/figures/S2_05_exploitation_delta_four_arms.svg",
+      "title": "Exploitation falls at every uncertainty step",
+      "description": "Per-animal change in Exploitation occupancy (proportion of trials, 5-state classifier with marmoset thresholds) across four reward-probability steps: marmoset 100-0 -> 90-10 and 90-10 -> 80-20 (n = 5), Beron mouse 90-10 -> 80-20 and 80-20 -> 70-30 (n = 6). One dot per animal (manuscript animal palette, named in the two legends 'Marmoset (n = 5)' / 'Beron mouse (n = 6)'), bar = group mean, error bar = SEM (ddof = 1), zero line; mean delta printed above each arm; species group labels 'Marmoset' / 'Beron mouse' under the arms. Every individual in every arm is negative.",
+      "data_sources": [
+        "analyses/RA6_9010_vs_8020/paired_marmoset_1000_9010_deltas.csv",
+        "analyses/RA6_9010_vs_8020/paired_marmoset_9010_8020_deltas.csv",
+        "analyses/RA6_9010_vs_8020/paired_mouse_9010_8020_deltas.csv",
+        "analyses/RA6_9010_vs_8020/paired_mouse_8020_7030_deltas.csv",
+        "analyses/RA6_9010_vs_8020/manifest.json (marmoset_test_*, mouse_test_* mean_delta cross-check)"
+      ],
+      "key_numbers": [
+        "Marmoset 100-0 -> 90-10: mean delta Exploitation -0.112 (SEM 0.013, 5/5 negative) [paired_marmoset_1000_9010_deltas.csv]",
+        "Marmoset 90-10 -> 80-20: -0.088 (SEM 0.014, 5/5 negative) [paired_marmoset_9010_8020_deltas.csv]",
+        "Beron mouse 90-10 -> 80-20: -0.025 (SEM 0.005, 6/6 negative) [paired_mouse_9010_8020_deltas.csv]",
+        "Beron mouse 80-20 -> 70-30: -0.097 (SEM 0.005, 6/6 negative) [paired_mouse_8020_7030_deltas.csv]",
+        "All four means match RA6 manifest.json mean_delta to <1e-9 (expected -0.112, -0.088, -0.025, -0.097)"
+      ],
+      "caveats": [
+        "Deltas are read from the RA6 analysis's own paired-delta CSVs; nothing recomputed from trials.",
+        "Marmoset 100-0 sessions are the uncued VDT-with-reversal sessions; 100-0 is not a matched step for mice (Beron mice have no 100-0), and 70-30 has no marmoset counterpart.",
+        "Occupancy denominator is all classified trials of the 5-state (no-Adapting) classifier, as in RA6, not the manuscript's 7-state Fig 7 denominator.",
+        "Wilcoxon p for n = 5 cannot go below 0.0625; the RA6 manifest reports p_ttest 0.0009 / 0.003 (marmoset arms) and 0.003 / 8e-6 (mouse arms). Not printed on the figure.",
+        "Dot colors are the manuscript animal palette (poster_style MARMOSET_COLORS / BERON_MOUSE_COLORS), the same per-animal colors used for the lines in S2_04. Several hues coincide with state colors (Sunflower and m6 = Exploitation teal, m4 = Directed Exploration orange, m1 = Right Bias red, Zazu/m3 close to Left Bias blue); the in-figure legend names each dot, and the poster caption should say dots are individual animals. Kept by design for consistency with S2_04 (QA minor, optional).",
+        "QA fix (2026-10-02): the marmoset animal legend was previously registered twice on the figure (fig.legend + fig.add_artist), duplicating every legend text/marker in the SVG; the add_artist call was removed and the SVG now contains each legend entry once."
+      ],
+      "size_in": "10.62 x 5.85"
+    },
+    {
+      "id": "S2_05b",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section2_mouse/figures/S2_05b_bias_directed_delta_four_arms.svg",
+      "title": "Side bias and Directed exploration deltas, four arms",
+      "description": "Same four arms and same style as S2_05, two panels: change in pooled side-bias occupancy (Left Bias + Right Bias, Bias_Total) and change in Directed Exploration occupancy. Shows the species divergence at the matched 90-10 -> 80-20 step as deltas: marmosets lose bias and gain directed exploration; mice gain bias and leave directed exploration flat. Marmoset n = 5, Beron mouse n = 6 (legend patches 'Marmoset (n = 5)' / 'Beron mouse (n = 6)', group labels 'Marmoset' / 'Beron mouse'); per-animal dots use the animal palette, bars species color.",
+      "data_sources": [
+        "analyses/RA6_9010_vs_8020/paired_marmoset_1000_9010_deltas.csv",
+        "analyses/RA6_9010_vs_8020/paired_marmoset_9010_8020_deltas.csv",
+        "analyses/RA6_9010_vs_8020/paired_mouse_9010_8020_deltas.csv",
+        "analyses/RA6_9010_vs_8020/paired_mouse_8020_7030_deltas.csv"
+      ],
+      "key_numbers": [
+        "Bias_Total: marmoset 100-0->90-10 +0.045 (SEM 0.007); marmoset 90-10->80-20 -0.079 (0.008, 5/5 negative); Beron mouse 90-10->80-20 +0.031 (0.004, 6/6 positive); Beron mouse 80-20->70-30 +0.094 (0.010, 6/6 positive) [paired_*_deltas.csv]",
+        "Directed Exploration: marmoset 100-0->90-10 +0.059 (0.009); marmoset 90-10->80-20 +0.116 (0.010, 5/5 positive); Beron mouse 90-10->80-20 -0.007 (0.005, 2 pos / 4 neg); Beron mouse 80-20->70-30 +0.001 (0.009, 4 pos / 2 neg) [paired_*_deltas.csv]",
+        "All eight means match RA6 manifest.json mean_delta to <1e-9"
+      ],
+      "caveats": [
+        "Same denominator and session-selection caveats as S2_05.",
+        "Bias_Total is the pooled Left+Right Bias occupancy; the marmoset 90-10->80-20 drop is carried mainly by Right Bias (-0.048) with Left Bias not significant (-0.031, p_ttest 0.21) per RA6 manifest.",
+        "Mouse Directed Exploration deltas are near zero and not significant (p_ttest 0.20 and 0.94, RA6 manifest); the figure plots them without stars.",
+        "Dots are colored by animal with the same palette as S2_05 (which carries the animal-name legend); this figure has only the species legend, so place it next to S2_05 or state in the caption that dots are individual animals. Some animal hues coincide with state colors (see S2_05 caveat)."
+      ],
+      "size_in": "11.90 x 5.70"
+    },
+    {
+      "id": "S2_06",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section2_mouse/figures/S2_06_bias_vs_exploration_axis.svg",
+      "title": "Exploitation lost to exploration or to side bias?",
+      "description": "Per-animal change in pooled side-bias occupancy (x) vs change in Directed Exploration occupancy (y) at 90-10 -> 80-20: marmoset (n = 5, circles), Beron mouse (n = 6, filled squares), WCL volatility-matched mouse cohort (n = 7, open squares); the Beron 80-20 -> 70-30 step is added as triangles with an arrow from each mouse's 90-10 -> 80-20 point, exactly as in the RA6 figure. Error bars are each animal's bootstrap 95% CI (1000 session resamples, RA6 run_bootstrap.py). Dashed unity line: above = more reallocation into exploration than bias (marmoset-like), below = more into bias (mouse-like); the two quadrant labels sit just right of the x = 0 line ('above unity: exploration gains' top, 'below unity: side bias gains' in the empty lower-right quadrant), clear of the diagonal. Equal aspect; legend of four marker handles to the right.",
+      "data_sources": [
+        "analyses/RA6_9010_vs_8020/mouse_vs_marmoset_axis_points.csv (built by the RA6 notebook from bootstrap_per_id_marmoset.csv, bootstrap_per_id_mouse.csv, bootstrap_per_id_mouse_8020_7030.csv and cross_species_comparison/matched_volatility_cohort1/bootstrap_per_id_wcl.csv)",
+        "analyses/RA6_9010_vs_8020/plotting.py plot_mouse_vs_marmoset_axis (unity line, arrows, connect_pairs logic reproduced)"
+      ],
+      "key_numbers": [
+        "Marmoset: mean dBias -0.079, mean dDirected +0.115 (0.1155), 5/5 above unity [mouse_vs_marmoset_axis_points.csv boot_mean]",
+        "Beron mouse 90-10->80-20: mean dBias +0.031, mean dDirected -0.007, 0/6 above unity",
+        "Beron mouse 80-20->70-30: mean dBias +0.094, mean dDirected +0.001, 0/6 above unity",
+        "WCL mouse 90-10->80-20: mean dBias +0.047, mean dDirected +0.007 (0.0066), 0/7 above unity",
+        "All four group means recomputed from the CSV in-script and stored in computed_numbers_comparison.json (S2_06)"
+      ],
+      "caveats": [
+        "Point estimates in the CSV are bootstrap means (boot_mean), not the raw paired deltas, so they differ from S2_05b by <0.002 per animal (e.g. marmoset mean dDirected +0.1155 here vs +0.1156 raw).",
+        "WCL cohort: all sessions under DCZ or saline and ~half the mice carry an active DREADD (virus group inferred, not confirmed); DCZ and saline sessions and both 90-10/80-20 rounds pooled per the author's 2026-09-22 decision. First look, not the reference third arm (matched_volatility_cohort1/README.md).",
+        "The 80-20 -> 70-30 arm plots a different step on the same axes; its arrows show within-mouse continuation, not a matched cross-species comparison.",
+        "Species colors (poster palette) replace the RA6 figure's blue/red/green; the WCL cohort is distinguished from Beron mice by open markers, not color.",
+        "The mouse cluster (x 0.02-0.10) is inherently dense: to keep the six Beron squares legible, the WCL cohort's CI bars are drawn thinner and lighter (linewidth 0.9, alpha 0.45, vs 1.4 / 0.9 for the other arms) and the 70-30 arrows at alpha 0.4; the CI values themselves are unchanged. Individual WCL points still overlap the Beron squares and arrows.",
+        "QA fix (2026-10-02): the 'below unity' label previously sat on the unity diagonal at (-0.118, -0.103); moved to (0.01, -0.10) in the empty lower-right quadrant."
+      ],
+      "size_in": "10.59 x 7.20"
+    },
+    {
+      "id": "S2_07",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section2_mouse/figures/S2_07_sticky_q_params_by_condition.svg",
+      "title": "Sticky Q-learning fits by reward probability",
+      "description": "Three panels (alpha learning rate, beta inverse temperature, kappa choice stickiness) from the cross_species_comparison sticky Q-learning fit (run_pipeline.fit_sticky_model, L-BFGS-B, bounds alpha [1e-4, 1-1e-4], beta [1e-3, 50], kappa [-10, 10]) fitted per animal per condition. Marmoset (n = 5 cohort animals) at 100-0 / 90-10 / 80-20, Beron mouse (n = 6) at 90-10 / 80-20 / 70-30 on a shared condition axis; thin lines = individual animals, bold = mean +/- SEM. Legend 'Marmoset (n = 5)' / 'Beron mouse (n = 6)'. Dotted line in the alpha panel marks the upper fit bound.",
+      "data_sources": [
+        "cross_species_comparison/outputs/marmoset_thresholds/marmoset_sticky_model_params_by_animal_by_condition.csv",
+        "cross_species_comparison/outputs/marmoset_thresholds/sticky_model_params_by_mouse_by_condition.csv",
+        "analyses/RA6_9010_vs_8020/rl_fits_marmoset_9010_8020.csv and rl_fits_mouse_9010_8020.csv (cross-check)"
+      ],
+      "key_numbers": [
+        "Marmoset alpha mean (cohort of 5): 100-0 0.997 (SEM 0.003; 4/5 at the 0.9999 bound, Zazu 0.984), 90-10 0.873 (SEM 0.054; values 0.737, 0.824, 0.999, 1.000, 0.805), 80-20 0.782 (SEM 0.047) [marmoset_sticky_model_params_by_animal_by_condition.csv]",
+        "Beron mouse alpha mean: 90-10 0.648 (0.028), 80-20 0.529 (0.035), 70-30 0.517 (0.039) [sticky_model_params_by_mouse_by_condition.csv]",
+        "Marmoset beta mean: 1.11 / 1.14 / 1.08; Beron mouse beta: 2.05 / 2.70 / 2.08",
+        "Marmoset kappa mean: 1.38 / 1.38 / 1.29; Beron mouse kappa: 1.56 / 1.82 / 2.29",
+        "Max |difference| vs RA6 rl_fits_*_9010_8020.csv for the same animal x condition: 6.6e-6",
+        "All means/SEMs above are copied from computed_numbers_comparison.json (S2_07.stats), which the build script writes from the CSVs"
+      ],
+      "caveats": [
+        "Sunflower's alpha sits at the 0.9999 upper bound at 90-10 (RA6 rl_fits flags at_bound = alpha); at 100-0 four of the five cohort marmosets (Fiona, Knuckles, Sonic, Sunflower) are at the bound, so 100-0 alpha is a censored value and its SEM (0.003) is not meaningful.",
+        "The source marmoset CSV also contains Raven and Tuna (out-of-cohort, 100-0 and/or 90-10 only); they are excluded here to match RA6's 5-animal cohort, so the means differ from marmoset_sticky_model_params_summary_by_condition.csv (which averages 7 animals at 100-0).",
+        "m6 has only 6 sessions / 4,999 trials at 70-30 (RA6 session_trial_counts_mouse.csv); its 70-30 beta (0.57) is the low outlier in the beta panel.",
+        "Marmoset 100-0 is uncued VDT-reversal data; the model is fitted identically but the deterministic schedule drives alpha to the bound.",
+        "Y-axes use different ranges per parameter; no statistics are printed on the figure (RA6 manifest: 90-10->80-20 alpha change p_wilcoxon 0.125 marmoset, 0.031 mouse; beta 0.625 / 0.031; kappa 0.44 / 0.0625).",
+        "QA fix (2026-10-02): the earlier manifest text reported marmoset alpha '100-0 1.000' and '90-10 SEM 0.049'; re-derived from the CSV they are 0.997 and 0.054 (the figure itself was already correct)."
+      ],
+      "size_in": "11.77 x 6.44"
+    },
+    {
+      "id": "S2_08",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section2_mouse/figures/S2_08_performance_by_condition.svg",
+      "title": "Performance by reward probability",
+      "description": "Accuracy (P(chose the high-probability side)) and reward rate per animal per condition: marmoset (n = 5) at 100-0 / 90-10 / 80-20, Beron mouse (n = 6) at 90-10 / 80-20 / 70-30, WCL mouse (n = 7, dashed) at 90-10 / 80-20. Thin lines = individual animals, bold = mean +/- SEM; shared y-axis across panels, y-label on the left panel only (panel titles 'Accuracy' / 'Reward rate' name the measures). The 90-10 -> 80-20 accuracy drop is annotated for marmoset and Beron mouse.",
+      "data_sources": [
+        "analyses/RA6_9010_vs_8020/performance_marmoset.csv",
+        "analyses/RA6_9010_vs_8020/performance_mouse.csv",
+        "cross_species_comparison/matched_volatility_cohort1/performance_wcl.csv",
+        "analyses/RA6_9010_vs_8020/manifest.json performance_test_* (cross-check)"
+      ],
+      "key_numbers": [
+        "Marmoset accuracy mean: 100-0 0.790, 90-10 0.738, 80-20 0.686; 90-10->80-20 delta -0.052 (matches manifest -0.0521) [performance_marmoset.csv]",
+        "Beron mouse accuracy mean: 90-10 0.856, 80-20 0.828, 70-30 0.731; 90-10->80-20 delta -0.028 (matches manifest -0.0275) [performance_mouse.csv]",
+        "WCL mouse accuracy mean: 90-10 0.792, 80-20 0.738; delta -0.054 [performance_wcl.csv]",
+        "Reward rate means: marmoset 0.790 / 0.684 / 0.602; Beron 0.781 / 0.696 / 0.593; WCL 0.734 / 0.641",
+        "Reward-rate 90-10->80-20 drop: marmoset -0.083, Beron mouse -0.085 (RA6 manifest performance_test_*)"
+      ],
+      "caveats": [
+        "WCL 100-0 rows are excluded: they are shaping sessions (1-14 sessions per mouse, 3 of 4 flagged unstable in session_trial_counts_wcl.csv, one with a known block-length anomaly).",
+        "Marmoset 100-0 reward rate equals accuracy by construction (deterministic reward).",
+        "Session inclusion follows RA6 (min 5 sessions per condition; out-of-cohort marmosets Coral/Raven/Tuna excluded).",
+        "WCL cohort caveats as in S2_06 (DCZ/saline pooled, inferred virus groups).",
+        "QA fix (2026-10-02): removed the right panel's rotated 'Reward rate' y-label, which duplicated the panel title and floated next to a tick-label-free spine (sharey)."
+      ],
+      "size_in": "11.92 x 5.64"
+    }
+  ],
+  "scripts": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section2_mouse/build_section2_comparison.py"
+  ],
+  "not_built": [],
+  "notes": "QA pass 2026-10-02 on Section 2b (build_section2_comparison.py edited in place, all five figures rebuilt with `python3 build_section2_comparison.py`; every S2_05/S2_05b arm mean again prints OK against RA6 manifest.json to <1e-9). Fixed: (major) S2_06 'below unity' label moved off the unity diagonal to the empty lower-right quadrant; (minor) S2_05 duplicate marmoset legend (fig.add_artist removed; each legend string now appears once in the SVG); (minor) S2_08 redundant right-panel y-label removed; (minor) manifest key_numbers for S2_07 (marmoset alpha 100-0 0.997, 90-10 SEM 0.054) and S2_06 (marmoset dDirected +0.115, WCL +0.007) re-derived from the CSVs via computed_numbers_comparison.json, no tuning; (minor) cohort naming unified to 'Beron mouse (n = 6)' in the S2_05, S2_05b and S2_07 legends and the S2_05/S2_05b group labels, matching S2_06/S2_08; (minor, polish) S2_06 WCL CI bars and 70-30 arrows lightened so the Beron squares stay legible, CI values unchanged. Not changed: per-animal dot colors in S2_05/S2_05b stay on the manuscript animal palette for consistency with S2_04's per-animal lines; recorded as a caveat (caption should say dots are animals). All SVGs: Arial, text as text (assert_text_is_text passed), font sizes 18/22/24 pt only, no panel letters, PNG previews re-inspected after the rebuild."
+}

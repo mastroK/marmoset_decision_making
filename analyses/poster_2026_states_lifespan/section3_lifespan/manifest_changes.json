@@ -1,0 +1,161 @@
+{
+  "section": "section3_lifespan",
+  "part": "changes",
+  "script": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/build_section3_changes.py",
+  "figures": [
+    {
+      "id": "S3_05",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_05_within_state_iti_vs_age.svg",
+      "title": "Within-state response timing vs age",
+      "size_in": "11.6 x 5.4",
+      "description": "Mean inter-trial interval (0_ITI, s) of trials classified as Exploitation (left) and as Directed + Random Exploration (right), per (mouse, retrain block) vs mean age of the block; shared y. Thin lines = one mouse across its blocks (sex colors); heavy points = mean +/- SEM per sex within age bins ['<30', '30\u201350', '50\u201370', '70\u201390', '90\u2013110', '\u2265110'] wk (x = mean block age in bin, sexes offset +/-1 wk). Rule: ITIs > 60 s dropped and sessions with median ITI > 3 s dropped before averaging. n = 565 blocks, 147 mice.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/block_summary_marmoset.csv"
+      ],
+      "key_numbers": [
+        "blocks plotted: 565 ({'F': 204, 'M': 361} by sex), 147 mice (block_summary_marmoset.csv)",
+        "exclusions (trial cache): 2075 ITIs > 60 s (0.07 % of trials) and 37 of 7476 sessions with median ITI > 3 s; 3112318 trials kept before the state split",
+        "Spearman mean ITI in Exploitation vs age: males rho=-0.330 p=1.32e-10 (n=361 blocks); females rho=-0.518 p=2.13e-15 (n=204 blocks) -- descriptive, uncorrected",
+        "Spearman mean ITI in Exploration (Directed + Random) vs age: males rho=-0.179 p=0.000618 (n=361 blocks); females rho=-0.464 p=2.81e-12 (n=204 blocks) -- descriptive, uncorrected",
+        "mean within-state ITI (s) across blocks by sex: {'F': {'iti_Exploitation': 2.062, 'iti_Exploration': 2.596}, 'M': {'iti_Exploitation': 2.085, 'iti_Exploration': 2.473}}",
+        "exploration / exploitation ITI ratio per block: median 1.20 (IQR 1.08-1.33); blocks with ratio > 1: 501 of 565",
+        "iti_Exploitation plotted (with exclusions) minus cache iti_mean_Exploitation (no exclusions): median -0.000 s, range -0.564 to +0.001 s; Spearman between the two = 0.989 (block_summary_marmoset.csv)",
+        "iti_Exploration plotted (with exclusions) minus cache iti_mean_Exploration (no exclusions): median +0.000 s, range -1.836 to +0.000 s; Spearman between the two = 0.962 (block_summary_marmoset.csv)"
+      ],
+      "caveats": [
+        "The session-level rule (median ITI > 3 s) is the bandit repo's flag_anomalous_timing_sessions (mastro_mouse_bandit_analysis data.py, DEFAULT_MAX_SESSION_MEDIAN_ITI = 3.0); that repo deliberately does NOT drop single long ITIs, so the 60-s trial cap here follows the poster spec, not the bandit repo (it removes 0.07 % of trials).",
+        "0_ITI is the ITI column attached to each trial row ('{n}_ITI for n in 0-3: current trial (0) and lagged trials', bandit-repo README column notes, which are marked 'inferred'); whether it is measured before or after that trial's response was not verified here. ITI is not a classifier input. Means (not medians) are shown so the right-skewed ITI tail still counts; the cache's iti_mean_* columns (no exclusions) differ slightly (see key_numbers).",
+        "Direction agrees with the bandit repo's own analyses: NB10 (males, session-median ITI averaged per block, MIN_SESSIONS = 10) shows a smooth decline from ~1.8 s at ~18 wk to ~1.4 s at ~130 wk, and NB09 found age keeps its correlation with ITI after partialling out exposure index (Spearman -0.53 raw -> -0.47 partial) while exposure does not. Values here are higher because they are per-trial means (right-skewed), not session medians.",
+        "The bandit repo's own within-state analysis (mastro_mouse_bandit_analysis NB08 Part A2 / NB14) reports exploration trials ~1.7x slower than exploitation trials in males; the ratio here is computed on the pooled-sex block set.",
+        "Spearman values are descriptive and uncorrected; retrain blocks from the same mouse are not independent and age is confounded with task exposure (retrain number) and with cohort/sex (KM cohort = males only).",
+        "37-animal local subset (bandit_trials_subset.parquet) of the 95-mouse longitudinal cohort; the full ALL_merged_df.csv on /Volumes/Neurobio was offline (the Part 3a builder takes --data to rebuild the caches on it).",
+        "Age bins and the block set (254 (mouse, retrain) blocks with >= 5 sessions; marmoset thresholds) are those of S3_03."
+      ]
+    },
+    {
+      "id": "S3_06",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_06_side_bias_vs_age.svg",
+      "title": "Side bias vs age",
+      "size_in": "11.8 x 5.4",
+      "description": "Left: Left + Right Bias occupancy (%, denominator = trials in the 5 named states) per (mouse, retrain block) vs mean block age. Right: mean |choice deviation| per block, where choice deviation = |5-trial rolling P(right) - P(right) of the high-reward side (1 or 0)| (run_pipeline.add_rolling_features; the classifier's bias input, > 0.4 -> Bias). Thin lines = one mouse across blocks (sex colors); heavy points = mean +/- SEM per sex within age bins ['<30', '30\u201350', '50\u201370', '70\u201390', '90\u2013110', '\u2265110'] wk (sexes offset +/-1 wk). n = 565 blocks, 147 mice.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/block_summary_marmoset.csv"
+      ],
+      "key_numbers": [
+        "blocks plotted: 565 ({'F': 204, 'M': 361} by sex), 147 mice (block_summary_marmoset.csv)",
+        "Spearman Left+Right Bias occupancy vs age: males rho=+0.196 p=0.000185 (n=361 blocks); females rho=+0.088 p=0.211 (n=204 blocks) -- descriptive, uncorrected",
+        "Spearman mean |choice deviation| vs age: males rho=+0.162 p=0.00204 (n=361 blocks); females rho=+0.041 p=0.562 (n=204 blocks) -- descriptive, uncorrected",
+        "means across blocks by sex: Bias occupancy (%) {'F': 41.8, 'M': 40.2}, |choice deviation| {'F': 0.422, 'M': 0.407}",
+        "Spearman between the two measures across blocks: rho=+0.990 (they share the rolling P(right) input)"
+      ],
+      "caveats": [
+        "Both measures are derived from the same rolling P(right); |choice deviation| is also lowered by high accuracy, so it reads as 'distance from always choosing the high side', not pure side preference.",
+        "Bias occupancy is high overall (~40 %) because with Expected_PRight = 1/0 any 5-trial window with <= 2 high-side choices is Bias (see S3_03 caveats); Spearman vs age for Bias_Total matches S3_03's value by construction.",
+        "Spearman values are descriptive and uncorrected; retrain blocks from the same mouse are not independent and age is confounded with task exposure (retrain number) and with cohort/sex (KM cohort = males only).",
+        "37-animal local subset (bandit_trials_subset.parquet) of the 95-mouse longitudinal cohort; the full ALL_merged_df.csv on /Volumes/Neurobio was offline (the Part 3a builder takes --data to rebuild the caches on it).",
+        "Age bins and the block set (254 (mouse, retrain) blocks with >= 5 sessions; marmoset thresholds) are those of S3_03."
+      ]
+    },
+    {
+      "id": "S3_07",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_07_choice_rigidity_vs_age.svg",
+      "title": "Choice rigidity vs age",
+      "size_in": "11.8 x 5.1",
+      "description": "Left: win-stay probability per (mouse, retrain block) vs mean block age; middle: lose-switch probability. Right: choice-kernel weight \u03ba of the manuscript's sticky Q-learning model (\u03b1, \u03b2, \u03ba; run_pipeline.fit_sticky_model, L-BFGS-B) fit to each block's 80-20 trials in chronological order with 3 random restarts. Thin lines = one mouse across blocks (sex colors); heavy points = mean +/- SEM per sex within age bins ['<30', '30\u201350', '50\u201370', '70\u201390', '90\u2013110', '\u2265110'] wk (sexes offset +/-1 wk). n = 565 blocks, 147 mice.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/block_summary_marmoset.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/sticky_fits_by_block.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet"
+      ],
+      "key_numbers": [
+        "blocks plotted: 565 ({'F': 204, 'M': 361} by sex), 147 mice (block_summary_marmoset.csv)",
+        "Spearman win-stay vs age: males rho=+0.088 p=0.0937 (n=361 blocks); females rho=+0.465 p=2.49e-12 (n=204 blocks) -- descriptive, uncorrected",
+        "Spearman lose-switch vs age: males rho=-0.295 p=1.15e-08 (n=361 blocks); females rho=-0.429 p=1.48e-10 (n=204 blocks) -- descriptive, uncorrected",
+        "means across blocks by sex: {'F': {'win_stay': 0.938, 'lose_switch': 0.21}, 'M': {'win_stay': 0.95, 'lose_switch': 0.221}}",
+        "Spearman sticky-Q kappa vs age: males rho=+0.299 p=6.83e-09 (n=361 blocks); females rho=+0.476 p=6.14e-13 (n=204 blocks) -- descriptive, uncorrected",
+        "sticky-Q parameters across blocks by sex (mean, SEM): {'F': {('alpha', 'mean'): 0.665, ('alpha', 'sem'): 0.021, ('beta', 'mean'): 3.614, ('beta', 'sem'): 0.781, ('kappa', 'mean'): 1.847, ('kappa', 'sem'): 0.035}, 'M': {('alpha', 'mean'): 0.736, ('alpha', 'sem'): 0.014, ('beta', 'mean'): 3.403, ('beta', 'sem'): 0.547, ('kappa', 'mean'): 1.834, ('kappa', 'sem'): 0.027}}",
+        "kappa fits: 576 blocks in 4.8 min (3 restarts, 8 workers); at a parameter bound: 134 ({'none': 442, 'alpha': 72, 'alpha,beta': 62}); not converged: 1 (sticky_fits_by_block.csv)",
+        "Spearman kappa vs win-stay across blocks rho=+0.573; kappa vs lose-switch rho=-0.976",
+        "kappa in at-bound fits: mean 2.26 (n=131) vs 1.71 in interior fits; Spearman kappa vs age per sex excluding at-bound fits: Female rho=+0.512 (n=158); Male rho=+0.270 (n=276)"
+      ],
+      "caveats": [
+        "Win-stay = P(repeat previous choice | previous trial rewarded), lose-switch = P(switch | previous unrewarded), previous trial within the same session (compute_win_stay_lose_switch logic), all 80-20 trials of the block, not split by state.",
+        "kappa fits use 3 restarts (the pipeline's run_pipeline/RA6 fits use 10) as the task specified; trials are concatenated chronologically within a block (run_pipeline main sorts by the Session string) and Q is carried across session boundaries as in the pipeline. A 10-restart sensitivity run is compared in key_numbers when present.",
+        "134 of 576 fits have a parameter within 1e-3 of a bound (flagged in at_bound, RA6 lib._flag_bounds rule: alpha -> 0 or 1 and/or beta -> 50, i.e. the Q term is degenerate and the choice kernel carries the fit); they are plotted unchanged and key_numbers give kappa vs age with them excluded.",
+        "kappa is close to a re-description of lose-switch across these blocks (Spearman in key_numbers), so the two right panels are not independent evidence.",
+        "The bandit repo's own sticky fit (mastro_mouse_bandit_analysis NB10, males, its own fit-quality filter, MIN_SESSIONS = 10) also reports kappa rising with age (~1.5-1.6 at 40-70 wk to ~1.7-1.9 by 100-135 wk) and lose-switch declining after ~110 wk; NB03 attributes the retrain 0 -> 1 kappa jump to training history, not aging.",
+        "Spearman values are descriptive and uncorrected; retrain blocks from the same mouse are not independent and age is confounded with task exposure (retrain number) and with cohort/sex (KM cohort = males only).",
+        "37-animal local subset (bandit_trials_subset.parquet) of the 95-mouse longitudinal cohort; the full ALL_merged_df.csv on /Volumes/Neurobio was offline (the Part 3a builder takes --data to rebuild the caches on it).",
+        "Age bins and the block set (254 (mouse, retrain) blocks with >= 5 sessions; marmoset thresholds) are those of S3_03."
+      ]
+    },
+    {
+      "id": "S3_08",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_08_first_exposure_lifespan.svg",
+      "title": "First exposure across the lifespan",
+      "size_in": "10.8 x 7.9",
+      "description": "Cross-sectional first 80-20 exposure for 142 mice: P(choose high side), P(switch) after two consecutive unrewarded same-side choices (p_switch_aa), median trial duration (s) and median ITI (s) per mouse vs age at first exposure (weeks, log x). One dot per mouse colored by sex; lines = LOWESS per sex (frac 0.67, in log-age).",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/trials_classified_marmoset_thresholds.parquet",
+        "/Users/kevinmastro/Documents/Github/thyroid_aging_behavior/results/05_hochbaum_t3_comparison/age_trends.csv"
+      ],
+      "key_numbers": [
+        "mice: 142 ({'F': 38, 'M': 104} by sex); age range males 6.9-100.9 wk, females 7.3-30.8 wk (computed from trials_classified_marmoset_thresholds.parquet (retrain-0 block, 80-20 sessions 6-10 or all if < 6; >= 3 sessions))",
+        "P(switch) column: p_switch_aa present (P(switch | two consecutive unrewarded same-side choices), Hochbaum's T3-sensitive history; histories with <= 50 occurrences are NaN); missing p_switch_aa: 0",
+        "Spearman P(high) vs age: males rho=-0.111 p=0.262 (n=104 mice); females rho=-0.157 p=0.346 (n=38 mice) -- descriptive, uncorrected",
+        "Spearman P(switch | aa) vs age: males rho=-0.009 p=0.924 (n=104 mice); females rho=-0.071 p=0.673 (n=38 mice) -- descriptive, uncorrected",
+        "Spearman median trial duration vs age: males rho=+0.469 p=5.24e-07 (n=104 mice); females rho=+0.049 p=0.771 (n=38 mice) -- descriptive, uncorrected",
+        "Spearman median ITI vs age: males rho=+0.036 p=0.72 (n=104 mice); females rho=-0.095 p=0.572 (n=38 mice) -- descriptive, uncorrected",
+        "medians by sex: {'F': {'p_high': 0.639, 'p_switch_aa': 0.319, 'trialDuration_median': 0.328, 'iti_median': 1.57}, 'M': {'p_high': 0.652, 'p_switch_aa': 0.289, 'trialDuration_median': 0.335, 'iti_median': 1.708}}",
+        "mice per Age_group: {'<12': 41, '12-18': 39, '18-25': 24, '25-40': 22, '>40': 16}; per sex: {'F': {'12-18': 14, '18-25': 1, '25-40': 8, '<12': 15, '>40': 0}, 'M': {'12-18': 25, '18-25': 23, '25-40': 14, '<12': 26, '>40': 16}}",
+        "thyroid-repo NB05 age_trends.csv (Spearman; Holm within the male primary family p_high/tau/p_switch_aa/beta, FDR-BH for every other endpoint x sex): significant only male trialDuration_median rho=+0.50 p_adj=2.8e-05; female p_switch_AA rho=+0.43 p_adj=0.04 (flips under leave-one-animal-out); female p_switch_aA rho=+0.43 p_adj=0.04 (flips under leave-one-animal-out)"
+      ],
+      "caveats": [
+        "Females only cover 3-27 wk of first-exposure age (males 3-95 wk), so sex comparisons at older ages are not possible and the female LOWESS is confined to that range.",
+        "x is log-scaled to spread the many young animals (cohorts cluster at 9-15 wk); LOWESS (frac 0.67) is fit in log-age.",
+        "Cross-sectional: each mouse contributes its first 80-20 exposure only (acquisition, not steady state); measures are the thyroid-repo notebook 05 Hochbaum-style per-animal measures (hochbaum.animal_measures on the late first-exposure sessions), not the state classifier. Trial duration and ITI are per-session medians averaged per mouse (bandit-repo build_session_features) after dropping sessions with median ITI > 3 s; no single-ITI cap is applied there.",
+        "The male LOWESS for P(high) and P(switch) after two losses is inverted-U (highest at ~10-30 wk, lower at 2-5 wk and 60+ wk), which a monotone Spearman test does not capture; the 60+ wk group has 9 males.",
+        "Notebook 05 of the thyroid repo found no male age trend surviving multiple-comparison correction except trial duration (rho 0.50, FDR-BH p_adj 2.8e-05; the Holm-corrected primary family p_high/tau/p_switch_aa/beta was all n.s.). In females p_switch_AA and p_switch_aA reached FDR p_adj 0.04 but flip under leave-one-animal-out, so NB05 treats them as fragile. The Spearman values here are the same descriptive statistics, uncorrected."
+      ]
+    }
+  ],
+  "not_built": [],
+  "log": {
+    "blocks_total": 576,
+    "blocks_include_in_means": 565,
+    "age_bin_labels": [
+      "<30",
+      "30\u201350",
+      "50\u201370",
+      "70\u201390",
+      "90\u2013110",
+      "\u2265110"
+    ],
+    "s3_05_sessions_excluded_median_iti_gt3s": 37,
+    "s3_05_sessions_total": 7476,
+    "s3_05_trials_excluded_iti_gt60s": 2075,
+    "s3_05_trials_excluded_iti_gt60s_frac": 0.00067,
+    "s3_05_trials_kept": 3112318
+  },
+  "kappa_log": {
+    "n_blocks": 576,
+    "n_fitted": 576,
+    "budget_exceeded": false,
+    "budget_min": 40.0,
+    "elapsed_s": 289.4,
+    "n_restarts": 3,
+    "n_jobs": 8,
+    "model": "run_pipeline.fit_sticky_model (qlearn_sticky_nll: alpha, beta, kappa; L-BFGS-B; Q0 = 0.5/0.5, no forgetting, Q carried across sessions within a block)",
+    "trial_order": "chronological (Date, Session ID, Trial) within each (Mouse, retrain) block",
+    "fits_csv": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/cache/sticky_fits_by_block.csv",
+    "n_at_bound": 134,
+    "at_bound_breakdown": {
+      "none": 442,
+      "alpha": 72,
+      "alpha,beta": 62
+    },
+    "n_not_converged": 1,
+    "mean_fit_seconds": 4.0
+  }
+}

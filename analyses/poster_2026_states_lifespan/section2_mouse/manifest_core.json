@@ -1,0 +1,159 @@
+{
+  "figures": [
+    {
+      "id": "S2_01",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section2_mouse/figures/S2_01_block_lengths.svg",
+      "title": "Block lengths across the three datasets",
+      "description": "Three stacked histograms (fraction of blocks per log-spaced bin) of block length for the marmoset 2-ABT data, Celia Beron's 6 mice and the WCL 7-mouse cohort, on a shared log x. Dashed line = median. Each row's title carries its dataset size (animals / sessions / trials) and the number of blocks in the histogram.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/RA6_9010_vs_8020/block_lengths_marmoset.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/RA6_9010_vs_8020/block_lengths_mouse.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/cross_species_comparison/matched_volatility_cohort1/block_lengths_wcl.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/RA6_9010_vs_8020/session_trial_counts_marmoset.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/RA6_9010_vs_8020/session_trial_counts_mouse.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/cross_species_comparison/matched_volatility_cohort1/session_trial_counts_wcl.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/RA6_9010_vs_8020/manifest.json",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/cross_species_comparison/matched_volatility_cohort1/manifest.json"
+      ],
+      "key_numbers": [
+        "Marmoset: median block 20, mean 20.0, max 35, 6,665 blocks; 5 animals / 380 sessions / 130,452 trials (block_lengths_marmoset.csv; session_trial_counts_*.csv)",
+        "Mouse (Beron): median block 33, mean 47.5, max 447, 8,060 blocks; 6 mice / 525 sessions / 378,351 trials (block_lengths_mouse.csv; session_trial_counts_*.csv)",
+        "Mouse (WCL): median block 27, mean 27.8, max 66, 3,919 blocks; 7 mice / 238 sessions / 108,416 trials (block_lengths_wcl.csv (90-10 & 80-20 only); session_trial_counts_*.csv)"
+      ],
+      "caveats": [
+        "x axis is log-scaled (Beron blocks run 1-447 trials; marmoset blocks are a fixed 20) and each row has its own y (fraction of blocks) because the marmoset distribution is a spike at 20 that would flatten the mouse rows in a single overlay.",
+        "WCL row uses the 90-10 and 80-20 sessions only (3,919 blocks, median 27), matching the cohort manifest's block_length_summary (count 3919, median 27). The 22 WCL 100-0 shaping sessions (98 blocks, incl. one 409-trial anomalous block) are excluded, so the dataset size shown is 238 sessions / 108,416 trials rather than the 260 sessions / 112,752 trials of the full WCL file.",
+        "Marmoset counts include all three uncued conditions (100-0, 90-10, 80-20) exactly as in RA6 session_trial_counts_marmoset.csv (380 sessions / 130,452 trials; 6,665 blocks after the manifest's 352 BlockCount-glitch trials were dropped). Marmoset block lengths >20 (max 35) are a handful of 100-0 sessions only.",
+        "Beron 6 mice / 525 sessions / 378,351 trials verified against session_trial_counts_mouse.csv and the RA6 manifest (block_length_mouse_summary: n 8060, median 33, max 447)."
+      ],
+      "size_in": "10.1 x 7.3"
+    },
+    {
+      "id": "S2_02",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section2_mouse/figures/S2_02_mouse_example_session.svg",
+      "title": "Representative mouse session, 5 states",
+      "description": "One Beron mouse session (m6_10: mouse m6, 90-10, 456 trials) in the Fig 7a / S1_03 layout: high-probability side per block (top), choice raster with rewarded vs unrewarded trials, rolling 5-trial accuracy with block transitions dashed, and the trial-by-trial state strip from classify_state_updated_noAdapting with the marmoset thresholds (canonical state colors).",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/cross_species_comparison/outputs/marmoset_thresholds/df_classified.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/cross_species_comparison/run_pipeline.py",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/cross_species_comparison/run_pipeline_marmoset.py"
+      ],
+      "key_numbers": [
+        "Session m6_10 (mouse m6, condition 90-10): 456 trials, 15 blocks (df_classified.csv, marmoset thresholds)",
+        "Exploitation: 301 trials (66.0%) (df_classified.csv)",
+        "Directed Exploration: 39 trials (8.6%) (df_classified.csv)",
+        "Random Exploration: 8 trials (1.8%) (df_classified.csv)",
+        "Left Bias: 42 trials (9.2%) (df_classified.csv)",
+        "Right Bias: 64 trials (14.0%) (df_classified.csv)",
+        "Unknown (first trials, rolling window not yet filled): 2 trials, drawn light grey (df_classified.csv)"
+      ],
+      "caveats": [
+        "Mouse rolling accuracy is P(chose the high-probability side) over the trailing 5-trial window (run_pipeline.py add_rolling_features: rolling mean of High_Prob = Decision==Target), whereas the marmoset pipeline's Rolling_Accuracy is the rolling reward rate (run_pipeline_marmoset.py: rolling mean of Outcome_Binary). Under 90-10 the two differ on ~10% of trials; the classifier thresholds (marmoset set) are applied to each species' own definition.",
+        "Left/Right labels follow the pipeline convention Decision 1 = right (Rolling_PRight = rolling mean of Decision), which is what the Left Bias / Right Bias state names rest on; the Beron CSV does not document the physical port mapping (see cross_species_comparison/README.md).",
+        "Session auto-selected as the 300-500-trial Beron session with all five states present and the most Random Exploration trials (8); 15 such sessions exist, 14 of them 90-10. The only 80-20 candidate (m2_77, 467 trials) has 2 Random Exploration trials; pass --session m2_77 to render it instead.",
+        "Trial numbering in df_classified.csv starts at 11 for every session (the Beron export omits the first 10 trials); the x axis is the trial index within the exported session.",
+        "Block colors alternate (Fig 7a convention) and the bar sits at the block's high-probability side; blocks are not numbered (15 blocks in 456 trials would not fit poster-size text)."
+      ],
+      "size_in": "11.2 x 6.9"
+    },
+    {
+      "id": "S2_03",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section2_mouse/figures/S2_03_mouse_kmeans_pca.svg",
+      "title": "K-means recovers the same states in mice",
+      "description": "PCA projection of the held-out test trials' 4-feature behavioral space (signed deviation, choice deviation, rolling accuracy, rolling switch rate), PC1 vs PC2 (left) and PC1 vs PC3 (right), colored by K-means (K=4) cluster mapped to state. Adjusted Rand index between clusters and the rule-based labels (train / test) in the title. Recomputed with the Final Paper Pipeline's run_kmeans_validation on the Beron data via mouse_kmeans_pca_validation.py's steps.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/cross_species_comparison/celia_beron_bandit_data.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/cross_species_comparison/mouse_kmeans_pca_validation.py",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/cross_species_comparison/run_pipeline.py",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/src/behavior_metrics/state_clustering.py",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/src/behavior_metrics/state_classifier.py",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/cross_species_comparison/outputs/mouse_calibrated_thresholds/kmeans_pca_validation_manifest.json",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section2_mouse/cache/S2_03_kmeans_pca_result.pkl"
+      ],
+      "key_numbers": [
+        "ARI train 0.853, test 0.855 (recomputed; manifest 0.853 / 0.855) (kmeans_pca_validation_manifest.json)",
+        "PC variance explained 52.5% / 25.1% / 20.5% (manifest 52.5% / 25.1% / 20.5%)",
+        "6 mice, 525 sessions, 378,351 trials; train 303,093 / test 74,208 trials (80/20 session split, seed 42)",
+        "Points plotted: 3,150 = up to 30 trials per held-out test session (pipeline's own pca_plot_subsample_per_session); 105 test sessions",
+        "Fraction of plotted points whose K-means cluster equals the rule-based classify_state_v3 label: 0.937",
+        "K used = 4 (silhouette/BIC best k over 2-8 = 8/8, as in the manifest)"
+      ],
+      "caveats": [
+        "Points are colored by K-means cluster identity (Hungarian-matched to Exploitation / Exploration / Left Bias / Right Bias) as the spec asks; the manuscript's plot_kmeans_pca_scatter colors the same subsample by the rule-based classify_state_v3 label. The two agree on 93.7% of plotted points.",
+        "Target labels are classify_state_v3 (4 states; Exploration not split into Directed/Random) with the mouse_calibrated threshold mapping documented in mouse_kmeans_pca_validation.py; this is the mouse equivalent of Fig 6b, not the 5-state marmoset-threshold classifier used in S2_02/S2_04.",
+        "Points shown are the pipeline's own 30-per-test-session subsample with sigma=0.03 Gaussian jitter (seed 42); ARI and PCA variance are computed on all trials, not the subsample.",
+        "No additional subsampling was needed (SVG < 8 MB).",
+        "Recomputed ARI and PC variances reproduce kmeans_pca_validation_manifest.json to 6 decimals."
+      ],
+      "size_in": "11.8 x 6.0"
+    },
+    {
+      "id": "S2_04",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section2_mouse/figures/S2_04_occupancy_by_reward_probability.svg",
+      "title": "State occupancy across reward probability, both species",
+      "description": "2 x 5 grid: rows = marmoset (100-0 -> 90-10 -> 80-20) and Beron mouse (90-10 -> 80-20 -> 70-30), columns = the five states. Thin colored lines are individual animals (canonical animal colors), black = mean +/- SEM across animals; y is percent of classified trials with limits shared within each column.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/RA6_9010_vs_8020/occupancy_marmoset.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/RA6_9010_vs_8020/occupancy_mouse.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/RA6_9010_vs_8020/manifest.json",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/RA6_9010_vs_8020/lib.py"
+      ],
+      "key_numbers": [
+        "Marmoset Exploitation mean % (SEM): 100-0 63.7 (1.3), 90-10 52.4 (0.9), 80-20 43.7 (1.5) (occupancy_marmoset.csv)",
+        "Marmoset Directed Exploration mean % (SEM): 100-0 11.1 (0.7), 90-10 17.0 (1.1), 80-20 28.5 (2.0) (occupancy_marmoset.csv)",
+        "Marmoset Random Exploration mean % (SEM): 100-0 0.4 (0.1), 90-10 1.2 (0.1), 80-20 6.3 (0.3) (occupancy_marmoset.csv)",
+        "Marmoset Left Bias mean % (SEM): 100-0 12.7 (0.8), 90-10 14.6 (1.2), 80-20 11.5 (2.6) (occupancy_marmoset.csv)",
+        "Marmoset Right Bias mean % (SEM): 100-0 12.2 (0.6), 90-10 14.7 (0.5), 80-20 10.0 (1.5) (occupancy_marmoset.csv)",
+        "Mouse Exploitation mean % (SEM): 90-10 78.6 (0.7), 80-20 76.1 (0.7), 70-30 66.4 (1.0) (occupancy_mouse.csv)",
+        "Mouse Directed Exploration mean % (SEM): 90-10 5.8 (0.4), 80-20 5.1 (0.6), 70-30 5.2 (0.8) (occupancy_mouse.csv)",
+        "Mouse Random Exploration mean % (SEM): 90-10 0.2 (0.0), 80-20 0.3 (0.0), 70-30 0.5 (0.0) (occupancy_mouse.csv)",
+        "Mouse Left Bias mean % (SEM): 90-10 7.9 (0.2), 80-20 9.0 (0.5), 70-30 13.0 (2.2) (occupancy_mouse.csv)",
+        "Mouse Right Bias mean % (SEM): 90-10 7.5 (0.1), 80-20 9.5 (0.8), 70-30 14.9 (3.0) (occupancy_mouse.csv)",
+        "CSV vs RA6 manifest.json occupancy rows: max |diff| marmoset 9.89e-17, mouse 9.71e-17"
+      ],
+      "caveats": [
+        "Occupancy = fraction of a given animal's trials in each state, pooled over that animal's sessions in the condition, with the denominator restricted to the five classified states (Unknown trials excluded; RA6 lib.occupancy_by_id_condition). Means are the unweighted mean across animals and SEM uses n-1.",
+        "The 5-state classifier (classify_state_updated_noAdapting, marmoset thresholds) and 5-trial rolling features are identical across species, but rolling accuracy is P(high-prob choice) for mice and reward rate for marmosets (see S2_02 caveats).",
+        "Shared y limits per column (state), so Random Exploration (max ~7%) is on its own scale; the mouse 70-30 point for m6 rests on only 6 sessions (flagged unstable=False in the manifest, but the smallest cell).",
+        "Marmoset 100-0 and 90-10 sessions here are the uncued-reversal sessions used in the RA6 analysis (cued 100-0 VDT sessions excluded), 5 cohort marmosets only.",
+        "The RA6 manifest stores per-animal occupancy rows, not condition means; the means above were computed from those rows and the CSVs match the manifest rows exactly.",
+        "x tick labels give the better option's reward probability only (100 / 90 / 80 for marmoset = the 100-0, 90-10, 80-20 conditions; 90 / 80 / 70 for mouse = 90-10, 80-20, 70-30) because the full 'xx-yy' names did not fit three-abreast at 18 pt in a 5-column grid; the worse option is always the complement."
+      ],
+      "size_in": "12.0 x 7.4"
+    }
+  ],
+  "scripts": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section2_mouse/build_section2_core.py"
+  ],
+  "not_built": [],
+  "notes": "Section 2 core figures (S2_01-S2_04). SVGs have text as text (svg.fonttype=none), Arial, poster-native sizes; PNG previews alongside. S2_03 recomputes the K-means/PCA validation through the pipeline's own functions and caches the result in cache/S2_03_kmeans_pca_result.pkl (--recompute to redo). Beron data and all CSV inputs are local; no network volume needed.",
+  "extra": {
+    "S2_01": {
+      "svg_mb": 0.055989
+    },
+    "S2_03": {
+      "svg_mb": 1.030094
+    },
+    "S2_02": {
+      "svg_mb": 0.113548,
+      "session": {
+        "session": "m6_10",
+        "mouse": "m6",
+        "condition": "90-10",
+        "n_trials": 456,
+        "n_blocks": 15,
+        "state_counts": {
+          "Exploitation": 301,
+          "Right Bias": 64,
+          "Left Bias": 42,
+          "Directed Exploration": 39,
+          "Random Exploration": 8,
+          "Unknown": 2
+        }
+      }
+    },
+    "S2_04": {
+      "svg_mb": 0.103312
+    }
+  }
+}

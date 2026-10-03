@@ -1,0 +1,83 @@
+{
+  "figures": [
+    {
+      "id": "S1_01",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_01_task_progression.svg",
+      "title": "Task progression: VDT \u2192 VDT with reversals \u2192 2-ABT",
+      "description": "Schematic of the three touchscreen stages drawn side by side. For each stage a timeline of P(reward) for the two options across 4 blocks of 20 trials: VDT = 1/0 with cued block changes (new stimulus pair in new quadrants, solid vertical line); VDT with reversals = the same two stimuli at fixed positions, 1/0 reversing at uncued points (dashed); 2-ABT = two identical stimuli at fixed positions, 0.8/0.2 reversing at uncued points. Mini screens above each block show the stimuli and their positions. Deterministic stages use COND_COLORS['100-0'], the 2-ABT uses COND_COLORS['80-20'].",
+      "data_sources": [
+        "manuscript_full.txt (Methods: Task Design, Task Progression; scratchpad extract)",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/notebooks/Fig1.ipynb (panel a legend)",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/notebooks/Fig2.ipynb (panel a legend)",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/notebooks/Fig3.ipynb (panel a legend)"
+      ],
+      "key_numbers": [
+        "P(reward) 1 / 0 in VDT and VDT with reversals; 0.8 / 0.2 in the 2-ABT (Methods, Fig 1-3 legends)",
+        "Block length drawn as 20 trials x 4 blocks for illustration only (Methods: blocks are of variable length)"
+      ],
+      "caveats": [
+        "Schematic, not data: block lengths and the number of blocks are illustrative; real blocks were of variable length.",
+        "The Fig 2 legend notes that in the reversal stage a reversal block was followed by a cued transition to two new stimuli in new locations; the schematic shows only the uncued reversals, as specified.",
+        "Stimulus shapes/positions are placeholders chosen to convey 'new pair, new quadrants' (VDT), 'same pair, fixed positions' (reversals) and 'identical stimuli, fixed positions' (2-ABT); they are not the actual stimuli."
+      ],
+      "size_in": "12.0 x 6.4"
+    },
+    {
+      "id": "S1_02",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_02_trials_per_task.svg",
+      "title": "Trials per session and total trials per task",
+      "description": "Left: trials per session (mean across that animal's sessions), one dot per animal in the marmoset animal colours, with the across-animal mean \u00b1 SEM as a bar; animals with < 5 sessions are open circles (same convention as analyses/task_overview). Right: total trials per task with n sessions and n animals annotated. Bars are tinted by reward schedule (deterministic 100-0 vs probabilistic). Task order VDT, VDT with reversals, 2-ABT. Colony-wide (10 animals across tasks), not restricted to the 5-animal 2-ABT cohort.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/task_overview/per_animal_trials_by_task.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/task_overview/task_totals.csv",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/task_overview/build_task_overview.py"
+      ],
+      "key_numbers": [
+        "VDT: 39,776 trials, 106 sessions, 4 animals; mean trials/session across animals = 285.0 \u00b1 80.9 SEM (task_totals.csv / per_animal_trials_by_task.csv)",
+        "VDT-reversal: 81,271 trials, 368 sessions, 10 animals; mean trials/session across animals = 214.3 \u00b1 29.7 SEM (task_totals.csv / per_animal_trials_by_task.csv)",
+        "2ABT: 145,169 trials, 449 sessions, 7 animals; mean trials/session across animals = 263.8 \u00b1 61.0 SEM (task_totals.csv / per_animal_trials_by_task.csv)",
+        "Unstable (< 5 sessions) animals: VDT 1 (Tuna, 1 session), 2ABT 1 (Coral, 1 session, 3 trials) (per_animal_trials_by_task.csv)"
+      ],
+      "caveats": [
+        "Values are read directly from the task_overview CSVs (computed 2026-09-23 from the Drive merge preprocessed_master_merged_data_with_metadata_20260918.csv); not recomputed here.",
+        "The '2ABT' slice in task_overview includes both 80-20 and 90-10 sessions (Task_Type == 'Reversal'); 'VDT-reversal' is WhereTask at 100-0; 'VDT' is WhatTask at any probability.",
+        "Dots are now coloured by animal (the source figure coloured them by task); the mean \u00b1 SEM bar and open-circle convention are unchanged."
+      ],
+      "size_in": "12.0 x 7.2"
+    },
+    {
+      "id": "S1_04",
+      "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/figures/S1_04_state_definitions.svg",
+      "title": "How states are defined",
+      "description": "Left: the rolling-accuracy x rolling-switch-rate plane with the regions classify_state_v7 assigns when no Bias or Adaptation label applies: Random Exploration (accuracy < 0.4, checked first), Directed Exploration (0.4 \u2264 accuracy \u2264 0.6 and switch rate \u2265 0.2), Exploitation otherwise. Dots mark the values attainable with a full 5-trial window, coloured by assigned state. Right top: the side-bias rule on a rolling-P(right) number line (fires when |P(right) \u2212 expected P(right)| > 0.4; P(right) < 0.4 \u2192 Left Bias, > 0.6 \u2192 Right Bias; expected P(right) = 0.8 or 0.2 in the 2-ABT). Right bottom: the Adaptation window (first 5 trials after a reversal), labelled Fast if \u2265 3 of the 5 trials were rewarded (accuracy \u2265 0.6), else Slow.",
+      "data_sources": [
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/config.yaml (state_taxonomy.classify_updated, adaptation_window, adaptation_fast_accuracy_threshold)",
+        "/Users/kevinmastro/Documents/Github/marmoset_decision_making/Final_Paper_Pipeline/src/behavior_metrics/state_classifier.py (classify_state_v7 branch order)"
+      ],
+      "key_numbers": [
+        "random_exploration_accuracy_threshold = 0.4 (config.yaml)",
+        "directed_exploration_accuracy_threshold = 0.6 (config.yaml)",
+        "directed_exploration_switch_threshold = 0.2 (config.yaml)",
+        "bias_deviation_threshold = 0.4 (config.yaml)",
+        "bias_prright_threshold_low = 0.4 (config.yaml)",
+        "bias_prright_threshold_high = 0.6 (config.yaml)",
+        "rolling_window = 5 (config.yaml)",
+        "adaptation_window = 5 (config.yaml)",
+        "adaptation_fast_accuracy_threshold = 0.6 (config.yaml)"
+      ],
+      "caveats": [
+        "Rolling accuracy is reward-based (rolling mean of Outcome_Binary), per state_features.py; in the 80-20 task this is the reward rate, not P(high-prob choice).",
+        "Bias branch exactness: in classify_state_v7 the sub-branch is 'Left Bias if P(right) < 0.4 else Right Bias' when the better side is right, and 'Right Bias if P(right) > 0.6 else Left Bias' when it is left. With expected P(right) = 0.8/0.2 (2-ABT) a deviation > 0.4 always lands in the drawn zones, so the number line is exact for the 80-20 task; for the 100-0 reconstruction (expected 1.0/0.0) the else-branches can fire for P(right) in [0.4, 0.6] -- not shown.",
+        "Rolling features use min_periods = 3, so the first trials of a session can take values other than multiples of 0.2; the dots show the full-window values only.",
+        "Adaptation labels are assigned only to blocks entered via a detected block transition (a session's opening block is never Adaptation), and the fast/slow label is a block-level property shared by all 5 trials of the window (state_classifier.py docstring).",
+        "The Bias rule is evaluated before the exploration/exploitation rule; Adaptation labels pre-empt both."
+      ],
+      "size_in": "12.0 x 7.2"
+    }
+  ],
+  "scripts": [
+    "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section1_marmoset/build_section1_task.py"
+  ],
+  "not_built": [],
+  "notes": "S1_01 is a drawn schematic; S1_02 restyles existing CSV content; S1_04 encodes the config.yaml thresholds and classify_state_v7 branch order without recomputation."
+}
