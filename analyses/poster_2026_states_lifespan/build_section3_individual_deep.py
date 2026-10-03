@@ -74,10 +74,14 @@ for m in MEAS:
         perms = [list(p) for p in itertools.permutations(range(n))] if n <= 6 else [RNG.permutation(n) for _ in range(2000)]
         null = np.array([np.polyfit(x[list(p)], y, 1)[0] for p in perms])
         pval = float(np.mean(np.abs(null) >= abs(slope) - 1e-12))
+        yr = gm[m].to_numpy(); sr = float(np.polyfit(x, yr, 1)[0]); null_r = np.array([np.polyfit(x[list(p)], yr, 1)[0] for p in perms]); pval_r = float(np.mean(np.abs(null_r) >= abs(sr) - 1e-12))
         rowsB.append({"measure": m, "Mouse": mouse, "sex": gm["sex"].iloc[0], "n_blocks": n, "slope_adj_per10wk": slope, "slope_adj_sd_units": slope / sd_m,
-                      "slope_raw_per10wk": float(np.polyfit(x, gm[m].to_numpy(), 1)[0]), "perm_p": pval, "min_p": 1 / len(perms)})
+                      "slope_raw_per10wk": sr, "perm_p": pval, "perm_p_raw": pval_r, "min_p": 1 / len(perms)})
 B = pd.DataFrame(rowsB); B.to_csv(CACHE / "individual_deep_B_per_mouse_slopes.csv", index=False)
 B["class"] = np.select([(B["perm_p"] < 0.05) & (B["slope_adj_per10wk"] < 0), (B["perm_p"] < 0.05) & (B["slope_adj_per10wk"] > 0)], ["decline", "increase"], "flat")
+B["class_raw"] = np.select([(B["perm_p_raw"] < 0.05) & (B["slope_raw_per10wk"] < 0), (B["perm_p_raw"] < 0.05) & (B["slope_raw_per10wk"] > 0)], ["decline", "increase"], "flat")
+counts_raw = B.groupby("measure")["class_raw"].value_counts().unstack(fill_value=0).reindex(MEAS).reindex(columns=["decline", "flat", "increase"], fill_value=0); counts_raw.to_csv(CACHE / "individual_deep_B_counts_raw.csv")
+print("--- raw-score per-mouse tests"); print(counts_raw.to_string())
 counts = B.groupby("measure")["class"].value_counts().unstack(fill_value=0).reindex(MEAS).reindex(columns=["decline", "flat", "increase"], fill_value=0)
 counts["n_mice"] = counts.sum(axis=1); counts["expected_false_pos"] = (counts["n_mice"] * 0.05).round(1)
 counts.to_csv(CACHE / "individual_deep_B_counts.csv"); print("--- B individually significant mice (>= 4 blocks, exact permutation)"); print(counts.to_string())
@@ -155,17 +159,18 @@ def spaghetti(ax, m, ylabel):
     ax.plot(ages, pr["Intercept"] + pr["age10"] * ages / 10 + pr["exposure"] + pr.get("C(sex)[T.M]", 0.0) * pm, color=ps.DARK, lw=3.5, ls="--", zorder=4)
     ax.set_xlabel("age (weeks)"); ax.set_ylabel(ylabel); return n
 n = spaghetti(axes[0, 0], "win-stay", "P(stay after a win)")
-axes[0, 0].set_title(f"A  One line per mouse: win-stay\n    across life. Red = significant\n    decline ({int(counts.loc['win-stay', 'decline'])} of {n} mice)", loc="left", fontsize=TFS)
+axes[0, 0].set_title(f"A  One line per mouse: win-stay, practice\n    removed. Red = significantly flatter than\n    the practice ramp ({int(counts.loc['win-stay', 'decline'])} of {n}; raw declines: {int(counts_raw.loc['win-stay', 'decline'])})", loc="left", fontsize=TFS)
 n = spaghetti(axes[0, 1], "accuracy", "P(chose the better side)")
-axes[0, 1].set_title(f"B  One line per mouse: accuracy\n    across life ({int(counts.loc['accuracy', 'decline'])} of {n} decline,\n    {int(counts.loc['accuracy', 'increase'])} increases)", loc="left", fontsize=TFS)
+axes[0, 1].set_title(f"B  Same for accuracy ({int(counts.loc['accuracy', 'decline'])} of {n} flatter than\n    the ramp; in RAW scores {int(counts_raw.loc['accuracy', 'decline'])} decline and\n    {int(counts_raw.loc['accuracy', 'increase'])} improve)", loc="left", fontsize=TFS)
 axes[0, 1].legend(handles=[Line2D([], [], color=CC["decline"], lw=2.2, label="significant decline"), Line2D([], [], color=CC["increase"], lw=2.2, label="significant increase"),
                            Line2D([], [], color=CC["flat"], lw=1.2, label="no significant change"), Line2D([], [], color=ps.DARK, lw=3, ls="--", label="population average")],
                   frameon=False, fontsize=ps.FS_LEGEND - 3, loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2)
 ax = axes[0, 2]; yy = np.arange(len(counts))[::-1]
-ax.barh(yy + 0.2, counts["decline"], 0.4, color=CC["decline"], label="significant decline"); ax.barh(yy - 0.2, counts["increase"], 0.4, color=CC["increase"], label="significant increase")
+ax.barh(yy + 0.2, counts["decline"], 0.4, color=CC["decline"], label="flatter than the practice ramp (adjusted)"); ax.barh(yy - 0.2, counts["increase"], 0.4, color=CC["increase"], label="steeper than the practice ramp (adjusted)")
+ax.barh(yy + 0.2, counts_raw["decline"], 0.4, fill=False, edgecolor=CC["decline"], lw=2, label="raw decline"); ax.barh(yy - 0.2, counts_raw["increase"], 0.4, fill=False, edgecolor=CC["increase"], lw=2, label="raw increase")
 ax.axvline(counts["expected_false_pos"].iloc[0], color=ps.DARK, ls=":", lw=2.2, label="expected by chance")
 ax.set_yticks(yy); ax.set_yticklabels([SHORT[m] for m in counts.index]); ax.set_xlabel(f"number of mice (of {int(counts['n_mice'].iloc[0])})")
-ax.set_title("C  How many mice change\n    significantly on their own,\n    for each measure", loc="left", fontsize=TFS); ax.legend(frameon=False, fontsize=ps.FS_LEGEND - 3, loc="upper left", bbox_to_anchor=(0.15, -0.2), ncol=1)
+ax.set_title("C  Per-mouse tests: filled = significantly\n    flatter/steeper than the practice ramp;\n    hollow = significant change in RAW scores", loc="left", fontsize=TFS); ax.legend(frameon=False, fontsize=ps.FS_LEGEND - 3, loc="upper left", bbox_to_anchor=(0.15, -0.2), ncol=1)
 def convergence(ax, m, ylabel, ytop):
     d = adjusted(m); b0 = base[m].dropna(); ter = pd.qcut(b0, 3, labels=["started low", "started mid", "started high"])
     d = d[d["Mouse"].isin(b0.index)].copy(); d["group"] = d["Mouse"].map(ter)
@@ -197,7 +202,7 @@ man = {"scripts": [str(HERE / "build_section3_individual_deep.py")], "not_built"
                     "description": "A-B: one line per mouse, win-stay and accuracy across age with the practice effect removed; red = significant individual decline (exact permutation), dashed = population average. C: number of mice with a significant change per measure, dotted = chance. D-E: mice grouped by their first-exposure block converge with age (win-stay, ITI). F: first-block ITI predicts later win-stay decline. Model statistics are in cache/individual_deep_*.csv.",
                     "data_sources": ["cache/individual_block_scores.csv"],
                     "key_numbers": {"random_slopes": {r["measure"]: {k: (round(v, 3) if isinstance(v, float) else v) for k, v in r.items() if k != "measure"} for r in rowsA},
-                                    "counts": {m: counts.loc[m, ["decline", "flat", "increase"]].astype(int).tolist() for m in counts.index},
+                                    "counts": {m: counts.loc[m, ["decline", "flat", "increase"]].astype(int).tolist() for m in counts.index}, "counts_raw": {m: counts_raw.loc[m, ["decline", "flat", "increase"]].astype(int).tolist() for m in counts_raw.index},
                                     "level_vs_slope": {r["measure"]: [round(r["rho_level_vs_slope"], 3), round(r["p"], 4)] for r in rowsC},
                                     "early_predictors_q_lt_0_1": D[D["q_fdr"] < 0.1][["predictor_first_exposure", "later_slope_of", "rho", "q_fdr"]].round(3).to_dict("records"),
                                     "quadratic": {r["measure"]: [round(r["quad"], 3), round(r["quad_p"], 4)] for r in rowsE},

@@ -1,0 +1,421 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_identification.py"
+ ],
+ "not_built": [],
+ "notes": "identification of the age effect (H1, H2, H4, H5)",
+ "figures": [
+  {
+   "id": "S3_26",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_26_identification.svg",
+   "title": "Where the age effect comes from: raw trajectories, between vs within mice, retention gaps",
+   "size_in": "18 x 11.5",
+   "description": "A: raw accuracy by re-exposure for KM start groups and the other cohorts. B: same mice raw earliest vs latest, young vs old starters. C: between-mouse mean accuracy vs mean age. D: within-mouse deviations (age and practice collinear). E-F: change since previous block vs gap length.",
+   "data_sources": [
+    "cache/individual_block_scores.csv",
+    "cache/sticky_fits_by_block.csv",
+    "cache/trials_classified_marmoset_thresholds.parquet"
+   ],
+   "key_numbers": {
+    "within_mouse_r_age_exposure_median": 0.996,
+    "mundlak": [
+     {
+      "measure": "accuracy",
+      "age_pooled": -0.186,
+      "age_pooled_p": 0.0,
+      "age_within": -0.276,
+      "age_within_p": 0.0,
+      "age_between": -0.096,
+      "age_between_p": 0.043,
+      "age_between_expsplit": -0.071,
+      "age_between_expsplit_p": 0.151,
+      "exp_within": 0.535,
+      "exp_between": 0.308
+     },
+     {
+      "measure": "win-stay",
+      "age_pooled": -0.122,
+      "age_pooled_p": 0.001,
+      "age_within": -0.12,
+      "age_within_p": 0.016,
+      "age_between": -0.124,
+      "age_between_p": 0.005,
+      "age_between_expsplit": -0.098,
+      "age_between_expsplit_p": 0.029,
+      "exp_within": 0.506,
+      "exp_between": 0.213
+     },
+     {
+      "measure": "lose-switch",
+      "age_pooled": -0.085,
+      "age_pooled_p": 0.033,
+      "age_within": -0.161,
+      "age_within_p": 0.001,
+      "age_between": 0.001,
+      "age_between_p": 0.986,
+      "age_between_expsplit": -0.004,
+      "age_between_expsplit_p": 0.938,
+      "exp_within": 0.136,
+      "exp_between": 0.179
+     },
+     {
+      "measure": "LR reward weight lag 1",
+      "age_pooled": -0.184,
+      "age_pooled_p": 0.0,
+      "age_within": -0.296,
+      "age_within_p": 0.0,
+      "age_between": -0.096,
+      "age_between_p": 0.02,
+      "age_between_expsplit": -0.083,
+      "age_between_expsplit_p": 0.055,
+      "exp_within": 0.581,
+      "exp_between": 0.433
+     },
+     {
+      "measure": "median ITI (s)",
+      "age_pooled": -0.116,
+      "age_pooled_p": 0.001,
+      "age_within": -0.148,
+      "age_within_p": 0.001,
+      "age_between": -0.069,
+      "age_between_p": 0.169,
+      "age_between_expsplit": -0.122,
+      "age_between_expsplit_p": 0.016,
+      "exp_within": -0.174,
+      "exp_between": 0.212
+     },
+     {
+      "measure": "Exploitation occupancy",
+      "age_pooled": -0.15,
+      "age_pooled_p": 0.0,
+      "age_within": -0.223,
+      "age_within_p": 0.0,
+      "age_between": -0.104,
+      "age_between_p": 0.013,
+      "age_between_expsplit": -0.081,
+      "age_between_expsplit_p": 0.058,
+      "exp_within": 0.583,
+      "exp_between": 0.299
+     },
+     {
+      "measure": "Bias occupancy (L+R)",
+      "age_pooled": 0.165,
+      "age_pooled_p": 0.0,
+      "age_within": 0.259,
+      "age_within_p": 0.0,
+      "age_between": 0.077,
+      "age_between_p": 0.103,
+      "age_between_expsplit": 0.058,
+      "age_between_expsplit_p": 0.237,
+      "exp_within": -0.47,
+      "exp_between": -0.291
+     }
+    ],
+    "gap": [
+     {
+      "measure": "accuracy",
+      "n_blocks": 418,
+      "age_no_gap": -0.186,
+      "age_with_gap": -0.135,
+      "age_with_gap_p": 0.002,
+      "gap_per10wk": -0.125,
+      "gap_p": 0.029,
+      "age_with_gap_cohort": -0.195,
+      "age_with_gap_cohort_p": 0.0,
+      "gap_with_cohort": -0.064,
+      "gap_with_cohort_p": 0.311
+     },
+     {
+      "measure": "win-stay",
+      "n_blocks": 418,
+      "age_no_gap": -0.122,
+      "age_with_gap": -0.096,
+      "age_with_gap_p": 0.018,
+      "gap_per10wk": -0.09,
+      "gap_p": 0.131,
+      "age_with_gap_cohort": -0.054,
+      "age_with_gap_cohort_p": 0.219,
+      "gap_with_cohort": -0.157,
+      "gap_with_cohort_p": 0.019
+     },
+     {
+      "measure": "lose-switch",
+      "n_blocks": 418,
+      "age_no_gap": -0.085,
+      "age_with_gap": -0.066,
+      "age_with_gap_p": 0.167,
+      "gap_per10wk": -0.043,
+      "gap_p": 0.468,
+      "age_with_gap_cohort": -0.149,
+      "age_with_gap_cohort_p": 0.002,
+      "gap_with_cohort": 0.051,
+      "gap_with_cohort_p": 0.431
+     },
+     {
+      "measure": "LR reward weight lag 1",
+      "n_blocks": 417,
+      "age_no_gap": -0.184,
+      "age_with_gap": -0.125,
+      "age_with_gap_p": 0.001,
+      "gap_per10wk": -0.188,
+      "gap_p": 0.001,
+      "age_with_gap_cohort": -0.17,
+      "age_with_gap_cohort_p": 0.0,
+      "gap_with_cohort": -0.124,
+      "gap_with_cohort_p": 0.048
+     },
+     {
+      "measure": "median ITI (s)",
+      "n_blocks": 418,
+      "age_no_gap": -0.116,
+      "age_with_gap": -0.09,
+      "age_with_gap_p": 0.052,
+      "gap_per10wk": -0.047,
+      "gap_p": 0.364,
+      "age_with_gap_cohort": -0.182,
+      "age_with_gap_cohort_p": 0.0,
+      "gap_with_cohort": 0.053,
+      "gap_with_cohort_p": 0.337
+     },
+     {
+      "measure": "Exploitation occupancy",
+      "n_blocks": 418,
+      "age_no_gap": -0.15,
+      "age_with_gap": -0.12,
+      "age_with_gap_p": 0.002,
+      "gap_per10wk": -0.122,
+      "gap_p": 0.044,
+      "age_with_gap_cohort": -0.149,
+      "age_with_gap_cohort_p": 0.0,
+      "gap_with_cohort": -0.095,
+      "gap_with_cohort_p": 0.166
+     },
+     {
+      "measure": "Bias occupancy (L+R)",
+      "n_blocks": 418,
+      "age_no_gap": 0.165,
+      "age_with_gap": 0.126,
+      "age_with_gap_p": 0.004,
+      "gap_per10wk": 0.104,
+      "gap_p": 0.079,
+      "age_with_gap_cohort": 0.19,
+      "age_with_gap_cohort_p": 0.0,
+      "gap_with_cohort": 0.032,
+      "gap_with_cohort_p": 0.62
+     }
+    ],
+    "startgroup_inference": [
+     {
+      "measure": "accuracy",
+      "n_blocks": 181,
+      "n_mice": 37,
+      "age_mouseRI": -0.228,
+      "age_mouseRI_p": 0.0,
+      "age_startgroupRI": -0.206,
+      "age_startgroupRI_p": 0.0,
+      "age_cluster_robust_p": 0.0,
+      "exposure": 0.258
+     },
+     {
+      "measure": "win-stay",
+      "n_blocks": 181,
+      "n_mice": 37,
+      "age_mouseRI": -0.114,
+      "age_mouseRI_p": 0.042,
+      "age_startgroupRI": -0.109,
+      "age_startgroupRI_p": 0.112,
+      "age_cluster_robust_p": 0.024,
+      "exposure": 0.222
+     },
+     {
+      "measure": "lose-switch",
+      "n_blocks": 181,
+      "n_mice": 37,
+      "age_mouseRI": -0.148,
+      "age_mouseRI_p": 0.012,
+      "age_startgroupRI": -0.141,
+      "age_startgroupRI_p": 0.051,
+      "age_cluster_robust_p": 0.053,
+      "exposure": 0.112
+     },
+     {
+      "measure": "LR reward weight lag 1",
+      "n_blocks": 181,
+      "n_mice": 37,
+      "age_mouseRI": -0.211,
+      "age_mouseRI_p": 0.0,
+      "age_startgroupRI": -0.192,
+      "age_startgroupRI_p": 0.0,
+      "age_cluster_robust_p": 0.0,
+      "exposure": 0.284
+     },
+     {
+      "measure": "median ITI (s)",
+      "n_blocks": 181,
+      "n_mice": 37,
+      "age_mouseRI": -0.233,
+      "age_mouseRI_p": 0.0,
+      "age_startgroupRI": -0.235,
+      "age_startgroupRI_p": 0.0,
+      "age_cluster_robust_p": 0.0,
+      "exposure": 0.054
+     },
+     {
+      "measure": "Exploitation occupancy",
+      "n_blocks": 181,
+      "n_mice": 37,
+      "age_mouseRI": -0.189,
+      "age_mouseRI_p": 0.0,
+      "age_startgroupRI": -0.175,
+      "age_startgroupRI_p": 0.0,
+      "age_cluster_robust_p": 0.0,
+      "exposure": 0.216
+     },
+     {
+      "measure": "Bias occupancy (L+R)",
+      "n_blocks": 181,
+      "n_mice": 37,
+      "age_mouseRI": 0.205,
+      "age_mouseRI_p": 0.0,
+      "age_startgroupRI": 0.192,
+      "age_startgroupRI_p": 0.0,
+      "age_cluster_robust_p": 0.0,
+      "exposure": -0.214
+     }
+    ],
+    "truncation": [
+     {
+      "truncation": "first 100 trials",
+      "measure": "accuracy",
+      "n_blocks": 418,
+      "age": -0.179,
+      "age_p": 0.0,
+      "exposure": 0.312,
+      "age_with_trials_per_session": NaN,
+      "age_with_tps_p": NaN,
+      "tps_coef": NaN,
+      "tps_p": NaN
+     },
+     {
+      "truncation": "first 100 trials",
+      "measure": "win-stay",
+      "n_blocks": 418,
+      "age": -0.042,
+      "age_p": 0.221,
+      "exposure": 0.295,
+      "age_with_trials_per_session": NaN,
+      "age_with_tps_p": NaN,
+      "tps_coef": NaN,
+      "tps_p": NaN
+     },
+     {
+      "truncation": "first 200 trials",
+      "measure": "accuracy",
+      "n_blocks": 418,
+      "age": -0.184,
+      "age_p": 0.0,
+      "exposure": 0.322,
+      "age_with_trials_per_session": NaN,
+      "age_with_tps_p": NaN,
+      "tps_coef": NaN,
+      "tps_p": NaN
+     },
+     {
+      "truncation": "first 200 trials",
+      "measure": "win-stay",
+      "n_blocks": 418,
+      "age": -0.065,
+      "age_p": 0.06,
+      "exposure": 0.322,
+      "age_with_trials_per_session": NaN,
+      "age_with_tps_p": NaN,
+      "tps_coef": NaN,
+      "tps_p": NaN
+     },
+     {
+      "truncation": "all trials",
+      "measure": "accuracy",
+      "n_blocks": 418,
+      "age": -0.186,
+      "age_p": 0.0,
+      "exposure": 0.332,
+      "age_with_trials_per_session": -0.13,
+      "age_with_tps_p": 0.001,
+      "tps_coef": 0.276,
+      "tps_p": 0.0
+     },
+     {
+      "truncation": "all trials",
+      "measure": "win-stay",
+      "n_blocks": 418,
+      "age": -0.122,
+      "age_p": 0.001,
+      "exposure": 0.359,
+      "age_with_trials_per_session": -0.045,
+      "age_with_tps_p": 0.197,
+      "tps_coef": 0.5,
+      "tps_p": 0.0
+     }
+    ],
+    "attrition": [
+     {
+      "cohort": "Aging_Cohort_KM",
+      "mice_with_first_exposure": 38,
+      "mice_with_any_reexposure": 37,
+      "mice_reaching_retrain_6": 23,
+      "median_blocks": 7.0,
+      "start_age_median_wk": 33.00508706004018,
+      "start_age_range": "10-82",
+      "sex_M": 38,
+      "sex_F": 0
+     },
+     {
+      "cohort": "Aging_Cohort_WCL",
+      "mice_with_first_exposure": 10,
+      "mice_with_any_reexposure": 0,
+      "mice_reaching_retrain_6": 0,
+      "median_blocks": 1.0,
+      "start_age_median_wk": 30.50416541838678,
+      "start_age_range": "10-101",
+      "sex_M": 10,
+      "sex_F": 0
+     },
+     {
+      "cohort": "Female_aging",
+      "mice_with_first_exposure": 36,
+      "mice_with_any_reexposure": 34,
+      "mice_reaching_retrain_6": 26,
+      "median_blocks": 7.0,
+      "start_age_median_wk": 16.63251876726587,
+      "start_age_range": "11-30",
+      "sex_M": 12,
+      "sex_F": 24
+     },
+     {
+      "cohort": "PT2026_cohort",
+      "mice_with_first_exposure": 34,
+      "mice_with_any_reexposure": 0,
+      "mice_reaching_retrain_6": 0,
+      "median_blocks": 1.0,
+      "start_age_median_wk": 16.346832440276003,
+      "start_age_range": "7-23",
+      "sex_M": 34,
+      "sex_F": 0
+     },
+     {
+      "cohort": "young_cohort",
+      "mice_with_first_exposure": 29,
+      "mice_with_any_reexposure": 24,
+      "mice_reaching_retrain_6": 0,
+      "median_blocks": 3.0,
+      "start_age_median_wk": 7.206328261747677,
+      "start_age_range": "6-16",
+      "sex_M": 15,
+      "sex_F": 14
+     }
+    ],
+    "attrition_note": "KM+FA mice at retrain 1: 49 of 71 reached retrain 6; those that did not were older at retrain 1 (median 49 vs 37 wk, Mann-Whitney p = 0.001) with the same retrain-1 accuracy (0.605 vs 0.610)."
+   }
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_lapse_model.py"
+ ],
+ "not_built": [],
+ "notes": "trial-level lapse model and logit win-stay (H3)",
+ "figures": [
+  {
+   "id": "S3_27",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_27_lapse_model.svg",
+   "title": "Lapses, outcome sensitivity and logit-scale win-stay",
+   "size_in": "16 x 12",
+   "description": "A: lapse rate, same mice earliest vs latest, raw. B: reward kernel with and without the lapse term. C: lapse vs age, all blocks. D: win-stay on the logit scale and the level-vs-slope test on that scale.",
+   "data_sources": [
+    "cache/trials_classified_marmoset_thresholds.parquet",
+    "cache/individual_block_scores.csv"
+   ],
+   "key_numbers": {
+    "models": [
+     {
+      "measure": "lapse",
+      "age": -0.0547,
+      "age_p": 0.1332,
+      "exposure": 0.0887,
+      "exp_p": 0.0891,
+      "age_between": -0.0379,
+      "age_between_p": 0.3497,
+      "age_raw_units_per10wk": -0.0012,
+      "exposure_raw_units": 0.0019,
+      "mean": 0.01,
+      "sd": 0.0214
+     },
+     {
+      "measure": "reward weight lag 1 (lapse model)",
+      "age": -0.0868,
+      "age_p": 0.0055,
+      "exposure": 0.2365,
+      "exp_p": 0.0,
+      "age_between": -0.0667,
+      "age_between_p": 0.0421,
+      "age_raw_units_per10wk": -0.0912,
+      "exposure_raw_units": 0.2484,
+      "mean": 1.7095,
+      "sd": 1.0504
+     },
+     {
+      "measure": "choice weight lag 1 (lapse model)",
+      "age": -0.1305,
+      "age_p": 0.0001,
+      "exposure": 0.3045,
+      "exp_p": 0.0,
+      "age_between": -0.0703,
+      "age_between_p": 0.0302,
+      "age_raw_units_per10wk": -0.0996,
+      "exposure_raw_units": 0.2325,
+      "mean": 0.9891,
+      "sd": 0.7636
+     },
+     {
+      "measure": "reward weight lag 1 (no lapse)",
+      "age": -0.1841,
+      "age_p": 0.0,
+      "exposure": 0.374,
+      "exp_p": 0.0,
+      "age_between": -0.0966,
+      "age_between_p": 0.0198,
+      "age_raw_units_per10wk": -0.0652,
+      "exposure_raw_units": 0.1324,
+      "mean": 1.4948,
+      "sd": 0.354
+     },
+     {
+      "measure": "logit win-stay",
+      "age": -0.1287,
+      "age_p": 0.0004,
+      "exposure": 0.3417,
+      "exp_p": 0.0,
+      "age_between": -0.1268,
+      "age_between_p": 0.0042,
+      "age_raw_units_per10wk": -0.0591,
+      "exposure_raw_units": 0.1569,
+      "mean": 3.0275,
+      "sd": 0.4592
+     },
+     {
+      "measure": "win-stay",
+      "age": -0.1223,
+      "age_p": 0.0009,
+      "exposure": 0.3586,
+      "exp_p": 0.0,
+      "age_between": -0.1242,
+      "age_between_p": 0.0045,
+      "age_raw_units_per10wk": -0.0027,
+      "exposure_raw_units": 0.0079,
+      "mean": 0.9496,
+      "sd": 0.022
+     }
+    ],
+    "level_vs_slope_logit": [
+     -0.35055777996021253,
+     0.005216379425762003
+    ],
+    "level_vs_slope_prob": [
+     -0.5502001964191282,
+     3.612874245075249e-06
+    ],
+    "median_lapse": 1.1121629676740874e-07
+   }
+  }
+ ]
+}

@@ -67,7 +67,8 @@ TER = feat.groupby("age_group", observed=True)[[f"{q} (adj)" for q in Q]].agg(["
 cnt = feat.groupby("Mouse").size(); ff = feat[feat["Mouse"].isin(cnt[cnt >= 3].index)].sort_values(["Mouse", "age_wk"])
 early = ff.groupby("Mouse").head(1).set_index("Mouse"); late = ff.groupby("Mouse").tail(1).set_index("Mouse")
 q_s = "replay rewards per session (adj)"; change = (late[q_s] - early[q_s]); pct = 100 * change / early[q_s]
-pd.DataFrame({"early_age": early["age_wk"], "late_age": late["age_wk"], "early": early[q_s], "late": late[q_s], "change": change, "pct": pct}).to_csv(CACHE / "reward_cost_same_mice.csv")
+q_r = "replay rewards per session"; change_raw = (late[q_r] - early[q_r]); pct_raw = 100 * change_raw / early[q_r]
+pd.DataFrame({"early_age": early["age_wk"], "late_age": late["age_wk"], "early": early[q_s], "late": late[q_s], "change": change, "pct": pct, "early_raw": early[q_r], "late_raw": late[q_r], "change_raw": change_raw, "pct_raw": pct_raw}).to_csv(CACHE / "reward_cost_same_mice.csv")
 mq = MOD["replay rewards per 100 trials"]; per_year = mq["age_per10wk"] * 5.2; per_year_sess = MOD["replay rewards per session"]["age_per10wk"] * 5.2
 print(M.round(3)); print(TER.round(2))
 print(f"same mice ({len(early)}): earliest {early[q_s].mean():.1f} vs latest {late[q_s].mean():.1f} rewards/session; median change {change.median():+.1f} ({pct.median():+.1f}%)")
@@ -91,11 +92,12 @@ for mo in early.index:
 ax.errorbar([0, 1], [early[q_s].mean(), late[q_s].mean()], yerr=[early[q_s].sem(), late[q_s].sem()], color=ps.DARK, marker="o", ms=ps.MS + 2, lw=3.5, capsize=4, zorder=5)
 ax.set_xticks([0, 1]); ax.set_xticklabels([f"earliest re-exposure\n(median age {early['age_wk'].median():.0f} wk)", f"latest re-exposure\n(median age {late['age_wk'].median():.0f} wk)"]); ax.set_xlim(-0.3, 1.3)
 ax.set_ylabel(f"rewards per {LBAR:.0f}-trial session\n(strategy replayed)")
-ax.set_title(f"B  The same {len(early)} mice, younger and older:\n    their strategies earn {early[q_s].mean():.0f} vs {late[q_s].mean():.0f}\n    rewards per session", loc="left", fontsize=TFS)
-ax = axes[1, 0]; ax.hist(change, bins=18, color="#8E44AD", alpha=0.85, edgecolor="white")
-ax.axvline(0, color=ps.DARK, lw=1.2); ax.axvline(change.median(), color="#C0392B", lw=2.5, ls="--")
+ax.set_title(f"B  Same {len(early)} mice: practice removed, their\n    strategies earn {early[q_s].mean():.0f} vs {late[q_s].mean():.0f} per session;\n    raw (with practice) {early[q_r].mean():.0f} vs {late[q_r].mean():.0f}", loc="left", fontsize=TFS)
+ax = axes[1, 0]; bins = np.linspace(min(change.min(), change_raw.min()), max(change.max(), change_raw.max()), 20)
+ax.hist(change_raw, bins=bins, color="#BDC3C7", alpha=0.9, edgecolor="white", label="raw (age and practice together)"); ax.hist(change, bins=bins, color="#8E44AD", alpha=0.6, edgecolor="white", label="practice removed (counterfactual)")
+ax.axvline(0, color=ps.DARK, lw=1.2); ax.axvline(change.median(), color="#8E44AD", lw=2.5, ls="--"); ax.axvline(change_raw.median(), color="#7F8C8D", lw=2.5, ls="--"); ax.legend(frameon=False, fontsize=ps.FS_LEGEND - 4, loc="upper left")
 ax.set_xlabel(f"change in rewards per {LBAR:.0f}-trial session\n(latest minus earliest)"); ax.set_ylabel("mice")
-ax.set_title(f"C  Per mouse: median {change.median():+.0f} rewards per session\n    ({pct.median():+.0f}%); {(change < 0).mean() * 100:.0f}% of mice lose rewards", loc="left", fontsize=TFS)
+ax.set_title(f"C  Per mouse: raw change {change_raw.median():+.0f} rewards per session\n    ({(change_raw < 0).mean() * 100:.0f}% lose); with practice removed {change.median():+.0f}\n    ({(change < 0).mean() * 100:.0f}% lose). The cost is relative to practising", loc="left", fontsize=TFS)
 ax = axes[1, 1]; qa = "replay rewards per 100 trials (adj)"
 ax.scatter(feat["age_wk"], feat[qa], color="#8E44AD", s=22, alpha=0.5)
 ages = np.linspace(feat["age_wk"].min(), feat["age_wk"].max(), 20); pm = (feat["sex"] == "M").mean()
@@ -113,6 +115,6 @@ man = {"scripts": [str(HERE / "build_section3_reward_cost.py")], "not_built": []
                     "description": "A: rewards per 100 trials by age tercile, real vs replayed fitted strategies, practice removed. B: same mice earliest vs latest block, rewards per typical session. C: per-mouse change. D: replayed rewards per 100 trials vs age with the mixed-model cost per year.",
                     "data_sources": ["cache/policy_deep_block_features.csv", "cache/trials_classified_marmoset_thresholds.parquet"],
                     "key_numbers": {"models": M.round(4).to_dict("index"), "per_year_rewards_per_100_trials": round(per_year, 3), "per_year_rewards_per_session": round(per_year_sess, 2),
-                                    "same_mice": {"n": int(len(early)), "early_mean": round(float(early[q_s].mean()), 2), "late_mean": round(float(late[q_s].mean()), 2), "median_change": round(float(change.median()), 2), "median_pct": round(float(pct.median()), 2)},
+                                    "same_mice": {"n": int(len(early)), "early_mean": round(float(early[q_s].mean()), 2), "late_mean": round(float(late[q_s].mean()), 2), "median_change": round(float(change.median()), 2), "median_pct": round(float(pct.median()), 2), "early_raw": round(float(early[q_r].mean()), 2), "late_raw": round(float(late[q_r].mean()), 2), "median_change_raw": round(float(change_raw.median()), 2), "pct_lose_raw": round(float((change_raw < 0).mean() * 100), 1)},
                                     "mean_session_length": round(float(LBAR), 1)}}]}
 (SEC / "manifest_reward_cost.json").write_text(json.dumps(man, indent=1)); log("manifest written")

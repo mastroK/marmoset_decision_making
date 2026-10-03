@@ -1,0 +1,174 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_crosscohort_prediction.py"
+ ],
+ "not_built": [],
+ "notes": "cohort-held-out test of the first-block predictor (H6)",
+ "figures": [
+  {
+   "id": "S3_28",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_28_crosscohort_prediction.svg",
+   "title": "Does the first-block predictor transfer across cohorts?",
+   "size_in": "18 x 6.5",
+   "description": "A-B: ridge model trained on one cohort, tested on the other, for the practice-adjusted win-stay slope. C: held-out R2 for all targets, cross-cohort vs pooled leave-one-mouse-out.",
+   "data_sources": [
+    "cache/individual_block_scores.csv",
+    "cache/sticky_fits_by_block.csv"
+   ],
+   "key_numbers": {
+    "results": [
+     {
+      "target": "win-stay slope (practice-adjusted)",
+      "train": "Aging_Cohort_KM",
+      "test": "Female_aging",
+      "n_train": 30,
+      "n_test": 34,
+      "heldout_R2": -0.554,
+      "spearman": 0.412,
+      "spearman_p": 0.015
+     },
+     {
+      "target": "win-stay slope (practice-adjusted)",
+      "train": "Female_aging",
+      "test": "Aging_Cohort_KM",
+      "n_train": 34,
+      "n_test": 30,
+      "heldout_R2": -0.882,
+      "spearman": 0.313,
+      "spearman_p": 0.092
+     },
+     {
+      "target": "win-stay slope (practice-adjusted)",
+      "train": "pooled (leave-one-mouse-out)",
+      "test": "pooled",
+      "n_train": 63,
+      "n_test": 64,
+      "heldout_R2": 0.265,
+      "spearman": 0.593,
+      "spearman_p": 0.0
+     },
+     {
+      "target": "win-stay slope (raw)",
+      "train": "Aging_Cohort_KM",
+      "test": "Female_aging",
+      "n_train": 30,
+      "n_test": 34,
+      "heldout_R2": -0.779,
+      "spearman": 0.365,
+      "spearman_p": 0.034
+     },
+     {
+      "target": "win-stay slope (raw)",
+      "train": "Female_aging",
+      "test": "Aging_Cohort_KM",
+      "n_train": 34,
+      "n_test": 30,
+      "heldout_R2": -1.82,
+      "spearman": 0.293,
+      "spearman_p": 0.116
+     },
+     {
+      "target": "win-stay slope (raw)",
+      "train": "pooled (leave-one-mouse-out)",
+      "test": "pooled",
+      "n_train": 63,
+      "n_test": 64,
+      "heldout_R2": 0.282,
+      "spearman": 0.62,
+      "spearman_p": 0.0
+     },
+     {
+      "target": "logit win-stay slope (practice-adjusted)",
+      "train": "Aging_Cohort_KM",
+      "test": "Female_aging",
+      "n_train": 30,
+      "n_test": 34,
+      "heldout_R2": -0.548,
+      "spearman": 0.231,
+      "spearman_p": 0.188
+     },
+     {
+      "target": "logit win-stay slope (practice-adjusted)",
+      "train": "Female_aging",
+      "test": "Aging_Cohort_KM",
+      "n_train": 34,
+      "n_test": 30,
+      "heldout_R2": -1.884,
+      "spearman": 0.16,
+      "spearman_p": 0.4
+     },
+     {
+      "target": "logit win-stay slope (practice-adjusted)",
+      "train": "pooled (leave-one-mouse-out)",
+      "test": "pooled",
+      "n_train": 63,
+      "n_test": 64,
+      "heldout_R2": 0.121,
+      "spearman": 0.507,
+      "spearman_p": 0.0
+     },
+     {
+      "target": "accuracy slope (practice-adjusted)",
+      "train": "Aging_Cohort_KM",
+      "test": "Female_aging",
+      "n_train": 30,
+      "n_test": 34,
+      "heldout_R2": -0.364,
+      "spearman": 0.151,
+      "spearman_p": 0.394
+     },
+     {
+      "target": "accuracy slope (practice-adjusted)",
+      "train": "Female_aging",
+      "test": "Aging_Cohort_KM",
+      "n_train": 34,
+      "n_test": 30,
+      "heldout_R2": -1.395,
+      "spearman": 0.346,
+      "spearman_p": 0.061
+     },
+     {
+      "target": "accuracy slope (practice-adjusted)",
+      "train": "pooled (leave-one-mouse-out)",
+      "test": "pooled",
+      "n_train": 63,
+      "n_test": 64,
+      "heldout_R2": 0.1,
+      "spearman": 0.378,
+      "spearman_p": 0.002
+     },
+     {
+      "target": "accuracy slope (raw)",
+      "train": "Aging_Cohort_KM",
+      "test": "Female_aging",
+      "n_train": 30,
+      "n_test": 34,
+      "heldout_R2": -0.599,
+      "spearman": 0.114,
+      "spearman_p": 0.523
+     },
+     {
+      "target": "accuracy slope (raw)",
+      "train": "Female_aging",
+      "test": "Aging_Cohort_KM",
+      "n_train": 34,
+      "n_test": 30,
+      "heldout_R2": -1.925,
+      "spearman": 0.34,
+      "spearman_p": 0.066
+     },
+     {
+      "target": "accuracy slope (raw)",
+      "train": "pooled (leave-one-mouse-out)",
+      "test": "pooled",
+      "n_train": 63,
+      "n_test": 64,
+      "heldout_R2": 0.116,
+      "spearman": 0.394,
+      "spearman_p": 0.001
+     }
+    ]
+   }
+  }
+ ]
+}

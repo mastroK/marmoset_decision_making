@@ -496,7 +496,7 @@ Builder notes:
 
 ## Section 3 — States across the mouse lifespan
 
-Scripts: `build_section3_artifact_control.py`, `build_section3_block_position.py`, `build_section3_deconfound.py`, `build_section3_fingerprint_biology.py`, `build_section3_individual.py`, `build_section3_individual_deep.py`, `build_section3_plasticity.py`, `build_section3_policy_deep.py`, `build_section3_predict_decline.py`, `build_section3_reward_cost.py`, `build_section3_satiety.py`, `build_section3_session_inference.py`, `build_section3_sex_within_schedule.py`
+Scripts: `build_section3_artifact_control.py`, `build_section3_block_position.py`, `build_section3_crosscohort_prediction.py`, `build_section3_deconfound.py`, `build_section3_fingerprint_biology.py`, `build_section3_identification.py`, `build_section3_individual.py`, `build_section3_individual_deep.py`, `build_section3_lapse_model.py`, `build_section3_plasticity.py`, `build_section3_policy_deep.py`, `build_section3_predict_decline.py`, `build_section3_reward_cost.py`, `build_section3_satiety.py`, `build_section3_session_inference.py`, `build_section3_sex_within_schedule.py`
 
 ### S3_01 — Age coverage of the longitudinal and cross-sectional mice
 `section3_lifespan/figures/S3_01_age_coverage.svg`  (10 x 8)
@@ -1053,6 +1053,7 @@ Data: `cache/individual_block_scores.csv`
 Key numbers:
 - random_slopes
 - counts
+- counts_raw
 - level_vs_slope
 - early_predictors_q_lt_0_1
 - quadratic
@@ -1109,12 +1110,54 @@ Key numbers:
 - same_mice
 - mean_session_length
 
+### S3_26 — Where the age effect comes from: raw trajectories, between vs within mice, retention gaps
+`section3_lifespan/figures/S3_26_identification.svg`  (18 x 11.5)
+
+A: raw accuracy by re-exposure for KM start groups and the other cohorts. B: same mice raw earliest vs latest, young vs old starters. C: between-mouse mean accuracy vs mean age. D: within-mouse deviations (age and practice collinear). E-F: change since previous block vs gap length.
+
+Data: `cache/individual_block_scores.csv`; `cache/sticky_fits_by_block.csv`; `cache/trials_classified_marmoset_thresholds.parquet`
+
+Key numbers:
+- within_mouse_r_age_exposure_median
+- mundlak
+- gap
+- startgroup_inference
+- truncation
+- attrition
+- attrition_note
+
+### S3_27 — Lapses, outcome sensitivity and logit-scale win-stay
+`section3_lifespan/figures/S3_27_lapse_model.svg`  (16 x 12)
+
+A: lapse rate, same mice earliest vs latest, raw. B: reward kernel with and without the lapse term. C: lapse vs age, all blocks. D: win-stay on the logit scale and the level-vs-slope test on that scale.
+
+Data: `cache/trials_classified_marmoset_thresholds.parquet`; `cache/individual_block_scores.csv`
+
+Key numbers:
+- models
+- level_vs_slope_logit
+- level_vs_slope_prob
+- median_lapse
+
+### S3_28 — Does the first-block predictor transfer across cohorts?
+`section3_lifespan/figures/S3_28_crosscohort_prediction.svg`  (18 x 6.5)
+
+A-B: ridge model trained on one cohort, tested on the other, for the practice-adjusted win-stay slope. C: held-out R2 for all targets, cross-cohort vs pooled leave-one-mouse-out.
+
+Data: `cache/individual_block_scores.csv`; `cache/sticky_fits_by_block.csv`
+
+Key numbers:
+- results
+
 Builder notes:
 - manifest_artifact.json: classifier-artifact control for the aging signature
 - manifest_biology.json: fingerprint x biology
+- manifest_crosscohort.json: cohort-held-out test of the first-block predictor (H6)
 - manifest_deconfound.json: age vs exposure deconfounding
+- manifest_identification.json: identification of the age effect (H1, H2, H4, H5)
 - manifest_individual.json: individual-trajectory analysis
 - manifest_individual_deep.json: individual trajectories, deeper
+- manifest_lapse.json: trial-level lapse model and logit win-stay (H3)
 - manifest_plasticity.json: age x exposure interaction
 - manifest_policy_deep.json: anatomy of the policy-level aging effect
 - manifest_position.json: where in the block aging acts

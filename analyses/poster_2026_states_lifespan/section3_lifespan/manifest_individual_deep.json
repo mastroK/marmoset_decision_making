@@ -139,6 +139,48 @@
       10
      ]
     },
+    "counts_raw": {
+     "accuracy": [
+      2,
+      53,
+      7
+     ],
+     "win-stay": [
+      2,
+      47,
+      13
+     ],
+     "lose-switch": [
+      4,
+      55,
+      3
+     ],
+     "LR reward weight lag 1": [
+      1,
+      57,
+      4
+     ],
+     "Bias occupancy (L+R)": [
+      5,
+      56,
+      1
+     ],
+     "Exploitation occupancy": [
+      2,
+      52,
+      8
+     ],
+     "median ITI (s)": [
+      31,
+      31,
+      0
+     ],
+     "sticky-Q \u03ba": [
+      2,
+      51,
+      9
+     ]
+    },
     "level_vs_slope": {
      "accuracy": [
       -0.264,
