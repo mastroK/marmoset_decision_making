@@ -34,6 +34,20 @@ lev = pd.read_csv(CACHE / "individual_deep_C_level_vs_slope.csv").set_index("mea
 d2 = pd.read_csv(CACHE / "individual_deep_D2_level_to_slope_adjusted.csv").set_index("measure")
 ep = pd.read_csv(CACHE / "individual_deep_D_early_predictors.csv")
 quad = pd.read_csv(CACHE / "individual_deep_E_quadratic.csv").set_index("measure")
+rc_m = pd.read_csv(CACHE / "reward_cost_models.csv", index_col=0)
+rc_same = pd.read_csv(CACHE / "reward_cost_same_mice.csv", index_col=0)
+rc_blocks = pd.read_csv(CACHE / "reward_cost_blocks.csv")
+import json
+LBAR = float(json.loads((SEC / "manifest_reward_cost.json").read_text())["figures"][0]["key_numbers"]["mean_session_length"])
+per_year_100 = rc_m.loc["replay rewards per 100 trials", "age_per10wk"] * 5.2; per_year_sess = rc_m.loc["replay rewards per session", "age_per10wk"] * 5.2
+per_exp_100 = rc_m.loc["replay rewards per 100 trials", "per_reexposure"]
+_d = rc_blocks.dropna(subset=["real trials per session", "sex"]).copy(); _d["y"] = _d["real trials per session"]
+import statsmodels.formula.api as smf
+trials_age = float(smf.mixedlm("y ~ age10 + exposure + C(sex)", _d, groups=_d["Mouse"]).fit(reml=True, method=["lbfgs", "powell"]).params["age10"])
+pdh = pd.read_csv(CACHE / "predict_decline_heldout.csv"); pdc = pd.read_csv(CACHE / "predict_decline_classification.csv")
+def _h(tgt, feat): return pdh[(pdh["target_slope"] == tgt) & (pdh["features"].str.startswith(feat))].iloc[0]
+sat = pd.read_csv(CACHE / "satiety_mixed_model.csv", index_col=0).set_index("term")
+si_cnt = pd.read_csv(CACHE / "session_inference_counts.csv"); si_ag = pd.read_csv(CACHE / "session_inference_agreement.csv")
 blocks = pd.read_csv(CACHE / "individual_block_scores.csv"); rblocks = blocks[blocks["retrain"] >= 1]
 scr = pd.read_csv(CACHE / "individual_measure_screen.csv")
 n_blocks, n_mice = len(rblocks), rblocks["Mouse"].nunique()
@@ -133,10 +147,12 @@ R.text("What the lifespan analyses support, and how confidently", size=13, color
 R.text(f"Kevin Mastro lab, {dt.date.today():%d %B %Y}. Analyses and figures: analyses/poster_2026_states_lifespan (local repository, not pushed). "
        "Figure IDs refer to the poster figure set (FIGURE_INDEX.md).", size=9, color=GREY, gap=0.25)
 
-R.box("Bottom line. Older mice at the same level of task practice follow the last reward less and commit to the better side less. "
+R.box(f"Bottom line. Older mice at the same level of task practice follow the last reward less and commit to the better side less. "
       "That lowers accuracy, and the state classifier reads the accuracy loss as rising side bias. Practice pushes every one of these "
-      "measures the other way and is the larger effect, so population-average lifespan curves look flat. Each mouse follows its own "
-      "reproducible trajectory, and roughly a third of individually tested mice show a significant decline on their own.")
+      "measures the other way and is the larger effect, so population-average lifespan curves look flat. In reward terms, a year of age costs about "
+      f"{abs(per_year_sess):.0f} rewards in a typical {LBAR:.0f}-trial session, roughly {abs(rc_same['pct'].median()):.0f} percent, and each re-exposure buys back about a third of that. "
+      "Each mouse follows its own reproducible trajectory, roughly a third of individually tested mice show a significant decline on their own, "
+      "and a mouse's first block already predicts how fast its win-stay will decline.")
 
 R.h1("1. Data and approach")
 R.bullets([
@@ -192,7 +208,7 @@ R.bullets([
     f"({f2(comm.loc['stay after 2 rewarded', 'age'])} after two, {f2(comm.loc['stay after 3 rewarded', 'age'])} after three, not significant). "
     f"They also switch less after repeated losses on the same side ({f2(comm.loc['switch after 3 losses', 'age'])} after three). Both say the same thing: the policy is less driven by outcomes.",
     f"Timing within the session: the accuracy deficit is present in the first third of sessions ({f2(thr.loc['accuracy third 1', 'age'])}) and does not grow, so it is not fatigue. "
-    f"The win-stay deficit is small in the first third ({f2(thr.loc['win-stay third 1', 'age'])}, not significant) and grows to {f2(thr.loc['win-stay third 3', 'age'])} in the last third.",
+    f"The win-stay deficit is small in the first third ({f2(thr.loc['win-stay third 1', 'age'])}, not significant) and grows to {f2(thr.loc['win-stay third 3', 'age'])} in the last third. Section 3 shows that the late win-stay gap tracks rewards collected, so these are two different findings: a strategic accuracy deficit present from the first trials, and a late-session win-stay deficit with a motivational component.",
     f"Response timing explains little of it. With median ITI and trial duration as covariates the age effect on win-stay goes from {f2(tim.loc['win-stay', 'age'])} to "
     f"{f2(tim.loc['win-stay', 'adj_age'])} and on the reward weight from {f2(tim.loc['LR reward weight lag 1', 'age'])} to {f2(tim.loc['LR reward weight lag 1', 'adj_age'])}; accuracy is unchanged.",
     f"Reward cost. Replaying every block's fitted policy on one common set of 30 real 80-20 schedules, the aged policy earns {pp(pol.loc['P(high)', 'age'])} percentage points of "
@@ -222,6 +238,28 @@ R.bullets([
 R.figure(FIG / "S3_10_individual_slope_reliability.png", "S3_10. Each mouse's age slope from odd blocks against the same slope from even blocks, six measures.")
 R.figure(FIG / "S3_21_individual_deep.png", "S3_21. A and B: one line per mouse, win-stay and accuracy across age with the practice effect removed; red = significant individual decline, dashed = population average. C: mice with a significant change per measure, dotted line = chance. D and E: mice grouped by their first block converge with age. F: first-block ITI predicts later win-stay decline.")
 
+R.h2("2.7 What the aging effect costs in rewards (new, S3_25)")
+_pl = 100 * (rc_same["change"] < 0).mean()
+R.p(f"Replaying every block's fitted strategy on the same 30 real schedules puts the age effect in reward units. A year of age costs {abs(per_year_100):.1f} rewards per 100 trials, "
+    f"about {abs(per_year_sess):.0f} rewards in a typical {LBAR:.0f}-trial session, and each re-exposure buys back {per_exp_100:+.1f} per 100 trials. The same {len(rc_same)} mice earn "
+    f"{rc_same['early'].mean():.0f} rewards per session at their earliest re-exposure and {rc_same['late'].mean():.0f} at their latest; the median mouse loses {abs(rc_same['change'].median()):.0f} rewards per session "
+    f"({abs(rc_same['pct'].median()):.0f} percent) and {_pl:.0f} percent of mice lose. For scale, a coin flip earns 50 per 100 trials and always choosing the better side earns 80. "
+    f"Real sessions also shorten with age ({trials_age:+.0f} trials per session per 10 weeks at fixed practice), so the realized reward per session falls faster than the strategy alone predicts.")
+R.figure(FIG / "S3_25_reward_cost.png", "S3_25. Rewards per 100 trials by age tercile, real and replayed (A); the same mice earliest versus latest block (B); per-mouse change (C); the per-year cost from the mixed model (D).")
+
+R.h2("2.8 The first block predicts who will decline (new, S3_24)")
+_ws, _beh, _conf = _h("win-stay", "behaviour +"), _h("win-stay", "first-block"), _h("win-stay", "confounds")
+_pp = "below 0.005" if _ws["perm_p_R2"] == 0 else f"= {_ws['perm_p_R2']:.3f}"
+_auc = pdc.set_index("features")["AUC_loo"]; _auc_full = _auc[[k for k in _auc.index if k.startswith("behaviour")][0]]; _auc_conf = _auc[[k for k in _auc.index if k.startswith("confounds")][0]]
+R.p(f"Leave-one-out ridge regression from the first-exposure block predicts each mouse's later win-stay slope with held-out R² {_ws['heldout_R2']:.2f} (Spearman {_ws['spearman']:.2f}, permutation p {_pp}). "
+    f"First-block behaviour alone gives {_beh['heldout_R2']:.2f} and the confounds alone (age at first exposure, sex, cohort) {_conf['heldout_R2']:.2f}, so the information is in the behaviour. "
+    "The strongest predictor is a long first-block inter-trial interval, followed by a low lag-1 reward weight and low win-stay. "
+    f"Picking out the {int(pdc['n_decliners'].iloc[0])} significant win-stay decliners among {int(pdc['n_mice'].iloc[0])} mice gives AUC {_auc_full:.2f} against {_auc_conf:.2f} from confounds. "
+    f"Accuracy and reward-weight slopes are weakly predictable (R² {_h('accuracy', 'behaviour +')['heldout_R2']:.2f} and {_h('LR reward weight lag 1', 'behaviour +')['heldout_R2']:.2f}). "
+    f"The Exploitation slope looks predictable ({_h('Exploitation occupancy', 'behaviour +')['heldout_R2']:.2f}) but confounds alone give {_h('Exploitation occupancy', 'confounds')['heldout_R2']:.2f}, so that one is cohort. "
+    "Caveats: 64 mice, one task, and a cohort-independent replication is pending.")
+R.figure(FIG / "S3_24_predict_decline.png", "S3_24. Held-out predictions of the later win-stay slope (A), held-out R² per target and feature set (B), ridge weights (C), and the ROC for picking out significant decliners (D).")
+
 R.h1("3. Moderately confident (significant, but thinner or cohort-dependent)")
 R.bullets([
     f"Response timing speeds up and choice stickiness rises. Median ITI shortens with age in every model ({f2(dm.loc['median ITI (s)', 'age_adj_beta'])} pooled, "
@@ -238,7 +276,11 @@ R.bullets([
     "and timing compressing with age, with a floor or ceiling contribution not yet excluded.",
     f"The first block predicts the later trajectory. {int((ep['q_fdr'] < 0.05).sum())} of {len(ep)} first-block-measure by later-slope pairs survive FDR 5%. The strongest: first-exposure win-stay "
     "predicts later decline in accuracy, win-stay and Exploitation occupancy; first-exposure ITI predicts later win-stay decline. The same cohort caveat applies.",
-])
+    f"Satiety behind the late-session win-stay gap (new, S3_23). With both moderators in one model, the age gap in win-stay grows with rewards already collected in the session "
+    f"(interaction {sat.loc['age10c:rew40', 'coef']:+.4f} per 40 rewards per 10 weeks, p = {sat.loc['age10c:rew40', 'p']:.3f}) and not with trial count at matched rewards "
+    f"(p = {sat.loc['age10c:t100', 'p']:.3f}, opposite sign). Older mice have collected fewer rewards at any trial number, so a satiety account predicted a smaller late gap, and it is larger. "
+    "This favours a motivational contribution to the late-session win-stay deficit; the accuracy deficit, present from the first trials, is separate. One model on binned cells, and the absolute effect is small."])
+R.figure(FIG / "S3_23_satiety.png", "S3_23. Same mice earliest versus latest block: win-stay by trial number (A) and by rewards collected (B); the gap at matched trial number split by rewards collected (C); timing and pausing through the session (D, E); the mixed model (F).")
 R.figure(FIG / "S3_16_practice_by_age.png", "S3_16. Age-by-exposure interaction per measure and the practice gain as a function of age.", width=5.8)
 R.figure(FIG / "S3_18_sex_within_schedule.png", "S3_18. Fingerprint axis by cohort and sex; PC1 versus age at first exposure; sex-by-age slopes within the Female_aging schedule.")
 
@@ -259,31 +301,36 @@ R.bullets([
     "Blocks are the unit; mice contribute 1 to 7 blocks. Per-mouse tests use only the 62 mice with at least four re-exposure blocks.",
     "Exposure-adjusted individual scores subtract the population exposure effect, so individual slopes inherit that estimate's uncertainty.",
     "Within-mouse, age and exposure are collinear; their separation comes from cohorts starting at different ages. Cohort and era are not fully separable from age.",
-])
+    f"Session-level per-mouse inference does not add testable mice (64 versus 62), although an earlier draft of this document said it would. Session-level slopes agree with block-level slopes "
+    f"(Spearman {si_ag['rho_session_vs_block_slope'].min():.2f} to {si_ag['rho_session_vs_block_slope'].max():.2f}), but the block-cluster bootstrap is coarser than the exact permutation test and the session-only methods "
+    "ignore block-level variation and are too lenient. The exact block permutation remains the per-mouse test (S3_22).",
+    f"Per-session reward numbers depend on session length. Sessions shorten with age ({trials_age:+.0f} trials per 10 weeks at fixed practice) and lengthen with practice; replayed numbers hold trial count fixed, realized numbers do not."])
 
 R.h1("6. Further analysis")
-R.h2("Done in this round")
+R.h2("Done since the first draft")
 R.bullets([
-    "Policy anatomy (S3_20): full history kernel by lag, commitment after accumulating evidence, within-session thirds, timing covariates, reward cost on a common schedule, sticky-Q parameters.",
-    "Individual trajectories (S3_21): random-slopes model with likelihood-ratio test, exact per-mouse permutation tests, level-versus-slope with odd/even blocks, first-block predictors with FDR, "
-    "quadratic age term, and a cohort-, start-age- and sex-adjusted replication of the convergence result.",
+    "Policy anatomy (S3_20): history kernel by lag, commitment after accumulating evidence, session thirds, timing covariates, reward cost on a common schedule, sticky-Q parameters.",
+    "Individual trajectories (S3_21): random-slopes model with likelihood-ratio test, exact per-mouse permutation tests, level versus slope with odd/even blocks, first-block predictors, curvature, "
+    "and a cohort-, start-age- and sex-adjusted replication of the convergence result.",
+    "Session-level per-mouse inference (S3_22): a negative result; see the caveats.",
+    "Satiety versus time on task (S3_23): the late-session win-stay gap tracks rewards collected.",
+    "Out-of-sample prediction of individual slopes from the first block (S3_24).",
+    "Reward cost of aging in rewards per session (S3_25).",
 ])
 R.h2("Worth doing next, in order")
 R.bullets([
-    "Session-level per-mouse inference. Per-mouse slopes from session scores with a block-cluster bootstrap would roughly double the number of individually testable mice (those with three blocks).",
-    "Pre-registered replication in PT2026 and the young cohort as their re-exposures accrue: the convergence and first-block-prediction results in particular, because these are the ones a cohort confound could produce.",
-    "Trial-level choice model with a lapse term: separate decision noise (inverse temperature) from outcome insensitivity (reward weight) and from lapses, fitted per block, to say which of the three ages.",
-    "Within-session satiety: the win-stay deficit grows through the session; regress it on cumulative rewards in the session to test a motivational account against a strategic one.",
-    "Out-of-sample prediction of individual slopes from the first block (held-out R²), which is the practical version of 'can we tell at three months who will decline'.",
-    "Reward cost by age tercile using the frozen-policy replay, to express the aging effect in rewards per session for a non-specialist audience.",
+    "Pre-registered replication in PT2026 and the young cohort as their re-exposures accrue, in particular the first-block prediction and the convergence result, because these are the ones a cohort confound could produce.",
+    "Cohort-independent test of the first-block predictor: train on one cohort, test on another, rather than leave-one-mouse-out within the pooled set.",
+    "Trial-level choice model with a lapse term: separate decision noise, outcome insensitivity and lapses, fitted per block, to say which of the three ages.",
+    "Direct test of the satiety account: relate the late-session win-stay drop to reward volume or body weight where recorded, or vary session length experimentally.",
 ])
 
 R.h1("Appendix: figures, tables and reproduction")
 R.bullets([
-    "Figures (SVG and PNG): section3_lifespan/figures/S3_03, S3_10, S3_13, S3_14, S3_15, S3_16, S3_17, S3_18, S3_19, S3_20, S3_21.",
-    "Tables: section3_lifespan/cache/deconfound_mixed_models.csv, deconfound_robustness.csv, artifact_control_A_accuracy_adjusted.csv, policy_deep_*.csv, individual_deep_*.csv.",
+    "Figures (SVG and PNG): section3_lifespan/figures/S3_03, S3_10, S3_13, S3_14, S3_15, S3_16, S3_17, S3_18, S3_19, S3_20, S3_21, S3_22, S3_23, S3_24, S3_25.",
+    "Tables: section3_lifespan/cache/deconfound_mixed_models.csv, deconfound_robustness.csv, artifact_control_A_accuracy_adjusted.csv, policy_deep_*.csv, individual_deep_*.csv, session_inference_*.csv, satiety_*.csv, predict_decline_*.csv, reward_cost_*.csv.",
     "Scripts: build_section3_deconfound.py, build_section3_artifact_control.py, build_section3_block_position.py, build_section3_individual.py, build_section3_policy_deep.py, "
-    "build_section3_individual_deep.py; this document: build_aging_report.py. Predictions for the next cohorts: PREREGISTRATION_lifespan.md.",
+    "build_section3_individual_deep.py, build_section3_session_inference.py, build_section3_satiety.py, build_section3_predict_decline.py, build_section3_reward_cost.py; this document: build_aging_report.py. Predictions for the next cohorts: PREREGISTRATION_lifespan.md.",
 ], size=9.5)
 R.close()
 print("wrote", OUT, f"{OUT.stat().st_size / 1e6:.1f} MB, {R.page} pages")

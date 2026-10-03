@@ -1,0 +1,210 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_predict_decline.py"
+ ],
+ "not_built": [],
+ "notes": "out-of-sample prediction of individual slopes from the first block",
+ "figures": [
+  {
+   "id": "S3_24",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_24_predict_decline.svg",
+   "title": "Can the first block predict who will decline?",
+   "size_in": "16 x 12.5",
+   "description": "A: held-out predictions vs actual later win-stay slope. B: held-out R2 per target for confounds-only, behaviour-only and combined features. C: standardized ridge weights for the win-stay slope. D: ROC for classifying significant win-stay decliners.",
+   "data_sources": [
+    "cache/individual_block_scores.csv",
+    "cache/individual_deep_B_per_mouse_slopes.csv",
+    "cache/sticky_fits_by_block.csv"
+   ],
+   "key_numbers": {
+    "heldout": [
+     {
+      "target_slope": "win-stay",
+      "features": "confounds only (age at 1st exposure, sex, cohort)",
+      "n_mice": 64,
+      "heldout_R2": 0.178,
+      "spearman": 0.196,
+      "spearman_p": 0.121,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "win-stay",
+      "features": "first-block behaviour only",
+      "n_mice": 64,
+      "heldout_R2": 0.283,
+      "spearman": 0.603,
+      "spearman_p": 0.0,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "win-stay",
+      "features": "behaviour + confounds",
+      "n_mice": 64,
+      "heldout_R2": 0.285,
+      "spearman": 0.602,
+      "spearman_p": 0.0,
+      "perm_p_R2": 0.0
+     },
+     {
+      "target_slope": "accuracy",
+      "features": "confounds only (age at 1st exposure, sex, cohort)",
+      "n_mice": 64,
+      "heldout_R2": 0.108,
+      "spearman": 0.32,
+      "spearman_p": 0.01,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "accuracy",
+      "features": "first-block behaviour only",
+      "n_mice": 64,
+      "heldout_R2": 0.067,
+      "spearman": 0.333,
+      "spearman_p": 0.007,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "accuracy",
+      "features": "behaviour + confounds",
+      "n_mice": 64,
+      "heldout_R2": 0.115,
+      "spearman": 0.437,
+      "spearman_p": 0.0,
+      "perm_p_R2": 0.005
+     },
+     {
+      "target_slope": "LR reward weight lag 1",
+      "features": "confounds only (age at 1st exposure, sex, cohort)",
+      "n_mice": 64,
+      "heldout_R2": 0.15,
+      "spearman": 0.282,
+      "spearman_p": 0.024,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "LR reward weight lag 1",
+      "features": "first-block behaviour only",
+      "n_mice": 64,
+      "heldout_R2": 0.047,
+      "spearman": 0.292,
+      "spearman_p": 0.019,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "LR reward weight lag 1",
+      "features": "behaviour + confounds",
+      "n_mice": 64,
+      "heldout_R2": 0.115,
+      "spearman": 0.416,
+      "spearman_p": 0.001,
+      "perm_p_R2": 0.01
+     },
+     {
+      "target_slope": "median ITI (s)",
+      "features": "confounds only (age at 1st exposure, sex, cohort)",
+      "n_mice": 64,
+      "heldout_R2": 0.019,
+      "spearman": -0.009,
+      "spearman_p": 0.946,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "median ITI (s)",
+      "features": "first-block behaviour only",
+      "n_mice": 64,
+      "heldout_R2": 0.17,
+      "spearman": 0.374,
+      "spearman_p": 0.002,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "median ITI (s)",
+      "features": "behaviour + confounds",
+      "n_mice": 64,
+      "heldout_R2": 0.161,
+      "spearman": 0.375,
+      "spearman_p": 0.002,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "Bias occupancy (L+R)",
+      "features": "confounds only (age at 1st exposure, sex, cohort)",
+      "n_mice": 64,
+      "heldout_R2": 0.111,
+      "spearman": 0.299,
+      "spearman_p": 0.016,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "Bias occupancy (L+R)",
+      "features": "first-block behaviour only",
+      "n_mice": 64,
+      "heldout_R2": 0.005,
+      "spearman": 0.155,
+      "spearman_p": 0.222,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "Bias occupancy (L+R)",
+      "features": "behaviour + confounds",
+      "n_mice": 64,
+      "heldout_R2": 0.08,
+      "spearman": 0.329,
+      "spearman_p": 0.008,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "Exploitation occupancy",
+      "features": "confounds only (age at 1st exposure, sex, cohort)",
+      "n_mice": 64,
+      "heldout_R2": 0.387,
+      "spearman": 0.51,
+      "spearman_p": 0.0,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "Exploitation occupancy",
+      "features": "first-block behaviour only",
+      "n_mice": 64,
+      "heldout_R2": 0.206,
+      "spearman": 0.515,
+      "spearman_p": 0.0,
+      "perm_p_R2": NaN
+     },
+     {
+      "target_slope": "Exploitation occupancy",
+      "features": "behaviour + confounds",
+      "n_mice": 64,
+      "heldout_R2": 0.389,
+      "spearman": 0.656,
+      "spearman_p": 0.0,
+      "perm_p_R2": NaN
+     }
+    ],
+    "auc": {
+     "confounds only (age at 1st exposure, sex, cohort)": 0.636,
+     "behaviour + confounds": 0.715
+    },
+    "coef_winstay": {
+     "median ITI (s)": -0.0008,
+     "cohort_Aging_Cohort_KM": -0.0004,
+     "LR reward weight lag 1": -0.0003,
+     "Exploitation occupancy": -0.0003,
+     "win-stay": -0.0003,
+     "sticky-Q \u03ba": -0.0002,
+     "trials per session": -0.0002,
+     "age_wk": -0.0001,
+     "sex_M": -0.0001,
+     "accuracy": -0.0001,
+     "cohort_Aging_Cohort_WCL": 0.0,
+     "cohort_young_cohort": 0.0,
+     "cohort_PT2026_cohort": 0.0,
+     "Bias occupancy (L+R)": 0.0002,
+     "lose-switch": 0.0003,
+     "switch rate": 0.0003,
+     "cohort_Female_aging": 0.0004
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_session_inference.py"
+ ],
+ "not_built": [],
+ "notes": "session-level per-mouse inference",
+ "figures": [
+  {
+   "id": "S3_22",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_22_session_inference.svg",
+   "title": "Per-mouse age slopes from sessions, with bootstrap confidence intervals",
+   "size_in": "16 x 12",
+   "description": "A-B: one row per mouse, slope of practice-adjusted win-stay / accuracy across its sessions vs age, block-cluster bootstrap 95% CI. C: mice significant by method. D: agreement with the block-level exact permutation analysis.",
+   "data_sources": [
+    "cache/trials_classified_marmoset_thresholds.parquet",
+    "cache/individual_block_scores.csv",
+    "cache/individual_deep_B_per_mouse_slopes.csv"
+   ],
+   "key_numbers": {
+    "counts": [
+     {
+      "measure": "accuracy",
+      "method": "exact block permutation (>= 4 blocks)",
+      "n_mice": 62,
+      "decline": 21,
+      "increase": 1,
+      "flat": 40
+     },
+     {
+      "measure": "accuracy",
+      "method": "block-cluster bootstrap (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 22,
+      "increase": 2,
+      "flat": 40
+     },
+     {
+      "measure": "accuracy",
+      "method": "session bootstrap within blocks (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 39,
+      "increase": 3,
+      "flat": 22
+     },
+     {
+      "measure": "accuracy",
+      "method": "cluster-robust OLS (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 39,
+      "increase": 4,
+      "flat": 21
+     },
+     {
+      "measure": "win-stay",
+      "method": "exact block permutation (>= 4 blocks)",
+      "n_mice": 62,
+      "decline": 21,
+      "increase": 0,
+      "flat": 41
+     },
+     {
+      "measure": "win-stay",
+      "method": "block-cluster bootstrap (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 7,
+      "increase": 5,
+      "flat": 52
+     },
+     {
+      "measure": "win-stay",
+      "method": "session bootstrap within blocks (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 13,
+      "increase": 10,
+      "flat": 41
+     },
+     {
+      "measure": "win-stay",
+      "method": "cluster-robust OLS (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 16,
+      "increase": 7,
+      "flat": 41
+     },
+     {
+      "measure": "lose-switch",
+      "method": "exact block permutation (>= 4 blocks)",
+      "n_mice": 62,
+      "decline": 12,
+      "increase": 3,
+      "flat": 47
+     },
+     {
+      "measure": "lose-switch",
+      "method": "block-cluster bootstrap (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 34,
+      "increase": 1,
+      "flat": 29
+     },
+     {
+      "measure": "lose-switch",
+      "method": "session bootstrap within blocks (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 46,
+      "increase": 3,
+      "flat": 15
+     },
+     {
+      "measure": "lose-switch",
+      "method": "cluster-robust OLS (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 40,
+      "increase": 2,
+      "flat": 22
+     },
+     {
+      "measure": "median ITI (s)",
+      "method": "exact block permutation (>= 4 blocks)",
+      "n_mice": 62,
+      "decline": 18,
+      "increase": 1,
+      "flat": 43
+     },
+     {
+      "measure": "median ITI (s)",
+      "method": "block-cluster bootstrap (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 8,
+      "increase": 6,
+      "flat": 50
+     },
+     {
+      "measure": "median ITI (s)",
+      "method": "session bootstrap within blocks (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 18,
+      "increase": 14,
+      "flat": 32
+     },
+     {
+      "measure": "median ITI (s)",
+      "method": "cluster-robust OLS (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 12,
+      "increase": 11,
+      "flat": 41
+     },
+     {
+      "measure": "Bias occupancy (L+R)",
+      "method": "exact block permutation (>= 4 blocks)",
+      "n_mice": 62,
+      "decline": 1,
+      "increase": 16,
+      "flat": 45
+     },
+     {
+      "measure": "Bias occupancy (L+R)",
+      "method": "block-cluster bootstrap (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 2,
+      "increase": 21,
+      "flat": 41
+     },
+     {
+      "measure": "Bias occupancy (L+R)",
+      "method": "session bootstrap within blocks (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 3,
+      "increase": 34,
+      "flat": 27
+     },
+     {
+      "measure": "Bias occupancy (L+R)",
+      "method": "cluster-robust OLS (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 2,
+      "increase": 33,
+      "flat": 29
+     },
+     {
+      "measure": "reward rate",
+      "method": "block-cluster bootstrap (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 20,
+      "increase": 1,
+      "flat": 43
+     },
+     {
+      "measure": "reward rate",
+      "method": "session bootstrap within blocks (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 38,
+      "increase": 4,
+      "flat": 22
+     },
+     {
+      "measure": "reward rate",
+      "method": "cluster-robust OLS (>= 3 blocks)",
+      "n_mice": 64,
+      "decline": 35,
+      "increase": 3,
+      "flat": 26
+     }
+    ],
+    "agreement": [
+     {
+      "measure": "accuracy",
+      "n_common": 62,
+      "rho_session_vs_block_slope": 0.976,
+      "pct_same_class_cluster_boot": 90.323,
+      "pct_same_class_session_boot": 66.129
+     },
+     {
+      "measure": "win-stay",
+      "n_common": 62,
+      "rho_session_vs_block_slope": 0.914,
+      "pct_same_class_cluster_boot": 70.968,
+      "pct_same_class_session_boot": 66.129
+     },
+     {
+      "measure": "lose-switch",
+      "n_common": 62,
+      "rho_session_vs_block_slope": 0.949,
+      "pct_same_class_cluster_boot": 62.903,
+      "pct_same_class_session_boot": 43.548
+     },
+     {
+      "measure": "median ITI (s)",
+      "n_common": 62,
+      "rho_session_vs_block_slope": 0.945,
+      "pct_same_class_cluster_boot": 72.581,
+      "pct_same_class_session_boot": 50.0
+     },
+     {
+      "measure": "Bias occupancy (L+R)",
+      "n_common": 62,
+      "rho_session_vs_block_slope": 0.97,
+      "pct_same_class_cluster_boot": 87.097,
+      "pct_same_class_session_boot": 64.516
+     }
+    ],
+    "session_exposure_effects_raw": {
+     "accuracy": 0.0165,
+     "win-stay": 0.00665,
+     "lose-switch": 0.01062,
+     "median ITI (s)": -0.05231,
+     "Bias occupancy (L+R)": -0.01133,
+     "reward rate": 0.01047
+    }
+   }
+  }
+ ]
+}

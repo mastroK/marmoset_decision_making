@@ -1,0 +1,149 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_satiety.py"
+ ],
+ "not_built": [],
+ "notes": "within-session satiety vs time-on-task",
+ "figures": [
+  {
+   "id": "S3_23",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_23_satiety.svg",
+   "title": "Is the late-session win-stay deficit satiety or time on task?",
+   "size_in": "18 x 11.5",
+   "description": "Same mice earliest vs latest block. A: win-stay by trial number. B: by rewards collected so far. C: older-minus-younger gap by trial number for trials with fewer vs more rewards collected. D-E: ITI and pausing through the session. F: mixed model with age x trial number and age x rewards-so-far interactions.",
+   "data_sources": [
+    "cache/trials_classified_marmoset_thresholds.parquet",
+    "cache/individual_block_scores.csv"
+   ],
+   "key_numbers": {
+    "interaction_age_x_trialnumber": {
+     "coef": 0.0021603699804467686,
+     "p": 0.023173882838882536
+    },
+    "interaction_age_x_rewards": {
+     "coef": -0.002252775715439254,
+     "p": 0.0005343121453659426
+    },
+    "winstay_by_trialbin": {
+     "1-100": {
+      "n_mice": 64,
+      "early_mean": 0.9177,
+      "early_sem": 0.0042,
+      "late_mean": 0.9142,
+      "late_sem": 0.002,
+      "early_age": 36.5469,
+      "late_age": 96.2196
+     },
+     "101-200": {
+      "n_mice": 64,
+      "early_mean": 0.9431,
+      "early_sem": 0.004,
+      "late_mean": 0.9309,
+      "late_sem": 0.0021,
+      "early_age": 36.5469,
+      "late_age": 96.2196
+     },
+     "201-300": {
+      "n_mice": 64,
+      "early_mean": 0.9465,
+      "early_sem": 0.0041,
+      "late_mean": 0.9308,
+      "late_sem": 0.0021,
+      "early_age": 36.5469,
+      "late_age": 96.2196
+     },
+     "301-400": {
+      "n_mice": 64,
+      "early_mean": 0.9466,
+      "early_sem": 0.0045,
+      "late_mean": 0.9273,
+      "late_sem": 0.0024,
+      "early_age": 36.5684,
+      "late_age": 96.2196
+     },
+     "401+": {
+      "n_mice": 63,
+      "early_mean": 0.9442,
+      "early_sem": 0.0052,
+      "late_mean": 0.919,
+      "late_sem": 0.0038,
+      "early_age": 40.6006,
+      "late_age": 96.1995
+     }
+    },
+    "gap_by_trialbin_rewardhalf": [
+     {
+      "tbin": "1-100",
+      "rhalf": "fewer rewards so far",
+      "n_mice": 64,
+      "gap_mean": -0.0073,
+      "gap_sem": 0.0049
+     },
+     {
+      "tbin": "1-100",
+      "rhalf": "more rewards so far",
+      "n_mice": 64,
+      "gap_mean": -0.0144,
+      "gap_sem": 0.0038
+     },
+     {
+      "tbin": "101-200",
+      "rhalf": "fewer rewards so far",
+      "n_mice": 64,
+      "gap_mean": -0.0205,
+      "gap_sem": 0.0047
+     },
+     {
+      "tbin": "101-200",
+      "rhalf": "more rewards so far",
+      "n_mice": 64,
+      "gap_mean": -0.0219,
+      "gap_sem": 0.0045
+     },
+     {
+      "tbin": "201-300",
+      "rhalf": "fewer rewards so far",
+      "n_mice": 64,
+      "gap_mean": -0.0274,
+      "gap_sem": 0.0043
+     },
+     {
+      "tbin": "201-300",
+      "rhalf": "more rewards so far",
+      "n_mice": 64,
+      "gap_mean": -0.0206,
+      "gap_sem": 0.005
+     },
+     {
+      "tbin": "301-400",
+      "rhalf": "fewer rewards so far",
+      "n_mice": 64,
+      "gap_mean": -0.0251,
+      "gap_sem": 0.0052
+     },
+     {
+      "tbin": "301-400",
+      "rhalf": "more rewards so far",
+      "n_mice": 63,
+      "gap_mean": -0.0317,
+      "gap_sem": 0.0043
+     },
+     {
+      "tbin": "401+",
+      "rhalf": "fewer rewards so far",
+      "n_mice": 63,
+      "gap_mean": -0.0294,
+      "gap_sem": 0.0056
+     },
+     {
+      "tbin": "401+",
+      "rhalf": "more rewards so far",
+      "n_mice": 54,
+      "gap_mean": -0.0336,
+      "gap_sem": 0.0073
+     }
+    ]
+   }
+  }
+ ]
+}

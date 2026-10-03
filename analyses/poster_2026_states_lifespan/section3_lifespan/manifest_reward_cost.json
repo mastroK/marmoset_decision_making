@@ -1,0 +1,70 @@
+{
+ "scripts": [
+  "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/build_section3_reward_cost.py"
+ ],
+ "not_built": [],
+ "notes": "reward cost of aging in reward units",
+ "figures": [
+  {
+   "id": "S3_25",
+   "file": "/Users/kevinmastro/Documents/Github/marmoset_decision_making/analyses/poster_2026_states_lifespan/section3_lifespan/figures/S3_25_reward_cost.svg",
+   "title": "What aging costs in rewards",
+   "size_in": "16 x 12.5",
+   "description": "A: rewards per 100 trials by age tercile, real vs replayed fitted strategies, practice removed. B: same mice earliest vs latest block, rewards per typical session. C: per-mouse change. D: replayed rewards per 100 trials vs age with the mixed-model cost per year.",
+   "data_sources": [
+    "cache/policy_deep_block_features.csv",
+    "cache/trials_classified_marmoset_thresholds.parquet"
+   ],
+   "key_numbers": {
+    "models": {
+     "replay rewards per 100 trials": {
+      "age_per10wk": -0.561,
+      "age_lo": -0.7863,
+      "age_hi": -0.3357,
+      "age_p": 0.0,
+      "per_reexposure": 0.9813,
+      "exp_p": 0.0,
+      "intercept": 57.5199
+     },
+     "real rewards per 100 trials": {
+      "age_per10wk": -0.5202,
+      "age_lo": -0.7626,
+      "age_hi": -0.2778,
+      "age_p": 0.0,
+      "per_reexposure": 1.0131,
+      "exp_p": 0.0,
+      "intercept": 56.582
+     },
+     "replay rewards per session": {
+      "age_per10wk": -2.2061,
+      "age_lo": -3.0921,
+      "age_hi": -1.3201,
+      "age_p": 0.0,
+      "per_reexposure": 3.859,
+      "exp_p": 0.0,
+      "intercept": 226.1873
+     },
+     "real rewards per session": {
+      "age_per10wk": -10.2042,
+      "age_lo": -15.335,
+      "age_hi": -5.0734,
+      "age_p": 0.0001,
+      "per_reexposure": 28.9513,
+      "exp_p": 0.0,
+      "intercept": 193.0049
+     }
+    },
+    "per_year_rewards_per_100_trials": -2.917,
+    "per_year_rewards_per_session": -11.47,
+    "same_mice": {
+     "n": 64,
+     "early_mean": 223.9,
+     "late_mean": 211.51,
+     "median_change": -13.61,
+     "median_pct": -6.13
+    },
+    "mean_session_length": 393.2
+   }
+  }
+ ]
+}

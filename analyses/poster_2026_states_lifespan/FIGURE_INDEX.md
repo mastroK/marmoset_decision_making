@@ -496,7 +496,7 @@ Builder notes:
 
 ## Section 3 — States across the mouse lifespan
 
-Scripts: `build_section3_artifact_control.py`, `build_section3_block_position.py`, `build_section3_deconfound.py`, `build_section3_fingerprint_biology.py`, `build_section3_individual.py`, `build_section3_individual_deep.py`, `build_section3_plasticity.py`, `build_section3_policy_deep.py`, `build_section3_sex_within_schedule.py`
+Scripts: `build_section3_artifact_control.py`, `build_section3_block_position.py`, `build_section3_deconfound.py`, `build_section3_fingerprint_biology.py`, `build_section3_individual.py`, `build_section3_individual_deep.py`, `build_section3_plasticity.py`, `build_section3_policy_deep.py`, `build_section3_predict_decline.py`, `build_section3_reward_cost.py`, `build_section3_satiety.py`, `build_section3_session_inference.py`, `build_section3_sex_within_schedule.py`
 
 ### S3_01 — Age coverage of the longitudinal and cross-sectional mice
 `section3_lifespan/figures/S3_01_age_coverage.svg`  (10 x 8)
@@ -1058,6 +1058,57 @@ Key numbers:
 - quadratic
 - level_to_slope_adjusted
 
+### S3_22 — Per-mouse age slopes from sessions, with bootstrap confidence intervals
+`section3_lifespan/figures/S3_22_session_inference.svg`  (16 x 12)
+
+A-B: one row per mouse, slope of practice-adjusted win-stay / accuracy across its sessions vs age, block-cluster bootstrap 95% CI. C: mice significant by method. D: agreement with the block-level exact permutation analysis.
+
+Data: `cache/trials_classified_marmoset_thresholds.parquet`; `cache/individual_block_scores.csv`; `cache/individual_deep_B_per_mouse_slopes.csv`
+
+Key numbers:
+- counts
+- agreement
+- session_exposure_effects_raw
+
+### S3_23 — Is the late-session win-stay deficit satiety or time on task?
+`section3_lifespan/figures/S3_23_satiety.svg`  (18 x 11.5)
+
+Same mice earliest vs latest block. A: win-stay by trial number. B: by rewards collected so far. C: older-minus-younger gap by trial number for trials with fewer vs more rewards collected. D-E: ITI and pausing through the session. F: mixed model with age x trial number and age x rewards-so-far interactions.
+
+Data: `cache/trials_classified_marmoset_thresholds.parquet`; `cache/individual_block_scores.csv`
+
+Key numbers:
+- interaction_age_x_trialnumber
+- interaction_age_x_rewards
+- winstay_by_trialbin
+- gap_by_trialbin_rewardhalf
+
+### S3_24 — Can the first block predict who will decline?
+`section3_lifespan/figures/S3_24_predict_decline.svg`  (16 x 12.5)
+
+A: held-out predictions vs actual later win-stay slope. B: held-out R2 per target for confounds-only, behaviour-only and combined features. C: standardized ridge weights for the win-stay slope. D: ROC for classifying significant win-stay decliners.
+
+Data: `cache/individual_block_scores.csv`; `cache/individual_deep_B_per_mouse_slopes.csv`; `cache/sticky_fits_by_block.csv`
+
+Key numbers:
+- heldout
+- auc
+- coef_winstay
+
+### S3_25 — What aging costs in rewards
+`section3_lifespan/figures/S3_25_reward_cost.svg`  (16 x 12.5)
+
+A: rewards per 100 trials by age tercile, real vs replayed fitted strategies, practice removed. B: same mice earliest vs latest block, rewards per typical session. C: per-mouse change. D: replayed rewards per 100 trials vs age with the mixed-model cost per year.
+
+Data: `cache/policy_deep_block_features.csv`; `cache/trials_classified_marmoset_thresholds.parquet`
+
+Key numbers:
+- models
+- per_year_rewards_per_100_trials
+- per_year_rewards_per_session
+- same_mice
+- mean_session_length
+
 Builder notes:
 - manifest_artifact.json: classifier-artifact control for the aging signature
 - manifest_biology.json: fingerprint x biology
@@ -1067,4 +1118,8 @@ Builder notes:
 - manifest_plasticity.json: age x exposure interaction
 - manifest_policy_deep.json: anatomy of the policy-level aging effect
 - manifest_position.json: where in the block aging acts
+- manifest_predict.json: out-of-sample prediction of individual slopes from the first block
+- manifest_reward_cost.json: reward cost of aging in reward units
+- manifest_satiety.json: within-session satiety vs time-on-task
+- manifest_session_inference.json: session-level per-mouse inference
 - manifest_sex.json: sex vs schedule
