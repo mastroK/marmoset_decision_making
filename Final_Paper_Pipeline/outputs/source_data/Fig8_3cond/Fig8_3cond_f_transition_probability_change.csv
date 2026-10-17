@@ -1,0 +1,10 @@
+# One row per heatmap cell (both panels): change in transition probability (later minus earlier condition) from_state -> to_state, with the per-cell paired-test p-value
+comparison,from_state,to_state,delta_probability,p_value
+90-10 - 80-20,Exploit,Exploit,0.02747312362773391,0.0016897303925853333
+90-10 - 80-20,Exploit,Directed Exploration,-0.025652321412928697,0.0015807525261553772
+90-10 - 80-20,Directed Exploration,Exploit,0.07578451928582647,0.0009140697691685327
+90-10 - 80-20,Directed Exploration,Directed Exploration,-0.08644889185948867,0.004329278012639501
+100-0 - 90-10,Exploit,Exploit,0.02602014737323821,0.004241104375805853
+100-0 - 90-10,Exploit,Directed Exploration,-0.0202419520391849,0.02766179574478924
+100-0 - 90-10,Directed Exploration,Exploit,0.0815326046973186,0.013917867806013633
+100-0 - 90-10,Directed Exploration,Directed Exploration,-0.13420024586081475,0.0060467069894827065

@@ -81,6 +81,51 @@ def recover_parameters(true_params, n_trials, prob_condition, x0, bounds, seed):
     }
 
 
+# ---------------------------------------------------------------------------
+# Reviewer-response addition (RA7_100_0_vs_80_20_validity.ipynb, comment 2):
+# a task-statistics null for the Fig 8 state-occupancy comparison needs a
+# generative simulator that preserves each REAL session's own block
+# lengths/transition timing (unlike `simulate_sticky_agent` above, which
+# only supports one stationary condition with no reversals) so that the
+# only thing that differs between "real" and "null" is whether the agent's
+# strategy is allowed to genuinely change, not the task statistics it's
+# exposed to.
+# ---------------------------------------------------------------------------
+
+def simulate_agent_on_schedule(alpha, beta, kappa, high_prob_is_right, high_prob, low_prob, seed):
+    """Same sticky Q-learning + choice-kernel generative model as
+    `simulate_sticky_agent` above (identical Q-update/stick recurrence,
+    matching `q_following_model._qlearn_sticky_nll`'s own generative
+    model), but driven trial-by-trial by a REAL `high_prob_is_right`
+    array (bool/0-1, block-level-constant, taken directly from an actual
+    animal's session) instead of one stationary condition -- genuine block
+    lengths, transition timing, and (for 100-0) cued-pseudo-session
+    structure are preserved exactly; only the agent's own choices/rewards
+    are resampled from its fixed (alpha, beta, kappa) policy. `high_prob`/
+    `low_prob` are that condition's own two reward probabilities (e.g.
+    0.8/0.2 for 80-20, 1.0/0.0 for 100-0).
+    """
+    rng = np.random.default_rng(seed)
+    schedule = np.asarray(high_prob_is_right).astype(bool)
+    n_trials = len(schedule)
+
+    Q = np.array([0.5, 0.5])
+    choices, rewards = np.empty(n_trials, dtype=int), np.empty(n_trials, dtype=int)
+    prev_choice = None
+    for t in range(n_trials):
+        stick = 0.0 if prev_choice is None else (1.0 if prev_choice == 1 else -1.0)
+        z = beta * (Q[1] - Q[0]) + kappa * stick
+        p_right = 1.0 / (1.0 + np.exp(-np.clip(z, -50, 50)))
+        c = int(rng.random() < p_right)
+        r_prob = high_prob if (c == 1) == schedule[t] else low_prob
+        r = int(rng.random() < r_prob)
+        choices[t], rewards[t] = c, r
+        Q[c] += alpha * (r - Q[c])
+        prev_choice = c
+
+    return choices, rewards
+
+
 def recovery_quality_by_condition(true_param_sets, conditions, n_trials, x0, bounds, n_seeds_per_set, base_seed):
     """Runs `recover_parameters` for every (true_param_set, condition,
     seed replicate) combination and summarizes mean absolute recovery

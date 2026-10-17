@@ -12,10 +12,13 @@ a) is not ported -- out of scope for this visual-fidelity pass.
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 from scipy import stats as scipy_stats
 
-from .style import clean_axes
+from .style import clean_axes, mean_with_error
+from ..io.source_data import record
 from ..features.history_encoding import sort_animals
 from ..behavior_metrics.wsls import summarize_by_animal
 
@@ -26,7 +29,8 @@ def _tick_params(ax, config):
 
 
 def plot_trials_to_criterion(ttc_clean, config, out_path):
-    """Per-animal bars + jittered points (06, In[29] / lines 1226-1280)."""
+    """Per-animal mean line +/- SEM + jittered session points (06, In[29] /
+    lines 1226-1280; bars replaced by mean lines per ED-7)."""
     fontsize = config["plotting"]["fontsize"]
     lw = config["plotting"]["line_width"]
     animal_colors = config["plotting"]["animal_colors"]
@@ -44,11 +48,10 @@ def plot_trials_to_criterion(ttc_clean, config, out_path):
     width = 0.6
 
     fig, ax = plt.subplots(figsize=(3, 2))
-    ax.bar(x_pos, [summary[a]["mean"] for a in animals], width,
-           color=[animal_colors[a] for a in animals], alpha=0.7,
-           edgecolor="black", linewidth=lw)
-    ax.errorbar(x_pos, [summary[a]["mean"] for a in animals], yerr=[summary[a]["sem"] for a in animals],
-                fmt="none", color="black", linewidth=lw, capsize=3, capthick=lw, zorder=10)
+    # ED-7: mean line +/- SEM per animal in place of the bar.
+    mean_with_error(ax, x_pos, [summary[a]["mean"] for a in animals],
+                    sems=[summary[a]["sem"] for a in animals],
+                    colors=[animal_colors[a] for a in animals], lw=lw, width=width)
 
     for idx, animal in enumerate(animals):
         animal_data = ttc_clean[ttc_clean["animal"] == animal]
@@ -65,6 +68,14 @@ def plot_trials_to_criterion(ttc_clean, config, out_path):
     ax.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
     _tick_params(ax, config)
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, pd.DataFrame([{"animal": a, **summary[a]} for a in animals]), suffix="animal_means",
+           note="one row per animal: mean trials to criterion (mean line), SEM (error bar), n sessions")
+    record(out_path, ttc_clean, suffix="sessions",
+           note="one row per session (jittered dots); columns: session_id, animal, trials_to_criterion",
+           columns=["session_id", "animal", "trials_to_criterion"])
+
     plt.savefig(out_path, dpi=300)
     plt.close(fig)
 
@@ -72,7 +83,8 @@ def plot_trials_to_criterion(ttc_clean, config, out_path):
 
 
 def plot_late_accuracy(late_acc_df, config, out_path):
-    """Per-animal bars + jittered points (06, In[39] / lines 1447-1487)."""
+    """Per-animal mean line +/- SEM + jittered session points (06, In[39] /
+    lines 1447-1487; bars replaced by mean lines per ED-7)."""
     fontsize = config["plotting"]["fontsize"]
     lw = config["plotting"]["line_width"]
     animal_colors = config["plotting"]["animal_colors"]
@@ -90,11 +102,10 @@ def plot_late_accuracy(late_acc_df, config, out_path):
     width = 0.6
 
     fig, ax = plt.subplots(figsize=(3, 2))
-    ax.bar(x_pos, [summary[a]["mean"] for a in animals], width,
-           color=[animal_colors[a] for a in animals], alpha=0.7,
-           edgecolor="black", linewidth=lw)
-    ax.errorbar(x_pos, [summary[a]["mean"] for a in animals], yerr=[summary[a]["sem"] for a in animals],
-                fmt="none", color="black", linewidth=lw, capsize=3, capthick=lw, zorder=10)
+    # ED-7: mean line +/- SEM per animal in place of the bar.
+    mean_with_error(ax, x_pos, [summary[a]["mean"] for a in animals],
+                    sems=[summary[a]["sem"] for a in animals],
+                    colors=[animal_colors[a] for a in animals], lw=lw, width=width)
 
     for idx, animal in enumerate(animals):
         animal_data = late_acc_df[late_acc_df["animal"] == animal]
@@ -113,6 +124,14 @@ def plot_late_accuracy(late_acc_df, config, out_path):
     ax.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
     _tick_params(ax, config)
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, pd.DataFrame([{"animal": a, **summary[a]} for a in animals]), suffix="animal_means",
+           note="one row per animal: mean late accuracy (mean line), SEM (error bar), n sessions")
+    record(out_path, late_acc_df, suffix="sessions",
+           note="one row per session (jittered dots); columns: session_id, animal, late_accuracy",
+           columns=["session_id", "animal", "late_accuracy"])
+
     plt.savefig(out_path, dpi=300)
     plt.close(fig)
 
@@ -120,8 +139,9 @@ def plot_late_accuracy(late_acc_df, config, out_path):
 
 
 def plot_wsls(wsls_sessions, pooled_wsls, config, out_path):
-    """Per-animal win-stay/lose-shift side-by-side bars (06, In[27] / lines
-    1057-1129). Unlike Fig 2's equivalent panel, the source does not filter
+    """Per-animal win-stay/lose-shift side-by-side mean lines +/- SEM with
+    session points overlaid (06, In[27] / lines 1057-1129; bars replaced by
+    mean lines per ED-7). Unlike Fig 2's equivalent panel, the source does not filter
     the scatter overlay here -- all sessions are shown.
 
     `pooled_wsls` still drives the values manifest and is untouched; the
@@ -142,19 +162,19 @@ def plot_wsls(wsls_sessions, pooled_wsls, config, out_path):
 
     fig, ax = plt.subplots(figsize=(3, 2))
 
-    ax.bar(x_pos - width / 2, per_animal.loc[animals, "win_stay_mean"], width,
-           color=[animal_colors[a] for a in animals], alpha=0.7,
-           edgecolor="black", linewidth=lw, label="Win-Stay")
-    ax.errorbar(x_pos - width / 2, per_animal.loc[animals, "win_stay_mean"],
-                yerr=per_animal.loc[animals, "win_stay_sem"],
-                fmt="none", color="black", linewidth=lw, capsize=3, capthick=lw, zorder=10)
-
-    ax.bar(x_pos + width / 2, per_animal.loc[animals, "lose_shift_mean"], width,
-           color=[animal_colors[a] for a in animals], alpha=0.4,
-           edgecolor="black", linewidth=lw, label="Lose-Shift")
-    ax.errorbar(x_pos + width / 2, per_animal.loc[animals, "lose_shift_mean"],
-                yerr=per_animal.loc[animals, "lose_shift_sem"],
-                fmt="none", color="black", linewidth=lw, capsize=3, capthick=lw, zorder=10)
+    # ED-7: mean line +/- SEM per animal (win-stay: opaque, lose-shift:
+    # faded) in place of the side-by-side bars; session points stay overlaid.
+    pair_colors = [animal_colors[a] for a in animals]
+    mean_with_error(ax, x_pos - width / 2, per_animal.loc[animals, "win_stay_mean"],
+                    sems=per_animal.loc[animals, "win_stay_sem"], colors=pair_colors,
+                    lw=lw, width=width * 0.85, alpha=1.0)
+    mean_with_error(ax, x_pos + width / 2, per_animal.loc[animals, "lose_shift_mean"],
+                    sems=per_animal.loc[animals, "lose_shift_sem"], colors=pair_colors,
+                    lw=lw, width=width * 0.85, alpha=0.5)
+    legend_handles = [
+        Line2D([0], [0], color="black", linewidth=lw * 1.8, alpha=1.0, label="Win-Stay"),
+        Line2D([0], [0], color="black", linewidth=lw * 1.8, alpha=0.5, label="Lose-Shift"),
+    ]
 
     for idx, animal in enumerate(animals):
         animal_sessions = wsls_sessions[wsls_sessions["animal"] == animal]
@@ -173,11 +193,22 @@ def plot_wsls(wsls_sessions, pooled_wsls, config, out_path):
     ax.set_ylabel("Probability", fontsize=fontsize + 1)
     ax.set_xlabel("Animal", fontsize=fontsize + 1)
     ax.set_ylim(0, 1.1)
-    ax.legend(fontsize=fontsize, frameon=False, loc="upper right")
+    ax.legend(handles=legend_handles, fontsize=fontsize - 1, frameon=False, loc="lower center",
+              bbox_to_anchor=(0.5, 1.0), ncol=2, handlelength=1.5, columnspacing=1.2)
     clean_axes(ax)
     ax.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
     _tick_params(ax, config)
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, per_animal.loc[animals].reset_index(), suffix="animal_means",
+           note="one row per animal: win-stay / lose-shift mean (mean line) and SEM (error bar) "
+                "across that animal's sessions, n_sessions")
+    record(out_path, wsls_sessions, suffix="sessions",
+           note="one row per session (jittered dots); columns: session_id, animal, win_stay, lose_shift, "
+                "n_win, n_lose",
+           columns=["session_id", "animal", "win_stay", "lose_shift", "n_win", "n_lose"])
+
     plt.savefig(out_path, dpi=300)
     plt.close(fig)
 
@@ -217,5 +248,19 @@ def plot_switch_by_history(per_animal, overall, config, out_path):
     ax.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
     _tick_params(ax, config)
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    seq_rank = {s: i for i, s in enumerate(sorted_seqs)}
+    per_animal_sorted = per_animal.assign(x_position=per_animal["reward_seq"].map(seq_rank)).sort_values(
+        ["Animal_Name", "x_position"])
+    record(out_path, per_animal_sorted, suffix="per_animal",
+           note="one row per animal x reward history (coloured lines); p_switch = that animal's P(switch), "
+                "sem = within-animal across-trial SEM, n_trials; x_position = plotted x index",
+           columns=["Animal_Name", "reward_seq", "x_position", "p_switch", "sem", "n_trials"])
+    record(out_path, overall_sorted.assign(x_position=range(len(sorted_seqs))), suffix="group_average",
+           note="one row per reward history (black line): p_switch = mean of animal means, "
+                "sem = across-animal SEM, n_animals, n_trials",
+           columns=["reward_seq", "x_position", "p_switch", "sem", "n_animals", "n_trials"])
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

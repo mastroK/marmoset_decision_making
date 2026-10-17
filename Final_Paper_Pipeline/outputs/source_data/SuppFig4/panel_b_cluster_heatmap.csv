@@ -1,0 +1,18 @@
+# One row per heatmap cell: K-Means cluster (row), feature (column), mean feature value (train centroid)
+cluster,feature,mean_value
+Engaged,Signed_Deviation,-0.0024
+Exploration,Signed_Deviation,-0.0061
+Left Bias,Signed_Deviation,-0.6388
+Right Bias,Signed_Deviation,0.6441
+Engaged,Choice_Deviation,0.1721
+Exploration,Choice_Deviation,0.1863
+Left Bias,Choice_Deviation,0.6388
+Right Bias,Choice_Deviation,0.6441
+Engaged,Rolling_Accuracy,0.785
+Exploration,Rolling_Accuracy,0.4616
+Left Bias,Rolling_Accuracy,0.3987
+Right Bias,Rolling_Accuracy,0.4197
+Engaged,Rolling_Switch_Rate,0.0763
+Exploration,Rolling_Switch_Rate,0.4207
+Left Bias,Rolling_Switch_Rate,0.1649
+Right Bias,Rolling_Switch_Rate,0.1671

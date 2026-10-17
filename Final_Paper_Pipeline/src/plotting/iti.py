@@ -27,9 +27,11 @@ Ported to match the source notebook's own actual publication-figure code
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 
-from .style import clean_axes
+from .style import clean_axes, mean_with_error
+from ..io.source_data import record
 from ..features.history_encoding import sort_animals
 
 
@@ -44,6 +46,7 @@ def plot_iti_ridge(df_timing_filtered, config, out_path):
     offset_scale = 0.15
     animals = sort_animals(df_timing_filtered["Animal_Name"].unique(), animal_order)
 
+    ridge_frames = []
     for idx, animal in enumerate(animals):
         data = df_timing_filtered[df_timing_filtered["Animal_Name"] == animal]["ITI"].values
         counts, bins = np.histogram(data, bins=50, range=(0, 50), density=True)
@@ -54,7 +57,13 @@ def plot_iti_ridge(df_timing_filtered, config, out_path):
         median_iti = np.median(data)
         ax.plot([median_iti, median_iti], [baseline, baseline + counts.max()],
                 color=animal_colors.get(animal, "#888"), linestyle="-", linewidth=2, alpha=0.8)
+        ridge_frames.append(pd.DataFrame({
+            "animal": animal, "bin_center_s": bin_centers, "density": counts,
+            "baseline_offset": baseline, "median_iti_s": median_iti, "n_trials": len(data),
+        }))
 
+    record(out_path, pd.concat(ridge_frames, ignore_index=True) if ridge_frames else None,
+           note="One row per animal x 1-s ITI bin (0-50 s); density is the normalised histogram height drawn above baseline_offset, median_iti_s the animal's median ITI (vertical line)")
     ax.set_xlabel("intertrial interval (secs)", fontsize=fontsize)
     ax.set_ylabel("Animal", fontsize=fontsize)
     ax.set_xlim(0, 15)
@@ -87,11 +96,12 @@ def plot_iti_performance(iti_performance, animal_iti_performance, config, out_pa
     fig, ax = plt.subplots(figsize=(2, 2))
     x_pos = np.arange(len(iti_performance))
 
-    ax.bar(x_pos, iti_performance["accuracy"], color="gray", alpha=0.5,
-           edgecolor="black", linewidth=lw, label="Group Mean", zorder=1)
-    ax.errorbar(x_pos, iti_performance["accuracy"], yerr=iti_performance["sem"],
-                fmt="none", color="black", linewidth=lw, capsize=3, capthick=lw, zorder=2)
+    # Group mean as a short line +/- SEM (ED-7: in place of the gray bar);
+    # the per-animal lines below are the individual observations.
+    mean_with_error(ax, x_pos, iti_performance["accuracy"], iti_performance["sem"],
+                    colors="gray", lw=lw, width=0.6, zorder=2, label="Group Mean")
 
+    plotted_animals = []
     for animal in sort_animals(animal_iti_performance["animal"].unique(), animal_order):
         animal_data = animal_iti_performance[animal_iti_performance["animal"] == animal]
         if len(animal_data) >= 3:
@@ -99,7 +109,12 @@ def plot_iti_performance(iti_performance, animal_iti_performance, config, out_pa
             y_values = animal_data["accuracy"].values[:len(x_positions)]
             ax.plot(x_positions, y_values, "o-", color=animal_colors.get(animal, "#888"),
                     linewidth=1.5, markersize=5, alpha=0.7, label=animal, zorder=3)
+            plotted_animals.append(animal)
 
+    record(out_path, iti_performance, suffix="group_mean",
+           note="One row per ITI bin; accuracy/sem/n are the trial-level mean, SEM and trial count (gray mean line +/- SEM)")
+    record(out_path, animal_iti_performance[animal_iti_performance["animal"].isin(plotted_animals)], suffix="animals",
+           note="One row per animal x ITI bin (coloured lines); accuracy is that animal's mean accuracy on trials in the bin")
     ax.axhline(0.5, color="gray", linestyle="--", linewidth=lw, alpha=0.5)
     ax.set_xticks(x_pos)
     ax.set_xticklabels(iti_performance["ITI_bin"], rotation=30, ha="right")
@@ -131,8 +146,14 @@ def plot_long_break_performance(break_result, long_break_threshold, config, out_
     ns = [row_false["n"], row_true["n"]]
 
     x_pos = np.arange(2)
-    ax.bar(x_pos, accs, color=["steelblue", "coral"], alpha=0.7, edgecolor="black", linewidth=lw)
-    ax.errorbar(x_pos, accs, yerr=sems, fmt="none", color="black", linewidth=lw, capsize=3, capthick=lw)
+    # ED-7: mean line +/- SEM in place of the bar. `break_result` carries
+    # only the trial-level mean/SEM per condition (the individual
+    # observations are binary trial outcomes), so no points are overlaid.
+    for i, color in enumerate(["steelblue", "coral"]):
+        mean_with_error(ax, [x_pos[i]], [accs[i]], [sems[i]], colors=color, lw=lw, width=0.6)
+    record(out_path, pd.DataFrame({"condition": ["short_break", "long_break"], "long_break": [False, True],
+                                   "accuracy": accs, "sem": sems, "n_trials": ns}),
+           note=f"One row per break condition (ITI below / at or above {long_break_threshold} s); accuracy/sem are the trial-level mean and SEM, n_trials the trial count")
 
     for i in range(2):
         ax.text(i, accs[i] + sems[i] + 0.02, f"n={ns[i]:,}", ha="center", fontsize=fontsize - 1)

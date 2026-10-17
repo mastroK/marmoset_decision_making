@@ -15,7 +15,7 @@ Panels:
   - plot_fig5a: representative low/high violation-rate sessions for a
     single animal -- top: trial-by-trial Q_right-Q_left with block
     background shaded by which side was high-probability; bottom: choice
-    sequence colored by adherence (green) / violation (red).
+    sequence colored by adherence (blue) / violation (vermilion).
   - plot_fig5b: violation rate by animal (session dots + per-animal mean +
     overall dashed mean line).
   - plot_fig5c: Q-value adherence rate on unrewarded vs. rewarded trials
@@ -29,10 +29,12 @@ Panels:
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.lines as mlines
 
 from .style import clean_axes
+from ..io.source_data import record
 from ..features.history_encoding import sort_animals
 
 
@@ -96,6 +98,17 @@ def plot_fig5a(low_df, high_df, low_rate, high_rate, config, out_path):
                loc="upper center", bbox_to_anchor=(0.5, 1.06), ncol=2)
 
     plt.tight_layout()
+
+    # Source Data (ED-6): the plotted trials of each representative session.
+    trial_cols = ["Animal_Name", "Session_ID", "Trial", "BlockCount", "High_Prob_Is_Right",
+                  "Q_diff", "Choice_Binary", "Chose_Higher_Q"]
+    for df, suffix in [(low_df, "low_violation_session"), (high_df, "high_violation_session")]:
+        record(out_path, df.sort_values("Trial"), suffix=suffix,
+               note="one row per plotted trial: Q_diff = Q_right - Q_left (top line), Choice_Binary "
+                    "(1=right, 0=left; bottom dots), Chose_Higher_Q (1 = adhered/blue, 0 = violation/"
+                    "vermilion), High_Prob_Is_Right (block shading), BlockCount",
+               columns=trial_cols)
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -129,6 +142,18 @@ def plot_fig5b(violation_by_animal, config, out_path):
     clean_axes(ax)
     ax.tick_params(labelsize=fontsize, length=config["plotting"]["tick_length"])
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, session_animal, suffix="sessions",
+           note="one row per session (small dots): Violation_Rate = 1 - P(chose higher-Q option)",
+           columns=["Animal_Name", "Session_ID", "Violation_Rate"])
+    animal_summary = (session_animal.groupby("Animal_Name")["Violation_Rate"]
+                      .agg(mean_violation_rate="mean", n_sessions="count").reindex(animals).reset_index())
+    animal_summary["overall_mean_pooled_sessions"] = overall_mean
+    record(out_path, animal_summary, suffix="animal_means",
+           note="one row per animal (large dots): mean violation rate across sessions, n_sessions; "
+                "overall_mean_pooled_sessions = dashed line")
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -165,6 +190,19 @@ def plot_fig5c(by_outcome, config, out_path):
     clean_axes(ax)
     ax.tick_params(labelsize=fontsize, length=config["plotting"]["tick_length"])
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, session_outcome, suffix="sessions",
+           note="one row per session x previous-trial outcome (dots, paired by grey lines): "
+                "Chose_Higher_Q = adherence rate; Outcome_Binary 0 = unrewarded, 1 = rewarded",
+           columns=["Animal_Name", "Session_ID", "Outcome_Binary", "Chose_Higher_Q"])
+    outcome_summary = (session_outcome.groupby("Outcome_Binary")["Chose_Higher_Q"]
+                       .agg(mean_adherence="mean", n_sessions="count").reset_index())
+    outcome_summary["outcome"] = outcome_summary["Outcome_Binary"].map(outcome_labels)
+    record(out_path, outcome_summary, suffix="outcome_means",
+           note="one row per outcome (large dots): mean adherence rate across sessions, n_sessions",
+           columns=["Outcome_Binary", "outcome", "mean_adherence", "n_sessions"])
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -199,5 +237,17 @@ def plot_fig5d(violation_by_trial_in_block, config, out_path):
     ax.tick_params(labelsize=fontsize, length=config["plotting"]["tick_length"])
     ax.legend(fontsize=fontsize - 2, frameon=False, ncol=2)
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, animal_pos, suffix="animal_by_position",
+           note="one row per animal x trial-in-block (coloured lines): Violation_Rate = mean over that "
+                "animal's sessions",
+           columns=["Animal_Name", "Trial_in_Block", "Violation_Rate"])
+    pos_n = violation_by_trial_in_block.groupby("Trial_in_Block")["Violation_Rate"].count()
+    record(out_path, pd.DataFrame({"Trial_in_Block": pos_mean.index, "Violation_Rate": pos_mean.values,
+                                   "n_animal_sessions": pos_n.reindex(pos_mean.index).values}),
+           suffix="mean_by_position",
+           note="one row per trial-in-block (black line): mean violation rate over all animal-sessions")
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

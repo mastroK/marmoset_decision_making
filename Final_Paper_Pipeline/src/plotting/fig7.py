@@ -18,10 +18,12 @@ legend verbatim, which specifies exactly those three.
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-from .style import clean_axes
+from .style import clean_axes, mean_with_error
+from ..io.source_data import record
 
 BLOCK_COLORS = ["#e91e63", "#9b59b6"]
 
@@ -91,6 +93,10 @@ def plot_panel_a(df_example, state_colors, out_path, animal_name=""):
                frameon=False, bbox_to_anchor=(0.5, 1.06))
     fig.suptitle(f"Representative session -- {animal_name}", fontsize=8, y=1.12)
 
+    record(out_path, d.assign(trial_index=x), columns=["trial_index", "Trial", "BlockCount", "Rolling_Accuracy",
+                                                      "Behavioral_State"],
+           note="One row per trial of the representative session: BlockCount (top), Rolling_Accuracy (middle), "
+                "Behavioral_State (bottom strip colour)")
     plt.savefig(out_path, bbox_inches="tight", dpi=300)
     plt.close(fig)
 
@@ -104,18 +110,23 @@ def plot_panel_b(summary_alignment, summary_loseswitch, state_colors, out_path):
     ls = summary_loseswitch.set_index("Behavioral_State")
     states = [s for s in align.index if s in ls.index]
 
+    rows = []
     for state in states:
         x, xe = ls.loc[state, "mean"], ls.loc[state, "sem"]
         y, ye = align.loc[state, "mean"], align.loc[state, "sem"]
         ax.errorbar(x, y, xerr=xe, yerr=ye, fmt="o", color=state_colors.get(state, "#333"),
                     markersize=7, markeredgecolor="black", markeredgewidth=0.5,
                     capsize=2, elinewidth=1, label=state, zorder=3)
+        rows.append({"Behavioral_State": state, "lose_switch_mean": x, "lose_switch_sem": xe,
+                     "q_alignment_mean": y, "q_alignment_sem": ye})
 
     ax.set_xlabel("lose-switch probability", fontsize=8)
     ax.set_ylabel("Q-value alignment", fontsize=8)
     ax.set_xlim(left=0)
     clean_axes(ax)
     ax.legend(fontsize=6, frameon=False, loc="upper left", bbox_to_anchor=(1.0, 1.0))
+    record(out_path, pd.DataFrame(rows),
+           note="One row per state: lose-switch probability (x) and Q-value alignment (y), mean +/- SEM across animals")
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300)
     plt.close(fig)
@@ -134,15 +145,23 @@ def plot_panel_c(composition_df, state_colors, out_path):
              if s in all_states]
 
     bottoms = np.zeros(len(speeds))
+    rows = []
     for state in order:
         vals = []
         for speed in speeds:
             row = composition_df[(composition_df["adaptation_speed"] == speed) &
                                   (composition_df["post_adaptation_state"] == state)]
             vals.append(float(row["proportion"].iloc[0]) if len(row) else 0.0)
+            n_total = composition_df.loc[composition_df["adaptation_speed"] == speed, "n_total"]
+            rows.append({"adaptation_speed": speed, "post_adaptation_state": state, "proportion": vals[-1],
+                         "n": int(row["n"].iloc[0]) if len(row) else 0,
+                         "n_total": int(n_total.iloc[0]) if len(n_total) else 0})
         ax.bar(range(len(speeds)), vals, bottom=bottoms, color=state_colors.get(state, "#ccc"),
                width=0.6, label=state, edgecolor="white", linewidth=0.5)
         bottoms += np.array(vals)
+    record(out_path, pd.DataFrame(rows),
+           note="One row per stacked segment (adaptation speed x post-adaptation state): proportion of block "
+                "transitions, with the counts n / n_total")
 
     ax.set_xticks(range(len(speeds)))
     ax.set_xticklabels([labels[s] for s in speeds], fontsize=8)
@@ -184,13 +203,18 @@ def plot_panel_d(probs, states, out_path):
     for k in range(n + 1):
         ax.axhline(k - 0.5, color="white", linewidth=0.8)
         ax.axvline(k - 0.5, color="white", linewidth=0.8)
+    record(out_path, pd.DataFrame([{"from_state": states[i], "to_state": states[j], "probability": probs[i, j]}
+                                   for i in range(n) for j in range(n)]),
+           note="One row per heatmap cell: row-normalised trial-to-trial transition probability from_state -> to_state")
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300)
     plt.close(fig)
 
 
 def plot_panel_e(win_summary, lose_summary, win_animal, lose_animal, states_order, out_path):
-    """Fig 7e: win-stay / lose-switch probability by state (7 states x 2 bars)."""
+    """Fig 7e: win-stay / lose-switch probability by state (7 states x 2
+    positions): mean line +/- SEM across animals (ED-7, in place of the
+    submission's bars) with the individual per-animal values as dots."""
     win = win_summary.set_index("Behavioral_State")
     lose = lose_summary.set_index("Behavioral_State")
     states = _state_order_present(states_order, set(win.index) | set(lose.index))
@@ -204,15 +228,16 @@ def plot_panel_e(win_summary, lose_summary, win_animal, lose_animal, states_orde
     lose_means = [lose.loc[s, "mean"] if s in lose.index else np.nan for s in states]
     lose_sems = [lose.loc[s, "sem"] if s in lose.index else np.nan for s in states]
 
-    ax.bar(x - width / 2, win_means, width, yerr=win_sems, color="#34495e", label="win-stay",
-           capsize=2, edgecolor="white", linewidth=0.5)
-    ax.bar(x + width / 2, lose_means, width, yerr=lose_sems, color="#bdc3c7", label="lose-switch",
-           capsize=2, edgecolor="white", linewidth=0.5)
+    mean_with_error(ax, x - width / 2, win_means, win_sems, colors="#34495e", width=width, capsize=2,
+                    label="win-stay (mean +/- SEM)")
+    mean_with_error(ax, x + width / 2, lose_means, lose_sems, colors="#bdc3c7", width=width, capsize=2,
+                    label="lose-switch (mean +/- SEM)")
 
     for i, s in enumerate(states):
         wa = win_animal[win_animal["Behavioral_State"] == s]["win_stay"].values
         la = lose_animal[lose_animal["Behavioral_State"] == s]["lose_switch"].values
-        ax.scatter(np.full(len(wa), i - width / 2), wa, color="black", s=6, zorder=4)
+        ax.scatter(np.full(len(wa), i - width / 2), wa, color="black", s=6, zorder=4,
+                   label="individual animals" if i == 0 else None)
         ax.scatter(np.full(len(la), i + width / 2), la, color="black", s=6, zorder=4)
 
     ax.axhline(0.5, color="gray", linestyle="--", linewidth=0.6, alpha=0.6)
@@ -220,8 +245,20 @@ def plot_panel_e(win_summary, lose_summary, win_animal, lose_animal, states_orde
     ax.set_xticklabels(states, fontsize=7, rotation=30, ha="right")
     ax.set_ylabel("probability", fontsize=8)
     ax.set_ylim(0, 1.05)
-    ax.legend(fontsize=7, frameon=False)
+    # legend outside the axes (as in panels b/h): inside, it sat on top of the Left/Right Bias points
+    ax.legend(fontsize=7, frameon=False, loc="upper left", bbox_to_anchor=(1.0, 1.0))
     clean_axes(ax)
+
+    animal_frame = pd.merge(
+        win_animal[win_animal["Behavioral_State"].isin(states)][["Animal_Name", "Behavioral_State", "win_stay"]],
+        lose_animal[lose_animal["Behavioral_State"].isin(states)][["Animal_Name", "Behavioral_State", "lose_switch"]],
+        on=["Animal_Name", "Behavioral_State"], how="outer",
+    )
+    record(out_path, animal_frame, suffix="animal_means",
+           note="One row per (animal, state) dot: per-animal win-stay and lose-switch probability")
+    record(out_path, pd.DataFrame({"Behavioral_State": states, "win_stay_mean": win_means, "win_stay_sem": win_sems,
+                                   "lose_switch_mean": lose_means, "lose_switch_sem": lose_sems}),
+           suffix="state_means", note="One row per state: mean and SEM across animals (mean line +/- SEM)")
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300)
     plt.close(fig)
@@ -255,6 +292,14 @@ def plot_panel_f(session_df, summary_df, states_order, state_colors, out_path):
     ax.set_ylabel("violation rate", fontsize=8)
     ax.set_ylim(0, 1.0)
     clean_axes(ax)
+
+    record(out_path, session_df[session_df["Behavioral_State"].isin(states)], suffix="sessions",
+           columns=["Animal_Name", "Session_ID", "Behavioral_State", "violation_rate"],
+           note="One row per (animal, session, state) coloured dot: session-level violation rate")
+    if "Animal_Name" in summary_df.columns:
+        record(out_path, summary_df[summary_df["Behavioral_State"].isin(states)], suffix="animal_means",
+               columns=["Animal_Name", "Behavioral_State", "violation_rate"],
+               note="One row per (animal, state) open circle: animal-mean violation rate")
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300)
     plt.close(fig)
@@ -262,20 +307,38 @@ def plot_panel_f(session_df, summary_df, states_order, state_colors, out_path):
 
 def plot_panel_g(fit_results, out_path):
     """Fig 7g: violation rate vs. Q-value difference, linear fit, separately
-    for Directed and Random Exploration."""
+    for Directed (circles, drawn 0.01 to the left) and Random Exploration
+    (squares, 0.01 to the right) -- distinct markers and a small horizontal
+    offset so the two states' lowest-bin points no longer hide each other
+    (reviewer comment); the fitted lines are drawn at the true x."""
     colors = {"Directed Exploration": "#f39c12", "Random Exploration": "#7f8c8d"}
+    markers = {"Directed Exploration": "o", "Random Exploration": "s"}
+    x_offsets = {"Directed Exploration": -0.01, "Random Exploration": 0.01}
     fig, ax = plt.subplots(figsize=(3.2, 2.8))
 
+    bin_rows, fit_rows = [], []
     for state, result in fit_results.items():
         if result is None:
             continue
         color = colors.get(state, "black")
         binned = result["binned"]
-        ax.errorbar(binned["x_mean"], binned["y_mean"], yerr=binned["y_sem"], fmt="o",
-                    color=color, markersize=5, capsize=2, elinewidth=1, label=state, zorder=3)
+        ax.errorbar(binned["x_mean"] + x_offsets.get(state, 0.0), binned["y_mean"], yerr=binned["y_sem"],
+                    fmt=markers.get(state, "o"), color=color, markersize=5, capsize=2, elinewidth=1,
+                    label=state, zorder=3)
         xs = np.linspace(0, binned["x_mean"].max(), 50)
         ax.plot(xs, result["intercept"] + result["slope"] * xs, color=color,
                 linestyle="--", linewidth=1.2, zorder=2)
+        bin_rows.append(binned[["x_mean", "y_mean", "y_sem", "n"]].assign(Behavioral_State=state))
+        fit_rows.append({"Behavioral_State": state, "slope": result["slope"], "intercept": result["intercept"],
+                         "r": result["r"], "p": result["p"], "se": result["se"], "n_trials": result["n_trials"],
+                         "x_plot_offset": x_offsets.get(state, 0.0)})
+    if bin_rows:
+        record(out_path, pd.concat(bin_rows, ignore_index=True), suffix="bins",
+               columns=["Behavioral_State", "x_mean", "y_mean", "y_sem", "n"],
+               note="One row per (state, |Q_right - Q_left| bin): bin-mean |dQ| (x, before the +/-0.01 display "
+                    "offset), mean violation rate (y), SEM and n trials")
+        record(out_path, pd.DataFrame(fit_rows), suffix="fit",
+               note="One row per state: trial-level linear-regression slope, intercept, r, p, se, n_trials (dashed line)")
 
     ax.axhline(0.5, color="gray", linestyle=":", linewidth=0.6, alpha=0.6)
     ax.set_xlabel("|Q$_{right}$ - Q$_{left}$|", fontsize=8)
@@ -309,6 +372,9 @@ def plot_panel_h(occupancy_pct, state_colors, out_path):
     ax.set_ylim(0, 100)
     ax.legend(fontsize=6, frameon=False, loc="upper left", bbox_to_anchor=(1.0, 1.0))
     clean_axes(ax)
+    record(out_path, occupancy_pct.rename_axis("Animal_Name").reset_index().melt(
+               id_vars="Animal_Name", var_name="Behavioral_State", value_name="pct_trials"),
+           note="One row per stacked segment (animal x state): % of that animal's trials in the state")
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300)
     plt.close(fig)

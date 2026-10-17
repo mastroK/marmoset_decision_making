@@ -105,26 +105,38 @@ def load_and_classify_3way(master_csv_path, cross_species_dir, conditions, anima
 
 
 def tag_cohort_and_session_order(df, animal_col="Animal_Name", session_col="Session_ID",
-                                   date_col="Date", filename_col="Session_Filename"):
+                                   date_col="Date", filename_col="Session_Filename",
+                                   cohort_2026_cutoff="2026-01-01"):
     """Reviewer-response addition (RA4_condition_wise_RL.ipynb, R2-5/R1-D):
-    tags each trial with `Cohort` ("2026" if its Session_Filename contains
-    '2abt', else "original") and `Session_Order` (that session's ordinal
-    position, 0-indexed, within its own animal's full chronological
-    session history) -- the cumulative-experience covariate. Applied to
-    the output of `load_and_classify_3way` (one call per condition's
-    dataframe), NOT inside that function itself, so Fig8_3cond.ipynb/
-    Fig9.ipynb's own existing calls are completely unaffected.
+    tags each trial with `Cohort` ("2026" if its session date is on/after
+    `cohort_2026_cutoff`, else "original") and `Session_Order` (that
+    session's ordinal position, 0-indexed, within its own animal's full
+    chronological session history) -- the cumulative-experience covariate.
+    Applied to the output of `load_and_classify_3way` (one call per
+    condition's dataframe), NOT inside that function itself, so
+    Fig8_3cond.ipynb/Fig9.ipynb's own existing calls are completely
+    unaffected.
 
-    The '2abt' filename rule and the choice not to use a date cutoff or
-    Has_Cued_Transitions instead were verified empirically earlier this
-    session (see run_pipeline_marmoset.py's own docstring/commit history):
-    0 pre-2024 sessions contain '2abt', all 167 later 2026 sessions do,
-    and Has_Cued_Transitions is False for both cohorts so cannot
-    discriminate between them.
+    CORRECTED 2026-09-22 to use this date cutoff instead of a '2abt'
+    filename-substring rule. That original rule (kept here only as
+    history, not as an alternative call path) matched only files named
+    like '*2abt*' and silently missed a batch of genuine 2026 sessions --
+    mostly for Knuckles/Sunflower/Zazu, but also some for Fiona/Sonic --
+    whose files are instead named like
+    '*_100%Conflict_Reversal_AllProbs'. Verified against the raw merged
+    CSV (`preprocessed_master_merged_data_with_metadata_20260918.csv`,
+    5-animal cohort, Task_Type=="Reversal", prob_Condition in
+    100-0/90-10/80-20) that `Date >= "2026-01-01"` reproduces the exact
+    same 223-session set as the '2abt' OR 'AllProbs' filename union (0
+    sessions differ either direction: the old rule caught 166 of the 223,
+    missing 57), and that Has_Cued_Transitions is False throughout that
+    223-session set -- so this is a strict fix of an undercount, not a
+    scope change. A date cutoff was chosen over extending the filename
+    rule since it doesn't depend on future filename conventions.
     """
     d = df.copy()
     d["Cohort"] = np.where(
-        d[filename_col].str.lower().str.contains("2abt", na=False), "2026", "original"
+        pd.to_datetime(d[date_col]) >= pd.Timestamp(cohort_2026_cutoff), "2026", "original"
     )
     session_dates = (
         d[[animal_col, session_col, date_col]].drop_duplicates(subset=session_col)

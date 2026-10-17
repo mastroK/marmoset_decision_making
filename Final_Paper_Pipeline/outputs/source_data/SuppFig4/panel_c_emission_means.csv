@@ -1,0 +1,11 @@
+# One row per heatmap cell: HMM state (row), feature (column), value = expected feature value under the categorical emission distribution
+state,feature,value
+Bias,Choice_Deviation,0.641
+Engaged,Choice_Deviation,0.1998
+Exploration,Choice_Deviation,0.1827
+Bias,Rolling_Accuracy,0.4206
+Engaged,Rolling_Accuracy,0.8189
+Exploration,Rolling_Accuracy,0.5282
+Bias,Rolling_Switch_Rate,0.1635
+Engaged,Rolling_Switch_Rate,0.0328
+Exploration,Rolling_Switch_Rate,0.3469

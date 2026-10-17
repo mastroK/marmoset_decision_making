@@ -377,12 +377,10 @@ fig5:
                              # `ax.set_xlim(-0.5, 20)`), just reframed here as
                              # violation rather than following.
   colors:
-    follow: "#2ecc71"          # green ("follow Q"), matches Figure 5a legend's
-                                # "adhered (green)"; same hex already used for
-                                # the Raven animal color (plotting.animal_colors)
-    violation: "#e74c3c"       # red ("violation"), matches Figure 5a legend's
-                                # "violated (red)"; same hex already used for
-                                # plotting.state_colors["Right Bias"]
+    follow: "#0072B2"          # Okabe-Ito blue ("adhered"); was green #2ecc71 at submission,
+                                # recoloured for colour-vision safety (ED-4). Legend now says "adhered (blue)".
+    violation: "#D55E00"       # Okabe-Ito vermilion ("violated"); was red #e74c3c (ED-4) -- also
+                                # removes the clash with the Right Bias state colour. Legend: "violated (vermilion)".
     high_prob_right: "#e74c3c" # Figure 5a legend: "red: right high-prob" --
                                 # same hex as plotting.state_colors["Right Bias"]
     high_prob_left: "#3498db"  # Figure 5a legend: "blue: left high-prob" --
@@ -582,11 +580,14 @@ state_taxonomy:
   adaptation_window: 5
   adaptation_fast_accuracy_threshold: 0.6
 
-  # Fixes REVIEWER_AUDIT.md's documented duplicated-feature bug
-  # (Abs_Deviation and Choice_Deviation were the same quantity, computed
-  # twice under different names) and inconsistent-feature-set bug (K-Means
-  # used Signed_Deviation+Choice_Deviation, HMM used Abs_Deviation+
-  # Choice_Deviation) -- one feature list, used identically by both.
+  # K-Means feature list (Fig 6 panels a-c, Supp Fig 4a/b, RA2, RA5) --
+  # the source's K-Means set, unchanged. The HMM has its OWN list
+  # (`hmm.features` below): the two were unified here on 2026-09 under
+  # REVIEWER_AUDIT.md's "duplicated-feature" finding (Abs_Deviation and
+  # Choice_Deviation are the same quantity), but the unified list gives
+  # the 3-state Gaussian HMM a one-sided Bias state (Fig6.json:
+  # hmm_feature_set_check); since 2026-10-16 the published HMM is a
+  # categorical model on the three direction-free features (see hmm.model).
   features: ["Signed_Deviation", "Choice_Deviation", "Rolling_Accuracy", "Rolling_Switch_Rate"]
 
   kmeans:
@@ -602,6 +603,47 @@ state_taxonomy:
     n_states: 3          # (07b, line 6085 -- Fig 6/Supp Fig 4 report a 3-state HMM)
     n_trials_drop: 5     # warmup trials dropped per session (line 5987)
     n_restarts: 10       # (line 5988)
+    # PUBLISHED HMM MODEL (Fig 6 panels d/e, Supp Fig 4c, RA2 cross-validated
+    # HMM ARI, RA5 HMM ablation) since 2026-10-16 (evening): a categorical-
+    # emission HMM on the NATIVE lattice levels of the three direction-free
+    # features (`state_clustering.run_categorical_hmm_validation`). The
+    # rolling features are 5-trial means, so after the warm-up drop each
+    # takes at most six values in 0.2 steps; the model emits the joint level
+    # triple (5 x 6 x 6 = 180 symbols, hmmlearn CategoricalHMM) with a
+    # Dirichlet prior of `emission_prior` on every emission cell (2.0 =
+    # add-one smoothing, so a held-out symbol never has zero probability),
+    # emission tables initialized from level-triple frequencies within the
+    # K-Means clusters, start/transition drawn per restart, max training
+    # log-likelihood restart selected. No signed feature (one Bias state for
+    # both directions, split post hoc by block side), no standardization,
+    # no jitter, no feature weighting. Chosen over the Gaussian below because
+    # the diagonal Gaussian on these quantized features collapses states
+    # onto single lattice cells and loses the Bias state unless the absolute
+    # deviation is entered twice; the joint categorical model recovers a
+    # two-sided Bias state (test ARI 0.459, Left/Right Bias recall 94%/96%,
+    # precision 0.79) with every restart-selection rule agreeing (Fig6.json:
+    # hmm_principled_alternatives, hmm_feature_set_check).
+    model: "categorical_joint"
+    features: ["Choice_Deviation", "Rolling_Accuracy", "Rolling_Switch_Rate"]
+    emission_prior: 2.0
+    # The PREVIOUS published model (submitted manuscript; the pipeline's HMM
+    # from 2026-10-16 morning until the same evening): diagonal Gaussian HMM
+    # (`state_clustering.run_hmm_validation`) on the source notebook's
+    # literal FEATURES_HMM (07b_KMEANS_Final.ipynb, CHUNK 3): the absolute
+    # deviation entered twice (Abs_Deviation == Choice_Deviation ==
+    # abs(Signed_Deviation); state_features.py builds both columns), no
+    # signed feature. After standardization this is a x2 weighting of the
+    # absolute-deviation axis (sqrt(2) in distance) relative to
+    # Rolling_Accuracy and Rolling_Switch_Rate; it reproduces the submitted
+    # numbers (test ARI 0.487, 100%/100% Left/Right Bias recall). Kept ONLY
+    # for the Fig 6 diagnostics (hmm_feature_set_check variant
+    # abs_duplicated_source_as_run; hmm_principled_alternatives' comparison
+    # row), which document why the Gaussian needs the weighting (the
+    # unweighted absolute-only Gaussian collapses onto the lattice, and the
+    # unified 4-feature list with Signed_Deviation gives a one-sided Bias
+    # state). Not used by any panel.
+    gaussian:
+      features: ["Abs_Deviation", "Choice_Deviation", "Rolling_Accuracy", "Rolling_Switch_Rate"]
 
   pca_n_components: 3       # (07b, line 4158)
   pca_plot_subsample_per_session: 30   # (07b, line 5671 -- the source's later/final
@@ -695,7 +737,9 @@ plotting:
     - Sunflower
   animal_colors:
     Coral: "#e74c3c"
-    Raven: "#2ecc71"
+    Raven: "#00838F"     # dark cyan; was green #2ecc71, which paired red-green with Coral (ED-4).
+                         # Chosen by simulated colour-vision deficiency (Machado 2009: deutan, protan,
+                         # tritan): >= 13 Delta-E from every other animal colour, 42 from Coral.
     Tuna: "#8b7355"
     Sonic: "#34495e"
     Griffin: "#9b59b6"
@@ -855,6 +899,49 @@ ra1:
     - directed_exploration_accuracy_threshold
     - bias_deviation_threshold
   rolling_window_sweep: [3, 5, 7, 10]   # state_taxonomy.rolling_window default is 5
+  # Psychometric curve plot (empirical P(choice) vs Q_diff, binned): shared
+  # quantile bin edges pooled within each state, per-animal bin means then
+  # averaged across animals -- min_trials_per_bin_animal is the floor for an
+  # animal to contribute a point to a given bin (not the whole-state floor,
+  # which stays psychometric_min_trials above).
+  psychometric_curve_n_bins: 7
+  psychometric_curve_min_trials_per_bin: 10
+
+  # Leakage-control adjudication addendum (R1-C1/R2-1/R2-Maj2), item B1:
+  # sticky-Q-learning-with-lapse, a 5th model added to the existing Supp
+  # Fig 2 four-model family. x0/bounds for alpha/beta/kappa match
+  # suppfig3.sticky_model_x0/sticky_model_bounds exactly (same model,
+  # +lambda); lambda bounded [0, 0.5] (a lapse rate above 0.5 is not
+  # identifiable as "lapse" vs. just relabeling which side is preferred).
+  # n_restarts=5 for the point estimate (guards against local optima with
+  # a 4th free parameter, unlike the existing 3-param fits' single x0);
+  # bootstrap CI kept to n_bootstrap=30 with only 2 restarts per replicate
+  # (warm-started from the point estimate) to keep compute bounded -- the
+  # recursive per-trial NLL is the expensive part, not vectorizable.
+  lapse_x0: [0.3, 2.0, 0.0, 0.1]
+  lapse_bounds:
+    alpha: [0.0001, 0.9999]
+    beta: [0.001, 50.0]
+    kappa: [-10.0, 10.0]
+    lam: [0.0, 0.5]
+  lapse_n_restarts: 5
+  lapse_bootstrap_n: 30
+  lapse_bootstrap_n_restarts: 2
+  lapse_seed: 42
+
+  # Item B2: two-stage lapse fit (beta'/kappa'/lambda only, Q_diff held at
+  # the canonical pipeline's own already-fitted values) -- exists so
+  # item C's posteriors are computed on the same Q_diff every other RA1
+  # analysis uses. Vectorized (no per-trial Python loop), so n_bootstrap
+  # can be much larger than B1's for the same compute budget.
+  two_stage_lapse_x0: [2.0, 0.0, 0.1]
+  two_stage_lapse_bounds:
+    beta: [0.001, 50.0]
+    kappa: [-10.0, 10.0]
+    lam: [0.0, 0.5]
+  two_stage_lapse_n_restarts: 5
+  two_stage_bootstrap_n: 200
+  two_stage_seed: 42
 
 # ---------------------------------------------------------------------------
 # RA2 -- reviewer-response validation-statistics analysis
@@ -878,6 +965,18 @@ ra2:
   # state_taxonomy.features list, plus rolling win-stay/lose-switch/
   # violation-rate (q_following_model.add_rolling_wsls_violation_features).
   control_clustering_extra_features: ["Rolling_WinStay_Rate", "Rolling_LoseSwitch_Rate", "Rolling_Violation_Rate"]
+  # Bootstrap cluster-stability across k (R2-Maj1 revision, 2026-09-18):
+  # B=50 session-level bootstrap resamples per k, not B=100 -- 100 would
+  # mean 7 k values x C(100,2)=4950 pairwise ARI computations plus 700
+  # K-Means fits; 50 keeps this bounded (7 x C(50,2)=1225 pairwise ARI,
+  # 350 fits) while still giving a stable mean/CI per k. Stated explicitly
+  # in the manifest per the user's instruction.
+  stability_n_bootstrap: 50
+  stability_seed: 42
+  # k=3 comparison artifact (R2-Maj1 revision): single K-Means fit on the
+  # FULL canonical dataset (no train/test split -- this is a descriptive
+  # "shown for comparison" figure, not a held-out generalization check).
+  k3_comparison_seed: 42
 
 # ---------------------------------------------------------------------------
 # RA3 -- reviewer-response ITI and transition-structure analysis
@@ -930,3 +1029,32 @@ ra4:
       "100-0": 1.0
       "90-10": 0.9
       "80-20": 0.8
+
+# ---------------------------------------------------------------------------
+# RA7 -- reviewer-response validity checks for Fig 8's 80-20 vs. 100-0
+# comparison. Three independent comments: (1) the two conditions' own
+# canonical snapshots are built differently (cued-transition sessions
+# dropped entirely for 80-20, retained/pseudo-split for 100-0) and their
+# task statistics (block length) were never directly compared; (2) the
+# `classify_updated` thresholds were fit on 80-20 only and reused
+# unchanged -- a task-statistics null (fixed-parameter agent, real
+# schedule) is needed to show the observed occupancy shift exceeds what
+# the classifier alone would produce; (3) state definitions are validated
+# against two variables that were never used to define them (ITI,
+# bout-termination hazard). Data source (REBUILT 2026-09-22): the 2026
+# fully-uncued cohort via `cross_condition_3way.load_and_classify_3way`
+# (restricted to Date >= 2026-01-01, see the notebook's own intro cell for
+# why -- not Fig 8's own two dedicated snapshots, and not RA4's own
+# filename-based Cohort tag). `rolling_window`/`states_full`/thresholds
+# below reuse `state_taxonomy`'s own values (accessed via `st_cfg` in the
+# notebook) for everything not listed here.
+ra7:
+  rolling_window: 5   # same as fig8/state_taxonomy
+  states_full: ["Exploit", "Directed Exploration", "Random Exploration", "Left Bias", "Right Bias",
+                "Adapting (fast)", "Adapting (slow)"]
+  null_simulation:
+    n_sims: 200
+    seed: 42
+  bout_hazard:
+    max_bout_length: 10
+    bout_positions_for_test: [1, 3, 5]   # representative bout positions for the paired cross-state comparison

@@ -18,7 +18,7 @@ touched here).
   that legend instead (see config.yaml's fig1.criterion_accuracy/window/
   late_accuracy_window and block_learning.py's module docstring). Renders
   as a single figure, top=trials-to-criterion / bottom=late accuracy, both
-  per-animal bar+SEM with a per-session jittered-scatter overlay -- the
+  per-animal mean line+SEM (ED-7) with a per-session jittered-scatter overlay -- the
   same visual template the source notebook uses for its own (different)
   per-animal summary panels, applied here to the corrected statistics.
 - plot_session_bins <- the boxplot cell at lines 891-921 (In[17], right
@@ -27,10 +27,12 @@ touched here).
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 from scipy import stats as scipy_stats
 
-from .style import clean_axes
+from .style import clean_axes, mean_with_error
+from ..io.source_data import record
 from ..features.history_encoding import sort_animals
 
 
@@ -72,18 +74,25 @@ def plot_within_block_learning(binned_learning, overall_learning, config, out_pa
     clean_axes(ax)
     ax.grid(False)
 
+    record(out_path, binned_learning[binned_learning["animal"].isin(animals)], suffix="animals",
+           note="One row per animal x trial bin; accuracy is that animal's mean p(high-prob choice) in the bin (faint lines)")
+    record(out_path, overall_learning, suffix="group_mean",
+           note="One row per trial bin; accuracy/sem are the across-animal mean and SEM (black line and shading)")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
 def _bar_with_session_dots(ax, summary, per_session, value_col, animal_colors, lw, rng):
+    """Per-animal mean line +/- SEM (ED-7: in place of a bar) with the
+    per-session values overlaid as jittered points."""
     x_pos = np.arange(len(summary))
-    ax.bar(x_pos, summary[f"mean_{value_col}"], 0.6,
-           color=[animal_colors.get(a, "#888") for a in summary["animal"]],
-           alpha=0.7, edgecolor="black", linewidth=lw)
-    ax.errorbar(x_pos, summary[f"mean_{value_col}"], yerr=summary[f"sem_{value_col}"],
-                fmt="none", color="black", linewidth=lw, capsize=3, capthick=lw, zorder=10)
+    # One call per animal: `mean_with_error` takes a single colour per call
+    # reliably (a per-position colour list breaks its error-bar caps).
+    for idx, animal in enumerate(summary["animal"]):
+        mean_with_error(ax, [x_pos[idx]], [summary[f"mean_{value_col}"].iloc[idx]],
+                        [summary[f"sem_{value_col}"].iloc[idx]],
+                        colors=animal_colors.get(animal, "#888"), lw=lw, width=0.6)
     for idx, animal in enumerate(summary["animal"]):
         animal_data = per_session[per_session["animal"] == animal][value_col]
         x_jitter = idx + rng.uniform(-0.15, 0.15, size=len(animal_data))
@@ -94,7 +103,7 @@ def _bar_with_session_dots(ax, summary, per_session, value_col, animal_colors, l
 
 def plot_trials_to_criterion_and_late_accuracy(ttc_df, late_acc_df, config, out_path):
     """Panel c: top=trials-to-criterion, bottom=late accuracy, both
-    per-animal bar+SEM with a per-session jittered-scatter overlay. See
+    per-animal mean line+SEM (ED-7) with a per-session jittered-scatter overlay. See
     module docstring for why this replaced a direct port of the source
     notebook's own (different) CELL 5-8.
     """
@@ -141,6 +150,14 @@ def plot_trials_to_criterion_and_late_accuracy(ttc_df, late_acc_df, config, out_
     for ax in (ax_top, ax_bot):
         ax.tick_params(axis="both", labelsize=fontsize, length=config["plotting"]["tick_length"])
 
+    record(out_path, ttc_summary, suffix="ttc_animal_means",
+           note="One row per animal (top panel); mean_ttc/sem_ttc are the across-session mean and SEM of trials to criterion, n = sessions")
+    record(out_path, ttc_df[ttc_df["animal"].isin(animals_ordered)], suffix="ttc_sessions",
+           note="One row per session (top panel points); ttc is trials to criterion in that session")
+    record(out_path, late_summary, suffix="late_accuracy_animal_means",
+           note="One row per animal (bottom panel); mean_late_acc/sem_late_acc are the across-session mean and SEM, n = sessions")
+    record(out_path, late_acc_df[late_acc_df["animal"].isin(animals_ordered)], suffix="late_accuracy_sessions",
+           note="One row per session (bottom panel points); late_acc is the mean accuracy over the final trials of each block in that session")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -177,6 +194,7 @@ def plot_session_bins(all_sessions_df, session_bin_size, config, out_path):
 
     fig, ax = plt.subplots(figsize=(4, 3))
     animals = sort_animals(d_plot["animal"].unique().tolist(), animal_order)
+    binned_frames = []
     for animal in animals:
         adf = d_plot[d_plot["animal"] == animal]
         color = animal_colors.get(animal, "#888")
@@ -184,6 +202,7 @@ def plot_session_bins(all_sessions_df, session_bin_size, config, out_path):
         binned = adf.groupby("session_bin")["accuracy"].mean().reset_index()
         ax.plot(binned["session_bin"] + session_bin_size / 2, binned["accuracy"],
                 color=color, linewidth=1.5, alpha=0.9, zorder=5)
+        binned_frames.append(binned.assign(animal=animal, x_plotted=binned["session_bin"] + session_bin_size / 2))
     ax.axhline(0.5, color="gray", linestyle="--", linewidth=lw)
     ax.set_ylabel("Accuracy", fontsize=fontsize)
     ax.set_xlabel("Session #", fontsize=fontsize)
@@ -191,6 +210,13 @@ def plot_session_bins(all_sessions_df, session_bin_size, config, out_path):
     ax.set_ylim(0, 1.05)
     clean_axes(ax)
     ax.tick_params(axis="both", labelsize=fontsize, length=tick_length)
+    record(out_path, d_plot, suffix="sessions",
+           note="One row per session (dots); accuracy is that session's overall accuracy, session_number counts from the animal's first session",
+           columns=["animal", "session_number", "session_bin", "accuracy"])
+    if binned_frames:
+        record(out_path, pd.concat(binned_frames, ignore_index=True), suffix="animal_bin_means",
+               note="One row per animal x session bin (lines); accuracy is the mean over that animal's sessions in the bin, drawn at x_plotted",
+               columns=["animal", "session_bin", "x_plotted", "accuracy"])
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

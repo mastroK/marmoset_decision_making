@@ -25,9 +25,11 @@ Source: _source_archive/by_figure/Fig1/04_LocationBasedShifting.ipynb.
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 
-from .style import clean_axes
+from .style import clean_axes, mean_with_error
+from ..io.source_data import record
 from ..features.history_encoding import sort_animals
 
 
@@ -65,6 +67,11 @@ def plot_engaged_across_transitions(per_animal_summary, overall_summary, config,
     ax.set_ylim(0, 1.05)
     clean_axes(ax)
     ax.tick_params(axis="both", labelsize=fontsize, length=config["plotting"]["tick_length"])
+    record(out_path, per_animal_summary[per_animal_summary["animal"].isin(animals)].sort_values(["animal", "position"]),
+           suffix="animals",
+           note="One row per animal x trial position relative to the block transition (coloured lines); accuracy is that animal's mean p(high-prob choice) at the position")
+    record(out_path, d, suffix="group_mean",
+           note="One row per trial position relative to the block transition; mean/sem are the across-animal mean and SEM (black line and shading)")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -103,6 +110,12 @@ def plot_p_break_heatmap(result, config, out_path):
     cbar.set_label("p(Break)", fontsize=fontsize)
     cbar.ax.tick_params(labelsize=fontsize - 1)
 
+    record(out_path, pd.DataFrame([
+        {"previous_outcome": rd, "block_status": cd, "p_break": grid[i, j],
+         **{k: v for k, v in cells[f"{row}_{col}"].items() if k != "mean"}}
+        for i, (row, rd) in enumerate(zip(row_labels, row_display))
+        for j, (col, cd) in enumerate(zip(col_labels, col_display))
+    ]), note="One row per heatmap cell (previous outcome x block status); p_break is the plotted cell value")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -120,10 +133,8 @@ def plot_pre_block_change_accuracy(pre_result, config, out_path):
 
     fig, ax = plt.subplots(figsize=(2, 3))
 
-    ax.bar([0], [mean], width=0.6, color="slategray", alpha=0.7,
-           edgecolor="black", linewidth=lw)
-    ax.errorbar([0], [mean], yerr=[sem], fmt="none", color="black", linewidth=lw,
-                capsize=3, capthick=lw, zorder=10)
+    # ED-7: mean line +/- SEM in place of the bar; per-animal points overlaid.
+    mean_with_error(ax, [0], [mean], [sem], colors="slategray", lw=lw, width=0.6)
 
     animals = list(per_animal.keys())
     values = [per_animal[a] for a in animals]
@@ -140,6 +151,11 @@ def plot_pre_block_change_accuracy(pre_result, config, out_path):
     ax.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
     ax.tick_params(axis="both", labelsize=fontsize, length=tick_length)
 
+    record(out_path, pd.DataFrame({"condition": ["Pre-transition"], "mean": [mean], "sem": [sem],
+                                   "n_animals": [len(animals)]}), suffix="summary",
+           note="One row; mean/sem are the across-animal mean and SEM of pre-transition accuracy (mean line +/- SEM)")
+    record(out_path, pd.DataFrame({"animal": animals, "accuracy": values}), suffix="animals",
+           note="One row per animal (points); accuracy is that animal's mean accuracy on the trials just before a block change")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -164,17 +180,25 @@ def plot_p_break_comparison(categories, xlabel, p_value, config, out_path):
 
     fig, ax = plt.subplots(figsize=(2, 2))
 
-    ax.bar(x_pos, means, width, color=colors, alpha=0.7, edgecolor="black", linewidth=lw)
-    ax.errorbar(x_pos, means, yerr=sems, fmt="none", color="black", linewidth=lw,
-                capsize=3, capthick=lw, zorder=10)
+    # ED-7: mean line +/- SEM in place of the bars (one call per category so
+    # each keeps its own colour); per-animal points overlaid below.
+    for idx in range(len(categories)):
+        mean_with_error(ax, [x_pos[idx]], [means[idx]], [sems[idx]], colors=colors[idx], lw=lw, width=width)
 
+    point_rows = []
     for idx, cat in enumerate(categories):
         animals = list(cat["per_animal"].keys())
         values = [cat["per_animal"][a] for a in animals]
         x_jitter = idx + np.random.uniform(-0.15, 0.15, size=len(animals))
         ax.scatter(x_jitter, values, s=40, color=[animal_colors.get(a, "gray") for a in animals],
                    alpha=0.7, edgecolor="black", linewidth=0.5, zorder=5)
+        point_rows.append(pd.DataFrame({"category": cat["label"], "animal": animals, "p_break": values}))
 
+    record(out_path, pd.DataFrame({"category": labels, "mean": means, "sem": sems,
+                                   "n_animals": [len(c["per_animal"]) for c in categories]}), suffix="summary",
+           note=f"One row per category ({xlabel}); mean/sem are the across-animal mean and SEM of P(break) (mean line +/- SEM); p={p_value:.3e}")
+    record(out_path, pd.concat(point_rows, ignore_index=True) if point_rows else None, suffix="animals",
+           note="One row per animal x category (points); p_break is that animal's probability of a break after trials of that category")
     ax.set_xticks(x_pos)
     ax.set_xticklabels(labels, fontsize=fontsize)
     ax.set_ylabel("P(Break)", fontsize=fontsize + 1)

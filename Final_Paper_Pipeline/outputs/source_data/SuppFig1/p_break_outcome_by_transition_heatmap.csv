@@ -1,0 +1,6 @@
+# One row per heatmap cell (previous outcome x block status); p_break is the plotted cell value
+previous_outcome,block_status,p_break,sem,n_animals
+Unrewarded,Same Block,0.18412227512968188,0.01401703074661978,10
+Unrewarded,Transition,0.29831429282714483,0.02749635294219747,10
+Rewarded,Same Block,0.08242750182265601,0.01067954464840537,10
+Rewarded,Transition,0.124216031387312,0.023669737173776444,10

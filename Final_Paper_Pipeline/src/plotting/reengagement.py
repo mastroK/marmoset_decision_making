@@ -32,11 +32,13 @@ publication-figure code for each panel lives instead:
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.colors import LinearSegmentedColormap
 from scipy import stats as scipy_stats
 
-from .style import clean_axes
+from .style import clean_axes, mean_with_error, jitter
+from ..io.source_data import record
 from ..features.history_encoding import sort_animals
 
 
@@ -58,9 +60,13 @@ def plot_disengagement_accuracy(df_high_iti_outcome, config, out_path):
 
     fig, ax = plt.subplots(figsize=(2, 3))
     mean, sem = data.mean(), scipy_stats.sem(data)
-    ax.bar([0], [mean], yerr=[sem], color="coral",
-           alpha=0.7, edgecolor="black", linewidth=lw, capsize=3)
+    # ED-7: mean line +/- SEM in place of the bar. The input is the
+    # trial-level outcome Series (binary), with no per-animal breakdown at
+    # this call site, so no individual points are overlaid.
+    mean_with_error(ax, [0], [mean], [sem], colors="coral", lw=lw, width=0.6)
     ax.text(0, mean + sem + 0.02, f"n={len(data):,}", ha="center", fontsize=fontsize - 1)
+    record(out_path, pd.DataFrame({"condition": ["ITI > 60s"], "accuracy": [mean], "sem": [sem], "n_trials": [len(data)]}),
+           note="One row; accuracy/sem are the trial-level mean and SEM of outcome on trials following an ITI > 60 s, n_trials the trial count")
     ax.axhline(0.5, color="gray", linestyle="--", linewidth=lw, alpha=0.5)
     ax.set_xticks([0])
     ax.set_xticklabels(["ITI > 60s"], fontsize=fontsize)
@@ -72,7 +78,9 @@ def plot_disengagement_accuracy(df_high_iti_outcome, config, out_path):
     plt.close(fig)
 
 
-_BOUT_RANK_COLORS = {1: "#3498db", 2: "#e67e22", 3: "#2ecc71"}
+# bout 3 was green #2ecc71, which paired red-green with the red "last trials" means
+# in the same panel; Okabe-Ito reddish purple instead (ED-4)
+_BOUT_RANK_COLORS = {1: "#3498db", 2: "#e67e22", 3: "#CC79A7"}
 
 
 def plot_reengagement_composite(position_df, start_end_df, bout_df, bout_ranks, title, config, out_path):
@@ -86,6 +94,8 @@ def plot_reengagement_composite(position_df, start_end_df, bout_df, bout_ranks, 
     """
     fontsize = config["plotting"]["fontsize"]
     lw = config["plotting"]["line_width"]
+    animal_colors = config["plotting"]["animal_colors"]
+    rng = np.random.default_rng(config["random_seed"])
 
     fig, (ax_line, ax_bar, ax_box) = plt.subplots(1, 3, figsize=(9, 3))
 
@@ -102,13 +112,47 @@ def plot_reengagement_composite(position_df, start_end_df, bout_df, bout_ranks, 
     ax_line.legend(fontsize=fontsize - 1, frameon=False)
     clean_axes(ax_line)
 
-    # Middle: aggregate start vs. end accuracy per bout rank (existing template)
+    # Middle: aggregate start vs. end accuracy per bout rank, drawn as a mean
+    # line +/- SEM (ED-7: in place of the bars) with the individual
+    # observations overlaid. Panel h's `start_end_df` averages per-animal
+    # bout start/end accuracy (`bout_df` carries start_acc/end_acc per
+    # bout, so the per-animal means are re-derived here for the points);
+    # panel i's is built in the notebook from the per-position trace, so its
+    # observations are the per-position means inside each window
+    # (config.yaml's bout_start_end_window / reengagement_line_max_trials).
     x_pos = np.arange(len(start_end_df))
     width = 0.35
-    ax_bar.bar(x_pos - width / 2, start_end_df["start_mean"], width, yerr=start_end_df["start_sem"],
-               color="#3498db", alpha=0.7, edgecolor="black", linewidth=lw, label="first 3 trials", capsize=3)
-    ax_bar.bar(x_pos + width / 2, start_end_df["end_mean"], width, yerr=start_end_df["end_sem"],
-               color="#e74c3c", alpha=0.7, edgecolor="black", linewidth=lw, label="last 3+ trials", capsize=3)
+    mean_with_error(ax_bar, x_pos - width / 2, start_end_df["start_mean"], start_end_df["start_sem"],
+                    colors="#3498db", lw=lw, width=width, label="first 3 trials")
+    mean_with_error(ax_bar, x_pos + width / 2, start_end_df["end_mean"], start_end_df["end_sem"],
+                    colors="#e74c3c", lw=lw, width=width, label="last 3+ trials")
+    point_rows = []
+    if {"start_acc", "end_acc", "animal"}.issubset(bout_df.columns):
+        for i, rank in enumerate(start_end_df["bout_rank"]):
+            bd = bout_df[bout_df["bout_rank"] == rank]
+            for col, offset, window in (("start_acc", -width / 2, "start"), ("end_acc", width / 2, "end")):
+                per_animal = bd.groupby("animal")[col].mean()
+                xs = i + offset + jitter(rng, len(per_animal), half_width=0.08)
+                ax_bar.scatter(xs, per_animal.values, s=15,
+                               color=[animal_colors.get(a, "#888") for a in per_animal.index],
+                               edgecolor="black", linewidth=0.3, alpha=0.7, zorder=5)
+                point_rows.append(pd.DataFrame({"bout_rank": rank, "window": window, "animal": per_animal.index,
+                                                "accuracy": per_animal.values}))
+    else:
+        fig1_cfg = config["fig1"]
+        w = fig1_cfg["bout_start_end_window"]
+        max_trials = fig1_cfg["reengagement_line_max_trials"]
+        for i, rank in enumerate(start_end_df["bout_rank"]):
+            d_rank = position_df[position_df["bout_rank"] == rank]
+            for sel, offset, window in ((d_rank["trial_in_bout"] < w, -width / 2, "start"),
+                                        (d_rank["trial_in_bout"] >= max_trials - w, width / 2, "end")):
+                vals = d_rank[sel]
+                xs = i + offset + jitter(rng, len(vals), half_width=0.08)
+                ax_bar.scatter(xs, vals["mean"].values, s=15, color="#888", edgecolor="black",
+                               linewidth=0.3, alpha=0.7, zorder=5)
+                point_rows.append(pd.DataFrame({"bout_rank": rank, "window": window,
+                                                "trial_in_bout": vals["trial_in_bout"].values,
+                                                "accuracy": vals["mean"].values}))
     ax_bar.axhline(0.5, color="gray", linestyle="--", linewidth=lw, alpha=0.5)
     ax_bar.set_xticks(x_pos)
     ax_bar.set_xticklabels([f"bout {r}" for r in start_end_df["bout_rank"]])
@@ -131,6 +175,16 @@ def plot_reengagement_composite(position_df, start_end_df, bout_df, bout_ranks, 
         ax.tick_params(axis="both", labelsize=fontsize, length=config["plotting"]["tick_length"])
     fig.suptitle(title, fontsize=fontsize + 1, fontweight="bold")
 
+    record(out_path, position_df[position_df["bout_rank"].isin(bout_ranks)], suffix="position_curves",
+           note="One row per bout rank x trial position in bout (left panel); mean/sem/n are the across-animal mean, SEM and animal count of per-animal accuracy at that position")
+    record(out_path, start_end_df, suffix="start_end_means",
+           note="One row per bout rank (middle panel); start_mean/start_sem and end_mean/end_sem are the mean and SEM accuracy over the first / last trials of a bout")
+    if point_rows:
+        record(out_path, pd.concat(point_rows, ignore_index=True), suffix="start_end_points",
+               note="One row per plotted point in the middle panel (per-animal mean, or per-trial-position mean where no per-bout values exist); accuracy for the start or end window of each bout rank")
+    box_cols = [c for c in ("session_id", "animal", "bout_rank", "n_trials") if c in bout_df.columns]
+    record(out_path, bout_df[bout_df["bout_rank"].isin(bout_ranks)][box_cols], suffix="bout_lengths",
+           note="One row per bout (right panel boxplot); n_trials is the bout length in trials")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -230,5 +284,9 @@ def plot_representative_session(session_df, bout_iti_threshold, config, out_path
     ax3.spines[["top", "right"]].set_visible(False)
     ax3.grid(axis="y", alpha=0.3, linestyle=":", linewidth=0.5)
 
+    trial_cols = [c for c in ("Session_ID", "Animal_Name", "Trial", "continuous_trial", "Block", "block_change",
+                              "bout_num", "Bout_Number", "ITI", "Outcome", "rolling_accuracy") if c in d.columns]
+    record(out_path, d[trial_cols],
+           note="One row per trial of the example session; Bout_Number is the within-session bout rank, ITI the inter-trial interval (s), rolling_accuracy the centred 5-trial mean of Outcome")
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

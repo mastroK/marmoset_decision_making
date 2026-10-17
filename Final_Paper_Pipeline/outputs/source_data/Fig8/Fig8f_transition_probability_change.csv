@@ -1,0 +1,6 @@
+# One row per heatmap cell: change in transition probability (100-0 minus 80-20) from_state -> to_state, with the per-cell paired-test p-value
+from_state,to_state,delta_probability_100_0_minus_80_20,p_value
+Exploit,Exploit,0.06990360568958687,0.00021044341513379923
+Exploit,Directed Exploration,-0.04323395265588258,0.009679632189983856
+Directed Exploration,Exploit,0.1741785531219041,0.0003983961811873815
+Directed Exploration,Directed Exploration,-0.22336183122059594,0.0003788110334495562

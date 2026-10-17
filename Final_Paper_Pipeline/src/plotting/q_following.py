@@ -20,11 +20,13 @@ Notable fidelity points ported from that cell (not merely approximated):
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.cm import ScalarMappable
 from matplotlib.colors import Normalize
 
-from .style import clean_axes
+from .style import clean_axes, REWARDED_COLOR, UNREWARDED_COLOR
+from ..io.source_data import record
 from ..features.history_encoding import sort_animals
 
 
@@ -116,6 +118,35 @@ def plot_q_following(by_animal, by_trial_in_block, by_outcome, config, out_path)
     ax.tick_params(labelsize=fontsize, length=tick_length)
 
     plt.tight_layout()
+
+    # Source Data (ED-6), one frame per plotted layer of the three panels.
+    record(out_path, session_animal, suffix="a_sessions",
+           note="panel a, one row per session (dots): Chose_Higher_Q = P(follows Q-values)",
+           columns=["Animal_Name", "Session_ID", "Chose_Higher_Q"])
+    record(out_path, session_animal.groupby("Animal_Name")["Chose_Higher_Q"]
+           .agg(mean="mean", sem="sem", n_sessions="count").reindex(animals).reset_index(),
+           suffix="a_animal_means",
+           note="panel a, one row per animal (large dot +/- error bar): mean and SEM across sessions")
+    record(out_path, animal_pos, suffix="b_animal_by_position",
+           note="panel b, one row per animal x trial-in-block (coloured lines): mean over sessions",
+           columns=["Animal_Name", "Trial_in_Block", "Chose_Higher_Q"])
+    record(out_path, pd.DataFrame({"Trial_in_Block": pos_mean.index, "mean": pos_mean.values,
+                                   "sem": pos_sem.reindex(pos_mean.index).values,
+                                   "n_animal_sessions": by_trial_in_block.groupby("Trial_in_Block")
+                                   ["Chose_Higher_Q"].count().reindex(pos_mean.index).values}),
+           suffix="b_mean_by_position",
+           note="panel b, one row per trial-in-block (black line, shaded SEM): mean and SEM over "
+                "all animal-sessions")
+    record(out_path, session_outcome, suffix="c_sessions",
+           note="panel c, one row per session x previous-trial outcome (dots, paired by grey lines); "
+                "Outcome_Binary 0 = unrewarded, 1 = rewarded",
+           columns=["Animal_Name", "Session_ID", "Outcome_Binary", "Chose_Higher_Q"])
+    record(out_path, session_outcome.groupby("Outcome_Binary")["Chose_Higher_Q"]
+           .agg(mean="mean", sem="sem", n_sessions="count").reset_index()
+           .assign(outcome=lambda d: d["Outcome_Binary"].map(outcome_labels)),
+           suffix="c_outcome_means",
+           note="panel c, one row per outcome (large dot +/- error bar): mean and SEM across sessions")
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -144,6 +175,14 @@ def plot_observed_vs_predicted_adherence(result, config, out_path):
     ax.legend(fontsize=fontsize - 2, frameon=False, loc="lower right")
 
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, pd.DataFrame({
+        "Animal_Name": list(result["animal_observed"].keys()),
+        "policy_predicted_adherence": [result["animal_predicted"][a] for a in result["animal_observed"]],
+        "observed_adherence": [result["animal_observed"][a] for a in result["animal_observed"]],
+    }), note="one row per animal (dot): x = policy-predicted adherence rate, y = observed adherence rate")
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -171,6 +210,14 @@ def plot_adherence_diff_by_qdiff(binned_df, config, out_path):
     ax.legend(fontsize=fontsize - 1, frameon=False)
 
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, binned_df.assign(qdiff_bin=binned_df["qdiff_bin"].astype(str))
+           .sort_values(["prev_outcome", "bin_center"]),
+           note="one row per previous-outcome (1 = after reward, 0 = after loss) x |Q_right - Q_left| bin: "
+                "mean observed-minus-predicted adherence (line), SEM (shading), n trials",
+           columns=["prev_outcome", "qdiff_bin", "bin_center", "mean", "sem", "n"])
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -178,7 +225,8 @@ def plot_adherence_diff_by_qdiff(binned_df, config, out_path):
 def plot_violation_direction(result, config, out_path):
     """Panel d: direction of Q-value violations by animal -- stacked bar of
     proportion left (opaque) vs. right (transparent), population + per
-    animal."""
+    animal. Kept as stacked proportion bars under ED-7 (each bar is a
+    proportion of hundreds of violation trials, not a small-sample mean)."""
     fontsize = config["plotting"]["suppfig3_fontsize"]
     tick_length = config["plotting"]["suppfig3_tick_length"]
     animal_colors = config["plotting"]["animal_colors"]
@@ -208,6 +256,14 @@ def plot_violation_direction(result, config, out_path):
     ax.legend(fontsize=fontsize - 1, frameon=False, loc="upper right")
 
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    n_viol = [result["n_violations_total"]] + [result["n_violations_per_animal"].get(a, np.nan) for a in animals]
+    record(out_path, pd.DataFrame({"group": labels, "prop_left": prop_left, "prop_right": prop_right,
+                                   "n_violation_trials": n_viol}),
+           note="one row per stacked bar (population, then each animal): proportion of violation trials "
+                "directed left (opaque segment) / right (transparent segment), n violation trials")
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -226,8 +282,9 @@ def plot_paired_violation_comparison(result, ylabel, config, out_path):
     fig, ax = plt.subplots(figsize=(2.5, 3))
     for av, aa in zip(after_violation, after_adherence):
         ax.plot([0, 1], [av, aa], color="gray", linewidth=0.4, alpha=0.25, zorder=2)
-    ax.scatter(np.zeros(len(after_violation)), after_violation, color="#e74c3c", alpha=0.5, s=18, zorder=3)
-    ax.scatter(np.ones(len(after_adherence)), after_adherence, color="#2ecc71", alpha=0.5, s=18, zorder=3)
+    # violation vermilion / adherence blue, as in Fig 5a (was red / green; ED-4)
+    ax.scatter(np.zeros(len(after_violation)), after_violation, color=UNREWARDED_COLOR, alpha=0.5, s=18, zorder=3)
+    ax.scatter(np.ones(len(after_adherence)), after_adherence, color=REWARDED_COLOR, alpha=0.5, s=18, zorder=3)
 
     ax.errorbar(0, result["after_violation_mean"], yerr=result["after_violation_sem"],
                 fmt="o", markerfacecolor="none", markeredgecolor="black", color="black",
@@ -246,6 +303,19 @@ def plot_paired_violation_comparison(result, ylabel, config, out_path):
             ha="center", fontsize=fontsize - 2, transform=ax.transAxes)
 
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, pd.DataFrame(pairs), suffix="session_pairs",
+           note=f"one row per session (paired dots + grey line): {ylabel} after a Q-violation vs. after "
+                "adhering",
+           columns=["Animal_Name", "Session_ID", "after_violation", "after_adherence"])
+    record(out_path, pd.DataFrame({
+        "condition": ["after_violation", "after_adherence"],
+        "mean": [result["after_violation_mean"], result["after_adherence_mean"]],
+        "sem": [result["after_violation_sem"], result["after_adherence_sem"]],
+        "n_sessions": [result["n_sessions"], result["n_sessions"]],
+    }), suffix="means", note="one row per condition (open circle +/- error bar): mean and SEM across sessions")
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -283,5 +353,18 @@ def plot_violation_vs_accuracy_by_animal(results, config, out_path):
     axes[0].set_ylabel("p(High Prob)", fontsize=fontsize)
 
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    session_rows = pd.concat(
+        [pd.DataFrame(results[a]["sessions"]).assign(Animal_Name=a) for a in animals], ignore_index=True)
+    record(out_path, session_rows, suffix="sessions",
+           note="one row per session (dots, shaded light-to-dark by session_order): violation_rate (x), "
+                "p_high_prob (y)",
+           columns=["Animal_Name", "Session_ID", "session_order", "date", "violation_rate", "p_high_prob"])
+    record(out_path, pd.DataFrame([{"Animal_Name": a, **{k: results[a][k] for k in
+                                    ["slope", "intercept", "r", "p", "n_sessions"]}} for a in animals]),
+           suffix="fit_params",
+           note="one row per animal: linear regression (dashed line) slope, intercept, r, p, n sessions")
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

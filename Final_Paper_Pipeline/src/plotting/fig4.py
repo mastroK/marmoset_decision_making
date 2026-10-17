@@ -15,10 +15,12 @@ Log_Odds_Left sign-convention finding used throughout these panels.
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
 
-from .style import clean_axes
+from .style import clean_axes, mean_with_error
+from ..io.source_data import record
 from ..features.history_encoding import sort_animals
 from ..behavior_metrics.fig4_choice_kernel import (
     select_example_session, high_prob_shading_spans, sigmoid, gaussian_bump,
@@ -87,6 +89,15 @@ def plot_example_session(df_q, config, out_path):
     clean_axes(ax)
     _tick_params(ax, config)
     plt.tight_layout()
+
+    # Source Data (ED-6): the plotted trials of the example session.
+    record(out_path, sdf, suffix="trials",
+           note="one row per plotted trial of the example session: Choice_Binary (1=top, 0=bottom), "
+                "Outcome_Binary (1=rewarded filled, 0=unrewarded open), Log_Odds_Left (magenta line), "
+                "High_Prob_Is_Right (False = shaded span)",
+           columns=["Session_ID", "Animal_Name", "Trial", "Choice_Binary", "Outcome_Binary",
+                    "Log_Odds_Left", "High_Prob_Is_Right"])
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -94,12 +105,14 @@ def plot_example_session(df_q, config, out_path):
 
 
 def plot_params_bar(sticky_params_df, config, out_path):
-    """Panel c: average model parameters (alpha, beta, kappa) with
-    individual animal means overlaid.
+    """Panel c: average model parameters (alpha, beta, kappa) as a mean
+    line +/- SEM across animals with the individual animal means overlaid
+    (bars replaced by mean lines per editorial request ED-7).
 
-    Manuscript legend: "Average of model parameters (grays bars) overlaid
-    with individual animal means (dots) across alpha (learning rate), beta
-    (inverse temperature) and kappa (sticky term)."
+    Manuscript legend (at submission): "Average of model parameters (grays
+    bars) overlaid with individual animal means (dots) across alpha (learning
+    rate), beta (inverse temperature) and kappa (sticky term)." -- now
+    "mean line +/- SEM with individual animal means (dots)".
     """
     fontsize = config["plotting"]["fontsize"]
     lw = config["plotting"]["line_width"]
@@ -116,9 +129,9 @@ def plot_params_bar(sticky_params_df, config, out_path):
     x_pos = np.arange(len(params))
 
     fig, ax = plt.subplots(figsize=(2, 2))
-    ax.bar(x_pos, means, 0.6, color="lightgray", alpha=0.7, edgecolor="black", linewidth=lw)
-    ax.errorbar(x_pos, means, yerr=sems, fmt="none", color="black", linewidth=lw,
-                capsize=3, capthick=lw, zorder=10)
+    # ED-7: mean line +/- SEM (black -- the light-grey bar fill would be
+    # invisible as a line) in place of the grey bar; animal dots overlaid.
+    mean_with_error(ax, x_pos, means, sems=sems, colors="black", lw=lw, width=0.6)
 
     for i, param in enumerate(params):
         for animal in animals:
@@ -134,6 +147,16 @@ def plot_params_bar(sticky_params_df, config, out_path):
     ax.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
     _tick_params(ax, config)
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, sticky_params_df, suffix="animal_params",
+           note="one row per animal (dots): fitted alpha, beta, kappa of the sticky Q-learning model",
+           columns=["animal", "alpha", "beta", "kappa"])
+    record(out_path, pd.DataFrame({"parameter": params, "mean": means, "sem": sems,
+                                   "n_animals": [int(sticky_params_df[p].notna().sum()) for p in params]}),
+           suffix="group_means",
+           note="one row per parameter: across-animal mean (mean line) and SEM (error bar)")
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -143,7 +166,9 @@ def plot_history_logodds(history_summary, config, out_path):
     3-trial action-outcome history (e.g. 'RlR'), sorted ascending.
 
     Manuscript legend: "Bar plot depicting the log-odds predictions binned
-    by the action-outcome histories"
+    by the action-outcome histories". Kept as bars under ED-7: each bar is
+    the mean over hundreds of trials (not a small-sample summary), with its
+    SEM drawn as an error bar.
     """
     fontsize = config["plotting"]["fontsize"]
     lw = config["plotting"]["line_width"]
@@ -167,14 +192,22 @@ def plot_history_logodds(history_summary, config, out_path):
     ax.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
     _tick_params(ax, config)
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, history_summary.assign(x_position=x_pos),
+           note="one row per 3-trial action-outcome history code (bar, in plotted order): mean log-odds "
+                "prediction (bar height), SEM (error bar), n trials",
+           columns=["x_position", "Action_Outcome_History", "mean_logodds", "sem", "n"])
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_psychometric(binned_e, fits_e, config, out_path):
     """Panel e: p(choose left) binned across the log-odds prediction for
-    individual marmosets (dots), sigmoid fits (solid lines), plus a bar plot
-    of the fitted |bias| and sensitivity parameters.
+    individual marmosets (dots), sigmoid fits (solid lines), plus the fitted
+    |bias| and sensitivity parameters as a mean line +/- SEM across animals
+    with per-animal dots (bars replaced by mean lines per ED-7).
 
     Manuscript legend: "Probability of choosing the left choice binned
     across the log-odds prediction for individual marmosets (dots) and the
@@ -226,9 +259,8 @@ def plot_psychometric(binned_e, fits_e, config, out_path):
     x_pos = np.arange(len(param_cols))
 
     rng = np.random.default_rng(config["random_seed"])
-    ax2.bar(x_pos, means, 0.6, color="lightgray", alpha=0.7, edgecolor="black", linewidth=lw)
-    ax2.errorbar(x_pos, means, yerr=sems, fmt="none", color="black", linewidth=lw,
-                 capsize=3, capthick=lw, zorder=10)
+    # ED-7: mean line +/- SEM (black) in place of the grey bar; animal dots overlaid.
+    mean_with_error(ax2, x_pos, means, sems=sems, colors="black", lw=lw, width=0.6)
     for i, param in enumerate(param_cols):
         for _, row in abs_fits.iterrows():
             x_jitter = i + rng.uniform(-0.15, 0.15)
@@ -240,6 +272,20 @@ def plot_psychometric(binned_e, fits_e, config, out_path):
     clean_axes(ax2)
     ax2.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
     _tick_params(ax2, config)
+
+    # Source Data (ED-6)
+    record(out_path, binned_e, suffix="binned",
+           note="left panel, one row per animal x log-odds bin (dots): bin_center, mean = p(choose left), "
+                "sem, n trials",
+           columns=["Animal_Name", "bin_center", "mean", "sem", "n"])
+    record(out_path, fits_e.assign(abs_bias=fits_e["bias"].abs()), suffix="fit_params",
+           note="one row per animal: sigmoid fit parameters (bias = x0, sensitivity = k) drawn as the "
+                "solid curves (left) and as dots of |bias| and sensitivity (right); n_bins fitted",
+           columns=["Animal_Name", "bias", "abs_bias", "sensitivity", "n_bins"])
+    record(out_path, pd.DataFrame({"parameter": param_labels, "mean": means, "sem": sems,
+                                   "n_animals": [int(abs_fits[p].notna().sum()) for p in param_cols]}),
+           suffix="param_means",
+           note="right panel, one row per parameter: across-animal mean (mean line) and SEM (error bar)")
 
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -286,5 +332,15 @@ def plot_switch_curve(binned_f, fits_f, config, out_path):
     ax.grid(axis="both", alpha=0.3, linestyle=":", linewidth=lw)
     _tick_params(ax, config)
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, binned_f, suffix="binned",
+           note="one row per animal x log-odds bin (dots): bin_center, mean = p(switch), sem, n trials",
+           columns=["Animal_Name", "bin_center", "mean", "sem", "n"])
+    record(out_path, fits_f, suffix="fit_params",
+           note="one row per animal: Gaussian-bump fit parameters (peak_center, width, amplitude, "
+                "baseline) drawn as the solid curves; n_bins fitted",
+           columns=["Animal_Name", "peak_center", "width", "amplitude", "baseline", "n_bins"])
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

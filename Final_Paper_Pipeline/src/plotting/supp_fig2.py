@@ -7,17 +7,21 @@ shading); bottom-left = same for p(switch); right = session-level
 scatter of model-predicted vs. observed p(switch), dashed unity line,
 mean fitted parameters annotated (manuscript legend text for panel a,
 reused verbatim for b-d: "As shown in panel (a) but for the...").
-Panel e = 5 bar charts (test NLL, r(p_high), r(p_switch), trial-by-trial
-r(switch), composite), one group of 4 bars (one per model) each, mean+/-SEM
-across animals (n=5) -- see rl_model_comparison.model_comparison_table's
+Panel e = 5 charts (test NLL, r(p_high), r(p_switch), trial-by-trial
+r(switch), composite), one group of 4 positions (one per model) each, drawn
+as a mean line +/- SEM across animals (n=5) with the per-animal values
+overlaid as dots (bars replaced per editorial request ED-7) -- see
+rl_model_comparison.model_comparison_table's
 docstring for why this pipeline treats the per-animal grouping as the
 real unit here rather than per-session (pseudoreplication).
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 
-from .style import clean_axes
+from .style import clean_axes, mean_with_error, jitter
+from ..io.source_data import record
 from ..behavior_metrics.rl_model_comparison import MODEL_LABELS, MODEL_COLORS, MODEL_NAMES
 
 
@@ -95,17 +99,35 @@ def plot_model_panel(curves, scatter_df, mean_params, model, config, out_path):
     _tick_params(ax, config)
 
     fig.suptitle(MODEL_LABELS[model], fontsize=fontsize + 2, y=1.03)
+
+    # Source Data (ED-6)
+    record(out_path, curves, suffix="curves",
+           note="left panels, one row per block position: marmoset and model mean p(high prob) / "
+                "p(switch) (lines) with across-animal SEM (shading)",
+           columns=["position", "phigh_marmoset_mean", "phigh_marmoset_sem", "phigh_model_mean",
+                    "phigh_model_sem", "pswitch_marmoset_mean", "pswitch_marmoset_sem",
+                    "pswitch_model_mean", "pswitch_model_sem"])
+    record(out_path, scatter_df, suffix="scatter_sessions",
+           note="right panel, one row per held-out test session (dot): observed vs. model-predicted p(switch)",
+           columns=["Session_ID", "observed", "predicted"])
+    record(out_path, pd.DataFrame([{"model": model, **{k: float(v) for k, v in mean_params.items()}}]),
+           suffix="mean_params",
+           note="one row: mean fitted parameters across animals (annotation in the right panel)")
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_model_comparison(comparison_table, config, out_path):
-    """Panel e: 5 bar charts (test NLL, r(p_high), r(p_switch), trial-by-
-    trial r(switch), composite), mean+/-SEM across animals, one group of
-    4 bars (models) per chart.
+    """Panel e: 5 charts (test NLL, r(p_high), r(p_switch), trial-by-trial
+    r(switch), composite), one position per model, each drawn as a mean
+    line +/- SEM across animals with the per-animal values overlaid as
+    jittered dots in the animal's colour (bars replaced per ED-7).
     """
     fontsize = config["plotting"]["fontsize"]
     lw = config["plotting"]["line_width"]
+    animal_colors = config["plotting"]["animal_colors"]
+    rng = np.random.default_rng(config["random_seed"])
 
     metrics = [
         ("test_nll", "test NLL"), ("r_phigh", "r(p high prob)"), ("r_pswitch", "r(p switch)"),
@@ -113,12 +135,20 @@ def plot_model_comparison(comparison_table, config, out_path):
     ]
     fig, axes = plt.subplots(1, len(metrics), figsize=(3.2 * len(metrics), 2.6))
 
+    summary_rows = []
     for ax, (col, label) in zip(axes, metrics):
         means = [comparison_table.loc[comparison_table["model"] == m, col].mean() for m in MODEL_NAMES]
         sems = [comparison_table.loc[comparison_table["model"] == m, col].sem() for m in MODEL_NAMES]
         x = np.arange(len(MODEL_NAMES))
-        ax.bar(x, means, yerr=sems, color=[MODEL_COLORS[m] for m in MODEL_NAMES],
-               alpha=0.85, edgecolor="black", linewidth=lw, capsize=3)
+        mean_with_error(ax, x, means, sems=sems, colors=[MODEL_COLORS[m] for m in MODEL_NAMES],
+                        lw=lw, width=0.6)
+        for i, m in enumerate(MODEL_NAMES):
+            rows = comparison_table[comparison_table["model"] == m]
+            ax.scatter(i + jitter(rng, len(rows)), rows[col].values, s=15,
+                       color=[animal_colors.get(a, "gray") for a in rows["animal"]],
+                       edgecolor="black", linewidth=0.3, alpha=0.7, zorder=5)
+            summary_rows.append({"metric": col, "model": m, "mean": means[i], "sem": sems[i],
+                                 "n_animals": int(rows[col].notna().sum())})
         ax.set_xticks(x)
         ax.set_xticklabels([MODEL_LABELS[m] for m in MODEL_NAMES], rotation=45, ha="right", fontsize=fontsize - 1)
         ax.set_ylabel(label, fontsize=fontsize)
@@ -126,5 +156,15 @@ def plot_model_comparison(comparison_table, config, out_path):
         _tick_params(ax, config)
 
     plt.tight_layout()
+
+    # Source Data (ED-6)
+    record(out_path, comparison_table, suffix="animal_values",
+           note="one row per animal x model (dots): per-animal test NLL, r(p high), r(p switch), "
+                "trial-by-trial r(switch), nll_score and composite score",
+           columns=["animal", "model", "test_nll", "r_phigh", "r_pswitch", "r_switch_trial",
+                    "nll_score", "composite"])
+    record(out_path, pd.DataFrame(summary_rows), suffix="model_means",
+           note="one row per metric x model: across-animal mean (mean line) and SEM (error bar), n animals")
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

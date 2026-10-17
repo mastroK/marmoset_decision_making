@@ -1114,10 +1114,18 @@
       "Rolling_Accuracy",
       "Rolling_Switch_Rate"
     ],
+    "features_hmm_full": [
+      "Choice_Deviation",
+      "Rolling_Accuracy",
+      "Rolling_Switch_Rate"
+    ],
+    "features_hmm_no_signed_deviation": null,
+    "hmm_model": "categorical_joint",
+    "hmm_arm_note": "features_full/features_no_signed_deviation are the K-Means arms. The HMM is the published categorical HMM on state_taxonomy.hmm.features (three direction-free features, no signed feature), so it has no 'no Signed_Deviation' arm: hmm_ari_test_no_signed_deviation is null. The HMM's deviation ablation is part2_ablation_no_choice_deviation.",
     "kmeans_ari_test_full": 0.8512892780043468,
     "kmeans_ari_test_no_signed_deviation": 0.4514894384552576,
-    "hmm_ari_test_full": 0.471551313289314,
-    "hmm_ari_test_no_signed_deviation": 0.24235703516321808
+    "hmm_ari_test_full": 0.4594712111027858,
+    "hmm_ari_test_no_signed_deviation": null
   },
   "part2_ablation_no_choice_deviation": {
     "features_no_choice_deviation": [
@@ -1125,10 +1133,16 @@
       "Rolling_Accuracy",
       "Rolling_Switch_Rate"
     ],
+    "features_hmm_no_choice_deviation": [
+      "Rolling_Accuracy",
+      "Rolling_Switch_Rate"
+    ],
+    "hmm_model": "categorical_joint",
+    "hmm_arm_note": "K-Means arm drops Choice_Deviation and keeps Signed_Deviation. The published categorical HMM has no signed feature, so its arm drops Choice_Deviation and keeps Rolling_Accuracy + Rolling_Switch_Rate only (a 6 x 6 lattice): the HMM's only ablation arm, testing whether the deviation feature matters to it at all.",
     "kmeans_ari_test_full": 0.8512892780043468,
     "kmeans_ari_test_no_choice_deviation": 0.6974120911227444,
-    "hmm_ari_test_full": 0.471551313289314,
-    "hmm_ari_test_no_choice_deviation": 0.2783998653812102,
+    "hmm_ari_test_full": 0.4594712111027858,
+    "hmm_ari_test_no_choice_deviation": 0.32740905257918446,
     "bias_recall_no_choice_deviation": {
       "Left Bias": 0.9088471849865952,
       "Right Bias": 0.9540942928039702
@@ -1396,11 +1410,18 @@
       "untestable": true
     },
     "R2-3_signed_deviation_ablation": {
-      "sentence": "Contrary to the premise this check was originally scoped around, removing Signed_Deviation substantially HURTS recovery: held-out ARI drops from 0.851 to 0.451 (K-Means) and 0.472 to 0.242 (HMM); Right Bias recall collapses from 1.000 to exactly 0.000 (Left Bias: 1.000 to 0.779). Mechanism (verified directly, not inferred): Signed_Deviation is the only feature carrying LEFT-vs-RIGHT direction -- Choice_Deviation is its absolute value, so it flags that bias exists but not which side. Without the signed feature, 633/806 true Right Bias trials are assigned to the Left Bias cluster (both directions merge), and the cluster Hungarian-matched to the 'Right Bias' label is actually {'Engaged': 1216, 'Exploration': 1028, 'Left Bias': 1, 'Right Bias': 0} by true label -- a non-bias cluster, not a genuine Right Bias recovery.",
+      "sentence": "Contrary to the premise this check was originally scoped around, removing Signed_Deviation substantially HURTS recovery: held-out ARI drops from 0.851 to 0.451 (K-Means; the categorical HMM, ARI 0.459, has no signed feature and therefore no such arm -- its deviation ablation is the Choice_Deviation check below); K-Means Right Bias recall collapses from 1.000 to exactly 0.000 (Left Bias: 1.000 to 0.779). Mechanism (verified directly, not inferred): Signed_Deviation is the only feature carrying LEFT-vs-RIGHT direction -- Choice_Deviation is its absolute value, so it flags that bias exists but not which side. Without the signed feature, 633/806 true Right Bias trials are assigned to the Left Bias cluster (both directions merge), and the cluster Hungarian-matched to the 'Right Bias' label is actually {'Engaged': 1216, 'Exploration': 1028, 'Left Bias': 1, 'Right Bias': 0} by true label -- a non-bias cluster, not a genuine Right Bias recovery.",
       "kmeans_ari_full": 0.8512892780043468,
       "kmeans_ari_no_signed_deviation": 0.4514894384552576,
-      "hmm_ari_full": 0.471551313289314,
-      "hmm_ari_no_signed_deviation": 0.24235703516321808,
+      "hmm_ari_full": 0.4594712111027858,
+      "hmm_ari_no_signed_deviation": null,
+      "hmm_model": "categorical_joint",
+      "features_hmm_full": [
+        "Choice_Deviation",
+        "Rolling_Accuracy",
+        "Rolling_Switch_Rate"
+      ],
+      "features_hmm_ablated": null,
       "bias_recall_comparison": {
         "Left Bias": {
           "recall_full": 1.0,
@@ -1471,16 +1492,22 @@
       },
       "contradicts_original_task_premise": true,
       "choice_deviation_redundancy_check": {
-        "sentence": "Choice_Deviation is exactly abs(Signed_Deviation), so it adds no information in PRINCIPLE once Signed_Deviation is present -- tested directly rather than assumed: dropping Choice_Deviation while keeping Signed_Deviation changes K-Means ARI from 0.851 to 0.697 (delta=-0.154) and HMM ARI from 0.472 to 0.278 (delta=-0.193), with Left/Right Bias recall at {'Left Bias': 0.9088471849865952, 'Right Bias': 0.9540942928039702} -- at least one delta is non-trivial (>= 0.05), so Choice_Deviation is NOT simply redundant in practice, despite being a deterministic function of Signed_Deviation in principle -- see the exact deltas above rather than assuming redundancy.",
+        "sentence": "Choice_Deviation is exactly abs(Signed_Deviation), so it adds no information in PRINCIPLE once Signed_Deviation is present -- tested directly rather than assumed: dropping Choice_Deviation while keeping Signed_Deviation changes K-Means ARI from 0.851 to 0.697 (delta=-0.154), with Left/Right Bias recall at {'Left Bias': 0.9088471849865952, 'Right Bias': 0.9540942928039702}; for the categorical HMM, whose feature set has no signed feature, dropping Choice_Deviation (leaving rolling accuracy and switch rate only) changes HMM ARI from 0.459 to 0.327 (delta=-0.132) -- at least one delta is non-trivial (>= 0.05), so Choice_Deviation is NOT simply redundant in practice, despite being a deterministic function of Signed_Deviation in principle -- see the exact deltas above rather than assuming redundancy.",
         "features_no_choice_deviation": [
           "Signed_Deviation",
           "Rolling_Accuracy",
           "Rolling_Switch_Rate"
         ],
+        "features_hmm_no_choice_deviation": [
+          "Rolling_Accuracy",
+          "Rolling_Switch_Rate"
+        ],
+        "hmm_model": "categorical_joint",
+        "hmm_arm_note": "K-Means arm drops Choice_Deviation and keeps Signed_Deviation. The published categorical HMM has no signed feature, so its arm drops Choice_Deviation and keeps Rolling_Accuracy + Rolling_Switch_Rate only (a 6 x 6 lattice): the HMM's only ablation arm, testing whether the deviation feature matters to it at all.",
         "kmeans_ari_test_full": 0.8512892780043468,
         "kmeans_ari_test_no_choice_deviation": 0.6974120911227444,
-        "hmm_ari_test_full": 0.471551313289314,
-        "hmm_ari_test_no_choice_deviation": 0.2783998653812102,
+        "hmm_ari_test_full": 0.4594712111027858,
+        "hmm_ari_test_no_choice_deviation": 0.32740905257918446,
         "bias_recall_no_choice_deviation": {
           "Left Bias": 0.9088471849865952,
           "Right Bias": 0.9540942928039702

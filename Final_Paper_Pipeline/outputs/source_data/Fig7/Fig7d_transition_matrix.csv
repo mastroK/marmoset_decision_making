@@ -1,0 +1,27 @@
+# One row per heatmap cell: row-normalised trial-to-trial transition probability from_state -> to_state
+from_state,to_state,probability
+Exploit,Exploit,0.8996442897146749
+Exploit,Directed Exploration,0.09513358056459548
+Exploit,Random Exploration,0.001967759025202452
+Exploit,Left Bias,0.0017407099069098615
+Exploit,Right Bias,0.0015136607886172709
+Directed Exploration,Exploit,0.2012847965738758
+Directed Exploration,Directed Exploration,0.6849729185035899
+Directed Exploration,Random Exploration,0.06512155183272453
+Directed Exploration,Left Bias,0.02569593147751606
+Directed Exploration,Right Bias,0.022924801612293738
+Random Exploration,Exploit,0.0013080444735120995
+Random Exploration,Directed Exploration,0.3708306082406802
+Random Exploration,Random Exploration,0.49836494440810986
+Random Exploration,Left Bias,0.07848266841072596
+Random Exploration,Right Bias,0.051013734466971876
+Left Bias,Exploit,0.0085995085995086
+Left Bias,Directed Exploration,0.1891891891891892
+Left Bias,Random Exploration,0.06265356265356266
+Left Bias,Left Bias,0.7395577395577395
+Left Bias,Right Bias,0.0
+Right Bias,Exploit,0.004830917874396135
+Right Bias,Directed Exploration,0.18219461697722567
+Right Bias,Random Exploration,0.05728088336783989
+Right Bias,Left Bias,0.0
+Right Bias,Right Bias,0.7556935817805382

@@ -12,17 +12,20 @@ STEP 3/7/7B (lines 104-378) -- that notebook's preprocessing is reused here
 subset of the same steps, which only needed Choice_Binary/Outcome_Binary/
 Trial_in_Block for Supp Fig 3's own panels).
 
-Also fixes one of the REVIEWER_AUDIT.md-documented defects: the source
-notebooks computed the same absolute-deviation quantity under two different
-names (`Abs_Deviation` in 07b_KMEANS_Final.ipynb, `Choice_Deviation` in the
-07_GLM_HMM preprocessing notebook -- both equal to
-abs(Rolling_PRight - Expected_PRight)), then inconsistently fed the K-Means
-step ['Signed_Deviation','Choice_Deviation',...] but the HMM step
-['Abs_Deviation','Choice_Deviation',...] (i.e. the same column twice, and a
-different feature set from K-Means). Here there is only one such column,
-`Choice_Deviation`, and both K-Means and HMM are given the same 4-feature
-set (see config.yaml's `state_taxonomy.kmeans_features` /
-`hmm_features` -- both point at the same list).
+Deviation features: the source notebooks computed the same
+absolute-deviation quantity under two different names (`Abs_Deviation` in
+07b_KMEANS_Final.ipynb, `Choice_Deviation` in the 07_GLM_HMM preprocessing
+notebook -- both equal to abs(Rolling_PRight - Expected_PRight)), then fed
+the K-Means step ['Signed_Deviation','Choice_Deviation',...] but the HMM
+step ['Abs_Deviation','Choice_Deviation',...] (the same column twice, no
+signed feature; REVIEWER_AUDIT.md Audit 3a). Both columns are built here,
+explicitly identical: K-Means uses config.yaml's `state_taxonomy.features`
+(Signed_Deviation + Choice_Deviation + rolling accuracy/switch rate) and the
+Gaussian HMM uses `state_taxonomy.hmm.features`, the source's as-run list
+in which the absolute deviation is entered twice -- a deliberate feature
+weighting (deviation axis at weight 2 after standardization), restored on
+2026-10-16 because the unified list gives the HMM a one-sided Bias state
+(see Fig6.json `hmm_feature_set_check` and the config comment).
 
 CORRECTED (2026-09-13): `Rolling_Accuracy` -- reward-based, not choice-based.
 This project's own source notebooks disagree on what "Rolling_Accuracy"
@@ -108,14 +111,21 @@ def build_state_features_df(df, task_type, prob_condition, rolling_window):
     )
     df_filtered["Outcome_Binary"] = df_filtered["Outcome"].astype(int)
 
-    # Block-level variables
-    df_filtered["High_Prob"] = df_filtered["ProbReward"].map({0.8: 1, 0.2: 0})
+    # Block-level variables. High/low ProbReward values are derived from
+    # this call's own filtered data (its max/min), not hardcoded to 0.8/0.2
+    # -- this function is called once per prob_Condition (it can also be
+    # called with "90-10"/"100-0", not just "80-20"), and those conditions' own high/low values are 0.9/0.1
+    # and 1.0/0.0 respectively. For the existing "80-20" callers this
+    # resolves to exactly 0.8/0.2 -- identical behavior, no change.
+    high_prob_value = df_filtered["ProbReward"].max()
+    low_prob_value = df_filtered["ProbReward"].min()
+    df_filtered["High_Prob"] = df_filtered["ProbReward"].map({high_prob_value: 1, low_prob_value: 0})
     df_filtered["Trial_in_Block"] = (
         df_filtered.groupby(["Session_ID", "BlockCount"]).cumcount()
     )
     df_filtered["High_Prob_Is_Right"] = df_filtered.apply(
-        lambda row: (row["ProbReward"] == 0.8 and row["Choice_Binary"] == 1)
-        or (row["ProbReward"] == 0.2 and row["Choice_Binary"] == 0),
+        lambda row: (row["ProbReward"] == high_prob_value and row["Choice_Binary"] == 1)
+        or (row["ProbReward"] == low_prob_value and row["Choice_Binary"] == 0),
         axis=1,
     )
     df_filtered["Block_Transition"] = (
@@ -156,14 +166,20 @@ def build_state_features_df(df, task_type, prob_condition, rolling_window):
         df_filtered.groupby("Session_ID")["Choice_Binary"]
         .transform(lambda x: x.rolling(window=rolling_window, min_periods=3).mean())
     )
-    df_filtered["Expected_PRight"] = df_filtered["High_Prob_Is_Right"].map({True: 0.8, False: 0.2})
+    df_filtered["Expected_PRight"] = df_filtered["High_Prob_Is_Right"].map(
+        {True: high_prob_value, False: low_prob_value}
+    )
     df_filtered["Rolling_Switch_Rate"] = (
         df_filtered.groupby("Session_ID")["PhysicalSwitch"]
         .transform(lambda x: x.rolling(window=rolling_window, min_periods=3).mean())
     )
 
-    # Deviation features -- see module docstring for the duplication fix
+    # Deviation features -- see module docstring. Abs_Deviation is the
+    # source notebook's name for the SAME quantity as Choice_Deviation; it
+    # exists so `state_taxonomy.hmm.features` can enter the absolute
+    # deviation twice (the HMM's deliberate x2 feature weighting).
     df_filtered["Signed_Deviation"] = df_filtered["Rolling_PRight"] - df_filtered["Expected_PRight"]
     df_filtered["Choice_Deviation"] = df_filtered["Signed_Deviation"].abs()
+    df_filtered["Abs_Deviation"] = df_filtered["Choice_Deviation"]
 
     return df_filtered

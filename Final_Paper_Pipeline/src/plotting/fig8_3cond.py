@@ -18,10 +18,12 @@ instead of collapsing it to its two endpoints.
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
-from .style import clean_axes
+from .style import clean_axes, mean_with_error
+from ..io.source_data import record
 from ..features.history_encoding import sort_animals
 
 FONTSIZE = 8
@@ -65,6 +67,21 @@ def _animal_legend(ax, animals, animal_colors, loc="upper left", bbox=(1.02, 1.0
                       loc=loc, bbox_to_anchor=bbox, title="Animal", title_fontsize=FONTSIZE - 2)
 
 
+def _summary_long(summaries, conditions, x_col):
+    """Long frame for the per-condition line panels: one row per
+    (condition, x) with mean / SEM / n animals."""
+    return pd.concat(
+        [summaries[c][[x_col, "mean", "sem", "n"]].assign(condition=c) for c in conditions], ignore_index=True
+    )[["condition", x_col, "mean", "sem", "n"]]
+
+
+def _paired_rows(r, animals, conditions, value_name, **extra):
+    """One row per animal with that animal's value at every condition."""
+    values = {c: dict(zip(r["animals"], r[f"values_{c.replace('-', '_')}"])) for c in conditions}
+    return [{**extra, "Animal_Name": a, **{f"{value_name}_{c.replace('-', '_')}": values[c][a] for c in conditions}}
+            for a in animals]
+
+
 def plot_panel_a(pos_summaries, animal_acc_result, conditions, animal_colors, animal_order, out_path):
     """Panel a: p(high-prob choice) aligned to block reversal, one line per
     condition (left); paired per-animal mean session accuracy across all
@@ -106,6 +123,13 @@ def plot_panel_a(pos_summaries, animal_acc_result, conditions, animal_colors, an
     clean_axes(ax_scatter)
     leg = _animal_legend(ax_scatter, animals, animal_colors, loc="upper left", bbox=(1.05, 1.0))
 
+    record(out_path, _summary_long(pos_summaries, conditions, "position"), suffix="reversal_aligned",
+           note="Left: one row per (condition, trial position relative to reversal): mean p(high-prob choice) "
+                "across animals, SEM, n animals")
+    record(out_path, pd.DataFrame(_paired_rows(animal_acc_result, animals, conditions, "accuracy")),
+           suffix="animal_means",
+           note="Right: one row per animal (connected dots): mean session accuracy at each condition; Friedman "
+                f"p = {animal_acc_result['p']}")
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300, bbox_extra_artists=(leg,))
     plt.close(fig)
@@ -125,6 +149,9 @@ def plot_panel_b(pos_summaries, conditions, out_path):
     ax.set_ylabel("p(switch)", fontsize=8)
     ax.legend(fontsize=7, frameon=False)
     clean_axes(ax)
+    record(out_path, _summary_long(pos_summaries, conditions, "position"),
+           note="One row per (condition, trial position relative to reversal): mean p(switch) across animals, SEM, "
+                "n animals")
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300)
     plt.close(fig)
@@ -144,6 +171,7 @@ def plot_panel_c(proportions_result, states_order, conditions, animal_colors, an
     all_animals = sort_animals(
         sorted(set().union(*[proportions_result[s]["used_animals"] for s in states])), animal_order
     )
+    rows = []
     for ax, state in zip(axes, states):
         r = proportions_result[state]
         animals = sort_animals(r["used_animals"], animal_order)
@@ -152,6 +180,7 @@ def plot_panel_c(proportions_result, states_order, conditions, animal_colors, an
             y = [values[c][a] for c in conditions]
             ax.plot(x, y, color=animal_colors.get(a, "#888888"), linewidth=1.0,
                     marker="o", markersize=3.5, zorder=2)
+        rows += _paired_rows(r, animals, conditions, "proportion", Behavioral_State=state, p_friedman=r["p"])
         ax.set_xticks(x)
         ax.set_xticklabels(conditions, fontsize=6.5, rotation=20, ha="right")
         ax.set_title(f"{state}\nFriedman {_sig_label(r['p'])}", fontsize=7.5)
@@ -159,6 +188,8 @@ def plot_panel_c(proportions_result, states_order, conditions, animal_colors, an
         clean_axes(ax)
     axes[0].set_ylabel("proportion of trials", fontsize=8)
     leg = _animal_legend(axes[-1], all_animals, animal_colors, loc="upper left", bbox=(1.05, 1.0))
+    record(out_path, pd.DataFrame(rows),
+           note="One row per (state, animal) connected line: proportion of trials in the state at each condition")
 
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300, bbox_extra_artists=(leg,))
@@ -167,9 +198,10 @@ def plot_panel_c(proportions_result, states_order, conditions, animal_colors, an
 
 def plot_panel_d(wsls_result, states_order, conditions, animal_colors, animal_order, out_path):
     """Panel d: win-stay (left) and lose-switch (right) for Exploitation and
-    Directed Exploration, grouped bars (colored by condition), with each
-    animal's own paired trend overlaid in that animal's own color
-    (plotting.animal_colors) instead of a color-anonymous grey line."""
+    Directed Exploration, mean line +/- SEM per condition (coloured by
+    condition; ED-7, in place of the earlier grouped bars), with each
+    animal's own paired trend overlaid as connected dots in that animal's
+    own color (plotting.animal_colors) instead of a color-anonymous grey line."""
     states = [s for s in states_order if s in wsls_result["win_stay"]]
     n_cond = len(conditions)
     width = 0.8 / n_cond
@@ -180,6 +212,7 @@ def plot_panel_d(wsls_result, states_order, conditions, animal_colors, animal_or
         sorted(set().union(*[wsls_result[m][s]["used_animals"] for m in ("win_stay", "lose_switch") for s in states])),
         animal_order,
     )
+    rows = []
     for ax, metric, title in ((axes[0], "win_stay", "win-stay"), (axes[1], "lose_switch", "lose-switch")):
         for i, state in enumerate(states):
             r = wsls_result[metric][state]
@@ -192,13 +225,15 @@ def plot_panel_d(wsls_result, states_order, conditions, animal_colors, animal_or
                 m, sem = np.nanmean(v), (np.nanstd(v, ddof=1) / np.sqrt(len(v)) if len(v) > 1 else 0.0)
                 means.append(m)
                 sems.append(sem)
-                ax.bar(i + offsets[k], m, width, yerr=sem, color=COND_STYLE[c]["color"],
-                       capsize=2, edgecolor="white", linewidth=0.5, label=c if i == 0 else None)
+                mean_with_error(ax, [i + offsets[k]], [m], [sem], colors=COND_STYLE[c]["color"], width=width,
+                                capsize=2, label=c if i == 0 else None)
             animals = sort_animals(r["used_animals"], animal_order)
             for a in animals:
                 y = [values[c][a] for c in conditions]
                 ax.plot(i + offsets, y, color=animal_colors.get(a, "#888888"),
                         linewidth=0.8, marker="o", markersize=2.5, zorder=2, alpha=0.85)
+            rows += _paired_rows(r, animals, conditions, "value", metric=metric, Behavioral_State=state,
+                                 p_friedman=r["p"])
             ax.text(i, max(m + s for m, s in zip(means, sems)) + 0.03, _sig_label(r["p"]), ha="center", fontsize=8)
 
         ax.axhline(0.5, color="gray", linestyle="--", linewidth=0.6, alpha=0.6)
@@ -212,6 +247,9 @@ def plot_panel_d(wsls_result, states_order, conditions, animal_colors, animal_or
                            title="Condition", title_fontsize=7)
     axes[1].add_artist(leg1)  # promote out of the single ax.legend_ slot before the 2nd legend() call
     leg2 = _animal_legend(axes[1], all_animals, animal_colors, loc="upper left", bbox=(1.02, 0.55))
+    record(out_path, pd.DataFrame(rows),
+           note="One row per (metric, state, animal) connected line: win-stay / lose-switch probability at each "
+                "condition (mean line +/- SEM across these animals)")
 
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300, bbox_extra_artists=(leg1, leg2))
@@ -234,6 +272,9 @@ def plot_panel_e(streak_summaries, conditions, out_path, state_label="Exploitati
     ax.set_ylim(0, 1.0)
     ax.legend(fontsize=7, frameon=False)
     clean_axes(ax)
+    record(out_path, _summary_long(streak_summaries, conditions, "Loss_Streak"),
+           note=f"One row per (condition, consecutive-loss count within {state_label}): mean p(switch) across "
+                "animals, SEM, n animals")
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300)
     plt.close(fig)
@@ -248,6 +289,7 @@ def plot_panel_f(diff_ab, diff_bc, out_path):
     all_vals = np.concatenate([diff_ab["diff_matrix"].ravel(), diff_bc["diff_matrix"].ravel()])
     vmax = np.nanmax(np.abs(all_vals))
 
+    rows = []
     for ax, diff_result in zip(axes, (diff_ab, diff_bc)):
         states_plot = [s.replace(" ", "\n", 1) if s == "Directed Exploration" else s
                        for s in diff_result["states"]]
@@ -256,6 +298,10 @@ def plot_panel_f(diff_ab, diff_bc, out_path):
         n = len(diff_result["states"])
 
         im = ax.imshow(diff_matrix, cmap="RdBu_r", vmin=-vmax, vmax=vmax, aspect="auto")
+        rows += [{"comparison": f"{diff_result['cond_b']} - {diff_result['cond_a']}",
+                  "from_state": diff_result["states"][i], "to_state": diff_result["states"][j],
+                  "delta_probability": diff_matrix[i, j], "p_value": pval_matrix[i, j]}
+                 for i in range(n) for j in range(n)]
         for i in range(n):
             for j in range(n):
                 v = diff_matrix[i, j]
@@ -282,6 +328,9 @@ def plot_panel_f(diff_ab, diff_bc, out_path):
     cbar.set_label("Delta transition probability", fontsize=7)
     cbar.ax.tick_params(labelsize=7)
 
+    record(out_path, pd.DataFrame(rows),
+           note="One row per heatmap cell (both panels): change in transition probability (later minus earlier "
+                "condition) from_state -> to_state, with the per-cell paired-test p-value")
     plt.savefig(out_path, bbox_inches="tight", dpi=300)
     plt.close(fig)
 
@@ -299,6 +348,7 @@ def plot_panel_g_sticky_model(comparison, conditions, animal_colors, animal_orde
     x = np.arange(len(conditions))
 
     all_animals = sort_animals(comparison["alpha"]["animals"], animal_order)
+    animal_rows, mean_rows = [], []
     for ax, (param, label) in zip(axes, params):
         r = comparison[param]
         values = {c: dict(zip(r["animals"], r[f"values_{c.replace('-', '_')}"])) for c in conditions}
@@ -308,6 +358,8 @@ def plot_panel_g_sticky_model(comparison, conditions, animal_colors, animal_orde
                 continue
             ax.plot(x, y, color=animal_colors.get(a, "#888888"), linewidth=0.9,
                     marker="o", markersize=3, alpha=0.75, zorder=2)
+            animal_rows.append({"parameter": param, "Animal_Name": a,
+                                **{f"value_{c.replace('-', '_')}": v for c, v in zip(conditions, y)}})
 
         means, sems = [], []
         for c in conditions:
@@ -315,6 +367,8 @@ def plot_panel_g_sticky_model(comparison, conditions, animal_colors, animal_orde
             v = v[~np.isnan(v)]
             means.append(np.nanmean(v))
             sems.append(np.nanstd(v, ddof=1) / np.sqrt(len(v)) if len(v) > 1 else 0.0)
+            mean_rows.append({"parameter": param, "condition": c, "mean": means[-1], "sem": sems[-1],
+                              "n_animals": int(len(v)), "p_friedman": r["p"]})
         ax.errorbar(x, means, yerr=sems, color="black", marker="o", markersize=5, linewidth=1.6, capsize=3, zorder=3)
         ax.set_xticks(x)
         ax.set_xticklabels(conditions, fontsize=7.5)
@@ -323,6 +377,10 @@ def plot_panel_g_sticky_model(comparison, conditions, animal_colors, animal_orde
         clean_axes(ax)
 
     leg = _animal_legend(axes[-1], all_animals, animal_colors, loc="upper left", bbox=(1.05, 1.0))
+    record(out_path, pd.DataFrame(animal_rows), suffix="animal_fits",
+           note="One row per (parameter, animal) thin line: per-animal sticky Q-learning fit at each condition")
+    record(out_path, pd.DataFrame(mean_rows), suffix="condition_means",
+           note="One row per (parameter, condition): mean and SEM across animals (bold black line), Friedman p")
 
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300, bbox_extra_artists=(leg,))

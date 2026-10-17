@@ -34,4 +34,9 @@ for nb in notebooks/Fig1.ipynb notebooks/Fig2.ipynb notebooks/Fig3.ipynb noteboo
 done
 
 echo
-echo "=== Done. Figures in outputs/figures/, values manifests in outputs/values_manifests/ ==="
+echo "--- Assembling the Source Data workbook (outputs/Source_Data.xlsx) ---"
+"$PYTHON" build_source_data.py
+
+echo
+echo "=== Done. Figures in outputs/figures/, values manifests in outputs/values_manifests/,"
+echo "    per-panel Source Data in outputs/source_data/ and outputs/Source_Data.xlsx ==="

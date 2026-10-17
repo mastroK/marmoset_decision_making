@@ -75,26 +75,134 @@
     0.2829750573751601,
     0.24960085838282545
   ],
+  "hmm_model": "categorical_joint",
+  "hmm_features": [
+    "Choice_Deviation",
+    "Rolling_Accuracy",
+    "Rolling_Switch_Rate"
+  ],
+  "hmm_emission_prior": 2.0,
+  "hmm_lattice_levels": {
+    "Choice_Deviation": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "Rolling_Accuracy": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "Rolling_Switch_Rate": [
+      0.0,
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ]
+  },
   "hmm_emission_means": {
     "Bias": {
-      "Signed_Deviation": 0.7117,
-      "Choice_Deviation": 0.7118,
-      "Rolling_Accuracy": 0.4183,
-      "Rolling_Switch_Rate": 0.1445
+      "Choice_Deviation": 0.641,
+      "Rolling_Accuracy": 0.4206,
+      "Rolling_Switch_Rate": 0.1635
     },
     "Engaged": {
-      "Signed_Deviation": -0.0042,
-      "Choice_Deviation": 0.2,
-      "Rolling_Accuracy": 0.7962,
-      "Rolling_Switch_Rate": 0.0476
+      "Choice_Deviation": 0.1998,
+      "Rolling_Accuracy": 0.8189,
+      "Rolling_Switch_Rate": 0.0328
     },
     "Exploration": {
-      "Signed_Deviation": -0.1394,
-      "Choice_Deviation": 0.2943,
-      "Rolling_Accuracy": 0.4887,
-      "Rolling_Switch_Rate": 0.3083
+      "Choice_Deviation": 0.1827,
+      "Rolling_Accuracy": 0.5282,
+      "Rolling_Switch_Rate": 0.3469
     }
   },
+  "hmm_emission_means_note": "expected value of each feature under the state's emission distribution (sum over lattice levels of level x probability); comparable to Gaussian emission means",
+  "hmm_emission_marginals": {
+    "Choice_Deviation": {
+      "Bias": {
+        "0.0": 0.00944,
+        "0.2": 0.01924,
+        "0.4": 0.16934,
+        "0.6": 0.361,
+        "0.8": 0.44098
+      },
+      "Engaged": {
+        "0.0": 0.03736,
+        "0.2": 0.94387,
+        "0.4": 0.00671,
+        "0.6": 0.00635,
+        "0.8": 0.00571
+      },
+      "Exploration": {
+        "0.0": 0.33724,
+        "0.2": 0.43625,
+        "0.4": 0.20512,
+        "0.6": 0.01832,
+        "0.8": 0.00307
+      }
+    },
+    "Rolling_Accuracy": {
+      "Bias": {
+        "0.0": 0.07657,
+        "0.2": 0.22809,
+        "0.4": 0.33133,
+        "0.6": 0.25492,
+        "0.8": 0.09813,
+        "1.0": 0.01096
+      },
+      "Engaged": {
+        "0.0": 0.00323,
+        "0.2": 0.00362,
+        "0.4": 0.02296,
+        "0.6": 0.16614,
+        "0.8": 0.4738,
+        "1.0": 0.33024
+      },
+      "Exploration": {
+        "0.0": 0.02156,
+        "0.2": 0.12239,
+        "0.4": 0.284,
+        "0.6": 0.35439,
+        "0.8": 0.20075,
+        "1.0": 0.01691
+      }
+    },
+    "Rolling_Switch_Rate": {
+      "Bias": {
+        "0.0": 0.3707,
+        "0.2": 0.4711,
+        "0.4": 0.14098,
+        "0.6": 0.00856,
+        "0.8": 0.00441,
+        "1.0": 0.00426
+      },
+      "Engaged": {
+        "0.0": 0.86841,
+        "0.2": 0.11823,
+        "0.4": 0.00369,
+        "0.6": 0.00326,
+        "0.8": 0.00321,
+        "1.0": 0.0032
+      },
+      "Exploration": {
+        "0.0": 0.00925,
+        "0.2": 0.44565,
+        "0.4": 0.38471,
+        "0.6": 0.12688,
+        "0.8": 0.02878,
+        "1.0": 0.00473
+      }
+    }
+  },
+  "hmm_ari_test_3state": 0.4594712111027858,
   "panel_d_state_distribution": {
     "Exploit": 14167,
     "Directed Exploration": 8527,
