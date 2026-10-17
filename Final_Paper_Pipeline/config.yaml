@@ -171,6 +171,10 @@ suppfig3:
   task_type: "Reversal"     # line 43
   prob_condition: "80-20"   # line 44
   sticky_model_x0: [0.3, 2.0, 0.0]        # alpha, beta, kappa starting values (line 439)
+  # Since 2026-10-17 (reviewer response, RA8): q_following_model.fit_sticky_qlearning resets
+  # Q-values and the choice kernel at every session and fits from 50 starting points (this x0
+  # plus 49 seeded random draws within the bounds), keeping the best; the submitted fit carried
+  # values across sessions from this x0 alone. RA8 (RA8.json) documents both.
   sticky_model_bounds:                    # (line 427)
     alpha: [0.0001, 0.9999]
     beta: [0.001, 50.0]

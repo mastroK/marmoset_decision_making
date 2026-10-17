@@ -25,29 +25,29 @@
   "random_exploration_n_trials": 1625,
   "sticky_qlearning_params": {
     "Fiona": {
-      "alpha": 0.5887916440470615,
-      "beta": 1.4583941567186733,
-      "kappa": 1.4381419814838194
+      "alpha": 0.5881397861864555,
+      "beta": 1.463771569155111,
+      "kappa": 1.4462026680057363
     },
     "Knuckles": {
-      "alpha": 0.7000456805911974,
-      "beta": 1.201414626495217,
-      "kappa": 1.1019630213351626
+      "alpha": 0.6909649634846219,
+      "beta": 1.2286094732400694,
+      "kappa": 1.0982689048963743
     },
     "Sonic": {
-      "alpha": 0.836053593858941,
-      "beta": 0.826765180139414,
-      "kappa": 1.4626484976366674
+      "alpha": 0.8407230590164262,
+      "beta": 0.822833833927922,
+      "kappa": 1.4646831076442788
     },
     "Sunflower": {
-      "alpha": 0.8747374580559218,
-      "beta": 1.3470998700435606,
-      "kappa": 0.8304892691978306
+      "alpha": 0.8756646074957336,
+      "beta": 1.3707121442328238,
+      "kappa": 0.8253791647903342
     },
     "Zazu": {
-      "alpha": 0.7011987214184545,
-      "beta": 0.7643393102836361,
-      "kappa": 1.470407356326845
+      "alpha": 0.6984172135873298,
+      "beta": 0.7810443489642149,
+      "kappa": 1.4831027281680744
     }
   },
   "p_follow_q_values_overall": 0.7085875304352584,
@@ -392,20 +392,150 @@
   },
   "panel_g_fits": {
     "Directed Exploration": {
-      "slope": -0.30955399947333845,
-      "intercept": 0.5175667833360508,
-      "r": -0.2356334201107121,
-      "p": 6.745006849311541e-108,
-      "se": 0.01382844925470857,
+      "slope": -0.30934230430380116,
+      "intercept": 0.5171605609159202,
+      "r": -0.23522733500847515,
+      "p": 1.6010993399281334e-107,
+      "se": 0.013844249985251866,
       "n_trials": 8526
     },
     "Random Exploration": {
-      "slope": -0.07557169043982971,
-      "intercept": 0.5139624387800624,
-      "r": -0.04940216558565698,
-      "p": 0.047212691399314166,
-      "se": 0.03805397421064969,
+      "slope": -0.07646155374749351,
+      "intercept": 0.5142452967085042,
+      "r": -0.04991035854666797,
+      "p": 0.04498168847607711,
+      "se": 0.0381090666405111,
       "n_trials": 1614
+    }
+  },
+  "panel_g_per_animal": {
+    "per_animal": [
+      {
+        "animal": "Fiona",
+        "state": "Directed Exploration",
+        "slope": -0.4339472626505729,
+        "intercept": 0.5593463533158881,
+        "se": 0.05156397044257907,
+        "n_trials": 979
+      },
+      {
+        "animal": "Fiona",
+        "state": "Random Exploration",
+        "slope": -0.047203361198173546,
+        "intercept": 0.5216169221070092,
+        "se": 0.1428119594564875,
+        "n_trials": 215
+      },
+      {
+        "animal": "Knuckles",
+        "state": "Directed Exploration",
+        "slope": -0.3003876417167189,
+        "intercept": 0.49490756519261514,
+        "se": 0.02792384203441383,
+        "n_trials": 2636
+      },
+      {
+        "animal": "Knuckles",
+        "state": "Random Exploration",
+        "slope": -0.06737353506553284,
+        "intercept": 0.5559800149473691,
+        "se": 0.07665094547774455,
+        "n_trials": 501
+      },
+      {
+        "animal": "Sonic",
+        "state": "Directed Exploration",
+        "slope": -0.3340289739769583,
+        "intercept": 0.5907458438417317,
+        "se": 0.032092939014751506,
+        "n_trials": 1455
+      },
+      {
+        "animal": "Sonic",
+        "state": "Random Exploration",
+        "slope": -0.005107957310308659,
+        "intercept": 0.4598676788455703,
+        "se": 0.07457018047360489,
+        "n_trials": 321
+      },
+      {
+        "animal": "Sunflower",
+        "state": "Directed Exploration",
+        "slope": -0.3053098885623269,
+        "intercept": 0.5037582728821949,
+        "se": 0.020797754541898337,
+        "n_trials": 2779
+      },
+      {
+        "animal": "Sunflower",
+        "state": "Random Exploration",
+        "slope": -0.18084423120177232,
+        "intercept": 0.5028171148131483,
+        "se": 0.065490237067195,
+        "n_trials": 467
+      },
+      {
+        "animal": "Zazu",
+        "state": "Directed Exploration",
+        "slope": -0.2391599698262637,
+        "intercept": 0.49974053681231095,
+        "se": 0.05947477268365611,
+        "n_trials": 677
+      },
+      {
+        "animal": "Zazu",
+        "state": "Random Exploration",
+        "slope": -0.006346189139097076,
+        "intercept": 0.49298038178373554,
+        "se": 0.15133932076851897,
+        "n_trials": 110
+      }
+    ],
+    "by_state": {
+      "Directed Exploration": {
+        "n_animals": 5,
+        "mean_slope": -0.3225667473465681,
+        "sem_slope": 0.03184603920950993,
+        "n_negative": 5,
+        "t_vs_0": -10.128943986548963,
+        "p_t_vs_0": 0.0005347960775701071,
+        "df": 4,
+        "wilcoxon_p_vs_0": 0.0625
+      },
+      "Random Exploration": {
+        "n_animals": 5,
+        "mean_slope": -0.06137505478297689,
+        "sem_slope": 0.03217441925738362,
+        "n_negative": 5,
+        "t_vs_0": -1.9075730409304001,
+        "p_t_vs_0": 0.12910653471319924,
+        "df": 4,
+        "wilcoxon_p_vs_0": 0.0625
+      }
+    },
+    "difference": {
+      "states": [
+        "Directed Exploration",
+        "Random Exploration"
+      ],
+      "n_animals": 5,
+      "mean_difference": -0.2611916925635912,
+      "sem_difference": 0.045079878789197704,
+      "n_animals_first_steeper": 5,
+      "paired_t": -5.793975041170239,
+      "paired_t_p": 0.004411334547276472,
+      "df": 4,
+      "wilcoxon_p": 0.0625
+    },
+    "mixed_model": {
+      "slope_first_state": -0.31476842256594467,
+      "slope_first_state_p": 5.1783927127235794e-45,
+      "slope_difference_second_minus_first": 0.2288332923894118,
+      "slope_difference_p": 1.8779865782455715e-09,
+      "slope_second_state": -0.08593513017653287,
+      "n_trials": 10140,
+      "converged": true,
+      "spec": "Violation ~ |dQ| * state + (1 + |dQ| | animal), first state = Directed Exploration, REML"
     }
   },
   "panel_h_occupancy_pct": {

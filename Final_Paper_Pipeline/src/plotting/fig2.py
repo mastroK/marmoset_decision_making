@@ -30,6 +30,7 @@ from .style import clean_axes, mean_with_error
 from ..io.source_data import record
 from ..features.history_encoding import sort_animals
 from ..behavior_metrics.wsls import summarize_by_animal
+from ..behavior_metrics.criterion import paired_by_animal
 
 
 def _tick_params(ax, config):
@@ -45,7 +46,15 @@ def plot_trials_to_criterion(ttc_clean, config, out_path):
 
     cued = ttc_clean[ttc_clean["transition_type"] == "CUED"]["trials_to_criterion"]
     uncued = ttc_clean[ttc_clean["transition_type"] == "UNCUED"]["trials_to_criterion"]
-    u_stat, p_val = mannwhitneyu(cued, uncued, alternative="less")
+    # Animal is the unit of analysis: session values averaged within animal,
+    # two-sided paired Wilcoxon across animals (criterion.paired_by_animal).
+    # Replaces the submission's one-sided Mann-Whitney on pooled sessions,
+    # which treated sessions of one animal -- and cued/uncued transitions of
+    # one session -- as independent. The session-level test is kept in the
+    # returned dict, labelled as such, for comparison only.
+    animal_test = paired_by_animal(ttc_clean, "trials_to_criterion")
+    p_val = animal_test["wilcoxon_p_two_sided"]
+    u_stat_session, p_session_one_sided = mannwhitneyu(cued, uncued, alternative="less")
 
     rng = np.random.default_rng(config["random_seed"])
 
@@ -100,7 +109,8 @@ def plot_trials_to_criterion(ttc_clean, config, out_path):
     plt.savefig(out_path, dpi=300)
     plt.close(fig)
 
-    return {"u_stat": u_stat, "p_value": p_val,
+    return {"per_animal_test": animal_test,
+            "session_level_mannwhitney_one_sided_for_comparison_only": {"U": float(u_stat_session), "p": float(p_session_one_sided)},
             "cued_mean": cued.mean(), "cued_median": cued.median(), "cued_n": len(cued),
             "uncued_mean": uncued.mean(), "uncued_median": uncued.median(), "uncued_n": len(uncued)}
 

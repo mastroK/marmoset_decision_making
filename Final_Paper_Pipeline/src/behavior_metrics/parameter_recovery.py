@@ -67,7 +67,9 @@ def recover_parameters(true_params, n_trials, prob_condition, x0, bounds, seed):
         "Animal_Name": "sim", "Session_ID": "sim_session",
         "Trial": np.arange(n_trials), "Choice_Binary": choices, "Outcome_Binary": rewards,
     })
-    fit_df = qmodel.fit_sticky_qlearning(synthetic_df, x0, bounds)
+    # 10 starts (not the real-data default of 50): RA4 runs 150 recovery fits of
+    # 5,000 trials each, and RA8 showed single-start fits already reach the optimum.
+    fit_df = qmodel.fit_sticky_qlearning(synthetic_df, x0, bounds, n_starts=10, seed=seed)
     fitted = fit_df.iloc[0]
     fitted_params = {"alpha": float(fitted["alpha"]), "beta": float(fitted["beta"]), "kappa": float(fitted["kappa"])}
     return {

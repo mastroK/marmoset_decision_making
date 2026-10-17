@@ -109,112 +109,157 @@
       "80-20": [
         {
           "animal": "Fiona",
-          "alpha": 0.6895727639260866,
-          "beta": 0.8445797536291796,
-          "kappa": 1.6781949167547858,
-          "nll": 4622.225037608902
+          "alpha": 0.7261157829171344,
+          "beta": 0.9988463332095833,
+          "kappa": 1.6396032506849056,
+          "nll": 4552.633136779004,
+          "n_trials": 11723,
+          "n_starts": 50,
+          "n_starts_at_best": 24
         },
         {
           "animal": "Knuckles",
-          "alpha": 0.6706319921079757,
-          "beta": 1.0190941100080837,
-          "kappa": 0.9650510742109475,
-          "nll": 10517.74578986955
+          "alpha": 0.6635018366382348,
+          "beta": 1.0363308230766575,
+          "kappa": 0.9636446190254906,
+          "nll": 10513.650847956595,
+          "n_trials": 20135,
+          "n_starts": 50,
+          "n_starts_at_best": 21
         },
         {
           "animal": "Sonic",
-          "alpha": 0.8115793339423446,
-          "beta": 0.8941266513498964,
-          "kappa": 1.5167504770430018,
-          "nll": 4235.05321566247
+          "alpha": 0.8174694151983547,
+          "beta": 0.8937969904771981,
+          "kappa": 1.520281181231744,
+          "nll": 4234.768539865528,
+          "n_trials": 10194,
+          "n_starts": 50,
+          "n_starts_at_best": 23
         },
         {
           "animal": "Sunflower",
-          "alpha": 0.9279074825981038,
-          "beta": 1.3918553991414946,
-          "kappa": 0.8935436758469968,
-          "nll": 7032.921192546483
+          "alpha": 0.9230782345385584,
+          "beta": 1.4330033527682267,
+          "kappa": 0.8832520554000598,
+          "nll": 7014.868526762453,
+          "n_trials": 15307,
+          "n_starts": 50,
+          "n_starts_at_best": 29
         },
         {
           "animal": "Zazu",
-          "alpha": 0.8081081852091446,
-          "beta": 1.260614967137099,
-          "kappa": 1.3992187098651923,
-          "nll": 3453.5393622898127
+          "alpha": 0.8004218918495115,
+          "beta": 1.289360996684315,
+          "kappa": 1.3997284821028466,
+          "nll": 3440.813059219649,
+          "n_trials": 8819,
+          "n_starts": 50,
+          "n_starts_at_best": 28
         }
       ],
       "90-10": [
         {
           "animal": "Fiona",
-          "alpha": 0.0001,
-          "beta": 0.001,
-          "kappa": 1.8639111847051442,
-          "nll": 4830.304959827763
+          "alpha": 0.7204832633480633,
+          "beta": 1.125951311710043,
+          "kappa": 1.5925781715864475,
+          "nll": 4457.495655864761,
+          "n_trials": 12247,
+          "n_starts": 50,
+          "n_starts_at_best": 27
         },
         {
           "animal": "Knuckles",
-          "alpha": 0.8244357442542231,
-          "beta": 1.0054119620643034,
-          "kappa": 1.1056879831456718,
-          "nll": 3779.935110587288
+          "alpha": 0.8212240913645319,
+          "beta": 1.0167625600787764,
+          "kappa": 1.102517012656457,
+          "nll": 3780.048209284507,
+          "n_trials": 8107,
+          "n_starts": 50,
+          "n_starts_at_best": 25
         },
         {
           "animal": "Sonic",
-          "alpha": 0.9984652623867872,
-          "beta": 0.941290746628507,
-          "kappa": 1.5030195836707017,
-          "nll": 1342.827385048245
+          "alpha": 0.967636401026702,
+          "beta": 0.9778341553640078,
+          "kappa": 1.4993282768215637,
+          "nll": 1341.7414952686493,
+          "n_trials": 3486,
+          "n_starts": 50,
+          "n_starts_at_best": 34
         },
         {
           "animal": "Sunflower",
           "alpha": 0.9999,
-          "beta": 1.6698707905224341,
-          "kappa": 0.9607772943378482,
-          "nll": 1758.4232933372366
+          "beta": 1.7432135591758617,
+          "kappa": 0.9154687965231371,
+          "nll": 1745.718414632397,
+          "n_trials": 4776,
+          "n_starts": 50,
+          "n_starts_at_best": 41
         },
         {
           "animal": "Zazu",
-          "alpha": 0.8044845794838026,
-          "beta": 1.0326816960068492,
-          "kappa": 1.7271567546844873,
-          "nll": 3213.357621317359
+          "alpha": 0.8312776114336466,
+          "beta": 0.9837907210019275,
+          "kappa": 1.7674336074980368,
+          "nll": 3238.173313646715,
+          "n_trials": 9336,
+          "n_starts": 50,
+          "n_starts_at_best": 32
         }
       ],
       "100-0": [
         {
           "animal": "Fiona",
           "alpha": 0.9999,
-          "beta": 0.9126777384675776,
-          "kappa": 1.4611759242719684,
-          "nll": 2084.066042748493
+          "beta": 0.9179740331782268,
+          "kappa": 1.4722240481042115,
+          "nll": 2075.738956931709,
+          "n_trials": 5463,
+          "n_starts": 50,
+          "n_starts_at_best": 44
         },
         {
           "animal": "Knuckles",
           "alpha": 0.9999,
-          "beta": 1.133469322819991,
-          "kappa": 1.1897103572235117,
-          "nll": 2547.3058322458905
+          "beta": 1.138032609039623,
+          "kappa": 1.1925768404996933,
+          "nll": 2543.2663752368585,
+          "n_trials": 6506,
+          "n_starts": 50,
+          "n_starts_at_best": 30
         },
         {
           "animal": "Sonic",
           "alpha": 0.9999,
-          "beta": 1.0747528747779738,
-          "kappa": 1.387915419166053,
-          "nll": 1331.7045982245352
+          "beta": 1.0817552052845802,
+          "kappa": 1.401254038419771,
+          "nll": 1322.6470607683998,
+          "n_trials": 3646,
+          "n_starts": 50,
+          "n_starts_at_best": 38
         },
         {
           "animal": "Sunflower",
           "alpha": 0.9999,
-          "beta": 1.2330000308144655,
-          "kappa": 1.2950017192590058,
-          "nll": 1317.3266998416077
+          "beta": 1.2536292200703307,
+          "kappa": 1.288167240032508,
+          "nll": 1310.1906776963767,
+          "n_trials": 3755,
+          "n_starts": 50,
+          "n_starts_at_best": 30
         },
         {
           "animal": "Zazu",
-          "alpha": 0.9835142996562986,
-          "beta": 1.1821652023773335,
-          "kappa": 1.5754135493606127,
-          "nll": 2222.57416694468
+          "alpha": 0.9999,
+          "beta": 1.186775306813797,
+          "kappa": 1.576650512744125,
+          "nll": 2218.3237068177223,
+          "n_trials": 6952,
+          "n_starts": 50,
+          "n_starts_at_best": 38
         }
       ]
     },
@@ -235,11 +280,11 @@
           "Zazu"
         ],
         "n": 5,
-        "values_80_20": "[0.68957276 0.67063199 0.81157933 0.92790748 0.80810819]",
-        "values_90_10": "[1.00000000e-04 8.24435744e-01 9.98465262e-01 9.99900000e-01\n 8.04484579e-01]",
-        "values_100_0": "[0.9999    0.9999    0.9999    0.9999    0.9835143]",
-        "chi2": 6.631578947368419,
-        "p": 0.03630537512210584
+        "values_80_20": "[0.72611578 0.66350184 0.81746942 0.92307823 0.80042189]",
+        "values_90_10": "[0.72048326 0.82122409 0.9676364  0.9999     0.83127761]",
+        "values_100_0": "[0.9999 0.9999 0.9999 0.9999 0.9999]",
+        "chi2": 7.684210526315787,
+        "p": 0.02144839925588932
       },
       "beta": {
         "animals": [
@@ -257,11 +302,11 @@
           "Zazu"
         ],
         "n": 5,
-        "values_80_20": "[0.84457975 1.01909411 0.89412665 1.3918554  1.26061497]",
-        "values_90_10": "[1.00000000e-03 1.00541196e+00 9.41290747e-01 1.66987079e+00\n 1.03268170e+00]",
-        "values_100_0": "[0.91267774 1.13346932 1.07475287 1.23300003 1.1821652 ]",
-        "chi2": 1.6000000000000014,
-        "p": 0.44932896411722134
+        "values_80_20": "[0.99884633 1.03633082 0.89379699 1.43300335 1.289361  ]",
+        "values_90_10": "[1.12595131 1.01676256 0.97783416 1.74321356 0.98379072]",
+        "values_100_0": "[0.91797403 1.13803261 1.08175521 1.25362922 1.18677531]",
+        "chi2": 0.0,
+        "p": 1.0
       },
       "kappa": {
         "animals": [
@@ -279,11 +324,11 @@
           "Zazu"
         ],
         "n": 5,
-        "values_80_20": "[1.67819492 0.96505107 1.51675048 0.89354368 1.39921871]",
-        "values_90_10": "[1.86391118 1.10568798 1.50301958 0.96077729 1.72715675]",
-        "values_100_0": "[1.46117592 1.18971036 1.38791542 1.29500172 1.57541355]",
-        "chi2": 1.6000000000000014,
-        "p": 0.44932896411722134
+        "values_80_20": "[1.63960325 0.96364462 1.52028118 0.88325206 1.39972848]",
+        "values_90_10": "[1.59257817 1.10251701 1.49932828 0.9154688  1.76743361]",
+        "values_100_0": "[1.47222405 1.19257684 1.40125404 1.28816724 1.57665051]",
+        "chi2": 0.4000000000000057,
+        "p": 0.8187307530779795
       }
     }
   },
@@ -291,10 +336,13 @@
     "80-20": [
       {
         "animal": "Fiona",
-        "alpha": 0.6895727639260866,
-        "beta": 0.8445797536291796,
-        "kappa": 1.6781949167547858,
-        "nll": 4622.225037608902,
+        "alpha": 0.7261157829171344,
+        "beta": 0.9988463332095833,
+        "kappa": 1.6396032506849056,
+        "nll": 4552.633136779004,
+        "n_trials": 11723,
+        "n_starts": 50,
+        "n_starts_at_best": 24,
         "alpha_boundary_pinned": false,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -302,10 +350,13 @@
       },
       {
         "animal": "Knuckles",
-        "alpha": 0.6706319921079757,
-        "beta": 1.0190941100080837,
-        "kappa": 0.9650510742109475,
-        "nll": 10517.74578986955,
+        "alpha": 0.6635018366382348,
+        "beta": 1.0363308230766575,
+        "kappa": 0.9636446190254906,
+        "nll": 10513.650847956595,
+        "n_trials": 20135,
+        "n_starts": 50,
+        "n_starts_at_best": 21,
         "alpha_boundary_pinned": false,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -313,10 +364,13 @@
       },
       {
         "animal": "Sonic",
-        "alpha": 0.8115793339423446,
-        "beta": 0.8941266513498964,
-        "kappa": 1.5167504770430018,
-        "nll": 4235.05321566247,
+        "alpha": 0.8174694151983547,
+        "beta": 0.8937969904771981,
+        "kappa": 1.520281181231744,
+        "nll": 4234.768539865528,
+        "n_trials": 10194,
+        "n_starts": 50,
+        "n_starts_at_best": 23,
         "alpha_boundary_pinned": false,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -324,10 +378,13 @@
       },
       {
         "animal": "Sunflower",
-        "alpha": 0.9279074825981038,
-        "beta": 1.3918553991414946,
-        "kappa": 0.8935436758469968,
-        "nll": 7032.921192546483,
+        "alpha": 0.9230782345385584,
+        "beta": 1.4330033527682267,
+        "kappa": 0.8832520554000598,
+        "nll": 7014.868526762453,
+        "n_trials": 15307,
+        "n_starts": 50,
+        "n_starts_at_best": 29,
         "alpha_boundary_pinned": false,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -335,10 +392,13 @@
       },
       {
         "animal": "Zazu",
-        "alpha": 0.8081081852091446,
-        "beta": 1.260614967137099,
-        "kappa": 1.3992187098651923,
-        "nll": 3453.5393622898127,
+        "alpha": 0.8004218918495115,
+        "beta": 1.289360996684315,
+        "kappa": 1.3997284821028466,
+        "nll": 3440.813059219649,
+        "n_trials": 8819,
+        "n_starts": 50,
+        "n_starts_at_best": 28,
         "alpha_boundary_pinned": false,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -348,21 +408,27 @@
     "90-10": [
       {
         "animal": "Fiona",
-        "alpha": 0.0001,
-        "beta": 0.001,
-        "kappa": 1.8639111847051442,
-        "nll": 4830.304959827763,
-        "alpha_boundary_pinned": true,
-        "beta_boundary_pinned": true,
+        "alpha": 0.7204832633480633,
+        "beta": 1.125951311710043,
+        "kappa": 1.5925781715864475,
+        "nll": 4457.495655864761,
+        "n_trials": 12247,
+        "n_starts": 50,
+        "n_starts_at_best": 27,
+        "alpha_boundary_pinned": false,
+        "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
-        "any_boundary_pinned": true
+        "any_boundary_pinned": false
       },
       {
         "animal": "Knuckles",
-        "alpha": 0.8244357442542231,
-        "beta": 1.0054119620643034,
-        "kappa": 1.1056879831456718,
-        "nll": 3779.935110587288,
+        "alpha": 0.8212240913645319,
+        "beta": 1.0167625600787764,
+        "kappa": 1.102517012656457,
+        "nll": 3780.048209284507,
+        "n_trials": 8107,
+        "n_starts": 50,
+        "n_starts_at_best": 25,
         "alpha_boundary_pinned": false,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -370,10 +436,13 @@
       },
       {
         "animal": "Sonic",
-        "alpha": 0.9984652623867872,
-        "beta": 0.941290746628507,
-        "kappa": 1.5030195836707017,
-        "nll": 1342.827385048245,
+        "alpha": 0.967636401026702,
+        "beta": 0.9778341553640078,
+        "kappa": 1.4993282768215637,
+        "nll": 1341.7414952686493,
+        "n_trials": 3486,
+        "n_starts": 50,
+        "n_starts_at_best": 34,
         "alpha_boundary_pinned": false,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -382,9 +451,12 @@
       {
         "animal": "Sunflower",
         "alpha": 0.9999,
-        "beta": 1.6698707905224341,
-        "kappa": 0.9607772943378482,
-        "nll": 1758.4232933372366,
+        "beta": 1.7432135591758617,
+        "kappa": 0.9154687965231371,
+        "nll": 1745.718414632397,
+        "n_trials": 4776,
+        "n_starts": 50,
+        "n_starts_at_best": 41,
         "alpha_boundary_pinned": true,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -392,10 +464,13 @@
       },
       {
         "animal": "Zazu",
-        "alpha": 0.8044845794838026,
-        "beta": 1.0326816960068492,
-        "kappa": 1.7271567546844873,
-        "nll": 3213.357621317359,
+        "alpha": 0.8312776114336466,
+        "beta": 0.9837907210019275,
+        "kappa": 1.7674336074980368,
+        "nll": 3238.173313646715,
+        "n_trials": 9336,
+        "n_starts": 50,
+        "n_starts_at_best": 32,
         "alpha_boundary_pinned": false,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -406,9 +481,12 @@
       {
         "animal": "Fiona",
         "alpha": 0.9999,
-        "beta": 0.9126777384675776,
-        "kappa": 1.4611759242719684,
-        "nll": 2084.066042748493,
+        "beta": 0.9179740331782268,
+        "kappa": 1.4722240481042115,
+        "nll": 2075.738956931709,
+        "n_trials": 5463,
+        "n_starts": 50,
+        "n_starts_at_best": 44,
         "alpha_boundary_pinned": true,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -417,9 +495,12 @@
       {
         "animal": "Knuckles",
         "alpha": 0.9999,
-        "beta": 1.133469322819991,
-        "kappa": 1.1897103572235117,
-        "nll": 2547.3058322458905,
+        "beta": 1.138032609039623,
+        "kappa": 1.1925768404996933,
+        "nll": 2543.2663752368585,
+        "n_trials": 6506,
+        "n_starts": 50,
+        "n_starts_at_best": 30,
         "alpha_boundary_pinned": true,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -428,9 +509,12 @@
       {
         "animal": "Sonic",
         "alpha": 0.9999,
-        "beta": 1.0747528747779738,
-        "kappa": 1.387915419166053,
-        "nll": 1331.7045982245352,
+        "beta": 1.0817552052845802,
+        "kappa": 1.401254038419771,
+        "nll": 1322.6470607683998,
+        "n_trials": 3646,
+        "n_starts": 50,
+        "n_starts_at_best": 38,
         "alpha_boundary_pinned": true,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -439,9 +523,12 @@
       {
         "animal": "Sunflower",
         "alpha": 0.9999,
-        "beta": 1.2330000308144655,
-        "kappa": 1.2950017192590058,
-        "nll": 1317.3266998416077,
+        "beta": 1.2536292200703307,
+        "kappa": 1.288167240032508,
+        "nll": 1310.1906776963767,
+        "n_trials": 3755,
+        "n_starts": 50,
+        "n_starts_at_best": 30,
         "alpha_boundary_pinned": true,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
@@ -449,32 +536,34 @@
       },
       {
         "animal": "Zazu",
-        "alpha": 0.9835142996562986,
-        "beta": 1.1821652023773335,
-        "kappa": 1.5754135493606127,
-        "nll": 2222.57416694468,
-        "alpha_boundary_pinned": false,
+        "alpha": 0.9999,
+        "beta": 1.186775306813797,
+        "kappa": 1.576650512744125,
+        "nll": 2218.3237068177223,
+        "n_trials": 6952,
+        "n_starts": 50,
+        "n_starts_at_best": 38,
+        "alpha_boundary_pinned": true,
         "beta_boundary_pinned": false,
         "kappa_boundary_pinned": false,
-        "any_boundary_pinned": false
+        "any_boundary_pinned": true
       }
     ]
   },
   "alpha_boundary_pinning_caveat": {
-    "n_animals_alpha_pinned_any_condition": 4,
+    "n_animals_alpha_pinned_any_condition": 5,
     "animals_alpha_pinned": [
       "Fiona",
       "Knuckles",
       "Sonic",
-      "Sunflower"
-    ],
-    "animals_clean": [
+      "Sunflower",
       "Zazu"
     ],
+    "animals_clean": [],
     "alpha_friedman_excluding_pinned": {
       "chi2": null,
       "p": null,
-      "n": 1
+      "n": 0
     }
   },
   "primary_8020_vs_9010_comparison": {
@@ -495,49 +584,52 @@
       ],
       "n": 5,
       "values_80_20": [
-        0.6895727639260866,
-        0.6706319921079757,
-        0.8115793339423446,
-        0.9279074825981038,
-        0.8081081852091446
+        0.7261157829171344,
+        0.6635018366382348,
+        0.8174694151983547,
+        0.9230782345385584,
+        0.8004218918495115
       ],
       "values_90_10": [
-        0.0001,
-        0.8244357442542231,
-        0.9984652623867872,
+        0.7204832633480633,
+        0.8212240913645319,
+        0.967636401026702,
         0.9999,
-        0.8044845794838026
+        0.8312776114336466
       ],
-      "t": 0.34667140820168724,
-      "p": 0.7463073747553759
+      "t": -2.5482769938733205,
+      "p": 0.06342122093561836
     },
     "alpha_clean_animals": {
       "animals": [
+        "Fiona",
         "Knuckles",
         "Sonic",
         "Zazu"
       ],
       "used_animals": [
+        "Fiona",
         "Knuckles",
         "Sonic",
         "Zazu"
       ],
-      "n": 3,
+      "n": 4,
       "values_80_20": [
-        0.6706319921079757,
-        0.8115793339423446,
-        0.8081081852091446
+        0.7261157829171344,
+        0.6635018366382348,
+        0.8174694151983547,
+        0.8004218918495115
       ],
       "values_90_10": [
-        0.8244357442542231,
-        0.9984652623867872,
-        0.8044845794838026
+        0.7204832633480633,
+        0.8212240913645319,
+        0.967636401026702,
+        0.8312776114336466
       ],
-      "t": -1.9117615340836873,
-      "p": 0.19605958938378049
+      "t": -2.0065917648944938,
+      "p": 0.13843929645027445
     },
     "alpha_pinned_animals_in_these_2_conditions": [
-      "Fiona",
       "Sunflower"
     ],
     "beta_all_animals": {
@@ -557,21 +649,21 @@
       ],
       "n": 5,
       "values_80_20": [
-        0.8445797536291796,
-        1.0190941100080837,
-        0.8941266513498964,
-        1.3918553991414946,
-        1.260614967137099
+        0.9988463332095833,
+        1.0363308230766575,
+        0.8937969904771981,
+        1.4330033527682267,
+        1.289360996684315
       ],
       "values_90_10": [
-        0.001,
-        1.0054119620643034,
-        0.941290746628507,
-        1.6698707905224341,
-        1.0326816960068492
+        1.125951311710043,
+        1.0167625600787764,
+        0.9778341553640078,
+        1.7432135591758617,
+        0.9837907210019275
       ],
-      "t": 0.7968443771633318,
-      "p": 0.47016241385139096
+      "t": -0.3871363680778151,
+      "p": 0.7183707398386123
     },
     "kappa_all_animals": {
       "animals": [
@@ -590,21 +682,21 @@
       ],
       "n": 5,
       "values_80_20": [
-        1.6781949167547858,
-        0.9650510742109475,
-        1.5167504770430018,
-        0.8935436758469968,
-        1.3992187098651923
+        1.6396032506849056,
+        0.9636446190254906,
+        1.520281181231744,
+        0.8832520554000598,
+        1.3997284821028466
       ],
       "values_90_10": [
-        1.8639111847051442,
-        1.1056879831456718,
-        1.5030195836707017,
-        0.9607772943378482,
-        1.7271567546844873
+        1.5925781715864475,
+        1.102517012656457,
+        1.4993282768215637,
+        0.9154687965231371,
+        1.7674336074980368
       ],
-      "t": -2.458138850825544,
-      "p": 0.06983103942291932
+      "t": -1.2480588906042196,
+      "p": 0.28007873005954503
     }
   },
   "parameter_recovery": {
@@ -613,30 +705,30 @@
     "summary_by_condition": [
       {
         "prob_condition": "100-0",
-        "abs_error_alpha_mean": 0.38151146631728267,
-        "abs_error_alpha_sem": 0.03339912415255083,
-        "abs_error_beta_mean": 0.032095021113268125,
-        "abs_error_beta_sem": 0.003638997006975964,
-        "abs_error_kappa_mean": 0.03138304057755601,
-        "abs_error_kappa_sem": 0.003482806920597829
+        "abs_error_alpha_mean": 0.38099649138974373,
+        "abs_error_alpha_sem": 0.03525671298784953,
+        "abs_error_beta_mean": 0.03172528968744901,
+        "abs_error_beta_sem": 0.003745471580999631,
+        "abs_error_kappa_mean": 0.031540197479985245,
+        "abs_error_kappa_sem": 0.0034742006059325504
       },
       {
         "prob_condition": "80-20",
-        "abs_error_alpha_mean": 0.052836373958782185,
-        "abs_error_alpha_sem": 0.005595592626330596,
-        "abs_error_beta_mean": 0.04250689498069136,
-        "abs_error_beta_sem": 0.004697532705664576,
-        "abs_error_kappa_mean": 0.03476133070662415,
-        "abs_error_kappa_sem": 0.0032329472841288666
+        "abs_error_alpha_mean": 0.052316941004821337,
+        "abs_error_alpha_sem": 0.005299063619939581,
+        "abs_error_beta_mean": 0.04449109458353245,
+        "abs_error_beta_sem": 0.005011686928588844,
+        "abs_error_kappa_mean": 0.03387684597724159,
+        "abs_error_kappa_sem": 0.003129847386541351
       },
       {
         "prob_condition": "90-10",
-        "abs_error_alpha_mean": 0.07414487999784214,
-        "abs_error_alpha_sem": 0.006947847146617777,
-        "abs_error_beta_mean": 0.03931761105480795,
-        "abs_error_beta_sem": 0.004281396370782745,
-        "abs_error_kappa_mean": 0.03203418159336489,
-        "abs_error_kappa_sem": 0.003390795227581194
+        "abs_error_alpha_mean": 0.07000190224033777,
+        "abs_error_alpha_sem": 0.006809832589019474,
+        "abs_error_beta_mean": 0.040054881954973975,
+        "abs_error_beta_sem": 0.004141702011830176,
+        "abs_error_kappa_mean": 0.03065298084025098,
+        "abs_error_kappa_sem": 0.00338654286807442
       }
     ]
   },
@@ -810,7 +902,7 @@
   ],
   "response_manifest": {
     "R2-5_primary_8020_vs_9010": {
-      "sentence": "The pre-registered comparison -- 80-20 vs. 90-10, the condition pair the 90-10 cohort was collected to enable, deliberately excluding 100-0 -- shows alpha t(4)=0.347, p=0.7463 across all 5 animals; restricted to the 3 animals with no boundary-pinned alpha in either condition (Knuckles/Sonic/Zazu; Fiona and Sunflower pin at the lower/upper optimizer bound in 90-10 specifically), t(2)=-1.912, p=0.1961. beta: t=0.797, p=0.4702 (n=5, no boundary-pinning). kappa: t=-2.458, p=0.06983 (n=5, no boundary-pinning).",
+      "sentence": "The pre-registered comparison -- 80-20 vs. 90-10, the condition pair the 90-10 cohort was collected to enable, deliberately excluding 100-0 -- shows alpha t(4)=-2.548, p=0.06342 across all 5 animals; restricted to the 4 animals with no boundary-pinned alpha in either condition (Knuckles/Sonic/Zazu; Fiona and Sunflower pin at the lower/upper optimizer bound in 90-10 specifically), t(3)=-2.007, p=0.1384. beta: t=-0.387, p=0.7184 (n=5, no boundary-pinning). kappa: t=-1.248, p=0.2801 (n=5, no boundary-pinning).",
       "alpha_all_animals": {
         "animals": [
           "Fiona",
@@ -828,46 +920,50 @@
         ],
         "n": 5,
         "values_80_20": [
-          0.6895727639260866,
-          0.6706319921079757,
-          0.8115793339423446,
-          0.9279074825981038,
-          0.8081081852091446
+          0.7261157829171344,
+          0.6635018366382348,
+          0.8174694151983547,
+          0.9230782345385584,
+          0.8004218918495115
         ],
         "values_90_10": [
-          0.0001,
-          0.8244357442542231,
-          0.9984652623867872,
+          0.7204832633480633,
+          0.8212240913645319,
+          0.967636401026702,
           0.9999,
-          0.8044845794838026
+          0.8312776114336466
         ],
-        "t": 0.34667140820168724,
-        "p": 0.7463073747553759
+        "t": -2.5482769938733205,
+        "p": 0.06342122093561836
       },
       "alpha_clean_animals": {
         "animals": [
+          "Fiona",
           "Knuckles",
           "Sonic",
           "Zazu"
         ],
         "used_animals": [
+          "Fiona",
           "Knuckles",
           "Sonic",
           "Zazu"
         ],
-        "n": 3,
+        "n": 4,
         "values_80_20": [
-          0.6706319921079757,
-          0.8115793339423446,
-          0.8081081852091446
+          0.7261157829171344,
+          0.6635018366382348,
+          0.8174694151983547,
+          0.8004218918495115
         ],
         "values_90_10": [
-          0.8244357442542231,
-          0.9984652623867872,
-          0.8044845794838026
+          0.7204832633480633,
+          0.8212240913645319,
+          0.967636401026702,
+          0.8312776114336466
         ],
-        "t": -1.9117615340836873,
-        "p": 0.19605958938378049
+        "t": -2.0065917648944938,
+        "p": 0.13843929645027445
       },
       "beta_all_animals": {
         "animals": [
@@ -886,21 +982,21 @@
         ],
         "n": 5,
         "values_80_20": [
-          0.8445797536291796,
-          1.0190941100080837,
-          0.8941266513498964,
-          1.3918553991414946,
-          1.260614967137099
+          0.9988463332095833,
+          1.0363308230766575,
+          0.8937969904771981,
+          1.4330033527682267,
+          1.289360996684315
         ],
         "values_90_10": [
-          0.001,
-          1.0054119620643034,
-          0.941290746628507,
-          1.6698707905224341,
-          1.0326816960068492
+          1.125951311710043,
+          1.0167625600787764,
+          0.9778341553640078,
+          1.7432135591758617,
+          0.9837907210019275
         ],
-        "t": 0.7968443771633318,
-        "p": 0.47016241385139096
+        "t": -0.3871363680778151,
+        "p": 0.7183707398386123
       },
       "kappa_all_animals": {
         "animals": [
@@ -919,25 +1015,25 @@
         ],
         "n": 5,
         "values_80_20": [
-          1.6781949167547858,
-          0.9650510742109475,
-          1.5167504770430018,
-          0.8935436758469968,
-          1.3992187098651923
+          1.6396032506849056,
+          0.9636446190254906,
+          1.520281181231744,
+          0.8832520554000598,
+          1.3997284821028466
         ],
         "values_90_10": [
-          1.8639111847051442,
-          1.1056879831456718,
-          1.5030195836707017,
-          0.9607772943378482,
-          1.7271567546844873
+          1.5925781715864475,
+          1.102517012656457,
+          1.4993282768215637,
+          0.9154687965231371,
+          1.7674336074980368
         ],
-        "t": -2.458138850825544,
-        "p": 0.06983103942291932
+        "t": -1.2480588906042196,
+        "p": 0.28007873005954503
       }
     },
     "R2-5_why_100_0_is_excluded": {
-      "sentence": "100-0 is excluded from the primary comparison because the sticky model cannot be reliably fit on deterministic-reward data: 4/5 animals have alpha pinned at an optimizer bound in at least one condition (mostly 100-0, where 4/5 pin at the upper bound 0.9999), and only 1 animal(s) have no boundary-pinned alpha anywhere across all three conditions -- consistent with the user's own pre-submission finding, not a new problem discovered here. The 3-way Friedman test across all three conditions (chi2=6.632, p=0.03631, n=5) is reported for completeness only and should NOT be read as a clean graded effect, for the same reason.",
+      "sentence": "100-0 is excluded from the primary comparison because the sticky model cannot be reliably fit on deterministic-reward data: 5/5 animals have alpha pinned at an optimizer bound in at least one condition (mostly 100-0, where 4/5 pin at the upper bound 0.9999), and only 0 animal(s) have no boundary-pinned alpha anywhere across all three conditions -- consistent with the user's own pre-submission finding, not a new problem discovered here. The 3-way Friedman test across all three conditions (chi2=7.684, p=0.02145, n=5) is reported for completeness only and should NOT be read as a clean graded effect, for the same reason.",
       "alpha_3way_friedman_for_context_only": {
         "animals": [
           "Fiona",
@@ -954,61 +1050,60 @@
           "Zazu"
         ],
         "n": 5,
-        "values_80_20": "[0.68957276 0.67063199 0.81157933 0.92790748 0.80810819]",
-        "values_90_10": "[1.00000000e-04 8.24435744e-01 9.98465262e-01 9.99900000e-01\n 8.04484579e-01]",
-        "values_100_0": "[0.9999    0.9999    0.9999    0.9999    0.9835143]",
-        "chi2": 6.631578947368419,
-        "p": 0.03630537512210584
+        "values_80_20": "[0.72611578 0.66350184 0.81746942 0.92307823 0.80042189]",
+        "values_90_10": "[0.72048326 0.82122409 0.9676364  0.9999     0.83127761]",
+        "values_100_0": "[0.9999 0.9999 0.9999 0.9999 0.9999]",
+        "chi2": 7.684210526315787,
+        "p": 0.02144839925588932
       },
       "boundary_pinning_caveat": {
-        "n_animals_alpha_pinned_any_condition": 4,
+        "n_animals_alpha_pinned_any_condition": 5,
         "animals_alpha_pinned": [
           "Fiona",
           "Knuckles",
           "Sonic",
-          "Sunflower"
-        ],
-        "animals_clean": [
+          "Sunflower",
           "Zazu"
         ],
+        "animals_clean": [],
         "alpha_friedman_excluding_pinned": {
           "chi2": null,
           "p": null,
-          "n": 1
+          "n": 0
         }
       }
     },
     "R1-D_parameter_recovery": {
-      "sentence": "Parameter recovery on simulated agents shows alpha's mean absolute recovery error is 0.3815 at 100-0, versus a mean of 0.0635 across 90-10/80-20 -- confirming that 100-0 is harder to identify in principle, independent of any real-data quality issue.",
-      "alpha_recovery_error_100_0": 0.38151146631728267,
-      "alpha_recovery_error_other_conditions_mean": 0.06349062697831216,
+      "sentence": "Parameter recovery on simulated agents shows alpha's mean absolute recovery error is 0.3810 at 100-0, versus a mean of 0.0612 across 90-10/80-20 -- confirming that 100-0 is harder to identify in principle, independent of any real-data quality issue.",
+      "alpha_recovery_error_100_0": 0.38099649138974373,
+      "alpha_recovery_error_other_conditions_mean": 0.06115942162257955,
       "full_summary": [
         {
           "prob_condition": "100-0",
-          "abs_error_alpha_mean": 0.38151146631728267,
-          "abs_error_alpha_sem": 0.03339912415255083,
-          "abs_error_beta_mean": 0.032095021113268125,
-          "abs_error_beta_sem": 0.003638997006975964,
-          "abs_error_kappa_mean": 0.03138304057755601,
-          "abs_error_kappa_sem": 0.003482806920597829
+          "abs_error_alpha_mean": 0.38099649138974373,
+          "abs_error_alpha_sem": 0.03525671298784953,
+          "abs_error_beta_mean": 0.03172528968744901,
+          "abs_error_beta_sem": 0.003745471580999631,
+          "abs_error_kappa_mean": 0.031540197479985245,
+          "abs_error_kappa_sem": 0.0034742006059325504
         },
         {
           "prob_condition": "80-20",
-          "abs_error_alpha_mean": 0.052836373958782185,
-          "abs_error_alpha_sem": 0.005595592626330596,
-          "abs_error_beta_mean": 0.04250689498069136,
-          "abs_error_beta_sem": 0.004697532705664576,
-          "abs_error_kappa_mean": 0.03476133070662415,
-          "abs_error_kappa_sem": 0.0032329472841288666
+          "abs_error_alpha_mean": 0.052316941004821337,
+          "abs_error_alpha_sem": 0.005299063619939581,
+          "abs_error_beta_mean": 0.04449109458353245,
+          "abs_error_beta_sem": 0.005011686928588844,
+          "abs_error_kappa_mean": 0.03387684597724159,
+          "abs_error_kappa_sem": 0.003129847386541351
         },
         {
           "prob_condition": "90-10",
-          "abs_error_alpha_mean": 0.07414487999784214,
-          "abs_error_alpha_sem": 0.006947847146617777,
-          "abs_error_beta_mean": 0.03931761105480795,
-          "abs_error_beta_sem": 0.004281396370782745,
-          "abs_error_kappa_mean": 0.03203418159336489,
-          "abs_error_kappa_sem": 0.003390795227581194
+          "abs_error_alpha_mean": 0.07000190224033777,
+          "abs_error_alpha_sem": 0.006809832589019474,
+          "abs_error_beta_mean": 0.040054881954973975,
+          "abs_error_beta_sem": 0.004141702011830176,
+          "abs_error_kappa_mean": 0.03065298084025098,
+          "abs_error_kappa_sem": 0.00338654286807442
         }
       ]
     },

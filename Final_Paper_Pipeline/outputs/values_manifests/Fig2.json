@@ -186,8 +186,61 @@
     "uncued_mean": 8.009615384615385,
     "uncued_median": 7.5,
     "uncued_n": 52,
-    "mannwhitney_U": 789.5,
-    "p_value": 0.00010051814836095352
+    "per_animal_test": {
+      "levels": [
+        "CUED",
+        "UNCUED"
+      ],
+      "n_animals": 6,
+      "per_animal": {
+        "Coral": {
+          "CUED": 6.8,
+          "UNCUED": 8.444444444444445
+        },
+        "Fiona": {
+          "CUED": 6.333333333333333,
+          "UNCUED": 7.214285714285714
+        },
+        "Knuckles": {
+          "CUED": 11.040000000000001,
+          "UNCUED": 8.5
+        },
+        "Sonic": {
+          "CUED": 6.333333333333333,
+          "UNCUED": 6.944444444444445
+        },
+        "Sunflower": {
+          "CUED": 5.9,
+          "UNCUED": 9.0
+        },
+        "Zazu": {
+          "CUED": 6.5,
+          "UNCUED": 7.916666666666667
+        }
+      },
+      "cued_animal_mean": 7.151111111111111,
+      "cued_animal_sem": 0.786839277986754,
+      "uncued_animal_mean": 8.003306878306878,
+      "uncued_animal_sem": 0.3258810706181456,
+      "n_animals_b_greater": 5,
+      "wilcoxon_W": 5.0,
+      "wilcoxon_p_two_sided": 0.3125,
+      "paired_t": -1.1137245066563541,
+      "paired_t_p": 0.31605168483967844,
+      "paired_t_df": 5,
+      "mixed_model": {
+        "effect_b_minus_a": 1.1788460841085169,
+        "se": 0.5652913614370485,
+        "p": 0.0370350157941758,
+        "n_sessions_rows": 104,
+        "spec": "trials_to_criterion ~ condition + (1|animal) + (1|session within animal), REML"
+      }
+    },
+    "session_level_mannwhitney_one_sided_for_comparison_only": {
+      "U": 789.5,
+      "p": 0.00010051814836095352
+    },
+    "note": "cued/uncued means are over session values (n sessions); the test uses the animal as the unit (per_animal_test)."
   },
   "late_accuracy": {
     "cued_mean": 0.7150326797385621,
