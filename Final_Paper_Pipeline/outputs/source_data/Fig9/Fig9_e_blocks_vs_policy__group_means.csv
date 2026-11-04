@@ -1,0 +1,14 @@
+# One row per cell: mean and SEM across animals of simulated occupancy (lines), and the real occupancy of each group on its own task (open diamonds; policy_group starts with REAL)
+mouse_group,state,policy_group,task_structure,mean,sem,n_animals
+Mouse (Beron),Exploitation,Marmoset,Marmoset,0.4652770780537316,0.009923074380729311,5
+Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),0.527195698721879,0.021007789323480377,5
+Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,0.5482434667149496,0.009519032463295917,6
+Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),0.7410719327654203,0.011278042193674828,6
+Mouse (Beron),Exploitation,REAL Marmoset,Marmoset,0.5604629609845413,0.02291719865724852,5
+Mouse (Beron),Exploitation,REAL Mouse (Beron),Mouse (Beron),0.7970709248388316,0.012177968153888743,6
+Mouse (Beron),Exploration,Marmoset,Marmoset,0.26219641023392204,0.0293590788911459,5
+Mouse (Beron),Exploration,Marmoset,Mouse (Beron),0.2639203131632316,0.029476223018035014,5
+Mouse (Beron),Exploration,Mouse (Beron),Marmoset,0.10514086547166394,0.013843568746029662,6
+Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),0.09624754564361206,0.014110055185201743,6
+Mouse (Beron),Exploration,REAL Marmoset,Marmoset,0.26647932937122115,0.033044087802891496,5
+Mouse (Beron),Exploration,REAL Mouse (Beron),Mouse (Beron),0.09324311588254408,0.01402843023650615,6

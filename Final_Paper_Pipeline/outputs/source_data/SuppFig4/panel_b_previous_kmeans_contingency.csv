@@ -1,0 +1,18 @@
+# One row per contingency cell: trials labelled previous_state by the 4-feature k = 4 K-means and current_state by the current K-means
+previous_state,current_state,n_trials,fraction_of_row
+Exploitation,Exploitation,17066,0.9983619983619983
+Exploitation,Exploration,0,0.0
+Exploitation,Left Bias,17,0.0009945009945009945
+Exploitation,Right Bias,11,0.0006435006435006435
+Exploration,Exploitation,0,0.0
+Exploration,Exploration,9931,0.9998993153443415
+Exploration,Left Bias,0,0.0
+Exploration,Right Bias,1,0.00010068465565847765
+Left Bias,Exploitation,18,0.003762541806020067
+Left Bias,Exploration,115,0.02403846153846154
+Left Bias,Left Bias,4651,0.9721989966555183
+Left Bias,Right Bias,0,0.0
+Right Bias,Exploitation,7,0.0015011794981771391
+Right Bias,Exploration,112,0.024018871970834226
+Right Bias,Left Bias,0,0.0
+Right Bias,Right Bias,4544,0.9744799485309886

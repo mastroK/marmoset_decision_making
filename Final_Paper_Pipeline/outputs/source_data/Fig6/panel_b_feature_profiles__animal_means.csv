@@ -1,0 +1,62 @@
+# One row per (animal, state, feature): mean feature value over the animal's trials in the state (dots)
+animal,state,feature,value,n_trials
+Fiona,Exploitation,Choice_Deviation,0.17657266811279826,2766
+Fiona,Exploitation,Rolling_Accuracy,0.7876416003856351,2766
+Fiona,Exploitation,Rolling_Switch_Rate,0.06652205350686913,2766
+Fiona,Exploration,Choice_Deviation,0.20443409247757074,966
+Fiona,Exploration,Rolling_Accuracy,0.4228433402346446,966
+Fiona,Exploration,Rolling_Switch_Rate,0.395048309178744,966
+Fiona,Left Bias,Choice_Deviation,0.6520761245674741,867
+Fiona,Left Bias,Rolling_Accuracy,0.3945982314494425,867
+Fiona,Left Bias,Rolling_Switch_Rate,0.1317762399077278,867
+Fiona,Right Bias,Choice_Deviation,0.6455611390284757,597
+Fiona,Right Bias,Rolling_Accuracy,0.43182579564489104,597
+Fiona,Right Bias,Rolling_Switch_Rate,0.14673366834170853,597
+Knuckles,Exploitation,Choice_Deviation,0.17408274785323963,5124
+Knuckles,Exploitation,Rolling_Accuracy,0.7901606817590423,5124
+Knuckles,Exploitation,Rolling_Switch_Rate,0.07412177985948479,5124
+Knuckles,Exploration,Choice_Deviation,0.2001963746223565,3310
+Knuckles,Exploration,Rolling_Accuracy,0.45609768378650556,3310
+Knuckles,Exploration,Rolling_Switch_Rate,0.4389677744209467,3310
+Knuckles,Left Bias,Choice_Deviation,0.6246968352558414,1127
+Knuckles,Left Bias,Rolling_Accuracy,0.4257320319432121,1127
+Knuckles,Left Bias,Rolling_Switch_Rate,0.17086660751257024,1127
+Knuckles,Right Bias,Choice_Deviation,0.6364518364518366,1443
+Knuckles,Right Bias,Rolling_Accuracy,0.42037422037422045,1443
+Knuckles,Right Bias,Rolling_Switch_Rate,0.16424116424116425,1443
+Sonic,Exploitation,Choice_Deviation,0.1760209066041422,3412
+Sonic,Exploitation,Rolling_Accuracy,0.7778184837827276,3412
+Sonic,Exploitation,Rolling_Switch_Rate,0.06505959359124658,3412
+Sonic,Exploration,Choice_Deviation,0.20611866501854145,1618
+Sonic,Exploration,Rolling_Accuracy,0.4363617634940255,1618
+Sonic,Exploration,Rolling_Switch_Rate,0.4059332509270705,1618
+Sonic,Left Bias,Choice_Deviation,0.6545564272782136,1657
+Sonic,Left Bias,Rolling_Accuracy,0.3654797827398914,1657
+Sonic,Left Bias,Rolling_Switch_Rate,0.13880506940253468,1657
+Sonic,Right Bias,Choice_Deviation,0.6285087719298246,456
+Sonic,Right Bias,Rolling_Accuracy,0.4789473684210526,456
+Sonic,Right Bias,Rolling_Switch_Rate,0.17149122807017544,456
+Sunflower,Exploitation,Choice_Deviation,0.16788048552754437,4284
+Sunflower,Exploitation,Rolling_Accuracy,0.794413320883909,4284
+Sunflower,Exploitation,Rolling_Switch_Rate,0.09243697478991597,4284
+Sunflower,Exploration,Choice_Deviation,0.18733276401935672,3513
+Sunflower,Exploration,Rolling_Accuracy,0.4722554322041939,3513
+Sunflower,Exploration,Rolling_Switch_Rate,0.43401651010532316,3513
+Sunflower,Left Bias,Choice_Deviation,0.6137214611872146,730
+Sunflower,Left Bias,Rolling_Accuracy,0.4516210045662101,730
+Sunflower,Left Bias,Rolling_Switch_Rate,0.187648401826484,730
+Sunflower,Right Bias,Choice_Deviation,0.6361718161266013,1327
+Sunflower,Right Bias,Rolling_Accuracy,0.43526752072343633,1327
+Sunflower,Right Bias,Rolling_Switch_Rate,0.1650339110776187,1327
+Zazu,Exploitation,Choice_Deviation,0.17395348837209298,1505
+Zazu,Exploitation,Rolling_Accuracy,0.7785825027685491,1505
+Zazu,Exploitation,Rolling_Switch_Rate,0.0774750830564784,1505
+Zazu,Exploration,Choice_Deviation,0.19445184198845986,751
+Zazu,Exploration,Rolling_Accuracy,0.47592099422991563,751
+Zazu,Exploration,Rolling_Switch_Rate,0.3878162450066578,751
+Zazu,Left Bias,Choice_Deviation,0.6179442508710801,287
+Zazu,Left Bias,Rolling_Accuracy,0.42351916376306625,287
+Zazu,Left Bias,Rolling_Switch_Rate,0.1681184668989547,287
+Zazu,Right Bias,Choice_Deviation,0.6780354706684857,733
+Zazu,Right Bias,Rolling_Accuracy,0.3773533424283766,733
+Zazu,Right Bias,Rolling_Switch_Rate,0.12332878581173261,733

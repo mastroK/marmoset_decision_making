@@ -1,0 +1,29 @@
+# One row per (feature, state, source): marmoset-model centroid, mouse-fitted centroid (raw feature scale), or mean feature of mouse trials labelled by the marmoset model
+feature,state,source,value
+Choice_Deviation,Exploitation,marmoset model (centroids),0.17330661361730343
+Choice_Deviation,Exploration,marmoset model (centroids),0.19666929185535212
+Choice_Deviation,Bias,marmoset model (centroids),0.6408228534258457
+Choice_Deviation,Exploitation,Mouse (Beron)-fitted (centroids),0.1964481470702367
+Choice_Deviation,Exploration,Mouse (Beron)-fitted (centroids),0.21295162489838984
+Choice_Deviation,Bias,Mouse (Beron)-fitted (centroids),0.7614863538189672
+Choice_Deviation,Exploitation,"Mouse (Beron) trials, marmoset labels",0.19237638107634852
+Choice_Deviation,Exploration,"Mouse (Beron) trials, marmoset labels",0.15416515481373974
+Choice_Deviation,Bias,"Mouse (Beron) trials, marmoset labels",0.6861097186016978
+Rolling_Accuracy,Exploitation,marmoset model (centroids),0.787335439705108
+Rolling_Accuracy,Exploration,marmoset model (centroids),0.4568451794972764
+Rolling_Accuracy,Bias,marmoset model (centroids),0.4136762792714657
+Rolling_Accuracy,Exploitation,Mouse (Beron)-fitted (centroids),0.8127859833786055
+Rolling_Accuracy,Exploration,Mouse (Beron)-fitted (centroids),0.45022570435324033
+Rolling_Accuracy,Bias,Mouse (Beron)-fitted (centroids),0.3761033662761525
+Rolling_Accuracy,Exploitation,"Mouse (Beron) trials, marmoset labels",0.8060711186524723
+Rolling_Accuracy,Exploration,"Mouse (Beron) trials, marmoset labels",0.43304759313014035
+Rolling_Accuracy,Bias,"Mouse (Beron) trials, marmoset labels",0.3668421228527505
+Rolling_Switch_Rate,Exploitation,marmoset model (centroids),0.0759688334991126
+Rolling_Switch_Rate,Exploration,marmoset model (centroids),0.42403524315810204
+Rolling_Switch_Rate,Bias,marmoset model (centroids),0.15549111014744146
+Rolling_Switch_Rate,Exploitation,Mouse (Beron)-fitted (centroids),0.011187305975941017
+Rolling_Switch_Rate,Exploration,Mouse (Beron)-fitted (centroids),0.3150677113059721
+Rolling_Switch_Rate,Bias,Mouse (Beron)-fitted (centroids),0.049325872112049224
+Rolling_Switch_Rate,Exploitation,"Mouse (Beron) trials, marmoset labels",0.020108510374537057
+Rolling_Switch_Rate,Exploration,"Mouse (Beron) trials, marmoset labels",0.3761611030478955
+Rolling_Switch_Rate,Bias,"Mouse (Beron) trials, marmoset labels",0.09381809371031348

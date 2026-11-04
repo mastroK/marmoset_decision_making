@@ -1,0 +1,512 @@
+# One row per trial of the example session: t = trial index, BlockCount, PhysicalChoice (row 2 y), Outcome_Binary (1 = rewarded, filled marker), Rolling_Accuracy (row 3), KMeans_State (row 4 colour)
+t,BlockCount,PhysicalChoice,Outcome_Binary,Rolling_Accuracy,KMeans_State
+0,1,RightCenter,1,1.0,Engaged
+1,1,RightCenter,1,1.0,Engaged
+2,1,RightCenter,1,1.0,Engaged
+3,1,RightCenter,1,1.0,Engaged
+4,1,RightCenter,0,0.8,Engaged
+5,1,RightCenter,1,0.8,Engaged
+6,1,RightCenter,0,0.6,Engaged
+7,1,LeftCenter,0,0.4,Exploration
+8,1,LeftCenter,1,0.4,Exploration
+9,1,LeftCenter,0,0.4,Left Bias
+10,1,RightCenter,0,0.2,Exploration
+11,1,LeftCenter,0,0.2,Left Bias
+12,1,LeftCenter,0,0.2,Left Bias
+13,1,LeftCenter,0,0.0,Left Bias
+14,1,RightCenter,1,0.2,Exploration
+15,1,RightCenter,1,0.4,Exploration
+16,1,RightCenter,1,0.6,Engaged
+17,1,RightCenter,1,0.8,Engaged
+18,2,RightCenter,1,1.0,Right Bias
+19,2,RightCenter,0,0.8,Right Bias
+20,2,RightCenter,0,0.6,Right Bias
+21,2,RightCenter,0,0.4,Right Bias
+22,2,LeftCenter,1,0.4,Right Bias
+23,2,LeftCenter,1,0.4,Right Bias
+24,2,LeftCenter,1,0.6,Engaged
+25,2,LeftCenter,1,0.8,Engaged
+26,2,LeftCenter,0,0.8,Engaged
+27,2,RightCenter,0,0.6,Engaged
+28,2,LeftCenter,1,0.6,Exploration
+29,2,LeftCenter,1,0.6,Exploration
+30,2,LeftCenter,1,0.6,Exploration
+31,2,LeftCenter,1,0.8,Exploration
+32,2,LeftCenter,0,0.8,Engaged
+33,2,LeftCenter,1,0.8,Engaged
+34,2,LeftCenter,1,0.8,Engaged
+35,2,LeftCenter,1,0.8,Engaged
+36,2,LeftCenter,0,0.6,Engaged
+37,2,LeftCenter,1,0.8,Engaged
+38,3,RightCenter,1,0.8,Left Bias
+39,3,RightCenter,0,0.6,Left Bias
+40,3,RightCenter,0,0.4,Exploration
+41,3,LeftCenter,0,0.4,Exploration
+42,3,RightCenter,1,0.4,Exploration
+43,3,RightCenter,1,0.4,Exploration
+44,3,RightCenter,1,0.6,Exploration
+45,3,RightCenter,1,0.8,Exploration
+46,3,RightCenter,1,1.0,Engaged
+47,3,RightCenter,1,1.0,Engaged
+48,3,RightCenter,0,0.8,Engaged
+49,3,RightCenter,1,0.8,Engaged
+50,3,RightCenter,1,0.8,Engaged
+51,3,RightCenter,1,0.8,Engaged
+52,3,LeftCenter,1,0.8,Engaged
+53,3,LeftCenter,0,0.8,Engaged
+54,3,LeftCenter,0,0.6,Left Bias
+55,3,RightCenter,1,0.6,Exploration
+56,3,RightCenter,1,0.6,Exploration
+57,3,LeftCenter,0,0.4,Exploration
+58,4,LeftCenter,1,0.6,Exploration
+59,4,LeftCenter,0,0.6,Exploration
+60,4,LeftCenter,1,0.6,Engaged
+61,4,LeftCenter,1,0.6,Engaged
+62,4,RightCenter,0,0.6,Engaged
+63,4,LeftCenter,1,0.6,Exploration
+64,4,LeftCenter,1,0.8,Exploration
+65,4,LeftCenter,1,0.8,Exploration
+66,4,LeftCenter,1,0.8,Exploration
+67,4,RightCenter,0,0.8,Exploration
+68,4,RightCenter,0,0.6,Engaged
+69,4,RightCenter,1,0.6,Right Bias
+70,4,RightCenter,0,0.4,Right Bias
+71,4,LeftCenter,1,0.4,Right Bias
+72,4,RightCenter,0,0.4,Right Bias
+73,4,RightCenter,0,0.4,Right Bias
+74,4,LeftCenter,0,0.2,Exploration
+75,4,RightCenter,0,0.2,Exploration
+76,4,RightCenter,1,0.2,Right Bias
+77,4,LeftCenter,1,0.4,Exploration
+78,5,LeftCenter,1,0.6,Exploration
+79,5,LeftCenter,1,0.8,Exploration
+80,5,LeftCenter,0,0.8,Left Bias
+81,5,RightCenter,1,0.8,Left Bias
+82,5,RightCenter,1,0.8,Engaged
+83,5,RightCenter,1,0.8,Engaged
+84,5,RightCenter,1,0.8,Engaged
+85,5,RightCenter,1,1.0,Engaged
+86,5,RightCenter,0,0.8,Engaged
+87,5,RightCenter,1,0.8,Engaged
+88,5,RightCenter,1,0.8,Engaged
+89,5,RightCenter,1,0.8,Engaged
+90,5,RightCenter,0,0.6,Engaged
+91,5,LeftCenter,0,0.6,Engaged
+92,5,LeftCenter,0,0.4,Exploration
+93,5,LeftCenter,0,0.2,Left Bias
+94,5,RightCenter,1,0.2,Exploration
+95,5,RightCenter,1,0.4,Exploration
+96,5,RightCenter,1,0.6,Engaged
+97,5,RightCenter,1,0.8,Engaged
+98,6,RightCenter,0,0.8,Right Bias
+99,6,RightCenter,0,0.6,Right Bias
+100,6,LeftCenter,1,0.6,Right Bias
+101,6,LeftCenter,1,0.6,Right Bias
+102,6,LeftCenter,1,0.6,Engaged
+103,6,RightCenter,0,0.6,Exploration
+104,6,LeftCenter,1,0.8,Exploration
+105,6,LeftCenter,0,0.6,Exploration
+106,6,LeftCenter,1,0.6,Exploration
+107,6,RightCenter,0,0.4,Exploration
+108,6,LeftCenter,1,0.6,Exploration
+109,6,RightCenter,0,0.4,Exploration
+110,6,LeftCenter,0,0.4,Exploration
+111,6,LeftCenter,0,0.2,Exploration
+112,6,LeftCenter,1,0.4,Exploration
+113,6,LeftCenter,1,0.4,Exploration
+114,6,RightCenter,0,0.4,Exploration
+115,6,LeftCenter,0,0.4,Exploration
+116,6,RightCenter,0,0.4,Exploration
+117,6,RightCenter,0,0.2,Exploration
+118,7,LeftCenter,0,0.0,Exploration
+119,7,LeftCenter,0,0.0,Exploration
+120,7,RightCenter,1,0.2,Exploration
+121,7,LeftCenter,0,0.2,Exploration
+122,7,RightCenter,1,0.4,Exploration
+123,7,LeftCenter,1,0.6,Exploration
+124,7,RightCenter,1,0.8,Exploration
+125,7,RightCenter,1,0.8,Exploration
+126,7,RightCenter,1,1.0,Exploration
+127,7,RightCenter,0,0.8,Exploration
+128,7,RightCenter,1,0.8,Engaged
+129,7,RightCenter,1,0.8,Engaged
+130,7,RightCenter,1,0.8,Engaged
+131,7,RightCenter,1,0.8,Engaged
+132,7,RightCenter,1,1.0,Engaged
+133,7,RightCenter,1,1.0,Engaged
+134,7,RightCenter,0,0.8,Engaged
+135,7,RightCenter,1,0.8,Engaged
+136,7,LeftCenter,0,0.6,Engaged
+137,7,LeftCenter,1,0.6,Engaged
+138,8,LeftCenter,1,0.6,Engaged
+139,8,LeftCenter,0,0.6,Engaged
+140,8,LeftCenter,1,0.6,Engaged
+141,8,RightCenter,0,0.6,Engaged
+142,8,RightCenter,0,0.4,Exploration
+143,8,RightCenter,0,0.2,Right Bias
+144,8,LeftCenter,1,0.4,Exploration
+145,8,LeftCenter,1,0.4,Exploration
+146,8,LeftCenter,1,0.6,Engaged
+147,8,LeftCenter,1,0.8,Engaged
+148,8,LeftCenter,1,1.0,Engaged
+149,8,LeftCenter,1,1.0,Engaged
+150,8,LeftCenter,1,1.0,Engaged
+151,8,LeftCenter,1,1.0,Engaged
+152,8,LeftCenter,0,0.8,Engaged
+153,8,LeftCenter,1,0.8,Engaged
+154,8,LeftCenter,1,0.8,Engaged
+155,8,LeftCenter,1,0.8,Engaged
+156,8,LeftCenter,0,0.6,Engaged
+157,8,RightCenter,1,0.8,Engaged
+158,9,RightCenter,1,0.8,Engaged
+159,9,RightCenter,1,0.8,Engaged
+160,9,RightCenter,0,0.6,Engaged
+161,9,RightCenter,0,0.6,Engaged
+162,9,RightCenter,1,0.6,Engaged
+163,9,LeftCenter,0,0.4,Exploration
+164,9,LeftCenter,0,0.2,Exploration
+165,9,LeftCenter,0,0.2,Left Bias
+166,9,RightCenter,1,0.4,Exploration
+167,9,RightCenter,1,0.4,Exploration
+168,9,RightCenter,1,0.6,Engaged
+169,9,RightCenter,1,0.8,Engaged
+170,9,RightCenter,1,1.0,Engaged
+171,9,RightCenter,1,1.0,Engaged
+172,9,RightCenter,1,1.0,Engaged
+173,9,LeftCenter,1,1.0,Engaged
+174,9,LeftCenter,1,1.0,Engaged
+175,9,LeftCenter,0,0.8,Engaged
+176,9,LeftCenter,0,0.6,Left Bias
+177,9,LeftCenter,0,0.4,Left Bias
+178,10,LeftCenter,1,0.4,Engaged
+179,10,LeftCenter,1,0.4,Engaged
+180,10,RightCenter,0,0.4,Exploration
+181,10,RightCenter,1,0.6,Engaged
+182,10,RightCenter,0,0.6,Right Bias
+183,10,RightCenter,0,0.4,Right Bias
+184,10,LeftCenter,1,0.4,Right Bias
+185,10,RightCenter,0,0.4,Right Bias
+186,10,LeftCenter,1,0.4,Exploration
+187,10,LeftCenter,1,0.6,Exploration
+188,10,LeftCenter,1,0.8,Exploration
+189,10,RightCenter,0,0.6,Exploration
+190,10,LeftCenter,1,0.8,Exploration
+191,10,LeftCenter,1,0.8,Exploration
+192,10,LeftCenter,1,0.8,Exploration
+193,10,LeftCenter,0,0.6,Exploration
+194,10,LeftCenter,1,0.8,Engaged
+195,10,LeftCenter,0,0.6,Engaged
+196,10,RightCenter,1,0.6,Engaged
+197,10,RightCenter,0,0.4,Exploration
+198,11,LeftCenter,0,0.4,Exploration
+199,11,RightCenter,1,0.4,Exploration
+200,11,RightCenter,0,0.4,Exploration
+201,11,RightCenter,1,0.4,Exploration
+202,11,RightCenter,0,0.4,Exploration
+203,11,RightCenter,1,0.6,Engaged
+204,11,RightCenter,0,0.4,Engaged
+205,11,RightCenter,0,0.4,Engaged
+206,11,RightCenter,1,0.4,Engaged
+207,11,LeftCenter,0,0.4,Exploration
+208,11,LeftCenter,0,0.2,Exploration
+209,11,RightCenter,1,0.4,Exploration
+210,11,RightCenter,1,0.6,Exploration
+211,11,RightCenter,1,0.6,Exploration
+212,11,RightCenter,1,0.8,Engaged
+213,11,RightCenter,1,1.0,Engaged
+214,11,RightCenter,1,1.0,Engaged
+215,11,RightCenter,1,1.0,Engaged
+216,11,RightCenter,1,1.0,Engaged
+217,11,RightCenter,1,1.0,Engaged
+218,12,RightCenter,0,0.8,Right Bias
+219,12,LeftCenter,1,0.8,Right Bias
+220,12,RightCenter,1,0.8,Right Bias
+221,12,RightCenter,1,0.8,Right Bias
+222,12,RightCenter,0,0.6,Right Bias
+223,12,RightCenter,1,0.8,Right Bias
+224,12,RightCenter,0,0.6,Right Bias
+225,12,LeftCenter,1,0.6,Right Bias
+226,12,LeftCenter,1,0.6,Right Bias
+227,12,LeftCenter,1,0.8,Engaged
+228,12,LeftCenter,1,0.8,Engaged
+229,12,LeftCenter,1,1.0,Engaged
+230,12,LeftCenter,0,0.8,Engaged
+231,12,LeftCenter,1,0.8,Engaged
+232,12,LeftCenter,1,0.8,Engaged
+233,12,RightCenter,0,0.6,Engaged
+234,12,LeftCenter,1,0.6,Exploration
+235,12,RightCenter,0,0.6,Exploration
+236,12,RightCenter,0,0.4,Exploration
+237,12,RightCenter,0,0.2,Right Bias
+238,13,RightCenter,1,0.4,Exploration
+239,13,RightCenter,1,0.4,Exploration
+240,13,RightCenter,1,0.6,Engaged
+241,13,RightCenter,1,0.8,Engaged
+242,13,RightCenter,0,0.8,Engaged
+243,13,RightCenter,1,0.8,Engaged
+244,13,RightCenter,1,0.8,Engaged
+245,13,RightCenter,1,0.8,Engaged
+246,13,RightCenter,1,0.8,Engaged
+247,13,RightCenter,1,1.0,Engaged
+248,13,RightCenter,0,0.8,Engaged
+249,13,LeftCenter,0,0.6,Engaged
+250,13,RightCenter,0,0.4,Exploration
+251,13,RightCenter,1,0.4,Exploration
+252,13,RightCenter,1,0.4,Exploration
+253,13,RightCenter,1,0.6,Exploration
+254,13,RightCenter,1,0.8,Engaged
+255,13,RightCenter,1,1.0,Engaged
+256,13,RightCenter,1,1.0,Engaged
+257,13,RightCenter,0,0.8,Engaged
+258,14,LeftCenter,1,0.8,Right Bias
+259,14,RightCenter,1,0.8,Right Bias
+260,14,RightCenter,0,0.6,Right Bias
+261,14,LeftCenter,0,0.4,Exploration
+262,14,LeftCenter,1,0.6,Exploration
+263,14,LeftCenter,1,0.6,Exploration
+264,14,LeftCenter,1,0.6,Engaged
+265,14,LeftCenter,1,0.8,Engaged
+266,14,LeftCenter,1,1.0,Engaged
+267,14,LeftCenter,0,0.8,Engaged
+268,14,LeftCenter,1,0.8,Engaged
+269,14,LeftCenter,0,0.6,Engaged
+270,14,LeftCenter,1,0.6,Engaged
+271,14,LeftCenter,1,0.6,Engaged
+272,14,LeftCenter,1,0.8,Engaged
+273,14,LeftCenter,1,0.8,Engaged
+274,14,LeftCenter,1,1.0,Engaged
+275,14,LeftCenter,1,1.0,Engaged
+276,14,LeftCenter,1,1.0,Engaged
+277,14,LeftCenter,1,1.0,Engaged
+278,15,LeftCenter,0,0.8,Left Bias
+279,15,LeftCenter,0,0.6,Left Bias
+280,15,LeftCenter,0,0.4,Left Bias
+281,15,RightCenter,1,0.4,Left Bias
+282,15,RightCenter,1,0.4,Left Bias
+283,15,RightCenter,0,0.4,Exploration
+284,15,LeftCenter,0,0.4,Exploration
+285,15,RightCenter,1,0.6,Exploration
+286,15,RightCenter,1,0.6,Exploration
+287,15,RightCenter,0,0.4,Exploration
+288,15,LeftCenter,0,0.4,Exploration
+289,15,LeftCenter,0,0.4,Exploration
+290,15,LeftCenter,0,0.2,Left Bias
+291,15,RightCenter,0,0.0,Exploration
+292,15,RightCenter,1,0.2,Exploration
+293,15,RightCenter,1,0.4,Exploration
+294,15,RightCenter,1,0.6,Engaged
+295,15,RightCenter,1,0.8,Engaged
+296,15,RightCenter,1,1.0,Engaged
+297,15,RightCenter,0,0.8,Engaged
+298,16,RightCenter,0,0.6,Right Bias
+299,16,RightCenter,0,0.4,Right Bias
+300,16,RightCenter,0,0.2,Right Bias
+301,16,LeftCenter,1,0.2,Right Bias
+302,16,RightCenter,0,0.2,Right Bias
+303,16,RightCenter,0,0.2,Right Bias
+304,16,LeftCenter,0,0.2,Exploration
+305,16,RightCenter,0,0.2,Exploration
+306,16,RightCenter,0,0.0,Right Bias
+307,16,RightCenter,1,0.2,Right Bias
+308,16,RightCenter,0,0.2,Right Bias
+309,16,LeftCenter,0,0.2,Right Bias
+310,16,RightCenter,0,0.2,Right Bias
+311,16,LeftCenter,1,0.4,Exploration
+312,16,LeftCenter,1,0.4,Exploration
+313,16,LeftCenter,1,0.6,Exploration
+314,16,LeftCenter,1,0.8,Exploration
+315,16,LeftCenter,0,0.8,Engaged
+316,16,LeftCenter,1,0.8,Engaged
+317,16,LeftCenter,1,0.8,Engaged
+318,17,LeftCenter,0,0.6,Left Bias
+319,17,LeftCenter,0,0.4,Left Bias
+320,17,LeftCenter,0,0.4,Left Bias
+321,17,RightCenter,0,0.2,Left Bias
+322,17,RightCenter,1,0.2,Left Bias
+323,17,RightCenter,1,0.4,Exploration
+324,17,RightCenter,0,0.4,Exploration
+325,17,RightCenter,1,0.6,Engaged
+326,17,RightCenter,1,0.8,Engaged
+327,17,RightCenter,1,0.8,Engaged
+328,17,RightCenter,0,0.6,Engaged
+329,17,RightCenter,1,0.8,Engaged
+330,17,RightCenter,1,0.8,Engaged
+331,17,RightCenter,1,0.8,Engaged
+332,17,RightCenter,1,0.8,Engaged
+333,17,RightCenter,1,1.0,Engaged
+334,17,RightCenter,1,1.0,Engaged
+335,17,RightCenter,1,1.0,Engaged
+336,17,RightCenter,1,1.0,Engaged
+337,17,RightCenter,0,0.8,Engaged
+338,18,RightCenter,0,0.6,Right Bias
+339,18,RightCenter,0,0.4,Right Bias
+340,18,RightCenter,0,0.2,Right Bias
+341,18,RightCenter,0,0.0,Right Bias
+342,18,LeftCenter,1,0.2,Right Bias
+343,18,LeftCenter,1,0.4,Right Bias
+344,18,LeftCenter,1,0.6,Engaged
+345,18,LeftCenter,1,0.8,Engaged
+346,18,LeftCenter,1,1.0,Engaged
+347,18,LeftCenter,0,0.8,Engaged
+348,18,LeftCenter,0,0.6,Engaged
+349,18,RightCenter,1,0.6,Engaged
+350,18,RightCenter,0,0.4,Exploration
+351,18,LeftCenter,1,0.4,Exploration
+352,18,LeftCenter,1,0.6,Exploration
+353,18,LeftCenter,1,0.8,Exploration
+354,18,LeftCenter,1,0.8,Engaged
+355,18,LeftCenter,1,1.0,Engaged
+356,18,LeftCenter,0,0.8,Engaged
+357,18,LeftCenter,1,0.8,Engaged
+358,19,RightCenter,0,0.6,Left Bias
+359,19,LeftCenter,0,0.4,Left Bias
+360,19,LeftCenter,0,0.2,Left Bias
+361,19,RightCenter,1,0.4,Exploration
+362,19,LeftCenter,0,0.2,Exploration
+363,19,RightCenter,1,0.4,Exploration
+364,19,LeftCenter,0,0.4,Exploration
+365,19,LeftCenter,0,0.4,Exploration
+366,19,RightCenter,0,0.2,Exploration
+367,19,RightCenter,0,0.2,Exploration
+368,19,RightCenter,1,0.2,Exploration
+369,19,LeftCenter,0,0.2,Exploration
+370,19,RightCenter,1,0.4,Exploration
+371,19,RightCenter,0,0.4,Exploration
+372,19,RightCenter,1,0.6,Exploration
+373,19,RightCenter,1,0.6,Exploration
+374,19,RightCenter,1,0.8,Engaged
+375,19,RightCenter,1,0.8,Engaged
+376,19,RightCenter,1,1.0,Engaged
+377,19,RightCenter,1,1.0,Engaged
+378,20,RightCenter,1,1.0,Right Bias
+379,20,RightCenter,0,0.8,Right Bias
+380,20,LeftCenter,1,0.8,Right Bias
+381,20,LeftCenter,1,0.8,Engaged
+382,20,LeftCenter,1,0.8,Engaged
+383,20,LeftCenter,1,0.8,Engaged
+384,20,LeftCenter,1,1.0,Engaged
+385,20,RightCenter,0,0.8,Engaged
+386,20,LeftCenter,1,0.8,Exploration
+387,20,RightCenter,0,0.6,Exploration
+388,20,LeftCenter,1,0.6,Exploration
+389,20,LeftCenter,1,0.6,Exploration
+390,20,LeftCenter,0,0.6,Exploration
+391,20,LeftCenter,1,0.6,Exploration
+392,20,RightCenter,0,0.6,Exploration
+393,20,RightCenter,1,0.6,Engaged
+394,20,RightCenter,0,0.4,Right Bias
+395,20,RightCenter,1,0.6,Right Bias
+396,20,RightCenter,0,0.4,Right Bias
+397,20,RightCenter,0,0.4,Right Bias
+398,21,LeftCenter,0,0.2,Exploration
+399,21,LeftCenter,1,0.4,Exploration
+400,21,RightCenter,1,0.4,Exploration
+401,21,RightCenter,1,0.6,Exploration
+402,21,RightCenter,1,0.8,Exploration
+403,21,RightCenter,1,1.0,Engaged
+404,21,RightCenter,1,1.0,Engaged
+405,21,LeftCenter,0,0.8,Engaged
+406,21,LeftCenter,1,0.8,Engaged
+407,21,LeftCenter,0,0.6,Left Bias
+408,21,LeftCenter,0,0.4,Left Bias
+409,21,RightCenter,1,0.4,Left Bias
+410,21,RightCenter,1,0.6,Left Bias
+411,21,RightCenter,1,0.6,Engaged
+412,21,RightCenter,1,0.8,Engaged
+413,21,RightCenter,1,1.0,Engaged
+414,21,RightCenter,1,1.0,Engaged
+415,21,RightCenter,0,0.8,Engaged
+416,21,RightCenter,0,0.6,Engaged
+417,21,LeftCenter,0,0.4,Exploration
+418,22,RightCenter,0,0.2,Right Bias
+419,22,RightCenter,0,0.0,Right Bias
+420,22,RightCenter,0,0.0,Right Bias
+421,22,RightCenter,0,0.0,Right Bias
+422,22,RightCenter,0,0.0,Right Bias
+423,22,LeftCenter,1,0.2,Right Bias
+424,22,LeftCenter,1,0.4,Right Bias
+425,22,LeftCenter,0,0.4,Exploration
+426,22,LeftCenter,1,0.6,Engaged
+427,22,RightCenter,0,0.6,Exploration
+428,22,RightCenter,0,0.4,Exploration
+429,22,LeftCenter,1,0.4,Exploration
+430,22,LeftCenter,0,0.4,Exploration
+431,22,RightCenter,0,0.2,Exploration
+432,22,LeftCenter,0,0.2,Exploration
+433,22,LeftCenter,1,0.4,Exploration
+434,22,LeftCenter,1,0.4,Exploration
+435,22,LeftCenter,0,0.4,Exploration
+436,22,LeftCenter,1,0.6,Engaged
+437,22,LeftCenter,1,0.8,Engaged
+438,23,LeftCenter,1,0.8,Left Bias
+439,23,LeftCenter,0,0.6,Left Bias
+440,23,RightCenter,1,0.8,Left Bias
+441,23,RightCenter,0,0.6,Left Bias
+442,23,LeftCenter,0,0.4,Exploration
+443,23,LeftCenter,0,0.2,Exploration
+444,23,RightCenter,1,0.4,Exploration
+445,23,RightCenter,1,0.4,Exploration
+446,23,RightCenter,1,0.6,Exploration
+447,23,RightCenter,1,0.8,Engaged
+448,23,RightCenter,1,1.0,Engaged
+449,23,RightCenter,1,1.0,Engaged
+450,23,RightCenter,0,0.8,Engaged
+451,23,LeftCenter,0,0.6,Engaged
+452,23,LeftCenter,0,0.4,Exploration
+453,23,LeftCenter,0,0.2,Left Bias
+454,23,RightCenter,0,0.0,Exploration
+455,23,RightCenter,1,0.2,Exploration
+456,23,RightCenter,1,0.4,Exploration
+457,23,RightCenter,1,0.6,Engaged
+458,24,RightCenter,0,0.6,Right Bias
+459,24,LeftCenter,0,0.6,Right Bias
+460,24,RightCenter,1,0.6,Right Bias
+461,24,RightCenter,0,0.4,Right Bias
+462,24,RightCenter,0,0.2,Right Bias
+463,24,LeftCenter,1,0.4,Exploration
+464,24,LeftCenter,1,0.6,Exploration
+465,24,LeftCenter,1,0.6,Engaged
+466,24,LeftCenter,1,0.8,Engaged
+467,24,LeftCenter,1,1.0,Engaged
+468,24,LeftCenter,1,1.0,Engaged
+469,24,LeftCenter,0,0.8,Engaged
+470,24,LeftCenter,0,0.6,Engaged
+471,24,LeftCenter,1,0.6,Engaged
+472,24,LeftCenter,1,0.6,Engaged
+473,24,LeftCenter,1,0.6,Engaged
+474,24,LeftCenter,1,0.8,Engaged
+475,24,RightCenter,0,0.8,Engaged
+476,24,RightCenter,0,0.6,Engaged
+477,24,LeftCenter,1,0.6,Exploration
+478,25,LeftCenter,0,0.4,Exploration
+479,25,LeftCenter,0,0.2,Exploration
+480,25,LeftCenter,1,0.4,Left Bias
+481,25,LeftCenter,1,0.6,Left Bias
+482,25,LeftCenter,0,0.4,Left Bias
+483,25,LeftCenter,0,0.4,Left Bias
+484,25,RightCenter,1,0.6,Left Bias
+485,25,RightCenter,1,0.6,Left Bias
+486,25,RightCenter,1,0.6,Engaged
+487,25,RightCenter,1,0.8,Engaged
+488,25,RightCenter,1,1.0,Engaged
+489,25,RightCenter,1,1.0,Engaged
+490,25,RightCenter,1,1.0,Engaged
+491,25,RightCenter,1,1.0,Engaged
+492,25,RightCenter,1,1.0,Engaged
+493,25,LeftCenter,0,0.8,Engaged
+494,25,LeftCenter,0,0.6,Engaged
+495,25,RightCenter,0,0.4,Exploration
+496,25,LeftCenter,1,0.4,Exploration
+497,25,RightCenter,1,0.4,Exploration
+498,26,LeftCenter,1,0.6,Exploration
+499,26,LeftCenter,0,0.6,Exploration
+500,26,LeftCenter,1,0.8,Exploration
+501,26,RightCenter,0,0.6,Exploration
+502,26,RightCenter,0,0.4,Exploration
+503,26,LeftCenter,1,0.4,Exploration
+504,26,RightCenter,0,0.4,Exploration
+505,26,LeftCenter,1,0.4,Exploration
+506,26,RightCenter,0,0.4,Exploration
+507,26,LeftCenter,0,0.4,Exploration
+508,26,LeftCenter,1,0.4,Exploration
+509,26,RightCenter,0,0.4,Exploration
