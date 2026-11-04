@@ -464,3 +464,26 @@ def centroid_profiles_raw(model):
     C = np.asarray(model["centroids_standardised"]) * np.asarray(model["scaler_scale"]) + np.asarray(model["scaler_mean"])
     return {model["cluster_names"][i]: {f: float(C[i, j]) for j, f in enumerate(model["features"])}
             for i in range(len(C))}
+
+
+# --------------------------------------------------------------------------- Supp Fig 5d: labelling schemes
+def fit_per_animal_models(df, features, k, seed, n_init):
+    """One K-means model per animal, fitted on that animal's trials of `df` alone
+    (standardised on them), same features, k, seed, n_init and naming rule as the
+    shared model."""
+    return {a: kms.fit_kmeans_states(g, features, k=k, seed=seed, n_init=n_init) for a, g in df.groupby("Animal_Name")}
+
+
+def scheme_occupancy(dfs_by_condition, conditions, model_for, post_window,
+                     states=("Exploitation", "Exploration", "Bias", "Left Bias", "Right Bias")):
+    """Occupancy per animal and schedule (post-reversal window excluded) when each
+    animal's trials are labelled with `model_for(animal)`. Long format: one row per
+    (animal, schedule)."""
+    rows = []
+    for c in conditions:
+        for a, g in dfs_by_condition[c].groupby("Animal_Name"):
+            w = occupancy_wide(label_and_mark_reversals(g, model_for(a), post_window), True).iloc[0]
+            rows.append({"Animal_Name": a, "condition": c, **{s: float(w[s]) for s in states},
+                         "n_trials": int(w["n_trials"])})
+    return pd.DataFrame(rows)
+

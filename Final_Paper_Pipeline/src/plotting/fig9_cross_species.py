@@ -579,3 +579,67 @@ def plot_model_reproduction(real_sim, states, groups, style, config, out_path, s
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300, bbox_extra_artists=(leg,))
     plt.close(fig)
+
+
+def plot_scheme_robustness(wide, rm, order, states, schemes, scheme_labels, groups, style, config, out_path,
+                           state_colors, cond_to_p):
+    """Rows = states, columns = labelling schemes. Each cell: both species on a common
+    most-to-least-predictable schedule axis, animal dots (marmosets in their own
+    colours), mean +/- SEM joined across schedules, one-way RM ANOVA per species in
+    the title. wide: {scheme: {group: {state: DataFrame animals x schedules}}};
+    rm: {scheme: {group: {state: fig8_kmeans.rm_stats}}}."""
+    ac = config["plotting"]["animal_colors"]
+    rng = np.random.default_rng(config["random_seed"])
+    allc = sorted({c for g in groups for c in order[g]}, key=lambda c: -cond_to_p[c])
+    xpos = {c: i for i, c in enumerate(allc)}
+    off = {g: (i - (len(groups) - 1) / 2) * 0.2 for i, g in enumerate(groups)}
+    fig, axes = plt.subplots(len(states), len(schemes), figsize=(2.3 * len(schemes) + 1.6, 2.15 * len(states)),
+                             squeeze=False, sharey="row")
+    rows, grows = [], []
+    for i, s in enumerate(states):
+        for j, sc in enumerate(schemes):
+            ax = axes[i, j]
+            for g in groups:
+                w = wide[sc][g][s]
+                st = rm[sc][g][s]
+                mx, mm, ms = [], [], []
+                for c in order[g]:
+                    v = w[c].dropna()
+                    x = xpos[c] + off[g]
+                    ax.scatter(x + jitter(rng, len(v), 0.05), v, s=8, c=_dot_colors(v, g, style, ac),
+                               marker=style[g]["marker"], edgecolors="none", alpha=0.85, zorder=5)
+                    mx.append(x); mm.append(v.mean()); ms.append(v.std(ddof=1) / np.sqrt(len(v)) if len(v) > 1 else 0)
+                    for a, val in v.items():
+                        rows.append({"scheme": scheme_labels[sc], "state": s, "group": style[g]["label"], "schedule": c,
+                                     "p_high": cond_to_p[c], "Animal_Name": a, "occupancy": val})
+                    grows.append({"scheme": scheme_labels[sc], "state": s, "group": style[g]["label"], "schedule": c,
+                                  "p_high": cond_to_p[c], "mean": mm[-1], "sem": ms[-1], "n_animals": len(v),
+                                  "rm_anova_F": st["rm_anova"]["F"], "rm_anova_df_num": st["rm_anova"]["df_num"],
+                                  "rm_anova_df_den": st["rm_anova"]["df_den"], "rm_anova_p": st["rm_anova"]["p"]})
+                ax.errorbar(mx, mm, yerr=ms, color=style[g]["color"], ls=style[g]["linestyle"], lw=1.0, capsize=2,
+                            zorder=8)
+            txt = "\n".join(f"{style[g]['label']}: F({rm[sc][g][s]['rm_anova']['df_num']},"
+                            f"{rm[sc][g][s]['rm_anova']['df_den']}) = {rm[sc][g][s]['rm_anova']['F']:.1f}, "
+                            f"{_p_text(rm[sc][g][s]['rm_anova']['p'])}" for g in groups)
+            head = f"{scheme_labels[sc]}\n" if i == 0 else ""
+            ax.set_title(head + f"{s}\n" + txt, fontsize=FS - 2.5, color=state_colors.get(s, "black"))
+            ax.set_xticks(range(len(allc)))
+            ax.set_xticklabels([c.replace("-", "/") for c in allc], fontsize=FS - 2)
+            ax.set_xlim(-0.5, len(allc) - 0.5)
+            if i == len(states) - 1:
+                ax.set_xlabel("less predictable  →", fontsize=FS - 1)
+            if j == 0:
+                ax.set_ylabel(f"{s}\nfraction of trials", fontsize=FS - 1)
+            clean_axes(ax)
+    animals = sort_animals(list(wide[schemes[0]][MARMOSET][states[0]].index), config["plotting"]["animal_order"])
+    leg = group_legend(axes[0, -1], groups, style, animals, ac)
+    record(out_path, pd.DataFrame(rows), suffix="animal_values",
+           note="One row per (labelling scheme, state, species, schedule, animal) (dots): occupancy, first 5 "
+                "post-reversal trials excluded; Bias = Left + Right Bias")
+    record(out_path, pd.DataFrame(grows), suffix="group_means",
+           note="One row per (scheme, state, species, schedule): mean and SEM across animals (lines) and the one-way "
+                "RM ANOVA of that species and state under that scheme")
+    plt.tight_layout()
+    plt.savefig(out_path, bbox_inches="tight", dpi=300, bbox_extra_artists=(leg,))
+    plt.close(fig)
+
