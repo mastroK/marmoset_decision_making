@@ -1,4 +1,4 @@
-# One row per (mouse group row, state, policy group, session structure, animal): the animal's fitted sticky Q-learning model run on that structure, occupancy (post-reversal window excluded) averaged over simulations (small dots)
+# One row per (mouse group row, state, policy group, session structure, animal): the animal's frozen agent (Fig9.json panel_e_task_vs_policy.agent; history agent since 2026-11-04) run on that structure, occupancy (post-reversal window excluded) averaged over simulations (small dots)
 mouse_group,state,policy_group,task_structure,Animal_Name,simulated_occupancy_mean_over_sims
 Mouse (Beron),Exploitation,Marmoset,Marmoset,Fiona,0.6047990844354019
 Mouse (Beron),Exploitation,Marmoset,Marmoset,Knuckles,0.5191826170699411

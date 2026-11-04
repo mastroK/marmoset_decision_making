@@ -126,14 +126,14 @@
     1.200886506011469
    ],
    [
-    1.447088225204374,
-    -0.7346327341383361,
-    -0.1950806031492936
+    1.4470882252043742,
+    -0.7346327341383359,
+    -0.19508060314929357
    ],
    [
-    -0.5266183766773981,
+    -0.5266183766773982,
     0.7323758664358019,
-    -0.6084595193151837
+    -0.6084595193151836
    ]
   ],
   "cluster_names": {
@@ -166,7 +166,7 @@
   "fit_n_animals": 5,
   "rolling_window": 5,
   "check_vs_Fig8_3cond_json": {
-   "max_abs_diff_centroids_standardised": 1.1102230246251565e-16,
+   "max_abs_diff_centroids_standardised": 2.220446049250313e-16,
    "max_abs_diff_scaler_mean": 0.0,
    "max_abs_diff_scaler_scale": 0.0,
    "cluster_names_equal": true,
@@ -14475,5 +14475,5 @@
   },
   "min_decisions": 10
  },
- "runtime_seconds": 268.0
+ "runtime_seconds": 248.9
 }

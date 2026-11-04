@@ -257,13 +257,18 @@ def plot_group_measures(values, tests, measures, groups, style, config, out_path
 
 
 # ======================================================================= e
-def plot_task_policy(decomp, real_values, mouse_groups, states, style, config, out_path, state_colors):
+def plot_task_policy(decomp, real_values, mouse_groups, states, style, config, out_path, state_colors,
+                     no_split_states=("Bias",)):
     """Rows: mouse groups. Columns: states. x = session structure (marmoset blocks,
     mouse blocks); one line per policy set (marmoset fitted models: black;
     mouse fitted models: group colour), each point the mean over animals of the
     animal's mean over simulations, +/- SEM, small dots = animals. Open diamonds:
     real occupancy of each group on its own task. The vertical gap between lines is
-    the policy effect; the slope of a line is the block-structure effect."""
+    the policy effect; the slope of a line is the session-structure effect (the
+    other species' sessions: reversal timing and session length). States in
+    `no_split_states` get no percentage split in the title, because their policy
+    effect reverses between session structures (an interaction), so the additive
+    split is not informative (Bias, 2026-11-04)."""
     ac = config["plotting"]["animal_colors"]
     rng = np.random.default_rng(config["random_seed"])
     fig, axes = plt.subplots(len(mouse_groups), len(states), figsize=(1.75 * len(states) + 1.6, 2.15 * len(mouse_groups)),
@@ -302,8 +307,10 @@ def plot_task_policy(decomp, real_values, mouse_groups, states, style, config, o
                               "task_structure": style[g]["label"], "mean": rv.mean(),
                               "sem": rv.std(ddof=1) / np.sqrt(len(rv)), "n_animals": len(rv)})
             fr = d["fraction_task"]
+            split = ("\nstrategy x session interaction" if s in no_split_states else
+                     (f"\nsessions {100 * fr:.0f}% | policy {100 * d['fraction_policy']:.0f}%" if fr is not None else ""))
             ax.set_title(f"{s}\ngap {d['simulated_gap_ref_minus_other']:+.3f} (sim) / {d['real_gap_ref_minus_other']:+.3f} (real)"
-                         + (f"\nblocks {100 * fr:.0f}% | policy {100 * d['fraction_policy']:.0f}%" if fr is not None else ""),
+                         + split,
                          fontsize=FS - 2.5, color=state_colors.get(s, "black"))
             ax.set_xticks([0, 1])
             ax.set_xticklabels(["marmoset\nsessions", f"{style[mg]['label']}\nsessions"], fontsize=FS - 2.5)
@@ -313,9 +320,9 @@ def plot_task_policy(decomp, real_values, mouse_groups, states, style, config, o
             clean_axes(ax)
         axes[r, -1].legend(fontsize=FS - 2.5, frameon=False, loc="upper left", bbox_to_anchor=(1.02, 1.0))
     record(out_path, pd.DataFrame(rows), suffix="animal_values",
-           note="One row per (mouse group row, state, policy group, session structure, animal): the animal's fitted "
-                "sticky Q-learning model run on that structure, occupancy (post-reversal window excluded) averaged over "
-                "simulations (small dots)")
+           note="One row per (mouse group row, state, policy group, session structure, animal): the animal's frozen "
+                "agent (Fig9.json panel_e_task_vs_policy.agent; history agent since 2026-11-04) run on that structure, "
+                "occupancy (post-reversal window excluded) averaged over simulations (small dots)")
     record(out_path, pd.DataFrame(grows), suffix="group_means",
            note="One row per cell: mean and SEM across animals of simulated occupancy (lines), and the real occupancy "
                 "of each group on its own task (open diamonds; policy_group starts with REAL)")
