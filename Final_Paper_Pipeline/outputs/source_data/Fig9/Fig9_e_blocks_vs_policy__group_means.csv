@@ -1,14 +1,20 @@
 # One row per cell: mean and SEM across animals of simulated occupancy (lines), and the real occupancy of each group on its own task (open diamonds; policy_group starts with REAL)
 mouse_group,state,policy_group,task_structure,mean,sem,n_animals
-Mouse (Beron),Exploitation,Marmoset,Marmoset,0.4652770780537316,0.009923074380729311,5
-Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),0.527195698721879,0.021007789323480377,5
-Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,0.5482434667149496,0.009519032463295917,6
-Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),0.7410719327654203,0.011278042193674828,6
+Mouse (Beron),Exploitation,Marmoset,Marmoset,0.533833433568313,0.01930691769391715,5
+Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),0.550452351082394,0.022749994940431388,5
+Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,0.629267487476613,0.008307001666237004,6
+Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),0.7767613489066152,0.01589962646647339,6
 Mouse (Beron),Exploitation,REAL Marmoset,Marmoset,0.5604629609845413,0.02291719865724852,5
 Mouse (Beron),Exploitation,REAL Mouse (Beron),Mouse (Beron),0.7970709248388316,0.012177968153888743,6
-Mouse (Beron),Exploration,Marmoset,Marmoset,0.26219641023392204,0.0293590788911459,5
-Mouse (Beron),Exploration,Marmoset,Mouse (Beron),0.2639203131632316,0.029476223018035014,5
-Mouse (Beron),Exploration,Mouse (Beron),Marmoset,0.10514086547166394,0.013843568746029662,6
-Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),0.09624754564361206,0.014110055185201743,6
+Mouse (Beron),Exploration,Marmoset,Marmoset,0.2724947808245779,0.028580756078692853,5
+Mouse (Beron),Exploration,Marmoset,Mouse (Beron),0.27304919115219545,0.02924761806133653,5
+Mouse (Beron),Exploration,Mouse (Beron),Marmoset,0.11281483493270565,0.01427338887616665,6
+Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),0.0991661535227698,0.015405262947477823,6
 Mouse (Beron),Exploration,REAL Marmoset,Marmoset,0.26647932937122115,0.033044087802891496,5
 Mouse (Beron),Exploration,REAL Mouse (Beron),Mouse (Beron),0.09324311588254408,0.01402843023650615,6
+Mouse (Beron),Bias,Marmoset,Marmoset,0.19367178560710913,0.01880376642138192,5
+Mouse (Beron),Bias,Marmoset,Mouse (Beron),0.17649845776541057,0.017959958194665945,5
+Mouse (Beron),Bias,Mouse (Beron),Marmoset,0.2579176775906814,0.017971122693876525,6
+Mouse (Beron),Bias,Mouse (Beron),Mouse (Beron),0.12407249757061507,0.00671823238901397,6
+Mouse (Beron),Bias,REAL Marmoset,Marmoset,0.17305770964423758,0.02187090156203131,5
+Mouse (Beron),Bias,REAL Mouse (Beron),Mouse (Beron),0.10968595927862433,0.005659862476713958,6

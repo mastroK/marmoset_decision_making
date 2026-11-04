@@ -31,7 +31,8 @@
   "fit_seed": 42,
   "null_n_sims": 100,
   "null_seed": 42,
-  "n_jobs": -1
+  "n_jobs": -1,
+  "null_agent": "history"
  },
  "kmeans_model": {
   "features": [
@@ -53,18 +54,18 @@
   ],
   "centroids_standardised": [
    [
-    -0.42798849315729237,
+    -0.4279884931572924,
     -0.5651490050760102,
-    1.2008865060114693
+    1.200886506011469
    ],
    [
     1.447088225204374,
     -0.734632734138336,
-    -0.1950806031492936
+    -0.19508060314929357
    ],
    [
     -0.5266183766773982,
-    0.732375866435802,
+    0.7323758664358019,
     -0.6084595193151837
    ]
   ],
@@ -3508,7 +3509,3297 @@
    }
   }
  },
+ "calibration": {
+  "schedule": "80-20",
+  "window": "post-reversal window excluded (rows with window=all_trials also given)",
+  "n_sims": 100,
+  "history_agent": {
+   "summary": {
+    "Exploitation": {
+     "mean_agent_minus_real": -0.031848376167191175,
+     "max_abs_agent_minus_real": 0.04241723385977664,
+     "real_mean": 0.5677825603339504,
+     "agent_mean": 0.5359341841667592
+    },
+    "Exploration": {
+     "mean_agent_minus_real": 0.00704663008704508,
+     "max_abs_agent_minus_real": 0.011609429899127305,
+     "real_mean": 0.26425542259125945,
+     "agent_mean": 0.27130205267830454
+    },
+    "Bias": {
+     "mean_agent_minus_real": 0.024801746080146077,
+     "max_abs_agent_minus_real": 0.03398706572416904,
+     "real_mean": 0.16796201707479025,
+     "agent_mean": 0.19276376315493632
+    }
+   },
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "schedule": "80-20",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.597415844950697,
+     "agent|Exploitation": 0.5604284257055423,
+     "real|Exploration": 0.2113793494276323,
+     "agent|Exploration": 0.22298877932675962,
+     "real|Bias": 0.19120480562167064,
+     "agent|Bias": 0.21658279496769806,
+     "agent_minus_real|Exploitation": -0.036987419245154696,
+     "agent_minus_real|Exploration": 0.011609429899127305,
+     "agent_minus_real|Bias": 0.02537798934602742
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "schedule": "80-20",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.4995704751205974,
+     "agent|Exploitation": 0.45715324126082074,
+     "real|Exploration": 0.35207823960880197,
+     "agent|Exploration": 0.36249785237560295,
+     "real|Bias": 0.14835128527060068,
+     "agent|Bias": 0.18034890636357628,
+     "agent_minus_real|Exploitation": -0.04241723385977664,
+     "agent_minus_real|Exploration": 0.010419612766800979,
+     "agent_minus_real|Bias": 0.0319976210929756
+    },
+    {
+     "Animal_Name": "Sonic",
+     "schedule": "80-20",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.5726751758270383,
+     "agent|Exploitation": 0.5481219067465486,
+     "real|Exploration": 0.20760614743422767,
+     "agent|Exploration": 0.21472909611878094,
+     "real|Bias": 0.21971867673873405,
+     "agent|Bias": 0.23714899713467047,
+     "agent_minus_real|Exploitation": -0.024553269080489715,
+     "agent_minus_real|Exploration": 0.007122948684553265,
+     "agent_minus_real|Bias": 0.01743032039593642
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "schedule": "80-20",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.5345693987177266,
+     "agent|Exploitation": 0.520112632126148,
+     "real|Exploration": 0.3375498180557962,
+     "agent|Exploration": 0.3367908508057529,
+     "real|Bias": 0.12788078322647722,
+     "agent|Bias": 0.14309651706809912,
+     "agent_minus_real|Exploitation": -0.014456766591578574,
+     "agent_minus_real|Exploration": -0.0007589672500433187,
+     "agent_minus_real|Bias": 0.015215733841621892
+    },
+    {
+     "Animal_Name": "Zazu",
+     "schedule": "80-20",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.6346819070536923,
+     "agent|Exploitation": 0.5938547149947361,
+     "real|Exploration": 0.21266355842983908,
+     "agent|Exploration": 0.21950368476462626,
+     "real|Bias": 0.15265453451646865,
+     "agent|Bias": 0.1866416002406377,
+     "agent_minus_real|Exploitation": -0.04082719205895624,
+     "agent_minus_real|Exploration": 0.006840126334787172,
+     "agent_minus_real|Bias": 0.03398706572416904
+    },
+    {
+     "Animal_Name": "Fiona",
+     "schedule": "80-20",
+     "window": "all_trials",
+     "real|Exploitation": 0.5076764731109015,
+     "agent|Exploitation": 0.4737661892100523,
+     "real|Exploration": 0.20893730165537353,
+     "agent|Exploration": 0.216528861823484,
+     "real|Bias": 0.28338622523372503,
+     "agent|Bias": 0.30970494896646367,
+     "agent_minus_real|Exploitation": -0.03391028390084916,
+     "agent_minus_real|Exploration": 0.007591560168110467,
+     "agent_minus_real|Bias": 0.026318723732738636
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "schedule": "80-20",
+     "window": "all_trials",
+     "real|Exploitation": 0.4218555261977167,
+     "agent|Exploitation": 0.3878568223739967,
+     "real|Exploration": 0.34433421406849796,
+     "agent|Exploration": 0.3470756269006431,
+     "real|Bias": 0.23381025973378533,
+     "agent|Bias": 0.26506755072536015,
+     "agent_minus_real|Exploitation": -0.03399870382372,
+     "agent_minus_real|Exploration": 0.002741412832145129,
+     "agent_minus_real|Bias": 0.031257290991574815
+    },
+    {
+     "Animal_Name": "Sonic",
+     "schedule": "80-20",
+     "window": "all_trials",
+     "real|Exploitation": 0.48756906077348067,
+     "agent|Exploitation": 0.4685921468034728,
+     "real|Exploration": 0.21083267561168115,
+     "agent|Exploration": 0.20898283346487767,
+     "real|Bias": 0.3015982636148382,
+     "agent|Bias": 0.3224250197316496,
+     "agent_minus_real|Exploitation": -0.01897691397000789,
+     "agent_minus_real|Exploration": -0.0018498421468034765,
+     "agent_minus_real|Bias": 0.020826756116811396
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "schedule": "80-20",
+     "window": "all_trials",
+     "real|Exploitation": 0.4551193529295719,
+     "agent|Exploitation": 0.4455152232524495,
+     "real|Exploration": 0.32583678569080027,
+     "agent|Exploration": 0.3225613204445321,
+     "real|Bias": 0.2190438613796278,
+     "agent|Bias": 0.2319234563030183,
+     "agent_minus_real|Exploitation": -0.009604129677122375,
+     "agent_minus_real|Exploration": -0.00327546524626815,
+     "agent_minus_real|Bias": 0.012879594923390497
+    },
+    {
+     "Animal_Name": "Zazu",
+     "schedule": "80-20",
+     "window": "all_trials",
+     "real|Exploitation": 0.5362567089185795,
+     "agent|Exploitation": 0.5000342583076396,
+     "real|Exploration": 0.20360854173803813,
+     "agent|Exploration": 0.21144912641315516,
+     "real|Bias": 0.26013474934338243,
+     "agent|Bias": 0.2885166152792052,
+     "agent_minus_real|Exploitation": -0.03622245061093987,
+     "agent_minus_real|Exploration": 0.00784058467511703,
+     "agent_minus_real|Bias": 0.02838186593582276
+    }
+   ]
+  },
+  "sticky_qlearning": {
+   "summary": {
+    "Exploitation": {
+     "mean_agent_minus_real": -0.09867606839640089,
+     "max_abs_agent_minus_real": 0.12915175214317953,
+     "real_mean": 0.5677825603339504,
+     "agent_mean": 0.4691064919375495
+    },
+    "Exploration": {
+     "mean_agent_minus_real": 0.0012434181686621915,
+     "max_abs_agent_minus_real": 0.011377122844115517,
+     "real_mean": 0.26425542259125945,
+     "agent_mean": 0.2654988407599216
+    },
+    "Bias": {
+     "mean_agent_minus_real": 0.09743265022773868,
+     "max_abs_agent_minus_real": 0.1268130545946759,
+     "real_mean": 0.16796201707479025,
+     "agent_mean": 0.2653946673025289
+    }
+   },
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "schedule": "80-20",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.597415844950697,
+     "agent|Exploitation": 0.4804862291737504,
+     "real|Exploration": 0.2113793494276323,
+     "agent|Exploration": 0.2128482375609203,
+     "real|Bias": 0.19120480562167064,
+     "agent|Bias": 0.30666553326532925,
+     "agent_minus_real|Exploitation": -0.1169296157769466,
+     "agent_minus_real|Exploration": 0.0014688881332879933,
+     "agent_minus_real|Bias": 0.11546072764365861
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "schedule": "80-20",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.4995704751205974,
+     "agent|Exploitation": 0.4104037533866385,
+     "real|Exploration": 0.35207823960880197,
+     "agent|Exploration": 0.3634553624529175,
+     "real|Bias": 0.14835128527060068,
+     "agent|Bias": 0.2261408841604441,
+     "agent_minus_real|Exploitation": -0.0891667217339589,
+     "agent_minus_real|Exploration": 0.011377122844115517,
+     "agent_minus_real|Bias": 0.07778959888984341
+    },
+    {
+     "Animal_Name": "Sonic",
+     "schedule": "80-20",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.5726751758270383,
+     "agent|Exploitation": 0.4723769210731962,
+     "real|Exploration": 0.20760614743422767,
+     "agent|Exploration": 0.20683641573326386,
+     "real|Bias": 0.21971867673873405,
+     "agent|Bias": 0.32078666319354,
+     "agent_minus_real|Exploitation": -0.10029825475384213,
+     "agent_minus_real|Exploration": -0.0007697317009638105,
+     "agent_minus_real|Bias": 0.10106798645480594
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "schedule": "80-20",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.5345693987177266,
+     "agent|Exploitation": 0.47673540114364926,
+     "real|Exploration": 0.3375498180557962,
+     "agent|Exploration": 0.3293519320741639,
+     "real|Bias": 0.12788078322647722,
+     "agent|Bias": 0.19391266678218677,
+     "agent_minus_real|Exploitation": -0.05783399757407731,
+     "agent_minus_real|Exploration": -0.008197885981632291,
+     "agent_minus_real|Bias": 0.06603188355570955
+    },
+    {
+     "Animal_Name": "Zazu",
+     "schedule": "80-20",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.6346819070536923,
+     "agent|Exploitation": 0.5055301549105128,
+     "real|Exploration": 0.21266355842983908,
+     "agent|Exploration": 0.21500225597834263,
+     "real|Bias": 0.15265453451646865,
+     "agent|Bias": 0.27946758911114455,
+     "agent_minus_real|Exploitation": -0.12915175214317953,
+     "agent_minus_real|Exploration": 0.002338697548503549,
+     "agent_minus_real|Bias": 0.1268130545946759
+    },
+    {
+     "Animal_Name": "Fiona",
+     "schedule": "80-20",
+     "window": "all_trials",
+     "real|Exploitation": 0.5076764731109015,
+     "agent|Exploitation": 0.41130028304314264,
+     "real|Exploration": 0.20893730165537353,
+     "agent|Exploration": 0.20779569431340594,
+     "real|Bias": 0.28338622523372503,
+     "agent|Bias": 0.3809040226434514,
+     "agent_minus_real|Exploitation": -0.09637619006775883,
+     "agent_minus_real|Exploration": -0.001141607341967582,
+     "agent_minus_real|Bias": 0.09751779740972638
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "schedule": "80-20",
+     "window": "all_trials",
+     "real|Exploitation": 0.4218555261977167,
+     "agent|Exploitation": 0.3483897502368014,
+     "real|Exploration": 0.34433421406849796,
+     "agent|Exploration": 0.348986489854928,
+     "real|Bias": 0.23381025973378533,
+     "agent|Bias": 0.3026237599082706,
+     "agent_minus_real|Exploitation": -0.0734657759609153,
+     "agent_minus_real|Exploration": 0.004652275786430016,
+     "agent_minus_real|Bias": 0.06881350017448529
+    },
+    {
+     "Animal_Name": "Sonic",
+     "schedule": "80-20",
+     "window": "all_trials",
+     "real|Exploitation": 0.48756906077348067,
+     "agent|Exploitation": 0.40964088397790055,
+     "real|Exploration": 0.21083267561168115,
+     "agent|Exploration": 0.2039917127071823,
+     "real|Bias": 0.3015982636148382,
+     "agent|Bias": 0.38636740331491715,
+     "agent_minus_real|Exploitation": -0.07792817679558012,
+     "agent_minus_real|Exploration": -0.006840962904498843,
+     "agent_minus_real|Bias": 0.08476913970007893
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "schedule": "80-20",
+     "window": "all_trials",
+     "real|Exploitation": 0.4551193529295719,
+     "agent|Exploitation": 0.40423094627474193,
+     "real|Exploration": 0.32583678569080027,
+     "agent|Exploration": 0.3139955283750904,
+     "real|Bias": 0.2190438613796278,
+     "agent|Bias": 0.2817735253501677,
+     "agent_minus_real|Exploitation": -0.050888406654829965,
+     "agent_minus_real|Exploration": -0.011841257315709841,
+     "agent_minus_real|Bias": 0.06272966397053989
+    },
+    {
+     "Animal_Name": "Zazu",
+     "schedule": "80-20",
+     "window": "all_trials",
+     "real|Exploitation": 0.5362567089185795,
+     "agent|Exploitation": 0.4287632750942103,
+     "real|Exploration": 0.20360854173803813,
+     "agent|Exploration": 0.20681397738951696,
+     "real|Bias": 0.26013474934338243,
+     "agent|Bias": 0.3644227475162727,
+     "agent_minus_real|Exploitation": -0.10749343382436916,
+     "agent_minus_real|Exploration": 0.003205435651478822,
+     "agent_minus_real|Bias": 0.10428799817289025
+    }
+   ]
+  }
+ },
  "panel_g_null_occupancy": {
+  "agent": "history (history_agent.py: 5-lag choice/reward-history logistic regression, history reset each session), fitted on each animal's 80-20 trials",
+  "history_agent_fits": {
+   "Fiona": {
+    "theta": [
+     -0.487346687680708,
+     1.4154226163774373,
+     0.9179025611290496,
+     0.3169747986056897,
+     0.05808673427104347,
+     -0.11823161196175887,
+     0.7618973093980153,
+     -0.4373276994704268,
+     -0.07613488124553511,
+     0.024402433194637304,
+     0.05308881289648928
+    ],
+    "schedule": "80-20",
+    "attempts": [
+     {
+      "schedule": "80-20",
+      "n_trials": 11723,
+      "n_sessions": 32,
+      "theta": [
+       -0.487346687680708,
+       1.4154226163774373,
+       0.9179025611290496,
+       0.3169747986056897,
+       0.05808673427104347,
+       -0.11823161196175887,
+       0.7618973093980153,
+       -0.4373276994704268,
+       -0.07613488124553511,
+       0.024402433194637304,
+       0.05308881289648928
+      ],
+      "max_abs_theta": 1.4154226163774373,
+      "warnings": [],
+      "ok": true,
+      "reason": null
+     }
+    ]
+   },
+   "Knuckles": {
+    "theta": [
+     -0.13739778060986751,
+     1.1688610201821181,
+     0.6989439397330954,
+     0.14987098115159295,
+     0.014429881399199323,
+     -0.0713121103683661,
+     0.27253192129813275,
+     -0.0382656027928352,
+     -0.01183068989940834,
+     0.03752963220515422,
+     0.055623943076852145
+    ],
+    "schedule": "80-20",
+    "attempts": [
+     {
+      "schedule": "80-20",
+      "n_trials": 20135,
+      "n_sessions": 38,
+      "theta": [
+       -0.13739778060986751,
+       1.1688610201821181,
+       0.6989439397330954,
+       0.14987098115159295,
+       0.014429881399199323,
+       -0.0713121103683661,
+       0.27253192129813275,
+       -0.0382656027928352,
+       -0.01183068989940834,
+       0.03752963220515422,
+       0.055623943076852145
+      ],
+      "max_abs_theta": 1.1688610201821181,
+      "warnings": [],
+      "ok": true,
+      "reason": null
+     }
+    ]
+   },
+   "Sonic": {
+    "theta": [
+     -0.2737787895421158,
+     1.344666677879936,
+     0.7327506281857128,
+     0.25239901133206527,
+     -0.05755157518413013,
+     -0.1519405621845204,
+     0.9416378885676177,
+     -0.3801699667102416,
+     -0.052442253535477386,
+     0.03226884241535775,
+     0.13497209706146768
+    ],
+    "schedule": "80-20",
+    "attempts": [
+     {
+      "schedule": "80-20",
+      "n_trials": 10194,
+      "n_sessions": 29,
+      "theta": [
+       -0.2737787895421158,
+       1.344666677879936,
+       0.7327506281857128,
+       0.25239901133206527,
+       -0.05755157518413013,
+       -0.1519405621845204,
+       0.9416378885676177,
+       -0.3801699667102416,
+       -0.052442253535477386,
+       0.03226884241535775,
+       0.13497209706146768
+      ],
+      "max_abs_theta": 1.344666677879936,
+      "warnings": [],
+      "ok": true,
+      "reason": null
+     }
+    ]
+   },
+   "Sunflower": {
+    "theta": [
+     0.4208883043139768,
+     2.2105364333233637,
+     0.7733093906497461,
+     0.028091062138125802,
+     -0.03189326421380727,
+     -0.15972030828256067,
+     0.06906330467455592,
+     -0.3952373637224782,
+     0.0019601669222799292,
+     0.13788841639197538,
+     0.10799997049788834
+    ],
+    "schedule": "80-20",
+    "attempts": [
+     {
+      "schedule": "80-20",
+      "n_trials": 15307,
+      "n_sessions": 50,
+      "theta": [
+       0.4208883043139768,
+       2.2105364333233637,
+       0.7733093906497461,
+       0.028091062138125802,
+       -0.03189326421380727,
+       -0.15972030828256067,
+       0.06906330467455592,
+       -0.3952373637224782,
+       0.0019601669222799292,
+       0.13788841639197538,
+       0.10799997049788834
+      ],
+      "max_abs_theta": 2.2105364333233637,
+      "warnings": [],
+      "ok": true,
+      "reason": null
+     }
+    ]
+   },
+   "Zazu": {
+    "theta": [
+     0.3038722459627754,
+     1.67953562629085,
+     0.9025985450624858,
+     0.2388282808031739,
+     0.16392316559013595,
+     -0.0084729137550211,
+     0.8330174788494239,
+     -0.5671485457362653,
+     -0.07189156970968333,
+     -0.21639891964076483,
+     0.0637557472353379
+    ],
+    "schedule": "80-20",
+    "attempts": [
+     {
+      "schedule": "80-20",
+      "n_trials": 8819,
+      "n_sessions": 31,
+      "theta": [
+       0.3038722459627754,
+       1.67953562629085,
+       0.9025985450624858,
+       0.2388282808031739,
+       0.16392316559013595,
+       -0.0084729137550211,
+       0.8330174788494239,
+       -0.5671485457362653,
+       -0.07189156970968333,
+       -0.21639891964076483,
+       0.0637557472353379
+      ],
+      "max_abs_theta": 1.67953562629085,
+      "warnings": [],
+      "ok": true,
+      "reason": null
+     }
+    ]
+   }
+  },
+  "n_sims": 100,
+  "seed": 42,
+  "reward_prob_high": {
+   "80-20": 0.8,
+   "90-10": 0.9,
+   "100-0": 1.0
+  },
+  "Exploitation": {
+   "excluding_post_reversal": {
+    "80-20": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.5677825603339504,
+     "real_group_sem": 0.023594061232403055,
+     "null_group_mean": 0.535934184166759,
+     "null_group_ci95": [
+      0.5245938740036594,
+      0.5459434227501425
+     ],
+     "real_minus_null_group": 0.03184837616719138,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 5,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.597415844950697,
+       "null_mean": 0.5604284257055423,
+       "null_ci95": [
+        0.5388926668933469,
+        0.5797404510937323
+       ],
+       "real_minus_null_mean": 0.036987419245154696,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.4995704751205974,
+       "null_mean": 0.45715324126082074,
+       "null_ci95": [
+        0.4428698870019164,
+        0.4729746249917399
+       ],
+       "real_minus_null_mean": 0.04241723385977664,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.5726751758270383,
+       "null_mean": 0.5481219067465485,
+       "null_ci95": [
+        0.5283179213336806,
+        0.5689925761917166
+       ],
+       "real_minus_null_mean": 0.024553269080489826,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": 0.5345693987177266,
+       "null_mean": 0.5201126321261481,
+       "null_ci95": [
+        0.49999566799514816,
+        0.5380436666089066
+       ],
+       "real_minus_null_mean": 0.014456766591578463,
+       "p_two_sided": 0.15841584158415842
+      },
+      "Zazu": {
+       "real": 0.6346819070536923,
+       "null_mean": 0.5938547149947361,
+       "null_ci95": [
+        0.5675251917581591,
+        0.6196006918333584
+       ],
+       "real_minus_null_mean": 0.04082719205895624,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "90-10": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.6769618857467241,
+     "real_group_sem": 0.013896787517215606,
+     "null_group_mean": 0.6370304812544583,
+     "null_group_ci95": [
+      0.6229862231334525,
+      0.6498907878313828
+     ],
+     "real_minus_null_group": 0.03993140449226584,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 3,
+     "n_animals_real_above_null_mean": 4,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.7066508313539193,
+       "null_mean": 0.6582433599654501,
+       "null_ci95": [
+        0.6417512416324768,
+        0.6746895918808032
+       ],
+       "real_minus_null_mean": 0.048407471388469125,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.629392446633826,
+       "null_mean": 0.5449852216748768,
+       "null_ci95": [
+        0.5215804597701149,
+        0.5651190476190476
+       ],
+       "real_minus_null_mean": 0.08440722495894915,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.6643584521384929,
+       "null_mean": 0.6384439918533604,
+       "null_ci95": [
+        0.5977393075356415,
+        0.6812932790224032
+       ],
+       "real_minus_null_mean": 0.025914460285132446,
+       "p_two_sided": 0.21782178217821782
+      },
+      "Sunflower": {
+       "real": 0.6990830786329536,
+       "null_mean": 0.6394053903862184,
+       "null_ci95": [
+        0.6085023617671576,
+        0.6742775771047513
+       ],
+       "real_minus_null_mean": 0.05967768824673525,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Zazu": {
+       "real": 0.6853246199744282,
+       "null_mean": 0.7040744423923851,
+       "null_ci95": [
+        0.6835026282142349,
+        0.7245631481744566
+       ],
+       "real_minus_null_mean": -0.018749822417956974,
+       "p_two_sided": 0.09900990099009901
+      }
+     }
+    },
+    "100-0": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.7123886160753505,
+     "real_group_sem": 0.016164486271978633,
+     "null_group_mean": 0.6955253281786178,
+     "null_group_ci95": [
+      0.6778802803942185,
+      0.7146428075144964
+     ],
+     "real_minus_null_group": 0.016863287896732748,
+     "p_two_sided_group": 0.13861386138613863,
+     "n_animals_outside_own_null_ci95": 2,
+     "n_animals_real_above_null_mean": 3,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.6663596592217361,
+       "null_mean": 0.7140225650472025,
+       "null_ci95": [
+        0.6888671425282064,
+        0.7392528206309004
+       ],
+       "real_minus_null_mean": -0.047662905825466395,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.6862547796337292,
+       "null_mean": 0.5898852887905011,
+       "null_ci95": [
+        0.5618585228416181,
+        0.6147665526262829
+       ],
+       "real_minus_null_mean": 0.0963694908432281,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.7150703741846893,
+       "null_mean": 0.6907449364915894,
+       "null_ci95": [
+        0.6593546172330931,
+        0.7250600755235153
+       ],
+       "real_minus_null_mean": 0.024325437693099916,
+       "p_two_sided": 0.19801980198019803
+      },
+      "Sunflower": {
+       "real": 0.7458699472759227,
+       "null_mean": 0.725543057996485,
+       "null_ci95": [
+        0.692390158172232,
+        0.760202108963093
+       ],
+       "real_minus_null_mean": 0.02032688927943771,
+       "p_two_sided": 0.31683168316831684
+      },
+      "Zazu": {
+       "real": 0.748388320060675,
+       "null_mean": 0.7574307925673115,
+       "null_ci95": [
+        0.7330963215775502,
+        0.7810485400075844
+       ],
+       "real_minus_null_mean": -0.009042472506636479,
+       "p_two_sided": 0.5148514851485149
+      }
+     }
+    },
+    "90-10 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.10917932541277367,
+     "real_group_sem": 0.019000867691471923,
+     "null_group_mean": 0.1010962970876991,
+     "null_group_ci95": [
+      0.08730404640980599,
+      0.11546836681756643
+     ],
+     "real_minus_null_group": 0.00808302832507457,
+     "p_two_sided_group": 0.3564356435643564,
+     "n_animals_outside_own_null_ci95": 3,
+     "n_animals_real_above_null_mean": 4,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.10923498640322227,
+       "null_mean": 0.09781493425990787,
+       "null_ci95": [
+        0.07035334239467021,
+        0.12695037848531615
+       ],
+       "real_minus_null_mean": 0.011420052143314402,
+       "p_two_sided": 0.39603960396039606
+      },
+      "Knuckles": {
+       "real": 0.1298219715132286,
+       "null_mean": 0.08783198041405611,
+       "null_ci95": [
+        0.061083316324864266,
+        0.1113376225057365
+       ],
+       "real_minus_null_mean": 0.041989991099172494,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.09168327631145456,
+       "null_mean": 0.09032208510681189,
+       "null_ci95": [
+        0.043302163612914765,
+        0.13444596644259332
+       ],
+       "real_minus_null_mean": 0.0013611912046426755,
+       "p_two_sided": 0.9504950495049505
+      },
+      "Sunflower": {
+       "real": 0.16451367991522703,
+       "null_mean": 0.11929275826007041,
+       "null_ci95": [
+        0.08536952928211394,
+        0.15248338467302738
+       ],
+       "real_minus_null_mean": 0.04522092165515662,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Zazu": {
+       "real": 0.050642712920735855,
+       "null_mean": 0.11021972739764924,
+       "null_ci95": [
+        0.07809636739946457,
+        0.13877581867698796
+       ],
+       "real_minus_null_mean": -0.05957701447691338,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "100-0 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.14460605574140015,
+     "real_group_sem": 0.02539998522400212,
+     "null_group_mean": 0.15959114401185873,
+     "null_group_ci95": [
+      0.1407917424804344,
+      0.17714956538478432
+     ],
+     "real_minus_null_group": -0.01498508827045858,
+     "p_two_sided_group": 0.09900990099009901,
+     "n_animals_outside_own_null_ci95": 3,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.06894381427103913,
+       "null_mean": 0.15359413934166005,
+       "null_ci95": [
+        0.1190978784308454,
+        0.18312475016825516
+       ],
+       "real_minus_null_mean": -0.08465032507062092,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.18668430451313178,
+       "null_mean": 0.13273204752968037,
+       "null_ci95": [
+        0.10000685908617042,
+        0.16280928540802841
+       ],
+       "real_minus_null_mean": 0.05395225698345141,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.14239519835765102,
+       "null_mean": 0.14262302974504082,
+       "null_ci95": [
+        0.10062110642513233,
+        0.18321038675018267
+       ],
+       "real_minus_null_mean": -0.00022783138738979858,
+       "p_two_sided": 0.9900990099009901
+      },
+      "Sunflower": {
+       "real": 0.21130054855819613,
+       "null_mean": 0.20543042587033708,
+       "null_ci95": [
+        0.17616820009994824,
+        0.2397893496023843
+       ],
+       "real_minus_null_mean": 0.005870122687859053,
+       "p_two_sided": 0.7128712871287128
+      },
+      "Zazu": {
+       "real": 0.1137064130069827,
+       "null_mean": 0.1635760775725753,
+       "null_ci95": [
+        0.13245331285471917,
+        0.19212320499152105
+       ],
+       "real_minus_null_mean": -0.04986966456559261,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    }
+   },
+   "all_trials": {
+    "80-20": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.48169542438605006,
+     "real_group_sem": 0.019966909195396787,
+     "null_group_mean": 0.45515292798952217,
+     "null_group_ci95": [
+      0.4468682492881489,
+      0.4632669392094656
+     ],
+     "real_minus_null_group": 0.026542496396527893,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 5,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.5076764731109015,
+       "null_mean": 0.47376618921005237,
+       "null_ci95": [
+        0.45614332275495323,
+        0.4889784715670297
+       ],
+       "real_minus_null_mean": 0.0339102839008491,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.4218555261977167,
+       "null_mean": 0.3878568223739968,
+       "null_ci95": [
+        0.37427837878259135,
+        0.4003489705369161
+       ],
+       "real_minus_null_mean": 0.03399870382371989,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.48756906077348067,
+       "null_mean": 0.4685921468034728,
+       "null_ci95": [
+        0.45017265193370165,
+        0.48718676006314127
+       ],
+       "real_minus_null_mean": 0.01897691397000789,
+       "p_two_sided": 0.07920792079207921
+      },
+      "Sunflower": {
+       "real": 0.4551193529295719,
+       "null_mean": 0.4455152232524495,
+       "null_ci95": [
+        0.43015880844348,
+        0.4605477740514237
+       ],
+       "real_minus_null_mean": 0.009604129677122375,
+       "p_two_sided": 0.297029702970297
+      },
+      "Zazu": {
+       "real": 0.5362567089185795,
+       "null_mean": 0.5000342583076396,
+       "null_ci95": [
+        0.4789768185451639,
+        0.5218853488637661
+       ],
+       "real_minus_null_mean": 0.03622245061093987,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "90-10": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.5724669302502645,
+     "real_group_sem": 0.010743623473847785,
+     "null_group_mean": 0.5331434405149659,
+     "null_group_ci95": [
+      0.5222661886145958,
+      0.5435022031054749
+     ],
+     "real_minus_null_group": 0.039323489735298645,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 3,
+     "n_animals_real_above_null_mean": 4,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.5865866688583874,
+       "null_mean": 0.548418673461001,
+       "null_ci95": [
+        0.5327360894222076,
+        0.5647448015122873
+       ],
+       "real_minus_null_mean": 0.038167995397386356,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.5346044323387397,
+       "null_mean": 0.4540435805373282,
+       "null_ci95": [
+        0.43555156617556023,
+        0.47277454500433325
+       ],
+       "real_minus_null_mean": 0.08056085180141148,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.566231343283582,
+       "null_mean": 0.5390920398009951,
+       "null_ci95": [
+        0.504306592039801,
+        0.5729322139303482
+       ],
+       "real_minus_null_mean": 0.027139303482586974,
+       "p_two_sided": 0.15841584158415842
+      },
+      "Sunflower": {
+       "real": 0.5971344289928361,
+       "null_mean": 0.5413506110408766,
+       "null_ci95": [
+        0.5152338811630847,
+        0.5685840707964601
+       ],
+       "real_minus_null_mean": 0.055783817951959525,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Zazu": {
+       "real": 0.5777777777777777,
+       "null_mean": 0.5828122977346278,
+       "null_ci95": [
+        0.5658549083063646,
+        0.6026564185544768
+       ],
+       "real_minus_null_mean": -0.005034519956850114,
+       "p_two_sided": 0.6732673267326733
+      }
+     }
+    },
+    "100-0": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.5927689531777677,
+     "real_group_sem": 0.012082869674268571,
+     "null_group_mean": 0.5724661530457109,
+     "null_group_ci95": [
+      0.5590974141563655,
+      0.5879687874326139
+     ],
+     "real_minus_null_group": 0.020302800132056764,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 2,
+     "n_animals_real_above_null_mean": 3,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.5647687488483508,
+       "null_mean": 0.5962778699097107,
+       "null_ci95": [
+        0.5754007739082366,
+        0.6192371475953564
+       ],
+       "real_minus_null_mean": -0.031509121061359835,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.5633106856084003,
+       "null_mean": 0.4806624459542928,
+       "null_ci95": [
+        0.45487569487337864,
+        0.49968730697961705
+       ],
+       "real_minus_null_mean": 0.08264823965410745,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.6117874930824571,
+       "null_mean": 0.5844465965688986,
+       "null_ci95": [
+        0.5588821250691753,
+        0.6126314333148866
+       ],
+       "real_minus_null_mean": 0.02734089651355842,
+       "p_two_sided": 0.09900990099009901
+      },
+      "Sunflower": {
+       "real": 0.6211430104641803,
+       "null_mean": 0.5930077810571506,
+       "null_ci95": [
+        0.5664408371344245,
+        0.6214649852428226
+       ],
+       "real_minus_null_mean": 0.028135229407029727,
+       "p_two_sided": 0.07920792079207921
+      },
+      "Zazu": {
+       "real": 0.6028348278854498,
+       "null_mean": 0.6079360717385017,
+       "null_ci95": [
+        0.5886245299392536,
+        0.6268115417992479
+       ],
+       "real_minus_null_mean": -0.0051012438530518844,
+       "p_two_sided": 0.6336633663366337
+      }
+     }
+    },
+    "90-10 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.09077150586421454,
+     "real_group_sem": 0.017061417178508464,
+     "null_group_mean": 0.07799051252544356,
+     "null_group_ci95": [
+      0.06562866841775955,
+      0.08912045055811788
+     ],
+     "real_minus_null_group": 0.012780993338770974,
+     "p_two_sided_group": 0.039603960396039604,
+     "n_animals_outside_own_null_ci95": 3,
+     "n_animals_real_above_null_mean": 4,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.07891019574748592,
+       "null_mean": 0.07465248425094875,
+       "null_ci95": [
+        0.0498861799445382,
+        0.09985997943266779
+       ],
+       "real_minus_null_mean": 0.00425771149653717,
+       "p_two_sided": 0.7326732673267327
+      },
+      "Knuckles": {
+       "real": 0.11274890614102295,
+       "null_mean": 0.06618675816333151,
+       "null_ci95": [
+        0.04590368882886237,
+        0.08597737346488124
+       ],
+       "real_minus_null_mean": 0.04656214797769144,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.07866228251010138,
+       "null_mean": 0.07049989299752225,
+       "null_ci95": [
+        0.03110539326846431,
+        0.10921663756002936
+       ],
+       "real_minus_null_mean": 0.008162389512579124,
+       "p_two_sided": 0.7524752475247525
+      },
+      "Sunflower": {
+       "real": 0.1420150760632642,
+       "null_mean": 0.095835387788427,
+       "null_ci95": [
+        0.06685850829559246,
+        0.12323463593891858
+       ],
+       "real_minus_null_mean": 0.04617968827483719,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Zazu": {
+       "real": 0.04152106885919826,
+       "null_mean": 0.08277803942698822,
+       "null_ci95": [
+        0.05498338361211167,
+        0.1104256982763304
+       ],
+       "real_minus_null_mean": -0.04125697056778996,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "100-0 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.11107352879171761,
+     "real_group_sem": 0.02122400267762382,
+     "null_group_mean": 0.11731322505618869,
+     "null_group_ci95": [
+      0.10325048235658207,
+      0.13289934142629195
+     ],
+     "real_minus_null_group": -0.006239696264471073,
+     "p_two_sided_group": 0.45544554455445546,
+     "n_animals_outside_own_null_ci95": 3,
+     "n_animals_real_above_null_mean": 3,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.05709227573744935,
+       "null_mean": 0.1225116806996584,
+       "null_ci95": [
+        0.09676375581755192,
+        0.14806416577027884
+       ],
+       "real_minus_null_mean": -0.06541940496220905,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.14145515941068354,
+       "null_mean": 0.09280562358029608,
+       "null_ci95": [
+        0.06362103282346109,
+        0.12161086230148543
+       ],
+       "real_minus_null_mean": 0.04864953583038746,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.12421843230897639,
+       "null_mean": 0.11585444976542593,
+       "null_ci95": [
+        0.08442100821194784,
+        0.14904076283627338
+       ],
+       "real_minus_null_mean": 0.00836398254355046,
+       "p_two_sided": 0.6138613861386139
+      },
+      "Sunflower": {
+       "real": 0.1660236575346084,
+       "null_mean": 0.14749255780470097,
+       "null_ci95": [
+        0.12057791547391021,
+        0.17775599684729937
+       ],
+       "real_minus_null_mean": 0.018531099729907435,
+       "p_two_sided": 0.297029702970297
+      },
+      "Zazu": {
+       "real": 0.06657811896687038,
+       "null_mean": 0.10790181343086198,
+       "null_ci95": [
+        0.08062154763977569,
+        0.1330818625400518
+       ],
+       "real_minus_null_mean": -0.0413236944639916,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    }
+   }
+  },
+  "Exploration": {
+   "excluding_post_reversal": {
+    "80-20": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.26425542259125945,
+     "real_group_sem": 0.03297851992743266,
+     "null_group_mean": 0.27130205267830454,
+     "null_group_ci95": [
+      0.2601730086219011,
+      0.28194369774427425
+     ],
+     "real_minus_null_group": -0.0070466300870450915,
+     "p_two_sided_group": 0.21782178217821782,
+     "n_animals_outside_own_null_ci95": 0,
+     "n_animals_real_above_null_mean": 1,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.2113793494276323,
+       "null_mean": 0.22298877932675962,
+       "null_ci95": [
+        0.2062677093958971,
+        0.23894366995353053
+       ],
+       "real_minus_null_mean": -0.011609429899127305,
+       "p_two_sided": 0.19801980198019803
+      },
+      "Knuckles": {
+       "real": 0.35207823960880197,
+       "null_mean": 0.36249785237560295,
+       "null_ci95": [
+        0.3469735016189784,
+        0.3787038260754642
+       ],
+       "real_minus_null_mean": -0.010419612766800979,
+       "p_two_sided": 0.2376237623762376
+      },
+      "Sonic": {
+       "real": 0.20760614743422767,
+       "null_mean": 0.2147290961187809,
+       "null_ci95": [
+        0.195861552487627,
+        0.23355040375097683
+       ],
+       "real_minus_null_mean": -0.0071229486845532375,
+       "p_two_sided": 0.5148514851485149
+      },
+      "Sunflower": {
+       "real": 0.3375498180557962,
+       "null_mean": 0.336790850805753,
+       "null_ci95": [
+        0.3222556749263559,
+        0.3507537688442211
+       ],
+       "real_minus_null_mean": 0.0007589672500432076,
+       "p_two_sided": 1.0
+      },
+      "Zazu": {
+       "real": 0.21266355842983908,
+       "null_mean": 0.21950368476462626,
+       "null_ci95": [
+        0.19893969017897428,
+        0.2365919687171003
+       ],
+       "real_minus_null_mean": -0.006840126334787172,
+       "p_two_sided": 0.5346534653465347
+      }
+     }
+    },
+    "90-10": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.19952185007823336,
+     "real_group_sem": 0.02177762338285228,
+     "null_group_mean": 0.22148431359452875,
+     "null_group_ci95": [
+      0.20923858562108177,
+      0.23333118554062593
+     ],
+     "real_minus_null_group": -0.021962463516295383,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 1,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.15342258691427338,
+       "null_mean": 0.1796026776074282,
+       "null_ci95": [
+        0.16461347441157417,
+        0.1931035413517599
+       ],
+       "real_minus_null_mean": -0.02618009069315483,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.2619047619047619,
+       "null_mean": 0.31847947454844006,
+       "null_ci95": [
+        0.29658045977011493,
+        0.3397249589490968
+       ],
+       "real_minus_null_mean": -0.05657471264367814,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.19266802443991854,
+       "null_mean": 0.17561303462321798,
+       "null_ci95": [
+        0.14960285132382892,
+        0.2004276985743381
+       ],
+       "real_minus_null_mean": 0.01705498981670056,
+       "p_two_sided": 0.25742574257425743
+      },
+      "Sunflower": {
+       "real": 0.23589886079466518,
+       "null_mean": 0.2653459294248402,
+       "null_ci95": [
+        0.23751041956098914,
+        0.29427618782995274
+       ],
+       "real_minus_null_mean": -0.029447068630175016,
+       "p_two_sided": 0.0594059405940594
+      },
+      "Zazu": {
+       "real": 0.15371501633754794,
+       "null_mean": 0.16838045176871713,
+       "null_ci95": [
+        0.15501846853246198,
+        0.1840389259838045
+       ],
+       "real_minus_null_mean": -0.014665435431169188,
+       "p_two_sided": 0.0594059405940594
+      }
+     }
+    },
+    "100-0": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.13323091366075082,
+     "real_group_sem": 0.016378434894337192,
+     "null_group_mean": 0.15286625024274716,
+     "null_group_ci95": [
+      0.14052832240539007,
+      0.16670940750862753
+     ],
+     "real_minus_null_group": -0.019635336581996343,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 2,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.1333179829610868,
+       "null_mean": 0.1216279069767442,
+       "null_ci95": [
+        0.10137577711259498,
+        0.14167626064932073
+       ],
+       "real_minus_null_mean": 0.011690075984342602,
+       "p_two_sided": 0.27722772277227725
+      },
+      "Knuckles": {
+       "real": 0.17689675991145098,
+       "null_mean": 0.256586838398068,
+       "null_ci95": [
+        0.23534413362849668,
+        0.2799657878848863
+       ],
+       "real_minus_null_mean": -0.07969007848661702,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.12976313079299692,
+       "null_mean": 0.11418812221077927,
+       "null_ci95": [
+        0.09446446961894954,
+        0.1368262959148644
+       ],
+       "real_minus_null_mean": 0.01557500858221765,
+       "p_two_sided": 0.13861386138613863
+      },
+      "Sunflower": {
+       "real": 0.14938488576449913,
+       "null_mean": 0.17086467486818982,
+       "null_ci95": [
+        0.1465992970123023,
+        0.19772407732864675
+       ],
+       "real_minus_null_mean": -0.021479789103690694,
+       "p_two_sided": 0.07920792079207921
+      },
+      "Zazu": {
+       "real": 0.07679180887372014,
+       "null_mean": 0.1010637087599545,
+       "null_ci95": [
+        0.08693117178612059,
+        0.11681835419036783
+       ],
+       "real_minus_null_mean": -0.024271899886234363,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "90-10 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": -0.06473357251302606,
+     "real_group_sem": 0.015114662742315646,
+     "null_group_mean": -0.04981773908377583,
+     "null_group_ci95": [
+      -0.06121346160776822,
+      -0.039475324657716256
+     ],
+     "real_minus_null_group": -0.014915833429250222,
+     "p_two_sided_group": 0.039603960396039604,
+     "n_animals_outside_own_null_ci95": 2,
+     "n_animals_real_above_null_mean": 1,
+     "per_animal": {
+      "Fiona": {
+       "real": -0.057956762513358934,
+       "null_mean": -0.04338610171933142,
+       "null_ci95": [
+        -0.06787048891399616,
+        -0.02822498539072356
+       ],
+       "real_minus_null_mean": -0.014570660794027517,
+       "p_two_sided": 0.13861386138613863
+      },
+      "Knuckles": {
+       "real": -0.09017347770404005,
+       "null_mean": -0.04401837782716292,
+       "null_ci95": [
+        -0.06661896184428011,
+        -0.020255457711195027
+       ],
+       "real_minus_null_mean": -0.04615509987687713,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": -0.014938122994309133,
+       "null_mean": -0.03911606149556301,
+       "null_ci95": [
+        -0.06914026851654873,
+        -0.0100905939630197
+       ],
+       "real_minus_null_mean": 0.024177938501253875,
+       "p_two_sided": 0.1188118811881188
+      },
+      "Sunflower": {
+       "real": -0.10165095726113102,
+       "null_mean": -0.07144492138091267,
+       "null_ci95": [
+        -0.09940217791393469,
+        -0.04321843297313619
+       ],
+       "real_minus_null_mean": -0.03020603588021835,
+       "p_two_sided": 0.039603960396039604
+      },
+      "Zazu": {
+       "real": -0.05894854209229114,
+       "null_mean": -0.0511232329959091,
+       "null_ci95": [
+        -0.07346752813124978,
+        -0.031271162015909876
+       ],
+       "real_minus_null_mean": -0.007825309096382037,
+       "p_two_sided": 0.5148514851485149
+      }
+     }
+    },
+    "100-0 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": -0.13102450893050863,
+     "real_group_sem": 0.023314938743870903,
+     "null_group_mean": -0.11843580243555739,
+     "null_group_ci95": [
+      -0.13239282302062894,
+      -0.1039519917339714
+     ],
+     "real_minus_null_group": -0.012588706494951238,
+     "p_two_sided_group": 0.09900990099009901,
+     "n_animals_outside_own_null_ci95": 2,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": -0.07806136646654552,
+       "null_mean": -0.10136087235001544,
+       "null_ci95": [
+        -0.12327915333067194,
+        -0.08224772118608951
+       ],
+       "real_minus_null_mean": 0.02329950588346992,
+       "p_two_sided": 0.039603960396039604
+      },
+      "Knuckles": {
+       "real": -0.17518147969735098,
+       "null_mean": -0.10591101397753495,
+       "null_ci95": [
+        -0.129220968790616,
+        -0.07773774584742192
+       ],
+       "real_minus_null_mean": -0.06927046571981603,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": -0.07784301664123075,
+       "null_mean": -0.10054097390800167,
+       "null_ci95": [
+        -0.12819938210715598,
+        -0.07654418216853483
+       ],
+       "real_minus_null_mean": 0.022697957266770916,
+       "p_two_sided": 0.1188118811881188
+      },
+      "Sunflower": {
+       "real": -0.18816493229129708,
+       "null_mean": -0.1659261759375631,
+       "null_ci95": [
+        -0.19461010205259374,
+        -0.13865189455549976
+       ],
+       "real_minus_null_mean": -0.022238756353733985,
+       "p_two_sided": 0.1782178217821782
+      },
+      "Zazu": {
+       "real": -0.13587174955611894,
+       "null_mean": -0.11843997600467177,
+       "null_ci95": [
+        -0.1366361750276458,
+        -0.09758727593424053
+       ],
+       "real_minus_null_mean": -0.017431773551447177,
+       "p_two_sided": 0.1188118811881188
+      }
+     }
+    }
+   },
+   "all_trials": {
+    "80-20": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.2587099037528782,
+     "real_group_sem": 0.03133946536371073,
+     "null_group_mean": 0.2613195538093384,
+     "null_group_ci95": [
+      0.2509886943537137,
+      0.27194791853888745
+     ],
+     "real_minus_null_group": -0.0026096500564601888,
+     "p_two_sided_group": 0.693069306930693,
+     "n_animals_outside_own_null_ci95": 0,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.20893730165537353,
+       "null_mean": 0.21652886182348396,
+       "null_ci95": [
+        0.2019041084141007,
+        0.2331589330131229
+       ],
+       "real_minus_null_mean": -0.007591560168110439,
+       "p_two_sided": 0.39603960396039606
+      },
+      "Knuckles": {
+       "real": 0.34433421406849796,
+       "null_mean": 0.3470756269006432,
+       "null_ci95": [
+        0.3328555760506506,
+        0.3629393289795104
+       ],
+       "real_minus_null_mean": -0.0027414128321452402,
+       "p_two_sided": 0.8118811881188119
+      },
+      "Sonic": {
+       "real": 0.21083267561168115,
+       "null_mean": 0.2089828334648777,
+       "null_ci95": [
+        0.1921517363851618,
+        0.22405288082083663
+       ],
+       "real_minus_null_mean": 0.0018498421468034487,
+       "p_two_sided": 0.9108910891089109
+      },
+      "Sunflower": {
+       "real": 0.32583678569080027,
+       "null_mean": 0.3225613204445322,
+       "null_ci95": [
+        0.3100069047149339,
+        0.33614947063852174
+       ],
+       "real_minus_null_mean": 0.0032754652462680944,
+       "p_two_sided": 0.5742574257425742
+      },
+      "Zazu": {
+       "real": 0.20360854173803813,
+       "null_mean": 0.21144912641315522,
+       "null_ci95": [
+        0.1932254196642686,
+        0.2257251341783716
+       ],
+       "real_minus_null_mean": -0.007840584675117085,
+       "p_two_sided": 0.4158415841584158
+      }
+     }
+    },
+    "90-10": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.19361172159372111,
+     "real_group_sem": 0.021392065648584983,
+     "null_group_mean": 0.21041285781627164,
+     "null_group_ci95": [
+      0.2008498920901275,
+      0.22182905296494176
+     ],
+     "real_minus_null_group": -0.016801136222550528,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 3,
+     "n_animals_real_above_null_mean": 1,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.1499958905235473,
+       "null_mean": 0.1716257088846881,
+       "null_ci95": [
+        0.16004150571217227,
+        0.18383331963507846
+       ],
+       "real_minus_null_mean": -0.02162981836114078,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.2619784573480253,
+       "null_mean": 0.30141141512937975,
+       "null_ci95": [
+        0.28401634270149806,
+        0.3192738640584375
+       ],
+       "real_minus_null_mean": -0.03943295778135447,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.18625621890547264,
+       "null_mean": 0.1692195273631841,
+       "null_ci95": [
+        0.14567008706467663,
+        0.19466728855721394
+       ],
+       "real_minus_null_mean": 0.01703669154228854,
+       "p_two_sided": 0.21782178217821782
+      },
+      "Sunflower": {
+       "real": 0.2193426042983565,
+       "null_mean": 0.25050990307627474,
+       "null_ci95": [
+        0.22709650231774126,
+        0.2768963337547408
+       ],
+       "real_minus_null_mean": -0.03116729877791824,
+       "p_two_sided": 0.039603960396039604
+      },
+      "Zazu": {
+       "real": 0.15048543689320387,
+       "null_mean": 0.15929773462783173,
+       "null_ci95": [
+        0.14771574973031285,
+        0.17202265372168282
+       ],
+       "real_minus_null_mean": -0.008812297734627855,
+       "p_two_sided": 0.21782178217821782
+      }
+     }
+    },
+    "100-0": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.12402690745903644,
+     "real_group_sem": 0.014555429598330116,
+     "null_group_mean": 0.1375468505137489,
+     "null_group_ci95": [
+      0.12731962477042097,
+      0.14990177323986678
+     ],
+     "real_minus_null_group": -0.013519943054712463,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 3,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.12843191450156624,
+       "null_mean": 0.11055831951354342,
+       "null_ci95": [
+        0.0937718813340704,
+        0.12608255021190343
+       ],
+       "real_minus_null_mean": 0.017873594988022823,
+       "p_two_sided": 0.0594059405940594
+      },
+      "Knuckles": {
+       "real": 0.16306361951822113,
+       "null_mean": 0.23080296479308213,
+       "null_ci95": [
+        0.20978999382334773,
+        0.2534280420012353
+       ],
+       "real_minus_null_mean": -0.067739345274861,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.11842833425567238,
+       "null_mean": 0.10570282235749864,
+       "null_ci95": [
+        0.08901494189263974,
+        0.12549114554510238
+       ],
+       "real_minus_null_mean": 0.012725511898173739,
+       "p_two_sided": 0.13861386138613863
+      },
+      "Sunflower": {
+       "real": 0.1363026562919238,
+       "null_mean": 0.15238261336195333,
+       "null_ci95": [
+        0.13074188355245506,
+        0.17459753152669705
+       ],
+       "real_minus_null_mean": -0.016079957070029516,
+       "p_two_sided": 0.2376237623762376
+      },
+      "Zazu": {
+       "real": 0.07390801272779866,
+       "null_mean": 0.08828753254266707,
+       "null_ci95": [
+        0.0759039629736766,
+        0.10068701185999421
+       ],
+       "real_minus_null_mean": -0.014379519814868402,
+       "p_two_sided": 0.0594059405940594
+      }
+     }
+    },
+    "90-10 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": -0.06509818215915708,
+     "real_group_sem": 0.0138469692931572,
+     "null_group_mean": -0.05090669599306675,
+     "null_group_ci95": [
+      -0.06111270949920106,
+      -0.04139654134094286
+     ],
+     "real_minus_null_group": -0.014191486166090332,
+     "p_two_sided_group": 0.039603960396039604,
+     "n_animals_outside_own_null_ci95": 2,
+     "n_animals_real_above_null_mean": 1,
+     "per_animal": {
+      "Fiona": {
+       "real": -0.058941411131826216,
+       "null_mean": -0.04490315293879592,
+       "null_ci95": [
+        -0.06481501473197432,
+        -0.02903495143736616
+       ],
+       "real_minus_null_mean": -0.014038258193030298,
+       "p_two_sided": 0.1188118811881188
+      },
+      "Knuckles": {
+       "real": -0.08235575672047268,
+       "null_mean": -0.045664211771263376,
+       "null_ci95": [
+        -0.06384398536388966,
+        -0.02632451875608778
+       ],
+       "real_minus_null_mean": -0.03669154494920931,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": -0.024576456706208505,
+       "null_mean": -0.03976330610169358,
+       "null_ci95": [
+        -0.06831610004437166,
+        -0.013111834523122392
+       ],
+       "real_minus_null_mean": 0.015186849395485078,
+       "p_two_sided": 0.33663366336633666
+      },
+      "Sunflower": {
+       "real": -0.10649418139244377,
+       "null_mean": -0.07205141736825736,
+       "null_ci95": [
+        -0.0978202002837039,
+        -0.04707805150283025
+       ],
+       "real_minus_null_mean": -0.034442764024186404,
+       "p_two_sided": 0.039603960396039604
+      },
+      "Zazu": {
+       "real": -0.05312310484483426,
+       "null_mean": -0.05215139178532347,
+       "null_ci95": [
+        -0.06876372133915613,
+        -0.035041880503918654
+       ],
+       "real_minus_null_mean": -0.0009717130595107912,
+       "p_two_sided": 1.0
+      }
+     }
+    },
+    "100-0 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": -0.13468299629384176,
+     "real_group_sem": 0.022278435862874316,
+     "null_group_mean": -0.1237727032955895,
+     "null_group_ci95": [
+      -0.13537435475004286,
+      -0.11029480493742819
+     ],
+     "real_minus_null_group": -0.01091029299825226,
+     "p_two_sided_group": 0.07920792079207921,
+     "n_animals_outside_own_null_ci95": 2,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": -0.08050538715380728,
+       "null_mean": -0.10597054230994059,
+       "null_ci95": [
+        -0.1255509823852816,
+        -0.08768631784927354
+       ],
+       "real_minus_null_mean": 0.025465155156133304,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": -0.18127059455027683,
+       "null_mean": -0.11627266210756096,
+       "null_ci95": [
+        -0.13555900207882732,
+        -0.09390218905187082
+       ],
+       "real_minus_null_mean": -0.06499793244271587,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": -0.09240434135600877,
+       "null_mean": -0.10328001110737907,
+       "null_ci95": [
+        -0.12433132830145331,
+        -0.0833471197360611
+       ],
+       "real_minus_null_mean": 0.010875669751370304,
+       "p_two_sided": 0.49504950495049505
+      },
+      "Sunflower": {
+       "real": -0.18953412939887646,
+       "null_mean": -0.17017870708257882,
+       "null_ci95": [
+        -0.1960852859110592,
+        -0.14723412295352314
+       ],
+       "real_minus_null_mean": -0.019355422316297638,
+       "p_two_sided": 0.15841584158415842
+      },
+      "Zazu": {
+       "real": -0.12970052901023948,
+       "null_mean": -0.12316159387048814,
+       "null_ci95": [
+        -0.13954505720602245,
+        -0.10682810460586448
+       ],
+       "real_minus_null_mean": -0.006538935139751345,
+       "p_two_sided": 0.5148514851485149
+      }
+     }
+    }
+   }
+  },
+  "Left Bias": {
+   "excluding_post_reversal": {
+    "80-20": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.0924743230213024,
+     "real_group_sem": 0.026147280643053893,
+     "null_group_mean": 0.10964348882643028,
+     "null_group_ci95": [
+      0.10349348514529652,
+      0.11574927954377358
+     ],
+     "real_minus_null_group": -0.01716916580512788,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 0,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.15606936416184972,
+       "null_mean": 0.17508330499829994,
+       "null_ci95": [
+        0.16109883259662244,
+        0.1886744871358948
+       ],
+       "real_minus_null_mean": -0.01901394083645022,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.08656578338729928,
+       "null_mean": 0.11308993590167185,
+       "null_ci95": [
+        0.10367078570012556,
+        0.12377750611246943
+       ],
+       "real_minus_null_mean": -0.026524152514372568,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.1476947121646262,
+       "null_mean": 0.16744594946600672,
+       "null_ci95": [
+        0.15086936702266215,
+        0.18637014847616562
+       ],
+       "real_minus_null_mean": -0.01975123730138051,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": 0.026771789984404784,
+       "null_mean": 0.03152140010396812,
+       "null_ci95": [
+        0.026165309305146423,
+        0.03827109686362848
+       ],
+       "real_minus_null_mean": -0.004749610119563333,
+       "p_two_sided": 0.13861386138613863
+      },
+      "Zazu": {
+       "real": 0.04526996540833208,
+       "null_mean": 0.06107685366220484,
+       "null_ci95": [
+        0.0494021657392089,
+        0.07279290118814859
+       ],
+       "real_minus_null_mean": -0.01580688825387276,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "90-10": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.0632859560577183,
+     "real_group_sem": 0.017142313636778626,
+     "null_group_mean": 0.08319182408314556,
+     "null_group_ci95": [
+      0.07444886129862459,
+      0.0914808533748889
+     ],
+     "real_minus_null_group": -0.01990586802542725,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 1,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.08486288058734615,
+       "null_mean": 0.13582271647592312,
+       "null_ci95": [
+        0.12182843878212049,
+        0.14970578708702223
+       ],
+       "real_minus_null_mean": -0.05095983588857697,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.08341543513957307,
+       "null_mean": 0.0873793103448276,
+       "null_ci95": [
+        0.07495484400656814,
+        0.10465517241379309
+       ],
+       "real_minus_null_mean": -0.003963875205254527,
+       "p_two_sided": 0.5742574257425742
+      },
+      "Sonic": {
+       "real": 0.039511201629327905,
+       "null_mean": 0.13619144602851324,
+       "null_ci95": [
+        0.10462321792260693,
+        0.16477596741344197
+       ],
+       "real_minus_null_mean": -0.09668024439918534,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": 0.008057793831619895,
+       "null_mean": 0.018644067796610167,
+       "null_ci95": [
+        0.011801889413726036,
+        0.02639622117254793
+       ],
+       "real_minus_null_mean": -0.010586273964990272,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Zazu": {
+       "real": 0.10058246910072453,
+       "null_mean": 0.03792157976985367,
+       "null_ci95": [
+        0.02961713311549936,
+        0.04661883790311123
+       ],
+       "real_minus_null_mean": 0.06266088933087086,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "100-0": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.09251195021138266,
+     "real_group_sem": 0.015750314286734797,
+     "null_group_mean": 0.0856309255180696,
+     "null_group_ci95": [
+      0.07582032817970669,
+      0.09472987355070207
+     ],
+     "real_minus_null_group": 0.006881024693313059,
+     "p_two_sided_group": 0.1782178217821782,
+     "n_animals_outside_own_null_ci95": 3,
+     "n_animals_real_above_null_mean": 4,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.147363573566659,
+       "null_mean": 0.13395118581625604,
+       "null_ci95": [
+        0.11485148514851486,
+        0.15176145521528897
+       ],
+       "real_minus_null_mean": 0.01341238775040296,
+       "p_two_sided": 0.2376237623762376
+      },
+      "Knuckles": {
+       "real": 0.10605755685248541,
+       "null_mean": 0.09425236466089755,
+       "null_ci95": [
+        0.07938720064399275,
+        0.11130006037432079
+       ],
+       "real_minus_null_mean": 0.011805192191587863,
+       "p_two_sided": 0.15841584158415842
+      },
+      "Sonic": {
+       "real": 0.0789564023343632,
+       "null_mean": 0.13409886714727087,
+       "null_ci95": [
+        0.1131050463439753,
+        0.16020425677995193
+       ],
+       "real_minus_null_mean": -0.055142464812907674,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": 0.05869947275922671,
+       "null_mean": 0.02191212653778559,
+       "null_ci95": [
+        0.014024604569420035,
+        0.031985940246045695
+       ],
+       "real_minus_null_mean": 0.03678734622144112,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Zazu": {
+       "real": 0.071482745544179,
+       "null_mean": 0.04394008342813804,
+       "null_ci95": [
+        0.03289249146757679,
+        0.05387751232461129
+       ],
+       "real_minus_null_mean": 0.027542662116040957,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "90-10 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": -0.0291883669635841,
+     "real_group_sem": 0.028225735451527328,
+     "null_group_mean": -0.026451664743284736,
+     "null_group_ci95": [
+      -0.034873893585719955,
+      -0.01880131373243723
+     ],
+     "real_minus_null_group": -0.002736702220299366,
+     "p_two_sided_group": 0.5544554455445545,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": -0.07120648357450357,
+       "null_mean": -0.03926058852237677,
+       "null_ci95": [
+        -0.05585563993697104,
+        -0.02030083172225632
+       ],
+       "real_minus_null_mean": -0.0319458950521268,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": -0.003150348247726212,
+       "null_mean": -0.02571062555684426,
+       "null_ci95": [
+        -0.03792845500058214,
+        -0.011497506455351504
+       ],
+       "real_minus_null_mean": 0.022560277309118047,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": -0.1081835105352983,
+       "null_mean": -0.03125450343749354,
+       "null_ci95": [
+        -0.06249509270542598,
+        -0.0005633136493348543
+       ],
+       "real_minus_null_mean": -0.07692900709780476,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": -0.01871399615278489,
+       "null_mean": -0.01287733230735795,
+       "null_ci95": [
+        -0.021727636154346766,
+        -0.0041761513780397665
+       ],
+       "real_minus_null_mean": -0.005836663845426939,
+       "p_two_sided": 0.13861386138613863
+      },
+      "Zazu": {
+       "real": 0.055312503692392455,
+       "null_mean": -0.023155273892351173,
+       "null_ci95": [
+        -0.03577655599100651,
+        -0.01225597545813496
+       ],
+       "real_minus_null_mean": 0.07846777758474363,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "100-0 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 3.762719008024856e-05,
+     "real_group_sem": 0.018556878713592195,
+     "null_group_mean": -0.024012563308360678,
+     "null_group_ci95": [
+      -0.03320192779052659,
+      -0.015938711891560414
+     ],
+     "real_minus_null_group": 0.024050190498440926,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 5,
+     "n_animals_real_above_null_mean": 4,
+     "per_animal": {
+      "Fiona": {
+       "real": -0.008705790595190721,
+       "null_mean": -0.041132119182043854,
+       "null_ci95": [
+        -0.06708595861365313,
+        -0.018643217602957212
+       ],
+       "real_minus_null_mean": 0.03242632858685313,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.01949177346518613,
+       "null_mean": -0.01883757124077428,
+       "null_ci95": [
+        -0.03665866946401863,
+        -0.0007701998076304226
+       ],
+       "real_minus_null_mean": 0.03832934470596041,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": -0.06873830983026301,
+       "null_mean": -0.03334708231873591,
+       "null_ci95": [
+        -0.06078136005816682,
+        -0.0026003974154715274
+       ],
+       "real_minus_null_mean": -0.035391227511527096,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": 0.03192768277482193,
+       "null_mean": -0.00960927356618253,
+       "null_ci95": [
+        -0.020424014959958266,
+        0.0025081409715080423
+       ],
+       "real_minus_null_mean": 0.04153695634100446,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Zazu": {
+       "real": 0.026212780135846915,
+       "null_mean": -0.017136770234066803,
+       "null_ci95": [
+        -0.02988429933749921,
+        -0.003158155802295899
+       ],
+       "real_minus_null_mean": 0.04334955036991372,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    }
+   },
+   "all_trials": {
+    "80-20": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.1372887021013807,
+     "real_group_sem": 0.028982200408540472,
+     "null_group_mean": 0.15243506298587456,
+     "null_group_ci95": [
+      0.14667014470148065,
+      0.15832086635348427
+     ],
+     "real_minus_null_group": -0.015146360884493865,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 5,
+     "n_animals_real_above_null_mean": 0,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.21125310918603654,
+       "null_mean": 0.22610258169654343,
+       "null_ci95": [
+        0.21321082425593962,
+        0.23798996483403378
+       ],
+       "real_minus_null_mean": -0.01484947251050689,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.13131262774814298,
+       "null_mean": 0.1560277182312179,
+       "null_ci95": [
+        0.14646418066703226,
+        0.1653858617079615
+       ],
+       "real_minus_null_mean": -0.02471509048307491,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.19317284925019731,
+       "null_mean": 0.2092955801104973,
+       "null_ci95": [
+        0.1938807221783741,
+        0.22648234017363852
+       ],
+       "real_minus_null_mean": -0.016122730860299972,
+       "p_two_sided": 0.0594059405940594
+      },
+      "Sunflower": {
+       "real": 0.059577826001183665,
+       "null_mean": 0.06609258893930427,
+       "null_ci95": [
+        0.059972381140264354,
+        0.0736453606891563
+       ],
+       "real_minus_null_mean": -0.006514762938120602,
+       "p_two_sided": 0.0594059405940594
+      },
+      "Zazu": {
+       "real": 0.09112709832134293,
+       "null_mean": 0.10465684595180998,
+       "null_ci95": [
+        0.09226904190932968,
+        0.11603288797533401
+       ],
+       "real_minus_null_mean": -0.013529747630467048,
+       "p_two_sided": 0.039603960396039604
+      }
+     }
+    },
+    "90-10": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.11489064993869354,
+     "real_group_sem": 0.02024982719361454,
+     "null_group_mean": 0.13735523848851605,
+     "null_group_ci95": [
+      0.12802220192816313,
+      0.14497548630777515
+     ],
+     "real_minus_null_group": -0.022464588549822515,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 1,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.14785896276814334,
+       "null_mean": 0.19890770115887235,
+       "null_ci95": [
+        0.18557984712747597,
+        0.2132058025807512
+       ],
+       "real_minus_null_mean": -0.051048738390729015,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.1363129874953572,
+       "null_mean": 0.14226321654079485,
+       "null_ci95": [
+        0.1314008914200817,
+        0.15632351120465518
+       ],
+       "real_minus_null_mean": -0.005950229045437655,
+       "p_two_sided": 0.33663366336633666
+      },
+      "Sonic": {
+       "real": 0.08830845771144279,
+       "null_mean": 0.1845491293532338,
+       "null_ci95": [
+        0.1581467661691542,
+        0.20900186567164178
+       ],
+       "real_minus_null_mean": -0.09624067164179102,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": 0.0482511588706279,
+       "null_mean": 0.06333122629582807,
+       "null_ci95": [
+        0.05181205225453013,
+        0.0728244837758112
+       ],
+       "real_minus_null_mean": -0.015080067425200176,
+       "p_two_sided": 0.0594059405940594
+      },
+      "Zazu": {
+       "real": 0.15372168284789645,
+       "null_mean": 0.09772491909385116,
+       "null_ci95": [
+        0.08885652642934196,
+        0.1062621359223301
+       ],
+       "real_minus_null_mean": 0.05599676375404529,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "100-0": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.1554744293311165,
+     "real_group_sem": 0.014059843366071665,
+     "null_group_mean": 0.1531686786830426,
+     "null_group_ci95": [
+      0.14484500724195623,
+      0.1613212965639166
+     ],
+     "real_minus_null_group": 0.0023057506480738954,
+     "p_two_sided_group": 0.6732673267326733,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 3,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.19789939192924266,
+       "null_mean": 0.19891284319145022,
+       "null_ci95": [
+        0.18167495854063018,
+        0.21337755666113875
+       ],
+       "real_minus_null_mean": -0.0010134512622075598,
+       "p_two_sided": 0.9108910891089109
+      },
+      "Knuckles": {
+       "real": 0.17835083384805436,
+       "null_mean": 0.1615426189005559,
+       "null_ci95": [
+        0.1478497529339098,
+        0.17804200123533045
+       ],
+       "real_minus_null_mean": 0.016808214947498457,
+       "p_two_sided": 0.0594059405940594
+      },
+      "Sonic": {
+       "real": 0.13281682346430548,
+       "null_mean": 0.1907443276148312,
+       "null_ci95": [
+        0.17279330381848368,
+        0.21129634753735474
+       ],
+       "real_minus_null_mean": -0.05792750415052572,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": 0.12396028977730078,
+       "null_mean": 0.09054467400053663,
+       "null_ci95": [
+        0.08008451837939362,
+        0.1025355513818084
+       ],
+       "real_minus_null_mean": 0.03341561577676415,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Zazu": {
+       "real": 0.1443448076366792,
+       "null_mean": 0.12409892970783916,
+       "null_ci95": [
+        0.11396442001735609,
+        0.13402878218108186
+       ],
+       "real_minus_null_mean": 0.020245877928840042,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "90-10 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": -0.02239805216268715,
+     "real_group_sem": 0.02879094797620777,
+     "null_group_mean": -0.015079824497358521,
+     "null_group_ci95": [
+      -0.02144019066373934,
+      -0.00881705694472307
+     ],
+     "real_minus_null_group": -0.007318227665328629,
+     "p_two_sided_group": 0.0594059405940594,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": -0.0633941464178932,
+       "null_mean": -0.027194880537671086,
+       "null_ci95": [
+        -0.041341522744346645,
+        -0.011271479169656378
+       ],
+       "real_minus_null_mean": -0.03619926588022212,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.005000359747214217,
+       "null_mean": -0.01376450169042306,
+       "null_ci95": [
+        -0.025813219425376847,
+        -0.0005970337856178161
+       ],
+       "real_minus_null_mean": 0.018764861437637274,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": -0.10486439153875453,
+       "null_mean": -0.024746450757263404,
+       "null_ci95": [
+        -0.052895950888807754,
+        0.0026511275017964495
+       ],
+       "real_minus_null_mean": -0.08011794078149112,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": -0.011326667130555766,
+       "null_mean": -0.002761362643476201,
+       "null_ci95": [
+        -0.013958192368824758,
+        0.008091828344073036
+       ],
+       "real_minus_null_mean": -0.008565304487079565,
+       "p_two_sided": 0.2376237623762376
+      },
+      "Zazu": {
+       "real": 0.06259458452655352,
+       "null_mean": -0.006931926857958848,
+       "null_ci95": [
+        -0.02000901359356343,
+        0.00468190218975998
+       ],
+       "real_minus_null_mean": 0.06952651138451237,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "100-0 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.018185727229735812,
+     "real_group_sem": 0.02383000975516194,
+     "null_group_mean": 0.0007336156971680446,
+     "null_group_ci95": [
+      -0.00702910940010042,
+      0.008690005792042408
+     ],
+     "real_minus_null_group": 0.017452111532567767,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 4,
+     "per_animal": {
+      "Fiona": {
+       "real": -0.013353717256793879,
+       "null_mean": -0.027189738505093285,
+       "null_ci95": [
+        -0.04890919631890138,
+        -0.00859689316803355
+       ],
+       "real_minus_null_mean": 0.013836021248299406,
+       "p_two_sided": 0.13861386138613863
+      },
+      "Knuckles": {
+       "real": 0.047038206099911384,
+       "null_mean": 0.005514900669337991,
+       "null_ci95": [
+        -0.011044496022096163,
+        0.02235560324036065
+       ],
+       "real_minus_null_mean": 0.04152330543057339,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": -0.06035602578589183,
+       "null_mean": -0.018551252495666023,
+       "null_ci95": [
+        -0.04420050839299418,
+        0.007071211162937766
+       ],
+       "real_minus_null_mean": -0.041804773290225805,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": 0.06438246377611712,
+       "null_mean": 0.02445208506123235,
+       "null_ci95": [
+        0.014348663605467868,
+        0.04149909541856059
+       ],
+       "real_minus_null_mean": 0.039930378714884765,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Zazu": {
+       "real": 0.05321770931533627,
+       "null_mean": 0.019442083756029186,
+       "null_ci95": [
+        0.005720656748703274,
+        0.032938289642677365
+       ],
+       "real_minus_null_mean": 0.03377562555930709,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    }
+   }
+  },
+  "Right Bias": {
+   "excluding_post_reversal": {
+    "80-20": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.07548769405348783,
+     "real_group_sem": 0.013232372032105543,
+     "null_group_mean": 0.08312027432850605,
+     "null_group_ci95": [
+      0.07769044726194979,
+      0.08926379086440113
+     ],
+     "real_minus_null_group": -0.0076325802750182165,
+     "p_two_sided_group": 0.019801980198019802,
+     "n_animals_outside_own_null_ci95": 2,
+     "n_animals_real_above_null_mean": 1,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.03513544145982092,
+       "null_mean": 0.04149948996939816,
+       "null_ci95": [
+        0.03415788280630171,
+        0.049206619063810485
+       ],
+       "real_minus_null_mean": -0.006364048509577239,
+       "p_two_sided": 0.19801980198019803
+      },
+      "Knuckles": {
+       "real": 0.0617855018833014,
+       "null_mean": 0.06725897046190445,
+       "null_ci95": [
+        0.059654397673957575,
+        0.07518337408312957
+       ],
+       "real_minus_null_mean": -0.00547346857860305,
+       "p_two_sided": 0.2376237623762376
+      },
+      "Sonic": {
+       "real": 0.07202396457410784,
+       "null_mean": 0.06970304766866373,
+       "null_ci95": [
+        0.05994725188851264,
+        0.0846704871060172
+       ],
+       "real_minus_null_mean": 0.0023209169054441148,
+       "p_two_sided": 0.6534653465346535
+      },
+      "Sunflower": {
+       "real": 0.10110899324207243,
+       "null_mean": 0.11157511696413099,
+       "null_ci95": [
+        0.10148371166175706,
+        0.12164702824467163
+       ],
+       "real_minus_null_mean": -0.01046612372205856,
+       "p_two_sided": 0.0594059405940594
+      },
+      "Zazu": {
+       "real": 0.10738456910813657,
+       "null_mean": 0.12556474657843286,
+       "null_ci95": [
+        0.11361482929763875,
+        0.13920138366671678
+       ],
+       "real_minus_null_mean": -0.018180177470296294,
+       "p_two_sided": 0.039603960396039604
+      }
+     }
+    },
+    "90-10": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.06023030811732433,
+     "real_group_sem": 0.01250485039205604,
+     "null_group_mean": 0.058293381067867474,
+     "null_group_ci95": [
+      0.051364174071726935,
+      0.06500388189150479
+     ],
+     "real_minus_null_group": 0.0019369270494568533,
+     "p_two_sided_group": 0.6336633663366337,
+     "n_animals_outside_own_null_ci95": 5,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.05506370114446124,
+       "null_mean": 0.026331245951198446,
+       "null_ci95": [
+        0.020867523213128913,
+        0.03185057223061974
+       ],
+       "real_minus_null_mean": 0.028732455193262795,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.02528735632183908,
+       "null_mean": 0.049155993431855505,
+       "null_ci95": [
+        0.03947865353037767,
+        0.060513136288998355
+       ],
+       "real_minus_null_mean": -0.023868637110016425,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.1034623217922607,
+       "null_mean": 0.049751527494908354,
+       "null_ci95": [
+        0.034002036659877805,
+        0.06620162932790224
+       ],
+       "real_minus_null_mean": 0.05371079429735234,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": 0.05696026674076132,
+       "null_mean": 0.0766046123923312,
+       "null_ci95": [
+        0.06028063350930814,
+        0.09546401778271742
+       ],
+       "real_minus_null_mean": -0.019644345651569875,
+       "p_two_sided": 0.0594059405940594
+      },
+      "Zazu": {
+       "real": 0.060377894587299336,
+       "null_mean": 0.08962352606904389,
+       "null_ci95": [
+        0.07804730785622958,
+        0.10285551924989345
+       ],
+       "real_minus_null_mean": -0.029245631481744555,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "100-0": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.0618685200525161,
+     "real_group_sem": 0.012690329781821016,
+     "null_group_mean": 0.06597749606056535,
+     "null_group_ci95": [
+      0.05784924178291167,
+      0.07463151798127772
+     ],
+     "real_minus_null_group": -0.004108976008049256,
+     "p_two_sided_group": 0.39603960396039606,
+     "n_animals_outside_own_null_ci95": 3,
+     "n_animals_real_above_null_mean": 3,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.05295878425051807,
+       "null_mean": 0.030398342159797375,
+       "null_ci95": [
+        0.023244301174303476,
+        0.040899148054340306
+       ],
+       "real_minus_null_mean": 0.0225604420907207,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.030790903602334475,
+       "null_mean": 0.0592755081505333,
+       "null_ci95": [
+        0.0472630307909036,
+        0.07417488428255183
+       ],
+       "real_minus_null_mean": -0.028484604548198823,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.07621009268795056,
+       "null_mean": 0.060968074150360436,
+       "null_ci95": [
+        0.046455544112598696,
+        0.08343631994507379
+       ],
+       "real_minus_null_mean": 0.015242018537590128,
+       "p_two_sided": 0.1188118811881188
+      },
+      "Sunflower": {
+       "real": 0.04604569420035149,
+       "null_mean": 0.08168014059753954,
+       "null_ci95": [
+        0.06273286467486819,
+        0.0984182776801406
+       ],
+       "real_minus_null_mean": -0.03563444639718805,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Zazu": {
+       "real": 0.10333712552142586,
+       "null_mean": 0.09756541524459614,
+       "null_ci95": [
+        0.08417709518392112,
+        0.11328213879408415
+       ],
+       "real_minus_null_mean": 0.005771710276829725,
+       "p_two_sided": 0.45544554455445546
+      }
+     }
+    },
+    "90-10 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": -0.015257385936163496,
+     "real_group_sem": 0.01690032372653056,
+     "null_group_mean": -0.024826893260638562,
+     "null_group_ci95": [
+      -0.03149553490051405,
+      -0.016645729746879417
+     ],
+     "real_minus_null_group": 0.009569507324475066,
+     "p_two_sided_group": 0.039603960396039604,
+     "n_animals_outside_own_null_ci95": 3,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.01992825968464032,
+       "null_mean": -0.015168244018199719,
+       "null_ci95": [
+        -0.024575740235769503,
+        -0.004874414126835667
+       ],
+       "real_minus_null_mean": 0.03509650370284004,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": -0.03649814556146232,
+       "null_mean": -0.01810297703004895,
+       "null_ci95": [
+        -0.028282929399825105,
+        -0.00591227514505485
+       ],
+       "real_minus_null_mean": -0.018395168531413368,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.03143835721815286,
+       "null_mean": -0.01995152017375536,
+       "null_ci95": [
+        -0.037130049672431456,
+        -0.001725769503578098
+       ],
+       "real_minus_null_mean": 0.051389877391908215,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": -0.0441487265013111,
+       "null_mean": -0.0349705045717998,
+       "null_ci95": [
+        -0.05303939069503172,
+        -0.011496452979945119
+       ],
+       "real_minus_null_mean": -0.009178221929511302,
+       "p_two_sided": 0.4158415841584158
+      },
+      "Zazu": {
+       "real": -0.04700667452083723,
+       "null_mean": -0.03594122050938895,
+       "null_ci95": [
+        -0.050801728038600495,
+        -0.018876049731817755
+       ],
+       "real_minus_null_mean": -0.011065454011448282,
+       "p_two_sided": 0.27722772277227725
+      }
+     }
+    },
+    "100-0 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": -0.013619174000971738,
+     "real_group_sem": 0.013070576762370867,
+     "null_group_mean": -0.01714277826794067,
+     "null_group_ci95": [
+      -0.025752987606989682,
+      -0.005861947663957337
+     ],
+     "real_minus_null_group": 0.0035236042669689327,
+     "p_two_sided_group": 0.37623762376237624,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 3,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.017823342790697153,
+       "null_mean": -0.011101147809600791,
+       "null_ci95": [
+        -0.021593181652761168,
+        -0.0025644144758133766
+       ],
+       "real_minus_null_mean": 0.028924490600297944,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": -0.03099459828096692,
+       "null_mean": -0.007983462311371141,
+       "null_ci95": [
+        -0.019891084254526344,
+        0.006838079367037635
+       ],
+       "real_minus_null_mean": -0.02301113596959578,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.004186128113842724,
+       "null_mean": -0.008734973518303261,
+       "null_ci95": [
+        -0.027311128169731094,
+        0.01060521780948541
+       ],
+       "real_minus_null_mean": 0.012921101632145986,
+       "p_two_sided": 0.2376237623762376
+      },
+      "Sunflower": {
+       "real": -0.055063299041720935,
+       "null_mean": -0.029894976366591455,
+       "null_ci95": [
+        -0.05002903432988223,
+        -0.013024531937915152
+       ],
+       "real_minus_null_mean": -0.02516832267512948,
+       "p_two_sided": 0.039603960396039604
+      },
+      "Zazu": {
+       "real": -0.004047443586710706,
+       "null_mean": -0.027999331333836714,
+       "null_ci95": [
+        -0.04629392605991772,
+        -0.011157574540678426
+       ],
+       "real_minus_null_mean": 0.02395188774712601,
+       "p_two_sided": 0.039603960396039604
+      }
+     }
+    }
+   },
+   "all_trials": {
+    "80-20": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.12230596975969107,
+     "real_group_sem": 0.018254140383173204,
+     "null_group_mean": 0.13109245521526483,
+     "null_group_ci95": [
+      0.12512322347014745,
+      0.13790110046893872
+     ],
+     "real_minus_null_group": -0.008786485455573756,
+     "p_two_sided_group": 0.039603960396039604,
+     "n_animals_outside_own_null_ci95": 2,
+     "n_animals_real_above_null_mean": 0,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.07213311604768848,
+       "null_mean": 0.08360236726992026,
+       "null_ci95": [
+        0.07470194699373874,
+        0.0922077365125654
+       ],
+       "real_minus_null_mean": -0.011469251222231788,
+       "p_two_sided": 0.0594059405940594
+      },
+      "Knuckles": {
+       "real": 0.10249763198564235,
+       "null_mean": 0.10903983249414226,
+       "null_ci95": [
+        0.09929582730943716,
+        0.11666832843112816
+       ],
+       "real_minus_null_mean": -0.006542200508499907,
+       "p_two_sided": 0.13861386138613863
+      },
+      "Sonic": {
+       "real": 0.10842541436464088,
+       "null_mean": 0.11312943962115235,
+       "null_ci95": [
+        0.1025527821625888,
+        0.12702496053670087
+       ],
+       "real_minus_null_mean": -0.004704025256511465,
+       "p_two_sided": 0.5544554455445545
+      },
+      "Sunflower": {
+       "real": 0.15946603537844414,
+       "null_mean": 0.16583086736371405,
+       "null_ci95": [
+        0.15546623265601367,
+        0.17472052344315117
+       ],
+       "real_minus_null_mean": -0.006364831985269909,
+       "p_two_sided": 0.2376237623762376
+      },
+      "Zazu": {
+       "real": 0.16900765102203952,
+       "null_mean": 0.1838597693273952,
+       "null_ci95": [
+        0.17259049902934795,
+        0.19591469681397738
+       ],
+       "real_minus_null_mean": -0.014852118305355683,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "90-10": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.11903069821732075,
+     "real_group_sem": 0.015144509237005945,
+     "null_group_mean": 0.11908846318024655,
+     "null_group_ci95": [
+      0.11158775370049369,
+      0.1263053567394039
+     ],
+     "real_minus_null_group": -5.776496292579647e-05,
+     "p_two_sided_group": 0.9702970297029703,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.11555847784992192,
+       "null_mean": 0.08104791649543848,
+       "null_ci95": [
+        0.07351647900057533,
+        0.08973247308292923
+       ],
+       "real_minus_null_mean": 0.03451056135448344,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.06710412281787792,
+       "null_mean": 0.10228178779249722,
+       "null_ci95": [
+        0.0909217531261607,
+        0.11313297016218893
+       ],
+       "real_minus_null_mean": -0.0351776649746193,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.15920398009950248,
+       "null_mean": 0.10713930348258707,
+       "null_ci95": [
+        0.08623289800995025,
+        0.12298662935323383
+       ],
+       "real_minus_null_mean": 0.05206467661691541,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": 0.13527180783817952,
+       "null_mean": 0.14480825958702065,
+       "null_ci95": [
+        0.12764433206911083,
+        0.1627739148756848
+       ],
+       "real_minus_null_mean": -0.00953645174884113,
+       "p_two_sided": 0.3564356435643564
+      },
+      "Zazu": {
+       "real": 0.1180151024811219,
+       "null_mean": 0.16016504854368932,
+       "null_ci95": [
+        0.15102481121898598,
+        0.17234088457389427
+       ],
+       "real_minus_null_mean": -0.04214994606256742,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "100-0": {
+     "kind": "value",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.1277297100320794,
+     "real_group_sem": 0.014485051742930483,
+     "null_group_mean": 0.13681831775749762,
+     "null_group_ci95": [
+      0.128143105070587,
+      0.14557351496638068
+     ],
+     "real_minus_null_group": -0.009088607725418224,
+     "p_two_sided_group": 0.0594059405940594,
+     "n_animals_outside_own_null_ci95": 3,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.10889994472084025,
+       "null_mean": 0.09425096738529576,
+       "null_ci95": [
+        0.08419016030956329,
+        0.10469872857932558
+       ],
+       "real_minus_null_mean": 0.014648977335544489,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": 0.09527486102532427,
+       "null_mean": 0.12699197035206916,
+       "null_ci95": [
+        0.11371602841260037,
+        0.14238727609635576
+       ],
+       "real_minus_null_mean": -0.03171710932674489,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.13696734919756504,
+       "null_mean": 0.11910625345877142,
+       "null_ci95": [
+        0.10428887659103486,
+        0.1371541228555617
+       ],
+       "real_minus_null_mean": 0.017861095738793617,
+       "p_two_sided": 0.07920792079207921
+      },
+      "Sunflower": {
+       "real": 0.11859404346659512,
+       "null_mean": 0.16406493158035954,
+       "null_ci95": [
+        0.1475315266970754,
+        0.18024550576871476
+       ],
+       "real_minus_null_mean": -0.045470888113764416,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Zazu": {
+       "real": 0.1789123517500723,
+       "null_mean": 0.17967746601099224,
+       "null_ci95": [
+        0.16734162568701186,
+        0.19211744286954005
+       ],
+       "real_minus_null_mean": -0.0007651142609199357,
+       "p_two_sided": 1.0
+      }
+     }
+    },
+    "90-10 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": -0.0032752715423703255,
+     "real_group_sem": 0.021034363445965976,
+     "null_group_mean": -0.012003992035018283,
+     "null_group_ci95": [
+      -0.019102303311456032,
+      -0.003971202008423472
+     ],
+     "real_minus_null_group": 0.008728720492647958,
+     "p_two_sided_group": 0.0594059405940594,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 2,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.04342536180223344,
+       "null_mean": -0.0025544507744817537,
+       "null_ci95": [
+        -0.014315908084007414,
+        0.007593807567785398
+       ],
+       "real_minus_null_mean": 0.0459798125767152,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": -0.03539350916776443,
+       "null_mean": -0.006758044701645064,
+       "null_ci95": [
+        -0.01819494213624839,
+        0.008428093204037793
+       ],
+       "real_minus_null_mean": -0.028635464466119368,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.0507785657348616,
+       "null_mean": -0.005990136138565264,
+       "null_ci95": [
+        -0.031043283974759195,
+        0.011926929333207674
+       ],
+       "real_minus_null_mean": 0.05676870187342686,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": -0.024194227540264623,
+       "null_mean": -0.021022607776693434,
+       "null_ci95": [
+        -0.038826166870220884,
+        0.0008566838729618664
+       ],
+       "real_minus_null_mean": -0.0031716197635711894,
+       "p_two_sided": 0.8712871287128713
+      },
+      "Zazu": {
+       "real": -0.050992548540917615,
+       "null_mean": -0.023694720783705905,
+       "null_ci95": [
+        -0.039318880540505176,
+        -0.006232132186068069
+       ],
+       "real_minus_null_mean": -0.02729782775721171,
+       "p_two_sided": 0.019801980198019802
+      }
+     }
+    },
+    "100-0 minus 80-20": {
+     "kind": "change",
+     "n_animals": 5,
+     "n_sims": 100,
+     "real_group_mean": 0.005423740272388322,
+     "real_group_sem": 0.013856673810253867,
+     "null_group_mean": 0.00572586254223279,
+     "null_group_ci95": [
+      -0.0024183485169978827,
+      0.01491831271158364
+     ],
+     "real_minus_null_group": -0.0003021222698444681,
+     "p_two_sided_group": 1.0,
+     "n_animals_outside_own_null_ci95": 4,
+     "n_animals_real_above_null_mean": 3,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.03676682867315177,
+       "null_mean": 0.01064860011537551,
+       "null_ci95": [
+        -0.0012389966980275633,
+        0.021286557605658986
+       ],
+       "real_minus_null_mean": 0.026118228557776263,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Knuckles": {
+       "real": -0.007222770960318078,
+       "null_mean": 0.0179521378579269,
+       "null_ci95": [
+        0.005479717707993047,
+        0.03377346856113563
+       ],
+       "real_minus_null_mean": -0.025174908818244978,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sonic": {
+       "real": 0.02854193483292415,
+       "null_mean": 0.005976813837619117,
+       "null_ci95": [
+        -0.01320114511268771,
+        0.024265248568554536
+       ],
+       "real_minus_null_mean": 0.022565120995305034,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Sunflower": {
+       "real": -0.04087199191184902,
+       "null_mean": -0.0017659357833545413,
+       "null_ci95": [
+        -0.01683362478575552,
+        0.014573417735879852
+       ],
+       "real_minus_null_mean": -0.03910605612849448,
+       "p_two_sided": 0.019801980198019802
+      },
+      "Zazu": {
+       "real": 0.00990470072803279,
+       "null_mean": -0.0041823033164030375,
+       "null_ci95": [
+        -0.020824510687743044,
+        0.011019813844366453
+       ],
+       "real_minus_null_mean": 0.014087004044435827,
+       "p_two_sided": 0.1188118811881188
+      }
+     }
+    }
+   }
+  }
+ },
+ "panel_g_null_occupancy_sensitivity_sticky_qlearning": {
+  "agent": "sticky Q-learning (previous main null): each animal's 80-20 parameters from panel f",
   "policy_params_80_20": {
    "Fiona": {
     "alpha": 0.7267796667357922,
@@ -6289,6 +9580,7 @@
   }
  },
  "panel_h_single_loss_vs_null": {
+  "agent": "history (as panel g)",
   "real_values": {
    "Fiona": {
     "80-20": 0.19175392670157068,
@@ -6384,6 +9676,356 @@
     }
    ]
   },
+  "null_comparison": {
+   "80-20": {
+    "kind": "value",
+    "n_animals": 5,
+    "n_sims": 100,
+    "real_group_mean": 0.25272868909303725,
+    "real_group_sem": 0.03697555889766611,
+    "null_group_mean": 0.2919755132878258,
+    "null_group_ci95": [
+     0.27923565466124595,
+     0.3037285186447627
+    ],
+    "real_minus_null_group": -0.03924682419478853,
+    "p_two_sided_group": 0.019801980198019802,
+    "n_animals_outside_own_null_ci95": 4,
+    "n_animals_real_above_null_mean": 0,
+    "per_animal": {
+     "Fiona": {
+      "real": 0.19175392670157068,
+      "null_mean": 0.2329761634514258,
+      "null_ci95": [
+       0.21017588744304613,
+       0.2520240700218818
+      ],
+      "real_minus_null_mean": -0.04122223674985512,
+      "p_two_sided": 0.019801980198019802
+     },
+     "Knuckles": {
+      "real": 0.2957627118644068,
+      "null_mean": 0.368738380699447,
+      "null_ci95": [
+       0.34614955882439263,
+       0.39465621222804187
+      ],
+      "real_minus_null_mean": -0.0729756688350402,
+      "p_two_sided": 0.019801980198019802
+     },
+     "Sonic": {
+      "real": 0.18588770864946888,
+      "null_mean": 0.22663178393671654,
+      "null_ci95": [
+       0.2044124841268189,
+       0.24737631036110705
+      ],
+      "real_minus_null_mean": -0.04074407528724766,
+      "p_two_sided": 0.019801980198019802
+     },
+     "Sunflower": {
+      "real": 0.37792143212332174,
+      "null_mean": 0.39468540363481147,
+      "null_ci95": [
+       0.3736074942451095,
+       0.4135613863081597
+      ],
+      "real_minus_null_mean": -0.016763971511489728,
+      "p_two_sided": 0.21782178217821782
+     },
+     "Zazu": {
+      "real": 0.21231766612641814,
+      "null_mean": 0.23684583471672796,
+      "null_ci95": [
+       0.21485389198782961,
+       0.26140886743771097
+      ],
+      "real_minus_null_mean": -0.024528168590309818,
+      "p_two_sided": 0.0594059405940594
+     }
+    }
+   },
+   "90-10": {
+    "kind": "value",
+    "n_animals": 5,
+    "n_sims": 100,
+    "real_group_mean": 0.2842956360757741,
+    "real_group_sem": 0.04351548795350917,
+    "null_group_mean": 0.3114529284147824,
+    "null_group_ci95": [
+     0.29363495126697237,
+     0.3266966553037207
+    ],
+    "real_minus_null_group": -0.027157292339008265,
+    "p_two_sided_group": 0.019801980198019802,
+    "n_animals_outside_own_null_ci95": 3,
+    "n_animals_real_above_null_mean": 2,
+    "per_animal": {
+     "Fiona": {
+      "real": 0.17071320182094082,
+      "null_mean": 0.2504431159934846,
+      "null_ci95": [
+       0.2312986967685232,
+       0.27020475507675834
+      ],
+      "real_minus_null_mean": -0.0797299141725438,
+      "p_two_sided": 0.019801980198019802
+     },
+     "Knuckles": {
+      "real": 0.32349602724177073,
+      "null_mean": 0.3995093336875253,
+      "null_ci95": [
+       0.3592040780537576,
+       0.4387108641006155
+      ],
+      "real_minus_null_mean": -0.07601330644575455,
+      "p_two_sided": 0.019801980198019802
+     },
+     "Sonic": {
+      "real": 0.2971576227390181,
+      "null_mean": 0.24588462019938817,
+      "null_ci95": [
+       0.19992593590088878,
+       0.30968157257837553
+      ],
+      "real_minus_null_mean": 0.05127300253962991,
+      "p_two_sided": 0.09900990099009901
+     },
+     "Sunflower": {
+      "real": 0.41843971631205673,
+      "null_mean": 0.40984914471181105,
+      "null_ci95": [
+       0.3789526484751204,
+       0.44848404255319146
+      ],
+      "real_minus_null_mean": 0.008590571600245678,
+      "p_two_sided": 0.6732673267326733
+     },
+     "Zazu": {
+      "real": 0.21167161226508407,
+      "null_mean": 0.2515784274817032,
+      "null_ci95": [
+       0.22684765437556947,
+       0.2777012651179993
+      ],
+      "real_minus_null_mean": -0.03990681521661915,
+      "p_two_sided": 0.019801980198019802
+     }
+    }
+   },
+   "100-0": {
+    "kind": "value",
+    "n_animals": 5,
+    "n_sims": 100,
+    "real_group_mean": 0.3207323392242886,
+    "real_group_sem": 0.04690058595777845,
+    "null_group_mean": 0.3715794810255047,
+    "null_group_ci95": [
+     0.3453653530534724,
+     0.3961069324629524
+    ],
+    "real_minus_null_group": -0.05084714180121608,
+    "p_two_sided_group": 0.039603960396039604,
+    "n_animals_outside_own_null_ci95": 4,
+    "n_animals_real_above_null_mean": 1,
+    "per_animal": {
+     "Fiona": {
+      "real": 0.24836601307189543,
+      "null_mean": 0.31919320306297677,
+      "null_ci95": [
+       0.2742732558139535,
+       0.3616440568475452
+      ],
+      "real_minus_null_mean": -0.07082718999108134,
+      "p_two_sided": 0.039603960396039604
+     },
+     "Knuckles": {
+      "real": 0.3415841584158416,
+      "null_mean": 0.48397564322711983,
+      "null_ci95": [
+       0.4269113693105435,
+       0.5294231733299912
+      ],
+      "real_minus_null_mean": -0.14239148481127822,
+      "p_two_sided": 0.019801980198019802
+     },
+     "Sonic": {
+      "real": 0.37073170731707317,
+      "null_mean": 0.2973053513433288,
+      "null_ci95": [
+       0.24019766997708172,
+       0.35738751380198747
+      ],
+      "real_minus_null_mean": 0.07342635597374436,
+      "p_two_sided": 0.0594059405940594
+     },
+     "Sunflower": {
+      "real": 0.4553191489361702,
+      "null_mean": 0.46382784788426695,
+      "null_ci95": [
+       0.384825774049912,
+       0.5237124463519314
+      ],
+      "real_minus_null_mean": -0.008508698948096749,
+      "p_two_sided": 0.8514851485148515
+     },
+     "Zazu": {
+      "real": 0.18766066838046272,
+      "null_mean": 0.2935953596098311,
+      "null_ci95": [
+       0.25936158991201785,
+       0.32075064249000573
+      ],
+      "real_minus_null_mean": -0.10593469122936836,
+      "p_two_sided": 0.019801980198019802
+     }
+    }
+   },
+   "90-10 minus 80-20": {
+    "kind": "change",
+    "n_animals": 5,
+    "n_sims": 100,
+    "real_group_mean": 0.03156694698273684,
+    "real_group_sem": 0.02264136777775869,
+    "null_group_mean": 0.0194774151269567,
+    "null_group_ci95": [
+     0.002951088810277074,
+     0.03656832662758124
+    ],
+    "real_minus_null_group": 0.012089531855780142,
+    "p_two_sided_group": 0.19801980198019803,
+    "n_animals_outside_own_null_ci95": 2,
+    "n_animals_real_above_null_mean": 2,
+    "per_animal": {
+     "Fiona": {
+      "real": -0.021040724880629857,
+      "null_mean": 0.017466952542058923,
+      "null_ci95": [
+       -0.008058650087786843,
+       0.045886224412866855
+      ],
+      "real_minus_null_mean": -0.03850767742268878,
+      "p_two_sided": 0.019801980198019802
+     },
+     "Knuckles": {
+      "real": 0.027733315377363954,
+      "null_mean": 0.030770952988078214,
+      "null_ci95": [
+       -0.01243479241981597,
+       0.07374185566913281
+      ],
+      "real_minus_null_mean": -0.0030376376107142597,
+      "p_two_sided": 0.8514851485148515
+     },
+     "Sonic": {
+      "real": 0.1112699140895492,
+      "null_mean": 0.019252836262671623,
+      "null_ci95": [
+       -0.02776161415021053,
+       0.07108242002215566
+      ],
+      "real_minus_null_mean": 0.09201707782687757,
+      "p_two_sided": 0.019801980198019802
+     },
+     "Sunflower": {
+      "real": 0.04051828418873499,
+      "null_mean": 0.015163741076999524,
+      "null_ci95": [
+       -0.02289733176074827,
+       0.05737168072970397
+      ],
+      "real_minus_null_mean": 0.02535454311173546,
+      "p_two_sided": 0.25742574257425743
+     },
+     "Zazu": {
+      "real": -0.0006460538613340672,
+      "null_mean": 0.014732592764975214,
+      "null_ci95": [
+       -0.018654944619263987,
+       0.04391557796088417
+      ],
+      "real_minus_null_mean": -0.015378646626309282,
+      "p_two_sided": 0.31683168316831684
+     }
+    }
+   },
+   "100-0 minus 80-20": {
+    "kind": "change",
+    "n_animals": 5,
+    "n_sims": 100,
+    "real_group_mean": 0.06800365013125138,
+    "real_group_sem": 0.03387309336369658,
+    "null_group_mean": 0.07960396773767892,
+    "null_group_ci95": [
+     0.05112947874133182,
+     0.10433645812056254
+    ],
+    "real_minus_null_group": -0.011600317606427532,
+    "p_two_sided_group": 0.33663366336633666,
+    "n_animals_outside_own_null_ci95": 3,
+    "n_animals_real_above_null_mean": 2,
+    "per_animal": {
+     "Fiona": {
+      "real": 0.05661208637032475,
+      "null_mean": 0.08621703961155099,
+      "null_ci95": [
+       0.039313274940906424,
+       0.1312437534143619
+      ],
+      "real_minus_null_mean": -0.029604953241226237,
+      "p_two_sided": 0.31683168316831684
+     },
+     "Knuckles": {
+      "real": 0.04582144655143483,
+      "null_mean": 0.11523726252767286,
+      "null_ci95": [
+       0.057779920013957924,
+       0.15669943682509485
+      ],
+      "real_minus_null_mean": -0.06941581597623803,
+      "p_two_sided": 0.039603960396039604
+     },
+     "Sonic": {
+      "real": 0.1848439986676043,
+      "null_mean": 0.07067356740661222,
+      "null_ci95": [
+       0.01881655507221439,
+       0.13646384946281964
+      ],
+      "real_minus_null_mean": 0.11417043126099206,
+      "p_two_sided": 0.019801980198019802
+     },
+     "Sunflower": {
+      "real": 0.07739771681284846,
+      "null_mean": 0.06914244424945537,
+      "null_ci95": [
+       -0.00543260372247925,
+       0.1317686338080121
+      ],
+      "real_minus_null_mean": 0.00825527256339309,
+      "p_two_sided": 0.8712871287128713
+     },
+     "Zazu": {
+      "real": -0.024656997745955422,
+      "null_mean": 0.056749524893103115,
+      "null_ci95": [
+       0.007795387055614807,
+       0.09431330472421984
+      ],
+      "real_minus_null_mean": -0.08140652263905854,
+      "p_two_sided": 0.019801980198019802
+     }
+    }
+   }
+  },
+  "null_mean_n_decisions_per_animal": {
+   "100-0": 317.362,
+   "80-20": 1534.334,
+   "90-10": 763.698
+  }
+ },
+ "panel_h_single_loss_vs_null_sensitivity_sticky_qlearning": {
+  "agent": "sticky Q-learning (previous main null)",
   "null_comparison": {
    "80-20": {
     "kind": "value",

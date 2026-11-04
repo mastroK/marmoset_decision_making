@@ -643,3 +643,51 @@ def plot_scheme_robustness(wide, rm, order, states, schemes, scheme_labels, grou
     plt.savefig(out_path, bbox_inches="tight", dpi=300, bbox_extra_artists=(leg,))
     plt.close(fig)
 
+
+def plot_model_reproduction_agents(real_sim, agents, agent_labels, states, groups, style, config, out_path, state_colors,
+                                   tests, summary):
+    """Rows = agents (e.g. the choice-history agent and the sticky Q-learning model),
+    columns = states. Each axis: real occupancy (x) vs the animal's own agent
+    simulated on its own 80-20 sessions (y, mean over simulations), identity line;
+    text gives the mean simulated-minus-real difference, the largest |difference| and the
+    paired-t p per species. real_sim: long DataFrame with agent, group, Animal_Name,
+    state, real, sim. tests/summary: {agent: {state: {group: ...}}}."""
+    ac = config["plotting"]["animal_colors"]
+    fig, axes = plt.subplots(len(agents), len(states), figsize=(2.0 * len(states) + 1.6, 2.15 * len(agents)),
+                             squeeze=False)
+    rows = []
+    for j, s in enumerate(states):
+        d_all = real_sim[real_sim["state"] == s]
+        lo, hi = min(d_all["real"].min(), d_all["sim"].min()), max(d_all["real"].max(), d_all["sim"].max())
+        pad = 0.05 * (hi - lo + 1e-3)
+        for i, ag in enumerate(agents):
+            ax = axes[i, j]
+            d = d_all[d_all["agent"] == ag]
+            ax.plot([lo - pad, hi + pad], [lo - pad, hi + pad], color="black", lw=0.5, ls=":")
+            for g in groups:
+                dg = d[d["group"] == g].set_index("Animal_Name")
+                ax.scatter(dg["real"], dg["sim"], s=14, marker=style[g]["marker"],
+                           c=_dot_colors(dg["real"], g, style, ac), edgecolors="none", zorder=5)
+            ax.set_xlim(lo - pad, hi + pad); ax.set_ylim(lo - pad, hi + pad)
+            txt = "\n".join(f"{style[g]['label']}: Δ {summary[ag][s][g]['mean_sim_minus_real']:+.3f} "
+                            f"(max {summary[ag][s][g]['max_abs_sim_minus_real']:.3f}), {_p_text(tests[ag][s][g]['p'])}"
+                            for g in groups)
+            ax.text(0.02, 0.98, txt, transform=ax.transAxes, ha="left", va="top", fontsize=FS - 3.5)
+            if i == 0:
+                ax.set_title(s, fontsize=FS - 1, color=state_colors.get(s, "black"))
+            if i == len(agents) - 1:
+                ax.set_xlabel("real occupancy", fontsize=FS - 1)
+            if j == 0:
+                ax.set_ylabel(f"{agent_labels[ag]}\nsimulated occupancy", fontsize=FS - 1.5)
+            clean_axes(ax)
+            rows += d.assign(agent=agent_labels[ag], group=d["group"].map(lambda g: style[g]["label"])).to_dict(orient="records")
+    leg = group_legend(axes[0, -1], groups, style, sort_animals(
+        list(real_sim.loc[real_sim["group"] == MARMOSET, "Animal_Name"].unique()), config["plotting"]["animal_order"]), ac)
+    record(out_path, pd.DataFrame(rows),
+           note="One row per (agent, state, animal): real occupancy at 80-20 (first 5 post-reversal trials excluded) and "
+                "the mean over simulations of the animal's own fitted agent on its own 80-20 sessions, labelled with the "
+                "same K-means model")
+    plt.tight_layout()
+    plt.savefig(out_path, bbox_inches="tight", dpi=300, bbox_extra_artists=(leg,))
+    plt.close(fig)
+

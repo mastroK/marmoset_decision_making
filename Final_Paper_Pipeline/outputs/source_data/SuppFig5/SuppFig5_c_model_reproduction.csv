@@ -1,35 +1,68 @@
-# One row per (state, animal): real occupancy at 80-20 (post-reversal window excluded) and the mean over simulations of the animal's own fitted model on its own sessions, labelled with the same K-means model
-group,Animal_Name,state,real,sim
-Marmoset,Fiona,Exploitation,0.6439471007121058,0.5042700915564599
-Marmoset,Knuckles,Exploitation,0.5523052846996509,0.45978331527627303
-Marmoset,Sonic,Exploitation,0.5632183908045977,0.4592602892102336
-Marmoset,Sunflower,Exploitation,0.5070723245262877,0.4530958099813184
-Marmoset,Zazu,Exploitation,0.5357717041800643,0.44997588424437296
-Mouse (Beron),m1,Exploitation,0.8073308733087331,0.7553225092250923
-Mouse (Beron),m2,Exploitation,0.7790361980901621,0.7211059293804131
-Mouse (Beron),m3,Exploitation,0.7880500231588699,0.7251292264937471
-Mouse (Beron),m4,Exploitation,0.8220289855072463,0.7714255072463768
-Mouse (Beron),m5,Exploitation,0.8334926704907585,0.7683532504780115
-Mouse (Beron),m6,Exploitation,0.7524867984772197,0.7050951737688813
-Marmoset,Fiona,Exploration,0.19455747711088506,0.20641912512716176
-Marmoset,Knuckles,Exploration,0.30697002527988443,0.30282412423257493
-Marmoset,Sonic,Exploration,0.22506488691138302,0.22224323322209863
-Marmoset,Sunflower,Exploration,0.3759007205764612,0.35816920202828934
-Marmoset,Zazu,Exploration,0.22990353697749197,0.2213263665594855
-Mouse (Beron),m1,Exploration,0.09313653136531365,0.09529594095940959
-Mouse (Beron),m2,Exploration,0.12413946258050189,0.1302964690206529
-Mouse (Beron),m3,Exploration,0.08114867994441871,0.08146317739694303
-Mouse (Beron),m4,Exploration,0.07739130434782608,0.08046260869565218
-Mouse (Beron),m5,Exploration,0.04413639260675589,0.0483914913957935
-Mouse (Beron),m6,Exploration,0.13950632445044825,0.14157558639322118
-Marmoset,Fiona,Bias,0.16149542217700916,0.28931078331637844
-Marmoset,Knuckles,Bias,0.14072469002046467,0.23739256049115207
-Marmoset,Sonic,Bias,0.21171672228401928,0.3184964775676678
-Marmoset,Sunflower,Bias,0.11702695489725114,0.18873498799039232
-Marmoset,Zazu,Bias,0.23432475884244375,0.32869774919614153
-Mouse (Beron),m1,Bias,0.09953259532595327,0.14938154981549814
-Mouse (Beron),m2,Bias,0.096824339329336,0.14859760159893404
-Mouse (Beron),m3,Bias,0.13080129689671144,0.19340759610930988
-Mouse (Beron),m4,Bias,0.10057971014492753,0.14811188405797102
-Mouse (Beron),m5,Bias,0.12237093690248566,0.18325525812619503
-Mouse (Beron),m6,Bias,0.10800687707233206,0.1533292398378976
+# One row per (agent, state, animal): real occupancy at 80-20 (first 5 post-reversal trials excluded) and the mean over simulations of the animal's own fitted agent on its own 80-20 sessions, labelled with the same K-means model
+group,Animal_Name,state,real,sim,agent
+Marmoset,Fiona,Exploitation,0.6439471007121058,0.6047990844354019,choice-history agent
+Marmoset,Knuckles,Exploitation,0.5523052846996509,0.5191826170699411,choice-history agent
+Marmoset,Sonic,Exploitation,0.5632183908045977,0.5412773451983686,choice-history agent
+Marmoset,Sunflower,Exploitation,0.5070723245262877,0.4943261275687217,choice-history agent
+Marmoset,Zazu,Exploitation,0.5357717041800643,0.5095819935691318,choice-history agent
+Mouse (Beron),m1,Exploitation,0.8073308733087331,0.7967591635916359,choice-history agent
+Mouse (Beron),m2,Exploitation,0.7790361980901621,0.7585404174994449,choice-history agent
+Mouse (Beron),m3,Exploitation,0.7880500231588699,0.7632964335340435,choice-history agent
+Mouse (Beron),m4,Exploitation,0.8220289855072463,0.8047228985507247,choice-history agent
+Mouse (Beron),m5,Exploitation,0.8334926704907585,0.8222737412364564,choice-history agent
+Mouse (Beron),m6,Exploitation,0.7524867984772197,0.7149754390273855,choice-history agent
+Marmoset,Fiona,Exploitation,0.6439471007121058,0.5042700915564599,sticky Q-learning
+Marmoset,Knuckles,Exploitation,0.5523052846996509,0.45978331527627303,sticky Q-learning
+Marmoset,Sonic,Exploitation,0.5632183908045977,0.4592602892102336,sticky Q-learning
+Marmoset,Sunflower,Exploitation,0.5070723245262877,0.4530958099813184,sticky Q-learning
+Marmoset,Zazu,Exploitation,0.5357717041800643,0.44997588424437296,sticky Q-learning
+Mouse (Beron),m1,Exploitation,0.8073308733087331,0.7553225092250923,sticky Q-learning
+Mouse (Beron),m2,Exploitation,0.7790361980901621,0.7211059293804131,sticky Q-learning
+Mouse (Beron),m3,Exploitation,0.7880500231588699,0.7251292264937471,sticky Q-learning
+Mouse (Beron),m4,Exploitation,0.8220289855072463,0.7714255072463768,sticky Q-learning
+Mouse (Beron),m5,Exploitation,0.8334926704907585,0.7683532504780115,sticky Q-learning
+Mouse (Beron),m6,Exploitation,0.7524867984772197,0.7050951737688813,sticky Q-learning
+Marmoset,Fiona,Exploration,0.19455747711088506,0.2081917599186165,choice-history agent
+Marmoset,Knuckles,Exploration,0.30697002527988443,0.31226555916696763,choice-history agent
+Marmoset,Sonic,Exploration,0.22506488691138302,0.23379495736002964,choice-history agent
+Marmoset,Sunflower,Exploration,0.3759007205764612,0.36379236722711505,choice-history agent
+Marmoset,Zazu,Exploration,0.22990353697749197,0.24442926045016075,choice-history agent
+Mouse (Beron),m1,Exploration,0.09313653136531365,0.09760442804428043,choice-history agent
+Mouse (Beron),m2,Exploration,0.12413946258050189,0.13247945813901843,choice-history agent
+Mouse (Beron),m3,Exploration,0.08114867994441871,0.0895984251968504,choice-history agent
+Mouse (Beron),m4,Exploration,0.07739130434782608,0.07973275362318841,choice-history agent
+Mouse (Beron),m5,Exploration,0.04413639260675589,0.04518642447418739,choice-history agent
+Mouse (Beron),m6,Exploration,0.13950632445044825,0.1503954316590937,choice-history agent
+Marmoset,Fiona,Exploration,0.19455747711088506,0.20641912512716176,sticky Q-learning
+Marmoset,Knuckles,Exploration,0.30697002527988443,0.30282412423257493,sticky Q-learning
+Marmoset,Sonic,Exploration,0.22506488691138302,0.22224323322209863,sticky Q-learning
+Marmoset,Sunflower,Exploration,0.3759007205764612,0.35816920202828934,sticky Q-learning
+Marmoset,Zazu,Exploration,0.22990353697749197,0.2213263665594855,sticky Q-learning
+Mouse (Beron),m1,Exploration,0.09313653136531365,0.09529594095940959,sticky Q-learning
+Mouse (Beron),m2,Exploration,0.12413946258050189,0.1302964690206529,sticky Q-learning
+Mouse (Beron),m3,Exploration,0.08114867994441871,0.08146317739694303,sticky Q-learning
+Mouse (Beron),m4,Exploration,0.07739130434782608,0.08046260869565218,sticky Q-learning
+Mouse (Beron),m5,Exploration,0.04413639260675589,0.0483914913957935,sticky Q-learning
+Mouse (Beron),m6,Exploration,0.13950632445044825,0.14157558639322118,sticky Q-learning
+Marmoset,Fiona,Bias,0.16149542217700916,0.1870091556459817,choice-history agent
+Marmoset,Knuckles,Bias,0.14072469002046467,0.16855182376309139,choice-history agent
+Marmoset,Sonic,Bias,0.21171672228401928,0.2249276974416018,choice-history agent
+Marmoset,Sunflower,Bias,0.11702695489725114,0.14188150520416332,choice-history agent
+Marmoset,Zazu,Bias,0.23432475884244375,0.2459887459807074,choice-history agent
+Mouse (Beron),m1,Bias,0.09953259532595327,0.10563640836408364,choice-history agent
+Mouse (Beron),m2,Bias,0.096824339329336,0.10898012436153674,choice-history agent
+Mouse (Beron),m3,Bias,0.13080129689671144,0.14710514126910607,choice-history agent
+Mouse (Beron),m4,Bias,0.10057971014492753,0.11554434782608695,choice-history agent
+Mouse (Beron),m5,Bias,0.12237093690248566,0.13253983428935628,choice-history agent
+Mouse (Beron),m6,Bias,0.10800687707233206,0.1346291293135208,choice-history agent
+Marmoset,Fiona,Bias,0.16149542217700916,0.28931078331637844,sticky Q-learning
+Marmoset,Knuckles,Bias,0.14072469002046467,0.23739256049115207,sticky Q-learning
+Marmoset,Sonic,Bias,0.21171672228401928,0.3184964775676678,sticky Q-learning
+Marmoset,Sunflower,Bias,0.11702695489725114,0.18873498799039232,sticky Q-learning
+Marmoset,Zazu,Bias,0.23432475884244375,0.32869774919614153,sticky Q-learning
+Mouse (Beron),m1,Bias,0.09953259532595327,0.14938154981549814,sticky Q-learning
+Mouse (Beron),m2,Bias,0.096824339329336,0.14859760159893404,sticky Q-learning
+Mouse (Beron),m3,Bias,0.13080129689671144,0.19340759610930988,sticky Q-learning
+Mouse (Beron),m4,Bias,0.10057971014492753,0.14811188405797102,sticky Q-learning
+Mouse (Beron),m5,Bias,0.12237093690248566,0.18325525812619503,sticky Q-learning
+Mouse (Beron),m6,Bias,0.10800687707233206,0.1533292398378976,sticky Q-learning

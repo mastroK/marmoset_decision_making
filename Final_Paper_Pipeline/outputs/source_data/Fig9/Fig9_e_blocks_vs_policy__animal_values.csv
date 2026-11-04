@@ -1,46 +1,68 @@
 # One row per (mouse group row, state, policy group, session structure, animal): the animal's fitted sticky Q-learning model run on that structure, occupancy (post-reversal window excluded) averaged over simulations (small dots)
 mouse_group,state,policy_group,task_structure,Animal_Name,simulated_occupancy_mean_over_sims
-Mouse (Beron),Exploitation,Marmoset,Marmoset,Fiona,0.5042700915564599
-Mouse (Beron),Exploitation,Marmoset,Marmoset,Knuckles,0.45978331527627303
-Mouse (Beron),Exploitation,Marmoset,Marmoset,Sonic,0.4592602892102336
-Mouse (Beron),Exploitation,Marmoset,Marmoset,Sunflower,0.4530958099813184
-Mouse (Beron),Exploitation,Marmoset,Marmoset,Zazu,0.44997588424437296
-Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),Fiona,0.6087609300570674
-Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),Knuckles,0.5186499080318823
-Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),Sonic,0.5128429939159553
-Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),Sunflower,0.488542093100033
-Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),Zazu,0.5071825685044569
-Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,m1,0.5553271772587361
-Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,m2,0.5752880680789426
-Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,m3,0.5154314684048524
-Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,m4,0.5618410284265798
-Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,m5,0.5239931196813327
-Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,m6,0.557579938439254
-Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),m1,0.7553225092250923
-Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),m2,0.7211059293804131
-Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),m3,0.7251292264937471
-Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),m4,0.7714255072463768
-Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),m5,0.7683532504780115
-Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),m6,0.7050951737688813
-Mouse (Beron),Exploration,Marmoset,Marmoset,Fiona,0.20641912512716176
-Mouse (Beron),Exploration,Marmoset,Marmoset,Knuckles,0.30282412423257493
-Mouse (Beron),Exploration,Marmoset,Marmoset,Sonic,0.22224323322209863
-Mouse (Beron),Exploration,Marmoset,Marmoset,Sunflower,0.35816920202828934
-Mouse (Beron),Exploration,Marmoset,Marmoset,Zazu,0.2213263665594855
-Mouse (Beron),Exploration,Marmoset,Mouse (Beron),Fiona,0.20528962882610952
-Mouse (Beron),Exploration,Marmoset,Mouse (Beron),Knuckles,0.30566740555581756
-Mouse (Beron),Exploration,Marmoset,Mouse (Beron),Sonic,0.22466886761307361
-Mouse (Beron),Exploration,Marmoset,Mouse (Beron),Sunflower,0.35936857991793614
-Mouse (Beron),Exploration,Marmoset,Mouse (Beron),Zazu,0.22460708390322126
-Mouse (Beron),Exploration,Mouse (Beron),Marmoset,m1,0.10678001086366105
-Mouse (Beron),Exploration,Mouse (Beron),Marmoset,m2,0.13868549701249322
-Mouse (Beron),Exploration,Mouse (Beron),Marmoset,m3,0.08587724063009235
-Mouse (Beron),Exploration,Mouse (Beron),Marmoset,m4,0.0934028607640775
-Mouse (Beron),Exploration,Mouse (Beron),Marmoset,m5,0.0577519464059388
-Mouse (Beron),Exploration,Mouse (Beron),Marmoset,m6,0.1483476371537208
-Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),m1,0.09529594095940959
-Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),m2,0.1302964690206529
-Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),m3,0.08146317739694303
-Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),m4,0.08046260869565218
-Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),m5,0.0483914913957935
-Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),m6,0.14157558639322118
+Mouse (Beron),Exploitation,Marmoset,Marmoset,Fiona,0.6047990844354019
+Mouse (Beron),Exploitation,Marmoset,Marmoset,Knuckles,0.5191826170699411
+Mouse (Beron),Exploitation,Marmoset,Marmoset,Sonic,0.5412773451983686
+Mouse (Beron),Exploitation,Marmoset,Marmoset,Sunflower,0.4943261275687217
+Mouse (Beron),Exploitation,Marmoset,Marmoset,Zazu,0.5095819935691318
+Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),Fiona,0.6326565108711031
+Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),Knuckles,0.534701410177805
+Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),Sonic,0.5605928406357591
+Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),Sunflower,0.4997156062821299
+Mouse (Beron),Exploitation,Marmoset,Mouse (Beron),Zazu,0.5245953874451729
+Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,m1,0.6436737280463517
+Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,m2,0.6529375339489408
+Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,m3,0.605369545536846
+Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,m4,0.6454506608727141
+Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,m5,0.6161434003259099
+Mouse (Beron),Exploitation,Mouse (Beron),Marmoset,m6,0.6120300561289155
+Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),m1,0.7967591635916359
+Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),m2,0.7585404174994449
+Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),m3,0.7632964335340435
+Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),m4,0.8047228985507247
+Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),m5,0.8222737412364564
+Mouse (Beron),Exploitation,Mouse (Beron),Mouse (Beron),m6,0.7149754390273855
+Mouse (Beron),Exploration,Marmoset,Marmoset,Fiona,0.2081917599186165
+Mouse (Beron),Exploration,Marmoset,Marmoset,Knuckles,0.31226555916696763
+Mouse (Beron),Exploration,Marmoset,Marmoset,Sonic,0.23379495736002964
+Mouse (Beron),Exploration,Marmoset,Marmoset,Sunflower,0.36379236722711505
+Mouse (Beron),Exploration,Marmoset,Marmoset,Zazu,0.24442926045016075
+Mouse (Beron),Exploration,Marmoset,Mouse (Beron),Fiona,0.20648153563175023
+Mouse (Beron),Exploration,Marmoset,Mouse (Beron),Knuckles,0.31342791114464935
+Mouse (Beron),Exploration,Marmoset,Mouse (Beron),Sonic,0.23432608593123613
+Mouse (Beron),Exploration,Marmoset,Mouse (Beron),Sunflower,0.36649908031882283
+Mouse (Beron),Exploration,Marmoset,Mouse (Beron),Zazu,0.24451134273451872
+Mouse (Beron),Exploration,Mouse (Beron),Marmoset,m1,0.11652181785261632
+Mouse (Beron),Exploration,Mouse (Beron),Marmoset,m2,0.14585478906391455
+Mouse (Beron),Exploration,Mouse (Beron),Marmoset,m3,0.10021075502444324
+Mouse (Beron),Exploration,Mouse (Beron),Marmoset,m4,0.09513923592250588
+Mouse (Beron),Exploration,Mouse (Beron),Marmoset,m5,0.062071700162954914
+Mouse (Beron),Exploration,Mouse (Beron),Marmoset,m6,0.15709071156979904
+Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),m1,0.09760442804428043
+Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),m2,0.13247945813901843
+Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),m3,0.0895984251968504
+Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),m4,0.07973275362318841
+Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),m5,0.04518642447418739
+Mouse (Beron),Exploration,Mouse (Beron),Mouse (Beron),m6,0.1503954316590937
+Mouse (Beron),Bias,Marmoset,Marmoset,Fiona,0.1870091556459817
+Mouse (Beron),Bias,Marmoset,Marmoset,Knuckles,0.16855182376309139
+Mouse (Beron),Bias,Marmoset,Marmoset,Sonic,0.2249276974416018
+Mouse (Beron),Bias,Marmoset,Marmoset,Sunflower,0.14188150520416332
+Mouse (Beron),Bias,Marmoset,Marmoset,Zazu,0.2459887459807074
+Mouse (Beron),Bias,Marmoset,Mouse (Beron),Fiona,0.16086195349714663
+Mouse (Beron),Bias,Marmoset,Mouse (Beron),Knuckles,0.1518706786775456
+Mouse (Beron),Bias,Marmoset,Mouse (Beron),Sonic,0.20508107343300477
+Mouse (Beron),Bias,Marmoset,Mouse (Beron),Sunflower,0.1337853133990473
+Mouse (Beron),Bias,Marmoset,Mouse (Beron),Zazu,0.23089326982030844
+Mouse (Beron),Bias,Mouse (Beron),Marmoset,m1,0.23980445410103204
+Mouse (Beron),Bias,Mouse (Beron),Marmoset,m2,0.20120767698714467
+Mouse (Beron),Bias,Mouse (Beron),Marmoset,m3,0.2944196994387108
+Mouse (Beron),Bias,Mouse (Beron),Marmoset,m4,0.25941010320478
+Mouse (Beron),Bias,Mouse (Beron),Marmoset,m5,0.32178489951113526
+Mouse (Beron),Bias,Mouse (Beron),Marmoset,m6,0.23087923230128551
+Mouse (Beron),Bias,Mouse (Beron),Mouse (Beron),m1,0.10563640836408364
+Mouse (Beron),Bias,Mouse (Beron),Mouse (Beron),m2,0.10898012436153674
+Mouse (Beron),Bias,Mouse (Beron),Mouse (Beron),m3,0.14710514126910607
+Mouse (Beron),Bias,Mouse (Beron),Mouse (Beron),m4,0.11554434782608695
+Mouse (Beron),Bias,Mouse (Beron),Mouse (Beron),m5,0.13253983428935628
+Mouse (Beron),Bias,Mouse (Beron),Mouse (Beron),m6,0.1346291293135208

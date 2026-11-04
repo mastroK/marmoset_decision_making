@@ -115,10 +115,341 @@
   }
  },
  "agent": {
-  "model": "Q-learning + choice kernel (alpha, beta, kappa), each animal's own fitted parameters, values reset per session",
+  "main": "history: choice/reward-history logistic regression (history_agent.py, 5 lags, history reset per session), fitted on each animal's own 80-20 trials with fig8_kmeans.fit_history_checked",
+  "sensitivity": "sticky: Q-learning + choice kernel (alpha, beta, kappa), each animal's own 50-start fit, values reset per session; results under keys ending _sensitivity_sticky_agent",
+  "q_values_on_agent_data": "computed exactly as for the animal: the animal's own fitted choice-kernel Q-learning model (the same 50-start fit used for its real data; values reset per session) run over the simulated choices and outcomes; agent and animal data then go through identical analysis",
+  "history_fit_status": {
+   "Fiona": {
+    "n_trials": 5224,
+    "n_sessions": 14,
+    "theta": [
+     -0.20377947822937315,
+     1.244448367677419,
+     1.2069860917309856,
+     0.4391730985009777,
+     0.11598047942379751,
+     -0.06851102430512117,
+     1.0356673877388798,
+     -0.7386915860029298,
+     -0.01812138634696523,
+     -0.0773699534684943,
+     0.013398670013733993
+    ],
+    "max_abs_theta": 1.244448367677419,
+    "warnings": [],
+    "ok": true,
+    "reason": null
+   },
+   "Knuckles": {
+    "n_trials": 11050,
+    "n_sessions": 23,
+    "theta": [
+     0.08149749697417728,
+     1.4531306461650213,
+     0.7981838512256985,
+     0.171352111875356,
+     0.03036542034137598,
+     -0.04748521249916172,
+     0.4147549278893038,
+     -0.2752797740718166,
+     -0.044824587605365056,
+     0.02451512697455073,
+     0.02512503791826157
+    ],
+    "max_abs_theta": 1.4531306461650213,
+    "warnings": [],
+    "ok": true,
+    "reason": null
+   },
+   "Sonic": {
+    "n_trials": 7171,
+    "n_sessions": 14,
+    "theta": [
+     -0.6747984224049095,
+     1.3756096295263796,
+     0.8582701364336677,
+     0.40013982683069615,
+     0.14406016082558284,
+     0.01565995150713776,
+     0.7636161031910526,
+     -0.5464006306032779,
+     -0.13814016895819156,
+     -0.08917530618153842,
+     -0.022157922181731304
+    ],
+    "max_abs_theta": 1.3756096295263796,
+    "warnings": [],
+    "ok": true,
+    "reason": null
+   },
+   "Sunflower": {
+    "n_trials": 9924,
+    "n_sessions": 35,
+    "theta": [
+     0.23014545958632893,
+     1.9189535181627138,
+     0.7161217270943752,
+     -0.009603814255472083,
+     0.0040365024988383204,
+     -0.08278550977540454,
+     0.1673061170175937,
+     -0.4093977492093061,
+     -0.01084326448858928,
+     0.08836409441103242,
+     0.0775202754173689
+    ],
+    "max_abs_theta": 1.9189535181627138,
+    "warnings": [],
+    "ok": true,
+    "reason": null
+   },
+   "Zazu": {
+    "n_trials": 3304,
+    "n_sessions": 14,
+    "theta": [
+     0.4686115468873608,
+     0.8959528412700937,
+     0.6735740992517898,
+     0.042187906506020445,
+     0.25775103297655344,
+     0.12482146030554356,
+     1.163555702712416,
+     -0.619018197936702,
+     0.012017833590780123,
+     -0.25122634851538306,
+     0.14076268718057067
+    ],
+    "max_abs_theta": 1.163555702712416,
+    "warnings": [],
+    "ok": true,
+    "reason": null
+   }
+  },
   "n_sims": 100,
-  "runtime_s": 13.6,
-  "n_processes": 12
+  "runtime_s": {
+   "history": 19.6,
+   "sticky": 25.7
+  },
+  "n_processes": 12,
+  "seed_rule": "simulated data set i, animal k (sorted): AGENT_SEED + 1000 k + i (same rule for both agents)"
+ },
+ "calibration": {
+  "definition": "occupancy of canonical KMeans_State; Bias = Left + Right Bias; first 5 trials after every reversal excluded; agent value = mean over simulated data sets",
+  "states": [
+   "Exploitation",
+   "Exploration",
+   "Bias"
+  ],
+  "history_agent": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "real|Exploitation": 0.6439471007121058,
+     "agent|Exploitation": 0.6071261444557478,
+     "agent_minus_real|Exploitation": -0.03682095625635806,
+     "real|Exploration": 0.19455747711088506,
+     "agent|Exploration": 0.20583163784333672,
+     "agent_minus_real|Exploration": 0.01127416073245166,
+     "real|Bias": 0.16149542217700916,
+     "agent|Bias": 0.18704221770091556,
+     "agent_minus_real|Bias": 0.0255467955239064,
+     "real|fraction_fast": 0.4330708661417323,
+     "agent|fraction_fast": 0.42996062992125983,
+     "agent_minus_real|fraction_fast": -0.003110236220472462
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real|Exploitation": 0.5523052846996509,
+     "agent|Exploitation": 0.5169688214758638,
+     "agent_minus_real|Exploitation": -0.03533646322378714,
+     "real|Exploration": 0.30697002527988443,
+     "agent|Exploration": 0.31311424100156493,
+     "agent_minus_real|Exploration": 0.0061442157216805016,
+     "real|Bias": 0.14072469002046467,
+     "agent|Bias": 0.16991693752257134,
+     "agent_minus_real|Bias": 0.029192247502106666,
+     "real|fraction_fast": 0.5018518518518519,
+     "agent|fraction_fast": 0.49212962962962964,
+     "agent_minus_real|fraction_fast": -0.009722222222222243
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real|Exploitation": 0.5632183908045977,
+     "agent|Exploitation": 0.5418835743418613,
+     "agent_minus_real|Exploitation": -0.021334816462736383,
+     "real|Exploration": 0.22506488691138302,
+     "agent|Exploration": 0.23445494994438262,
+     "agent_minus_real|Exploration": 0.009390063032999607,
+     "real|Bias": 0.21171672228401928,
+     "agent|Bias": 0.22366147571375602,
+     "agent_minus_real|Bias": 0.011944753429736749,
+     "real|fraction_fast": 0.5056818181818182,
+     "agent|fraction_fast": 0.4837784090909091,
+     "agent_minus_real|fraction_fast": -0.021903409090909154
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real|Exploitation": 0.5070723245262877,
+     "agent|Exploitation": 0.49239925273552176,
+     "agent_minus_real|Exploitation": -0.014673071790765935,
+     "real|Exploration": 0.3759007205764612,
+     "agent|Exploration": 0.36670669869228717,
+     "agent_minus_real|Exploration": -0.009194021884174008,
+     "real|Bias": 0.11702695489725114,
+     "agent|Bias": 0.1408940485721911,
+     "agent_minus_real|Bias": 0.023867093674939957,
+     "real|fraction_fast": 0.5263157894736842,
+     "agent|fraction_fast": 0.5414947368421053,
+     "agent_minus_real|fraction_fast": 0.01517894736842107
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real|Exploitation": 0.5357717041800643,
+     "agent|Exploitation": 0.5063826366559485,
+     "agent_minus_real|Exploitation": -0.029389067524115742,
+     "real|Exploration": 0.22990353697749197,
+     "agent|Exploration": 0.243790192926045,
+     "agent_minus_real|Exploration": 0.01388665594855304,
+     "real|Bias": 0.23432475884244375,
+     "agent|Bias": 0.24982717041800645,
+     "agent_minus_real|Bias": 0.015502411575562702,
+     "real|fraction_fast": 0.4810126582278481,
+     "agent|fraction_fast": 0.43924050632911393,
+     "agent_minus_real|fraction_fast": -0.04177215189873418
+    }
+   ],
+   "summary": {
+    "Exploitation": {
+     "real_mean": 0.5604629609845413,
+     "agent_mean": 0.5329520859329886,
+     "mean_agent_minus_real": -0.02751087505155265,
+     "max_abs_agent_minus_real": 0.03682095625635806
+    },
+    "Exploration": {
+     "real_mean": 0.26647932937122115,
+     "agent_mean": 0.27277954408152333,
+     "mean_agent_minus_real": 0.00630021471030216,
+     "max_abs_agent_minus_real": 0.01388665594855304
+    },
+    "Bias": {
+     "real_mean": 0.17305770964423758,
+     "agent_mean": 0.19426836998548808,
+     "mean_agent_minus_real": 0.021210660341250496,
+     "max_abs_agent_minus_real": 0.029192247502106666
+    },
+    "fraction_fast": {
+     "real_mean": 0.48958659677538685,
+     "agent_mean": 0.4773207823626036,
+     "mean_agent_minus_real": -0.012265814412783394,
+     "max_abs_agent_minus_real": 0.04177215189873418
+    }
+   }
+  },
+  "sticky_agent_sensitivity": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "real|Exploitation": 0.6439471007121058,
+     "agent|Exploitation": 0.5042395727365209,
+     "agent_minus_real|Exploitation": -0.13970752797558494,
+     "real|Exploration": 0.19455747711088506,
+     "agent|Exploration": 0.20652848423194303,
+     "agent_minus_real|Exploration": 0.011971007121057975,
+     "real|Bias": 0.16149542217700916,
+     "agent|Bias": 0.2892319430315361,
+     "agent_minus_real|Bias": 0.12773652085452694,
+     "real|fraction_fast": 0.4330708661417323,
+     "agent|fraction_fast": 0.3696456692913386,
+     "agent_minus_real|fraction_fast": -0.06342519685039372
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real|Exploitation": 0.5523052846996509,
+     "agent|Exploitation": 0.4611339833875045,
+     "agent_minus_real|Exploitation": -0.0911713013121464,
+     "real|Exploration": 0.30697002527988443,
+     "agent|Exploration": 0.3031238714337306,
+     "agent_minus_real|Exploration": -0.0038461538461538325,
+     "real|Bias": 0.14072469002046467,
+     "agent|Bias": 0.2357421451787649,
+     "agent_minus_real|Bias": 0.09501745515830023,
+     "real|fraction_fast": 0.5018518518518519,
+     "agent|fraction_fast": 0.4217407407407407,
+     "agent_minus_real|fraction_fast": -0.08011111111111119
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real|Exploitation": 0.5632183908045977,
+     "agent|Exploitation": 0.4570300333704116,
+     "agent_minus_real|Exploitation": -0.10618835743418609,
+     "real|Exploration": 0.22506488691138302,
+     "agent|Exploration": 0.22029106414534666,
+     "agent_minus_real|Exploration": -0.004773822766036356,
+     "real|Bias": 0.21171672228401928,
+     "agent|Bias": 0.32267890248424175,
+     "agent_minus_real|Bias": 0.11096218020022247,
+     "real|fraction_fast": 0.5056818181818182,
+     "agent|fraction_fast": 0.4329545454545455,
+     "agent_minus_real|fraction_fast": -0.07272727272727275
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real|Exploitation": 0.5070723245262877,
+     "agent|Exploitation": 0.4555070723245263,
+     "agent_minus_real|Exploitation": -0.05156525220176139,
+     "real|Exploration": 0.3759007205764612,
+     "agent|Exploration": 0.35770349613023755,
+     "agent_minus_real|Exploration": -0.018197224446223625,
+     "real|Bias": 0.11702695489725114,
+     "agent|Bias": 0.1867894315452362,
+     "agent_minus_real|Bias": 0.06976247664798506,
+     "real|fraction_fast": 0.5263157894736842,
+     "agent|fraction_fast": 0.4632421052631579,
+     "agent_minus_real|fraction_fast": -0.06307368421052628
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real|Exploitation": 0.5357717041800643,
+     "agent|Exploitation": 0.44741157556270095,
+     "agent_minus_real|Exploitation": -0.08836012861736331,
+     "real|Exploration": 0.22990353697749197,
+     "agent|Exploration": 0.22300241157556272,
+     "agent_minus_real|Exploration": -0.006901125401929248,
+     "real|Bias": 0.23432475884244375,
+     "agent|Bias": 0.32958601286173633,
+     "agent_minus_real|Bias": 0.09526125401929258,
+     "real|fraction_fast": 0.4810126582278481,
+     "agent|fraction_fast": 0.4232911392405063,
+     "agent_minus_real|fraction_fast": -0.05772151898734179
+    }
+   ],
+   "summary": {
+    "Exploitation": {
+     "real_mean": 0.5604629609845413,
+     "agent_mean": 0.4650644474763328,
+     "mean_agent_minus_real": -0.09539851350820842,
+     "max_abs_agent_minus_real": 0.13970752797558494
+    },
+    "Exploration": {
+     "real_mean": 0.26647932937122115,
+     "agent_mean": 0.2621298655033641,
+     "mean_agent_minus_real": -0.004349463867857018,
+     "max_abs_agent_minus_real": 0.018197224446223625
+    },
+    "Bias": {
+     "real_mean": 0.17305770964423758,
+     "agent_mean": 0.27280568702030306,
+     "mean_agent_minus_real": 0.09974797737606546,
+     "max_abs_agent_minus_real": 0.12773652085452694
+    },
+    "fraction_fast": {
+     "real_mean": 0.48958659677538685,
+     "agent_mean": 0.4221748399980578,
+     "mean_agent_minus_real": -0.06741175677732915,
+     "max_abs_agent_minus_real": 0.08011111111111119
+    }
+   }
+  }
  },
  "panel_a": {
   "n_reversals_total": 1779,
@@ -165,6 +496,71 @@
    }
   },
   "fraction_fast_vs_agent": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "real": 0.4330708661417323,
+     "agent_mean": 0.42996062992125994,
+     "agent_lo95": 0.3798228346456693,
+     "agent_hi95": 0.4921259842519685,
+     "n_sims_valid": 100,
+     "p_empirical": 0.9900990099009901
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real": 0.5018518518518519,
+     "agent_mean": 0.49212962962962964,
+     "agent_lo95": 0.45643518518518517,
+     "agent_hi95": 0.5334259259259259,
+     "n_sims_valid": 100,
+     "p_empirical": 0.7128712871287128
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real": 0.5056818181818182,
+     "agent_mean": 0.4837784090909091,
+     "agent_lo95": 0.4387073863636364,
+     "agent_hi95": 0.5343749999999999,
+     "n_sims_valid": 100,
+     "p_empirical": 0.37623762376237624
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real": 0.5263157894736842,
+     "agent_mean": 0.5414947368421053,
+     "agent_lo95": 0.49673684210526314,
+     "agent_hi95": 0.5737368421052631,
+     "n_sims_valid": 100,
+     "p_empirical": 0.49504950495049505
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real": 0.4810126582278481,
+     "agent_mean": 0.43924050632911404,
+     "agent_lo95": 0.3764240506329114,
+     "agent_hi95": 0.5159810126582278,
+     "n_sims_valid": 100,
+     "p_empirical": 0.33663366336633666
+    }
+   ],
+   "mean_across_animals": {
+    "Animal_Name": "mean_across_animals",
+    "real": 0.48958659677538685,
+    "agent_mean": 0.4773207823626035,
+    "agent_lo95": 0.4559722014690039,
+    "agent_hi95": 0.5032857414908791,
+    "n_sims_valid": 100,
+    "p_empirical": 0.39603960396039606
+   },
+   "paired_t_real_vs_agent_mean": {
+    "mean_real_minus_agent": 0.012265814412783349,
+    "sem": 0.009505305375181594,
+    "t": 1.2904177118611528,
+    "df": 4,
+    "p": 0.26644576716934887
+   }
+  },
+  "fraction_fast_vs_agent_sensitivity_sticky_agent": {
    "per_animal": [
     {
      "Animal_Name": "Fiona",
@@ -1070,11 +1466,597 @@
  "panel_d": {
   "label": "KMeans_State_prev == Exploration; bins on previous-window Rolling_Accuracy",
   "min_trials_per_bin": 50,
+  "agent": "history (main)",
   "slopes_by_bin": {
    "[0.0, 0.2)": {
     "real_mean": 1.1292745912227156,
     "real_sem": 0.7170587003519729,
     "n_animals": 3,
+    "per_animal_real_vs_agent": [
+     {
+      "Animal_Name": "Fiona",
+      "real": null,
+      "agent_mean": null,
+      "agent_lo95": null,
+      "agent_hi95": null,
+      "n_sims_valid": 11,
+      "p_empirical": null
+     },
+     {
+      "Animal_Name": "Knuckles",
+      "real": -0.17122627360880902,
+      "agent_mean": -0.19683161130816207,
+      "agent_lo95": -3.774540814818006,
+      "agent_hi95": 4.106995364149476,
+      "n_sims_valid": 100,
+      "p_empirical": 0.9702970297029703
+     },
+     {
+      "Animal_Name": "Sonic",
+      "real": 2.3030158685256867,
+      "agent_mean": 2.1433129152557826,
+      "agent_lo95": -5.633862172869259,
+      "agent_hi95": 9.559661581487859,
+      "n_sims_valid": 72,
+      "p_empirical": 0.9863013698630136
+     },
+     {
+      "Animal_Name": "Sunflower",
+      "real": 1.2560341787512683,
+      "agent_mean": -0.537652101709387,
+      "agent_lo95": -11.884648664346116,
+      "agent_hi95": 10.521546580303212,
+      "n_sims_valid": 100,
+      "p_empirical": 0.7524752475247525
+     },
+     {
+      "Animal_Name": "Zazu",
+      "real": null,
+      "agent_mean": null,
+      "agent_lo95": null,
+      "agent_hi95": null,
+      "n_sims_valid": 0,
+      "p_empirical": null
+     }
+    ],
+    "mean_across_animals_vs_agent": {
+     "Animal_Name": "mean_across_animals",
+     "real": 1.1292745912227156,
+     "agent_mean": 0.26010228536127095,
+     "agent_lo95": -7.203802957651625,
+     "agent_hi95": 5.532266216574745,
+     "n_sims_valid": 100,
+     "p_empirical": 0.8316831683168316
+    },
+    "paired_t_real_vs_agent_mean": {
+     "mean_real_minus_agent": 0.6596648571433041,
+     "sem": 0.5683305915962586,
+     "t": 1.1607062278497393,
+     "df": 2,
+     "p": 0.365576945456929
+    },
+    "per_animal_n_trials": {
+     "Fiona": 42,
+     "Knuckles": 87,
+     "Sonic": 51,
+     "Sunflower": 130,
+     "Zazu": 29
+    }
+   },
+   "[0.2, 0.4)": {
+    "real_mean": 0.7979337211914922,
+    "real_sem": 0.20641283009278485,
+    "n_animals": 5,
+    "per_animal_real_vs_agent": [
+     {
+      "Animal_Name": "Fiona",
+      "real": 0.6610107529582983,
+      "agent_mean": 1.6645141221868758,
+      "agent_lo95": 0.9159748964572146,
+      "agent_hi95": 2.5897185998300163,
+      "n_sims_valid": 100,
+      "p_empirical": 0.039603960396039604
+     },
+     {
+      "Animal_Name": "Knuckles",
+      "real": 0.6277102936770288,
+      "agent_mean": 1.4807907912045164,
+      "agent_lo95": 1.0527193379152995,
+      "agent_hi95": 1.9334683871053189,
+      "n_sims_valid": 100,
+      "p_empirical": 0.019801980198019802
+     },
+     {
+      "Animal_Name": "Sonic",
+      "real": 0.8981881254602507,
+      "agent_mean": 1.3431276747896053,
+      "agent_lo95": 0.7168324053031381,
+      "agent_hi95": 2.123505351098425,
+      "n_sims_valid": 100,
+      "p_empirical": 0.15841584158415842
+     },
+     {
+      "Animal_Name": "Sunflower",
+      "real": 1.5230500959861777,
+      "agent_mean": 1.6650890378696248,
+      "agent_lo95": 1.2961006121948646,
+      "agent_hi95": 2.4023606134938076,
+      "n_sims_valid": 100,
+      "p_empirical": 0.693069306930693
+     },
+     {
+      "Animal_Name": "Zazu",
+      "real": 0.2797093378757058,
+      "agent_mean": 0.8779747603512186,
+      "agent_lo95": 0.051390888785439466,
+      "agent_hi95": 1.7328674762648542,
+      "n_sims_valid": 100,
+      "p_empirical": 0.15841584158415842
+     }
+    ],
+    "mean_across_animals_vs_agent": {
+     "Animal_Name": "mean_across_animals",
+     "real": 0.7979337211914922,
+     "agent_mean": 1.406299277280368,
+     "agent_lo95": 1.051390430464541,
+     "agent_hi95": 1.6790731944148392,
+     "n_sims_valid": 100,
+     "p_empirical": 0.019801980198019802
+    },
+    "paired_t_real_vs_agent_mean": {
+     "mean_real_minus_agent": -0.608365556088876,
+     "sem": 0.15170528623564813,
+     "t": -4.0101803383692545,
+     "df": 4,
+     "p": 0.01599419885749389
+    },
+    "per_animal_n_trials": {
+     "Fiona": 210,
+     "Knuckles": 558,
+     "Sonic": 356,
+     "Sunflower": 512,
+     "Zazu": 108
+    }
+   },
+   "[0.4, 0.6)": {
+    "real_mean": 1.2877367093221561,
+    "real_sem": 0.10167933919651427,
+    "n_animals": 5,
+    "per_animal_real_vs_agent": [
+     {
+      "Animal_Name": "Fiona",
+      "real": 1.4027300723798006,
+      "agent_mean": 1.8646563699697603,
+      "agent_lo95": 1.4598358856446634,
+      "agent_hi95": 2.4271475248486913,
+      "n_sims_valid": 100,
+      "p_empirical": 0.0594059405940594
+     },
+     {
+      "Animal_Name": "Knuckles",
+      "real": 1.1404574351236734,
+      "agent_mean": 1.6393397307480098,
+      "agent_lo95": 1.3989537160242183,
+      "agent_hi95": 1.9005970725098027,
+      "n_sims_valid": 100,
+      "p_empirical": 0.019801980198019802
+     },
+     {
+      "Animal_Name": "Sonic",
+      "real": 1.0668565115280433,
+      "agent_mean": 1.4514733578435035,
+      "agent_lo95": 1.171224889839588,
+      "agent_hi95": 1.7374557470695515,
+      "n_sims_valid": 100,
+      "p_empirical": 0.039603960396039604
+     },
+     {
+      "Animal_Name": "Sunflower",
+      "real": 1.6276557676648085,
+      "agent_mean": 1.6475074941300492,
+      "agent_lo95": 1.4029971717710847,
+      "agent_hi95": 1.870793880179729,
+      "n_sims_valid": 100,
+      "p_empirical": 0.8910891089108911
+     },
+     {
+      "Animal_Name": "Zazu",
+      "real": 1.2009837599144553,
+      "agent_mean": 1.0263517974403695,
+      "agent_lo95": 0.6115694435206994,
+      "agent_hi95": 1.5674735629635799,
+      "n_sims_valid": 100,
+      "p_empirical": 0.49504950495049505
+     }
+    ],
+    "mean_across_animals_vs_agent": {
+     "Animal_Name": "mean_across_animals",
+     "real": 1.2877367093221561,
+     "agent_mean": 1.5258657500263384,
+     "agent_lo95": 1.3595618895391304,
+     "agent_hi95": 1.6725782383509147,
+     "n_sims_valid": 100,
+     "p_empirical": 0.019801980198019802
+    },
+    "paired_t_real_vs_agent_mean": {
+     "mean_real_minus_agent": -0.23812904070418223,
+     "sem": 0.13370728869249365,
+     "t": -1.7809727729341864,
+     "df": 4,
+     "p": 0.1495146881963728
+    },
+    "per_animal_n_trials": {
+     "Fiona": 430,
+     "Knuckles": 1404,
+     "Sonic": 681,
+     "Sunflower": 1344,
+     "Zazu": 301
+    }
+   },
+   "[0.6, 0.8)": {
+    "real_mean": 1.3415466878282047,
+    "real_sem": 0.08888757097022663,
+    "n_animals": 5,
+    "per_animal_real_vs_agent": [
+     {
+      "Animal_Name": "Fiona",
+      "real": 1.26775092183837,
+      "agent_mean": 2.4403143888942442,
+      "agent_lo95": 1.8123624595350418,
+      "agent_hi95": 3.2402754421472366,
+      "n_sims_valid": 100,
+      "p_empirical": 0.019801980198019802
+     },
+     {
+      "Animal_Name": "Knuckles",
+      "real": 1.3744092564447044,
+      "agent_mean": 1.9747498028550614,
+      "agent_lo95": 1.6844139911013505,
+      "agent_hi95": 2.260857354102247,
+      "n_sims_valid": 100,
+      "p_empirical": 0.019801980198019802
+     },
+     {
+      "Animal_Name": "Sonic",
+      "real": 1.0921089483339308,
+      "agent_mean": 1.8811805297572162,
+      "agent_lo95": 1.512320977713858,
+      "agent_hi95": 2.2951845270267115,
+      "n_sims_valid": 100,
+      "p_empirical": 0.019801980198019802
+     },
+     {
+      "Animal_Name": "Sunflower",
+      "real": 1.6402206177060885,
+      "agent_mean": 1.8287525989833295,
+      "agent_lo95": 1.6462749406706911,
+      "agent_hi95": 2.0767609619449185,
+      "n_sims_valid": 100,
+      "p_empirical": 0.0594059405940594
+     },
+     {
+      "Animal_Name": "Zazu",
+      "real": 1.3332436948179303,
+      "agent_mean": 1.3814989478772182,
+      "agent_lo95": 0.8655207012127246,
+      "agent_hi95": 1.922845119681177,
+      "n_sims_valid": 100,
+      "p_empirical": 0.8118811881188119
+     }
+    ],
+    "mean_across_animals_vs_agent": {
+     "Animal_Name": "mean_across_animals",
+     "real": 1.3415466878282047,
+     "agent_mean": 1.901299253673414,
+     "agent_lo95": 1.7140132001254647,
+     "agent_hi95": 2.065328169065425,
+     "n_sims_valid": 100,
+     "p_empirical": 0.019801980198019802
+    },
+    "paired_t_real_vs_agent_mean": {
+     "mean_real_minus_agent": -0.5597525658452092,
+     "sem": 0.2036180270885764,
+     "t": -2.7490324596933142,
+     "df": 4,
+     "p": 0.05142554024921357
+    },
+    "per_animal_n_trials": {
+     "Fiona": 205,
+     "Knuckles": 879,
+     "Sonic": 369,
+     "Sunflower": 1009,
+     "Zazu": 193
+    }
+   },
+   "[0.8, 1.0]": {
+    "real_mean": 1.6719588134195693,
+    "real_sem": 0.24653091186323245,
+    "n_animals": 5,
+    "per_animal_real_vs_agent": [
+     {
+      "Animal_Name": "Fiona",
+      "real": 2.537528281976742,
+      "agent_mean": 2.9443802470000797,
+      "agent_lo95": 2.0609698751755205,
+      "agent_hi95": 4.392735786164328,
+      "n_sims_valid": 100,
+      "p_empirical": 0.5346534653465347
+     },
+     {
+      "Animal_Name": "Knuckles",
+      "real": 1.524614580440946,
+      "agent_mean": 2.2761299888183903,
+      "agent_lo95": 1.9085447804870512,
+      "agent_hi95": 2.5951645942834487,
+      "n_sims_valid": 100,
+      "p_empirical": 0.019801980198019802
+     },
+     {
+      "Animal_Name": "Sonic",
+      "real": 1.272519781625354,
+      "agent_mean": 2.252646695727453,
+      "agent_lo95": 1.6924569182965654,
+      "agent_hi95": 2.9606096359932157,
+      "n_sims_valid": 100,
+      "p_empirical": 0.019801980198019802
+     },
+     {
+      "Animal_Name": "Sunflower",
+      "real": 1.8548120557077452,
+      "agent_mean": 2.102068584320961,
+      "agent_lo95": 1.7715323097024933,
+      "agent_hi95": 2.346222436454802,
+      "n_sims_valid": 100,
+      "p_empirical": 0.15841584158415842
+     },
+     {
+      "Animal_Name": "Zazu",
+      "real": 1.17031936734706,
+      "agent_mean": 1.721010199534784,
+      "agent_lo95": 0.7462932509253148,
+      "agent_hi95": 2.97718037466567,
+      "n_sims_valid": 100,
+      "p_empirical": 0.2376237623762376
+     }
+    ],
+    "mean_across_animals_vs_agent": {
+     "Animal_Name": "mean_across_animals",
+     "real": 1.6719588134195693,
+     "agent_mean": 2.2592471430803336,
+     "agent_lo95": 1.9253444604025505,
+     "agent_hi95": 2.6141485730157843,
+     "n_sims_valid": 100,
+     "p_empirical": 0.019801980198019802
+    },
+    "paired_t_real_vs_agent_mean": {
+     "mean_real_minus_agent": -0.587288329660764,
+     "sem": 0.1286100639604431,
+     "t": -4.566425920147259,
+     "df": 4,
+     "p": 0.010288603365588508
+    },
+    "per_animal_n_trials": {
+     "Fiona": 82,
+     "Knuckles": 355,
+     "Sonic": 166,
+     "Sunflower": 470,
+     "Zazu": 120
+    }
+   }
+  },
+  "real_gradient_test_high_vs_low_bin": {
+   "mean_high": 1.6719588134195693,
+   "sem_high": 0.24653091186323245,
+   "mean_low": 0.7979337211914922,
+   "sem_low": 0.20641283009278485,
+   "mean_diff": 0.8740250922280772,
+   "sem_diff": 0.2783462267058827,
+   "t": 3.1400644534392215,
+   "df": 4,
+   "p": 0.03484557419941863,
+   "n_animals": 5
+  },
+  "gradient_definition": "slope [0.8, 1.0] - slope [0.2, 0.4)",
+  "gradient_vs_agent": {
+   "per_animal_one_sided": [
+    {
+     "Animal_Name": "Fiona",
+     "real": 1.8765175290184437,
+     "agent_mean": 1.2798661248132037,
+     "agent_lo95": 0.11715338301706091,
+     "agent_hi95": 3.029214520313709,
+     "n_sims_valid": 100,
+     "p_empirical": 0.19801980198019803
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real": 0.8969042867639173,
+     "agent_mean": 0.795339197613874,
+     "agent_lo95": 0.2524960075656228,
+     "agent_hi95": 1.3609403330693806,
+     "n_sims_valid": 100,
+     "p_empirical": 0.36633663366336633
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real": 0.3743316561651032,
+     "agent_mean": 0.9095190209378479,
+     "agent_lo95": -0.10070252597841312,
+     "agent_hi95": 1.8863991960888427,
+     "n_sims_valid": 100,
+     "p_empirical": 0.8316831683168316
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real": 0.3317619597215675,
+     "agent_mean": 0.4369795464513361,
+     "agent_lo95": -0.3476448324138167,
+     "agent_hi95": 0.9537007945538234,
+     "n_sims_valid": 100,
+     "p_empirical": 0.693069306930693
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real": 0.8906100294713541,
+     "agent_mean": 0.8430354391835654,
+     "agent_lo95": -0.36798437850641036,
+     "agent_hi95": 2.0959531465100274,
+     "n_sims_valid": 100,
+     "p_empirical": 0.4752475247524752
+    }
+   ],
+   "mean_across_animals_one_sided": {
+    "Animal_Name": "mean_across_animals",
+    "real": 0.8740250922280772,
+    "agent_mean": 0.8529478657999654,
+    "agent_lo95": 0.370874865953038,
+    "agent_hi95": 1.3117783390170736,
+    "n_sims_valid": 100,
+    "p_empirical": 0.42574257425742573
+   },
+   "per_animal_two_sided_p": {
+    "Fiona": 0.39603960396039606,
+    "Knuckles": 0.7326732673267327,
+    "Sonic": 0.3564356435643564,
+    "Sunflower": 0.6336633663366337,
+    "Zazu": 0.9504950495049505
+   },
+   "mean_across_animals_two_sided_p": 0.8514851485148515,
+   "paired_t_real_vs_agent_mean": {
+    "mean_real_minus_agent": 0.021077226428111783,
+    "sem": 0.1821876389488751,
+    "t": 0.11568966231581937,
+    "df": 4,
+    "p": 0.9134738440705648
+   }
+  },
+  "interaction_real_one_sample_t": {
+   "mean": 1.017238990440436,
+   "sem": 0.3324676350237407,
+   "t": 3.0596632071202876,
+   "df": 4,
+   "p": 0.03767088020547942,
+   "n_animals": 5
+  },
+  "interaction_vs_agent": {
+   "per_animal_one_sided": [
+    {
+     "Animal_Name": "Fiona",
+     "real": 2.118590157379653,
+     "agent_mean": 2.196114186062898,
+     "agent_lo95": 0.41797951025353874,
+     "agent_hi95": 4.079027055031536,
+     "n_sims_valid": 100,
+     "p_empirical": 0.4752475247524752
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real": 1.4531855930943705,
+     "agent_mean": 1.4839979860184358,
+     "agent_lo95": 0.7118712689527136,
+     "agent_hi95": 2.338033330825693,
+     "n_sims_valid": 100,
+     "p_empirical": 0.5544554455445545
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real": 0.4870579739104914,
+     "agent_mean": 1.638167827293789,
+     "agent_lo95": 0.20074893781391262,
+     "agent_hi95": 2.7726601443373893,
+     "n_sims_valid": 100,
+     "p_empirical": 0.9405940594059405
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real": 0.4150988051338608,
+     "agent_mean": 0.856598733330846,
+     "agent_lo95": -0.08182848567417153,
+     "agent_hi95": 1.5296483024139724,
+     "n_sims_valid": 100,
+     "p_empirical": 0.8910891089108911
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real": 0.6122624226838047,
+     "agent_mean": 1.454092390584034,
+     "agent_lo95": -0.24411803379072722,
+     "agent_hi95": 3.2414659261102723,
+     "n_sims_valid": 100,
+     "p_empirical": 0.8811881188118812
+    }
+   ],
+   "mean_across_animals_one_sided": {
+    "Animal_Name": "mean_across_animals",
+    "real": 1.017238990440436,
+    "agent_mean": 1.5257942246580007,
+    "agent_lo95": 0.8167047578116042,
+    "agent_hi95": 2.2636345617122373,
+    "n_sims_valid": 100,
+    "p_empirical": 0.9405940594059405
+   },
+   "per_animal_two_sided_p": {
+    "Fiona": 0.9504950495049505,
+    "Knuckles": 0.9108910891089109,
+    "Sonic": 0.13861386138613863,
+    "Sunflower": 0.2376237623762376,
+    "Zazu": 0.25742574257425743
+   },
+   "mean_across_animals_two_sided_p": 0.13861386138613863,
+   "paired_t_real_vs_agent_mean": {
+    "mean_real_minus_agent": -0.5085552342175644,
+    "sem": 0.21707959638569663,
+    "t": -2.342713192233819,
+    "df": 4,
+    "p": 0.07914315180289774
+   }
+  },
+  "agent_slope_by_bin_mean_across_animals": [
+   {
+    "bin": 0,
+    "agent_mean": 0.26010228536127095,
+    "agent_lo95": -7.203802957651625,
+    "agent_hi95": 5.532266216574745,
+    "label": "[0.0, 0.2)"
+   },
+   {
+    "bin": 1,
+    "agent_mean": 1.4062992772803682,
+    "agent_lo95": 1.051390430464541,
+    "agent_hi95": 1.6790731944148392,
+    "label": "[0.2, 0.4)"
+   },
+   {
+    "bin": 2,
+    "agent_mean": 1.5258657500263384,
+    "agent_lo95": 1.3595618895391304,
+    "agent_hi95": 1.6725782383509147,
+    "label": "[0.4, 0.6)"
+   },
+   {
+    "bin": 3,
+    "agent_mean": 1.9012992536734137,
+    "agent_lo95": 1.7140132001254647,
+    "agent_hi95": 2.065328169065425,
+    "label": "[0.6, 0.8)"
+   },
+   {
+    "bin": 4,
+    "agent_mean": 2.2592471430803336,
+    "agent_lo95": 1.9253444604025505,
+    "agent_hi95": 2.6141485730157843,
+    "label": "[0.8, 1.0]"
+   }
+  ],
+  "mean_abs_qdiff_by_bin_real": {
+   "0": 0.08973841202434728,
+   "1": 0.3960894206887239,
+   "2": 0.5618068138594408,
+   "3": 0.7041248909145381,
+   "4": 0.6341802270607537
+  },
+  "slopes_by_bin_vs_agent_sensitivity_sticky_agent": {
+   "[0.0, 0.2)": {
     "per_animal_real_vs_agent": [
      {
       "Animal_Name": "Fiona",
@@ -1137,19 +2119,9 @@
      "t": 1.8859973350721662,
      "df": 2,
      "p": 0.19994208611800182
-    },
-    "per_animal_n_trials": {
-     "Fiona": 42,
-     "Knuckles": 87,
-     "Sonic": 51,
-     "Sunflower": 130,
-     "Zazu": 29
     }
    },
    "[0.2, 0.4)": {
-    "real_mean": 0.7979337211914922,
-    "real_sem": 0.20641283009278485,
-    "n_animals": 5,
     "per_animal_real_vs_agent": [
      {
       "Animal_Name": "Fiona",
@@ -1212,19 +2184,9 @@
      "t": -1.3861243704661745,
      "df": 4,
      "p": 0.23797220401912614
-    },
-    "per_animal_n_trials": {
-     "Fiona": 210,
-     "Knuckles": 558,
-     "Sonic": 356,
-     "Sunflower": 512,
-     "Zazu": 108
     }
    },
    "[0.4, 0.6)": {
-    "real_mean": 1.2877367093221561,
-    "real_sem": 0.10167933919651427,
-    "n_animals": 5,
     "per_animal_real_vs_agent": [
      {
       "Animal_Name": "Fiona",
@@ -1287,19 +2249,9 @@
      "t": -0.1213850257178926,
      "df": 4,
      "p": 0.9092396113300227
-    },
-    "per_animal_n_trials": {
-     "Fiona": 430,
-     "Knuckles": 1404,
-     "Sonic": 681,
-     "Sunflower": 1344,
-     "Zazu": 301
     }
    },
    "[0.6, 0.8)": {
-    "real_mean": 1.3415466878282047,
-    "real_sem": 0.08888757097022663,
-    "n_animals": 5,
     "per_animal_real_vs_agent": [
      {
       "Animal_Name": "Fiona",
@@ -1362,19 +2314,9 @@
      "t": -1.5154550786223346,
      "df": 4,
      "p": 0.20423679746340503
-    },
-    "per_animal_n_trials": {
-     "Fiona": 205,
-     "Knuckles": 879,
-     "Sonic": 369,
-     "Sunflower": 1009,
-     "Zazu": 193
     }
    },
    "[0.8, 1.0]": {
-    "real_mean": 1.6719588134195693,
-    "real_sem": 0.24653091186323245,
-    "n_animals": 5,
     "per_animal_real_vs_agent": [
      {
       "Animal_Name": "Fiona",
@@ -1437,30 +2379,10 @@
      "t": -1.7802232899002148,
      "df": 4,
      "p": 0.14964533386575404
-    },
-    "per_animal_n_trials": {
-     "Fiona": 82,
-     "Knuckles": 355,
-     "Sonic": 166,
-     "Sunflower": 470,
-     "Zazu": 120
     }
    }
   },
-  "real_gradient_test_high_vs_low_bin": {
-   "mean_high": 1.6719588134195693,
-   "sem_high": 0.24653091186323245,
-   "mean_low": 0.7979337211914922,
-   "sem_low": 0.20641283009278485,
-   "mean_diff": 0.8740250922280772,
-   "sem_diff": 0.2783462267058827,
-   "t": 3.1400644534392215,
-   "df": 4,
-   "p": 0.03484557419941863,
-   "n_animals": 5
-  },
-  "gradient_definition": "slope [0.8, 1.0] - slope [0.2, 0.4)",
-  "gradient_vs_agent": {
+  "gradient_vs_agent_sensitivity_sticky_agent": {
    "per_animal_one_sided": [
     {
      "Animal_Name": "Fiona",
@@ -1533,15 +2455,7 @@
     "p": 0.8164274453656921
    }
   },
-  "interaction_real_one_sample_t": {
-   "mean": 1.017238990440436,
-   "sem": 0.3324676350237407,
-   "t": 3.0596632071202876,
-   "df": 4,
-   "p": 0.03767088020547942,
-   "n_animals": 5
-  },
-  "interaction_vs_agent": {
+  "interaction_vs_agent_sensitivity_sticky_agent": {
    "per_animal_one_sided": [
     {
      "Animal_Name": "Fiona",
@@ -1614,7 +2528,7 @@
     "p": 0.2647237790420497
    }
   },
-  "agent_slope_by_bin_mean_across_animals": [
+  "agent_slope_by_bin_mean_across_animals_sensitivity_sticky_agent": [
    {
     "bin": 0,
     "agent_mean": -1.9883747059307968,
@@ -1650,18 +2564,482 @@
     "agent_hi95": 2.1563037252440638,
     "label": "[0.8, 1.0]"
    }
-  ],
-  "mean_abs_qdiff_by_bin_real": {
-   "0": 0.08973841202434728,
-   "1": 0.3960894206887239,
-   "2": 0.5618068138594408,
-   "3": 0.7041248909145381,
-   "4": 0.6341802270607537
-  }
+  ]
  },
  "panel_e": {
   "label": "KMeans_State_prev",
+  "agent": "history (main)",
   "measures": {
+   "occupancy": {
+    "per_animal": [
+     {
+      "Animal_Name": "Fiona",
+      "real": 0.1871864145117715,
+      "agent_mean": 0.19640293323041294,
+      "agent_lo95": 0.1788932844461598,
+      "agent_hi95": 0.21469992280972597,
+      "n_sims_valid": 100,
+      "p_empirical": 0.43564356435643564
+     },
+     {
+      "Animal_Name": "Knuckles",
+      "real": 0.29897094982242056,
+      "agent_mean": 0.29623531554503235,
+      "agent_lo95": 0.27973317548492854,
+      "agent_hi95": 0.31011747563974135,
+      "n_sims_valid": 100,
+      "p_empirical": 0.8118811881188119
+     },
+     {
+      "Animal_Name": "Sonic",
+      "real": 0.22766166362743723,
+      "agent_mean": 0.22888764202552953,
+      "agent_lo95": 0.21318558002524898,
+      "agent_hi95": 0.24269182213494178,
+      "n_sims_valid": 100,
+      "p_empirical": 0.9900990099009901
+     },
+     {
+      "Animal_Name": "Sunflower",
+      "real": 0.35319278948976474,
+      "agent_mean": 0.3471565332518587,
+      "agent_lo95": 0.3319940930848355,
+      "agent_hi95": 0.36371320908442817,
+      "n_sims_valid": 100,
+      "p_empirical": 0.5148514851485149
+     },
+     {
+      "Animal_Name": "Zazu",
+      "real": 0.2308399754751686,
+      "agent_mean": 0.23979153893316985,
+      "agent_lo95": 0.2091125076640098,
+      "agent_hi95": 0.26755824647455545,
+      "n_sims_valid": 100,
+      "p_empirical": 0.5346534653465347
+     }
+    ],
+    "mean_across_animals": {
+     "Animal_Name": "mean_across_animals",
+     "real": 0.2595703585853125,
+     "agent_mean": 0.2616947925972006,
+     "agent_lo95": 0.253349170944314,
+     "agent_hi95": 0.26842642384703425,
+     "n_sims_valid": 100,
+     "p_empirical": 0.6534653465346535
+    },
+    "paired_t_real_vs_agent_mean": {
+     "mean_real_minus_agent": -0.0021244340118881434,
+     "sem": 0.003065385078429994,
+     "t": -0.6930398490020119,
+     "df": 4,
+     "p": 0.5264211007071238
+    },
+    "real_sem": 0.02949627200639472
+   },
+   "occ_bin0": {
+    "per_animal": [
+     {
+      "Animal_Name": "Fiona",
+      "real": 0.008297954457738324,
+      "agent_mean": 0.007329216518718642,
+      "agent_lo95": 0.0045301042068699345,
+      "agent_hi95": 0.010999614048629872,
+      "n_sims_valid": 100,
+      "p_empirical": 0.5346534653465347
+     },
+     {
+      "Animal_Name": "Knuckles",
+      "real": 0.007922775703487843,
+      "agent_mean": 0.008609416264456788,
+      "agent_lo95": 0.006465713505145251,
+      "agent_hi95": 0.011110099262362262,
+      "n_sims_valid": 100,
+      "p_empirical": 0.7524752475247525
+     },
+     {
+      "Animal_Name": "Sonic",
+      "real": 0.007153878524337214,
+      "agent_mean": 0.007874877261888062,
+      "agent_lo95": 0.006031701500911769,
+      "agent_hi95": 0.010453780333847664,
+      "n_sims_valid": 100,
+      "p_empirical": 0.693069306930693
+     },
+     {
+      "Animal_Name": "Sunflower",
+      "real": 0.013443324167430493,
+      "agent_mean": 0.010094714329361442,
+      "agent_lo95": 0.007992158060902333,
+      "agent_hi95": 0.012633669416437517,
+      "n_sims_valid": 100,
+      "p_empirical": 0.039603960396039604
+     },
+     {
+      "Animal_Name": "Zazu",
+      "real": 0.00950337216431637,
+      "agent_mean": 0.007127529123237278,
+      "agent_lo95": 0.0035177805027590435,
+      "agent_hi95": 0.010583997547516858,
+      "n_sims_valid": 100,
+      "p_empirical": 0.297029702970297
+     }
+    ],
+    "mean_across_animals": {
+     "Animal_Name": "mean_across_animals",
+     "real": 0.00926426100346205,
+     "agent_mean": 0.008207150699532442,
+     "agent_lo95": 0.006822993959083796,
+     "agent_hi95": 0.009818890096272116,
+     "n_sims_valid": 100,
+     "p_empirical": 0.15841584158415842
+    },
+    "paired_t_real_vs_agent_mean": {
+     "mean_real_minus_agent": 0.0010571103039296065,
+     "sem": 0.0008124092153619329,
+     "t": 1.3012042255806489,
+     "df": 4,
+     "p": 0.263077623941862
+    },
+    "real_sem": 0.0011115032261364679
+   },
+   "occ_bin1": {
+    "per_animal": [
+     {
+      "Animal_Name": "Fiona",
+      "real": 0.04052489386337321,
+      "agent_mean": 0.03639328444615979,
+      "agent_lo95": 0.02923099189502123,
+      "agent_hi95": 0.044644924739482804,
+      "n_sims_valid": 100,
+      "p_empirical": 0.25742574257425743
+     },
+     {
+      "Animal_Name": "Knuckles",
+      "real": 0.050815044167197884,
+      "agent_mean": 0.04704489572898644,
+      "agent_lo95": 0.041248520171204804,
+      "agent_hi95": 0.05232446953829341,
+      "n_sims_valid": 100,
+      "p_empirical": 0.19801980198019803
+     },
+     {
+      "Animal_Name": "Sonic",
+      "real": 0.04993687754243232,
+      "agent_mean": 0.039983167344648615,
+      "agent_lo95": 0.033731939963529245,
+      "agent_hi95": 0.04531491092719876,
+      "n_sims_valid": 100,
+      "p_empirical": 0.039603960396039604
+     },
+     {
+      "Animal_Name": "Sunflower",
+      "real": 0.05214380283124555,
+      "agent_mean": 0.0552581729300336,
+      "agent_lo95": 0.04866585191974743,
+      "agent_hi95": 0.06324982177411141,
+      "n_sims_valid": 100,
+      "p_empirical": 0.4752475247524752
+     },
+     {
+      "Animal_Name": "Zazu",
+      "real": 0.03310852237890864,
+      "agent_mean": 0.03992949110974862,
+      "agent_lo95": 0.03152973635806254,
+      "agent_hi95": 0.04996934396076027,
+      "n_sims_valid": 100,
+      "p_empirical": 0.13861386138613863
+     }
+    ],
+    "mean_across_animals": {
+     "Animal_Name": "mean_across_animals",
+     "real": 0.04530582815663152,
+     "agent_mean": 0.04372180231191541,
+     "agent_lo95": 0.04048506499936375,
+     "agent_hi95": 0.04656319646908062,
+     "n_sims_valid": 100,
+     "p_empirical": 0.3564356435643564
+    },
+    "paired_t_real_vs_agent_mean": {
+     "mean_real_minus_agent": 0.0015840258447161095,
+     "sem": 0.0029499134604230094,
+     "t": 0.5369736658271205,
+     "df": 4,
+     "p": 0.6197623414906352
+    },
+    "real_sem": 0.0036755106996660663
+   },
+   "occ_bin2": {
+    "per_animal": [
+     {
+      "Animal_Name": "Fiona",
+      "real": 0.08297954457738325,
+      "agent_mean": 0.08463527595522966,
+      "agent_lo95": 0.0754341952913933,
+      "agent_hi95": 0.09436510999614049,
+      "n_sims_valid": 100,
+      "p_empirical": 0.7524752475247525
+     },
+     {
+      "Animal_Name": "Knuckles",
+      "real": 0.12785720790456243,
+      "agent_mean": 0.11251889627538478,
+      "agent_lo95": 0.10375421182041708,
+      "agent_hi95": 0.12125717147800746,
+      "n_sims_valid": 100,
+      "p_empirical": 0.019801980198019802
+     },
+     {
+      "Animal_Name": "Sonic",
+      "real": 0.09552531911909104,
+      "agent_mean": 0.0934380698555197,
+      "agent_lo95": 0.0847033244494319,
+      "agent_hi95": 0.1019532893813999,
+      "n_sims_valid": 100,
+      "p_empirical": 0.693069306930693
+     },
+     {
+      "Animal_Name": "Sunflower",
+      "real": 0.13697932579692432,
+      "agent_mean": 0.1308992769121092,
+      "agent_lo95": 0.1225073836439556,
+      "agent_hi95": 0.13863428047662693,
+      "n_sims_valid": 100,
+      "p_empirical": 0.15841584158415842
+     },
+     {
+      "Animal_Name": "Zazu",
+      "real": 0.09227467811158799,
+      "agent_mean": 0.0988074800735745,
+      "agent_lo95": 0.08028816676885346,
+      "agent_hi95": 0.11379521765787859,
+      "n_sims_valid": 100,
+      "p_empirical": 0.39603960396039606
+     }
+    ],
+    "mean_across_animals": {
+     "Animal_Name": "mean_across_animals",
+     "real": 0.10712321510190978,
+     "agent_mean": 0.10405979981436354,
+     "agent_lo95": 0.09996005921807898,
+     "agent_hi95": 0.1081915945334168,
+     "n_sims_valid": 100,
+     "p_empirical": 0.19801980198019803
+    },
+    "paired_t_real_vs_agent_mean": {
+     "mean_real_minus_agent": 0.0030634152875462393,
+     "sem": 0.00370866410796426,
+     "t": 0.8260158370685645,
+     "df": 4,
+     "p": 0.4552147645208193
+    },
+    "real_sem": 0.010628247437257805
+   },
+   "occ_bin3": {
+    "per_animal": [
+     {
+      "Animal_Name": "Fiona",
+      "real": 0.039560015438054805,
+      "agent_mean": 0.04544963334619838,
+      "agent_lo95": 0.037335970667695874,
+      "agent_hi95": 0.0539415283674257,
+      "n_sims_valid": 100,
+      "p_empirical": 0.25742574257425743
+     },
+     {
+      "Animal_Name": "Knuckles",
+      "real": 0.08004735452144614,
+      "agent_mean": 0.08360076495765414,
+      "agent_lo95": 0.07511155632456061,
+      "agent_hi95": 0.09143520626536746,
+      "n_sims_valid": 100,
+      "p_empirical": 0.37623762376237624
+     },
+     {
+      "Animal_Name": "Sonic",
+      "real": 0.05176041520549867,
+      "agent_mean": 0.05822696030298779,
+      "agent_lo95": 0.04978959180810773,
+      "agent_hi95": 0.06628910085565998,
+      "n_sims_valid": 100,
+      "p_empirical": 0.13861386138613863
+     },
+     {
+      "Animal_Name": "Sunflower",
+      "real": 0.10275995518891944,
+      "agent_mean": 0.10151339240248503,
+      "agent_lo95": 0.09466086159486709,
+      "agent_hi95": 0.10892911701802628,
+      "n_sims_valid": 100,
+      "p_empirical": 0.693069306930693
+     },
+     {
+      "Animal_Name": "Zazu",
+      "real": 0.05916615573267934,
+      "agent_mean": 0.06294604537093808,
+      "agent_lo95": 0.052988963825873696,
+      "agent_hi95": 0.07284641324340894,
+      "n_sims_valid": 100,
+      "p_empirical": 0.49504950495049505
+     }
+    ],
+    "mean_across_animals": {
+     "Animal_Name": "mean_across_animals",
+     "real": 0.06665877921731969,
+     "agent_mean": 0.07034735927605268,
+     "agent_lo95": 0.06700788977214762,
+     "agent_hi95": 0.07385038353837085,
+     "n_sims_valid": 100,
+     "p_empirical": 0.0594059405940594
+    },
+    "paired_t_real_vs_agent_mean": {
+     "mean_real_minus_agent": -0.0036885800587330058,
+     "sem": 0.0013591155311352859,
+     "t": -2.713956226849891,
+     "df": 4,
+     "p": 0.05331874088012669
+    },
+    "real_sem": 0.01116913718798901
+   },
+   "occ_bin4": {
+    "per_animal": [
+     {
+      "Animal_Name": "Fiona",
+      "real": 0.015824006175221922,
+      "agent_mean": 0.022595522964106527,
+      "agent_lo95": 0.01745947510613663,
+      "agent_hi95": 0.03001254341952914,
+      "n_sims_valid": 100,
+      "p_empirical": 0.0594059405940594
+     },
+     {
+      "Animal_Name": "Knuckles",
+      "real": 0.03232856752572626,
+      "agent_mean": 0.04446134231855023,
+      "agent_lo95": 0.03842546216191604,
+      "agent_hi95": 0.04974046079592022,
+      "n_sims_valid": 100,
+      "p_empirical": 0.019801980198019802
+     },
+     {
+      "Animal_Name": "Sonic",
+      "real": 0.02328517323607799,
+      "agent_mean": 0.02936456726048534,
+      "agent_lo95": 0.02377261888062842,
+      "agent_hi95": 0.03521531771636976,
+      "n_sims_valid": 100,
+      "p_empirical": 0.019801980198019802
+     },
+     {
+      "Animal_Name": "Sunflower",
+      "real": 0.047866381505244936,
+      "agent_mean": 0.049390976677869444,
+      "agent_lo95": 0.04368061920765862,
+      "agent_hi95": 0.056736938588450955,
+      "n_sims_valid": 100,
+      "p_empirical": 0.7128712871287128
+     },
+     {
+      "Animal_Name": "Zazu",
+      "real": 0.03678724708767627,
+      "agent_mean": 0.030980993255671364,
+      "agent_lo95": 0.022815757204169222,
+      "agent_hi95": 0.04206008583690985,
+      "n_sims_valid": 100,
+      "p_empirical": 0.21782178217821782
+     }
+    ],
+    "mean_across_animals": {
+     "Animal_Name": "mean_across_animals",
+     "real": 0.031218275105989478,
+     "agent_mean": 0.035358680495336574,
+     "agent_lo95": 0.03271588295861565,
+     "agent_hi95": 0.038265717196962756,
+     "n_sims_valid": 100,
+     "p_empirical": 0.019801980198019802
+    },
+    "paired_t_real_vs_agent_mean": {
+     "mean_real_minus_agent": -0.0041404053893471056,
+     "sem": 0.0030028227183844826,
+     "t": -1.3788377728721335,
+     "df": 4,
+     "p": 0.24003064309698036
+    },
+    "real_sem": 0.005519616227883314
+   }
+  },
+  "bin_labels": [
+   "[0.0, 0.2)",
+   "[0.2, 0.4)",
+   "[0.4, 0.6)",
+   "[0.6, 0.8)",
+   "[0.8, 1.0]"
+  ],
+  "canonical_label_exploration_occupancy": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "real": 0.1859122401847575,
+     "agent_mean": 0.19711316397228637,
+     "agent_lo95": 0.18032140107775213,
+     "agent_hi95": 0.21454484218629713,
+     "n_sims_valid": 100,
+     "p_empirical": 0.33663366336633666
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real": 0.3007997091966558,
+     "agent_mean": 0.2987404580152672,
+     "agent_lo95": 0.28256315885132677,
+     "agent_hi95": 0.31280443475099967,
+     "n_sims_valid": 100,
+     "p_empirical": 0.8118811881188119
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real": 0.22651546969060618,
+     "agent_mean": 0.22867282654346913,
+     "agent_lo95": 0.21374072518549628,
+     "agent_hi95": 0.24262214755704886,
+     "n_sims_valid": 100,
+     "p_empirical": 0.8910891089108911
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real": 0.3565049725999594,
+     "agent_mean": 0.3505317637507611,
+     "agent_lo95": 0.33432869900548,
+     "agent_hi95": 0.3668916176172113,
+     "n_sims_valid": 100,
+     "p_empirical": 0.5544554455445545
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real": 0.22924297924297923,
+     "agent_mean": 0.23885225885225883,
+     "agent_lo95": 0.20743284493284492,
+     "agent_hi95": 0.26472832722832723,
+     "n_sims_valid": 100,
+     "p_empirical": 0.5148514851485149
+    }
+   ],
+   "mean_across_animals": {
+    "Animal_Name": "mean_across_animals",
+    "real": 0.25979507418299164,
+    "agent_mean": 0.26278209422680854,
+    "agent_lo95": 0.25431946965332675,
+    "agent_hi95": 0.26989944039807123,
+    "n_sims_valid": 100,
+    "p_empirical": 0.5544554455445545
+   },
+   "paired_t_real_vs_agent_mean": {
+    "mean_real_minus_agent": -0.002987020043816918,
+    "sem": 0.003299707809543992,
+    "t": -0.9052377411046324,
+    "df": 4,
+    "p": 0.4165342071447036
+   }
+  },
+  "measures_sensitivity_sticky_agent": {
    "occupancy": {
     "per_animal": [
      {
@@ -2059,14 +3437,7 @@
     "real_sem": 0.005519616227883314
    }
   },
-  "bin_labels": [
-   "[0.0, 0.2)",
-   "[0.2, 0.4)",
-   "[0.4, 0.6)",
-   "[0.6, 0.8)",
-   "[0.8, 1.0]"
-  ],
-  "canonical_label_exploration_occupancy": {
+  "canonical_label_exploration_occupancy_sensitivity_sticky_agent": {
    "per_animal": [
     {
      "Animal_Name": "Fiona",
@@ -2133,6 +3504,520 @@
   }
  },
  "panel_f": {
+  "agent": "history (main)",
+  "pre_accuracy": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "real": -0.06392676767676775,
+     "agent_mean": -0.057030618007831914,
+     "agent_lo95": -0.13103611111111113,
+     "agent_hi95": 0.0007150999761886807,
+     "n_sims_valid": 100,
+     "p_empirical": 0.8712871287128713
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real": -0.04887447015734103,
+     "agent_mean": -0.04129857576861275,
+     "agent_lo95": -0.07670235662072858,
+     "agent_hi95": -0.0020637923346643657,
+     "n_sims_valid": 100,
+     "p_empirical": 0.7920792079207921
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real": -0.13555469456283098,
+     "agent_mean": -0.14356562805184414,
+     "agent_lo95": -0.1977531144073451,
+     "agent_hi95": -0.0940360039515388,
+     "n_sims_valid": 100,
+     "p_empirical": 0.7722772277227723
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real": -0.03751111111111105,
+     "agent_mean": -0.03135621629607078,
+     "agent_lo95": -0.06734662467194487,
+     "agent_hi95": 0.009595342430291294,
+     "n_sims_valid": 100,
+     "p_empirical": 0.7722772277227723
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real": -0.16113607188703472,
+     "agent_mean": -0.1250107735064711,
+     "agent_lo95": -0.200280373549323,
+     "agent_hi95": -0.037706309618697476,
+     "n_sims_valid": 100,
+     "p_empirical": 0.43564356435643564
+    }
+   ],
+   "mean_across_animals": {
+    "Animal_Name": "mean_across_animals",
+    "real": -0.08940062307901711,
+    "agent_mean": -0.07965236232616614,
+    "agent_lo95": -0.10670348017135967,
+    "agent_hi95": -0.05498008696283836,
+    "n_sims_valid": 100,
+    "p_empirical": 0.5544554455445545
+   },
+   "paired_t_real_vs_agent_mean": {
+    "mean_real_minus_agent": -0.009748260752850967,
+    "sem": 0.007200357929131057,
+    "t": -1.3538578010700908,
+    "df": 4,
+    "p": 0.24722168999774027
+   },
+   "real_one_sample_t_vs_0": {
+    "mean": -0.08940062307901711,
+    "sem": 0.024758817381060394,
+    "t": -3.610859989920414,
+    "df": 4,
+    "p": 0.022539374879354254,
+    "n_animals": 5
+   }
+  },
+  "post_accuracy": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "real": -0.026396518836568017,
+     "agent_mean": 0.013049711743670587,
+     "agent_lo95": -0.04140938612694102,
+     "agent_hi95": 0.06304069974703462,
+     "n_sims_valid": 100,
+     "p_empirical": 0.21782178217821782
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real": -0.001977975375287988,
+     "agent_mean": 0.009942441439665821,
+     "agent_lo95": -0.026240633931919104,
+     "agent_hi95": 0.04657954752647915,
+     "n_sims_valid": 100,
+     "p_empirical": 0.5742574257425742
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real": 0.1346561813673397,
+     "agent_mean": 0.1258662504974694,
+     "agent_lo95": 0.06964895370318114,
+     "agent_hi95": 0.17993486406972933,
+     "n_sims_valid": 100,
+     "p_empirical": 0.7920792079207921
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real": -0.009788826118445337,
+     "agent_mean": 0.01871486910747588,
+     "agent_lo95": -0.015392733742807446,
+     "agent_hi95": 0.05556653124903567,
+     "n_sims_valid": 100,
+     "p_empirical": 0.15841584158415842
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real": 0.141794231205996,
+     "agent_mean": 0.09073973934159149,
+     "agent_lo95": -0.000997865922917959,
+     "agent_hi95": 0.17813693753865742,
+     "n_sims_valid": 100,
+     "p_empirical": 0.25742574257425743
+    }
+   ],
+   "mean_across_animals": {
+    "Animal_Name": "mean_across_animals",
+    "real": 0.04765741844860687,
+    "agent_mean": 0.05166260242597463,
+    "agent_lo95": 0.027521253126058926,
+    "agent_hi95": 0.07705250447657687,
+    "n_sims_valid": 100,
+    "p_empirical": 0.7920792079207921
+   },
+   "paired_t_real_vs_agent_mean": {
+    "mean_real_minus_agent": -0.004005183977367768,
+    "sem": 0.015990901501057742,
+    "t": -0.25046642786855006,
+    "df": 4,
+    "p": 0.8145655145222208
+   },
+   "real_one_sample_t_vs_0": {
+    "mean": 0.04765741844860687,
+    "sem": 0.03720097661880461,
+    "t": 1.2810797667208733,
+    "df": 4,
+    "p": 0.2693951950594992,
+    "n_animals": 5
+   }
+  },
+  "Exploitation": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "real": -0.04500506187268338,
+     "agent_mean": 0.03482635712952759,
+     "agent_lo95": -0.04178264951131717,
+     "agent_hi95": 0.10336005600291537,
+     "n_sims_valid": 100,
+     "p_empirical": 0.07920792079207921
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real": 0.000441483233846629,
+     "agent_mean": 0.02774739653572062,
+     "agent_lo95": -0.028297524615761342,
+     "agent_hi95": 0.08108613160359877,
+     "n_sims_valid": 100,
+     "p_empirical": 0.31683168316831684
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real": 0.15322791356712717,
+     "agent_mean": 0.1535723919865676,
+     "agent_lo95": 0.0807927655211452,
+     "agent_hi95": 0.21490120702155194,
+     "n_sims_valid": 100,
+     "p_empirical": 1.0
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real": -0.015164567309144394,
+     "agent_mean": 0.03376371440976231,
+     "agent_lo95": -0.021595315749796205,
+     "agent_hi95": 0.09357087427561257,
+     "n_sims_valid": 100,
+     "p_empirical": 0.15841584158415842
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real": 0.22306609130138538,
+     "agent_mean": 0.11507675008941855,
+     "agent_lo95": 0.024590078556359703,
+     "agent_hi95": 0.20261795426620538,
+     "n_sims_valid": 100,
+     "p_empirical": 0.039603960396039604
+    }
+   ],
+   "mean_across_animals": {
+    "Animal_Name": "mean_across_animals",
+    "real": 0.06331317178410628,
+    "agent_mean": 0.07299732203019933,
+    "agent_lo95": 0.04038693308419583,
+    "agent_hi95": 0.10525251942384364,
+    "n_sims_valid": 100,
+    "p_empirical": 0.6138613861386139
+   },
+   "paired_t_real_vs_agent_mean": {
+    "mean_real_minus_agent": -0.009684150246093051,
+    "sem": 0.032175726692611206,
+    "t": -0.30097689287984,
+    "df": 4,
+    "p": 0.7784285259192745
+   },
+   "real_one_sample_t_vs_0": {
+    "mean": 0.06331317178410628,
+    "sem": 0.05265458222276464,
+    "t": 1.2024247294613142,
+    "df": 4,
+    "p": 0.295509423533983,
+    "n_animals": 5
+   }
+  },
+  "Exploration": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "real": 0.052248043658439436,
+     "agent_mean": -0.009953079444402112,
+     "agent_lo95": -0.06551405205038013,
+     "agent_hi95": 0.051177676533482076,
+     "n_sims_valid": 100,
+     "p_empirical": 0.07920792079207921
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real": 0.015827790125105046,
+     "agent_mean": -0.0061384428198025965,
+     "agent_lo95": -0.05086072985611327,
+     "agent_hi95": 0.035783389359557195,
+     "n_sims_valid": 100,
+     "p_empirical": 0.33663366336633666
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real": -0.01992603613177471,
+     "agent_mean": -0.027770162204921525,
+     "agent_lo95": -0.08433488977602809,
+     "agent_hi95": 0.011451321359783266,
+     "n_sims_valid": 100,
+     "p_empirical": 0.7722772277227723
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real": 0.03269834221337681,
+     "agent_mean": -0.010427723261225654,
+     "agent_lo95": -0.061365100206163904,
+     "agent_hi95": 0.0330575722788072,
+     "n_sims_valid": 100,
+     "p_empirical": 0.09900990099009901
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real": -0.09062911651146946,
+     "agent_mean": -0.010003580842779738,
+     "agent_lo95": -0.08086793940161419,
+     "agent_hi95": 0.05592065896609307,
+     "n_sims_valid": 100,
+     "p_empirical": 0.039603960396039604
+    }
+   ],
+   "mean_across_animals": {
+    "Animal_Name": "mean_across_animals",
+    "real": -0.001956195329264576,
+    "agent_mean": -0.012858597714626325,
+    "agent_lo95": -0.03544756418928582,
+    "agent_hi95": 0.009678128580284186,
+    "n_sims_valid": 100,
+    "p_empirical": 0.39603960396039606
+   },
+   "paired_t_real_vs_agent_mean": {
+    "mean_real_minus_agent": 0.010902402385361745,
+    "sem": 0.024676960970931333,
+    "t": 0.44180490451009846,
+    "df": 4,
+    "p": 0.6814646933992938
+   },
+   "real_one_sample_t_vs_0": {
+    "mean": -0.001956195329264576,
+    "sem": 0.025140712762991405,
+    "t": -0.07780985955753052,
+    "df": 4,
+    "p": 0.9417160963523383,
+    "n_animals": 5
+   }
+  },
+  "win_stay": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "real": -0.01958324070480577,
+     "agent_mean": 0.002526590669466424,
+     "agent_lo95": -0.01906856569903051,
+     "agent_hi95": 0.023778837686378843,
+     "n_sims_valid": 100,
+     "p_empirical": 0.0594059405940594
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real": -0.0002214649485079434,
+     "agent_mean": 0.003255822917463943,
+     "agent_lo95": -0.016164873211633762,
+     "agent_hi95": 0.022061333512018062,
+     "n_sims_valid": 100,
+     "p_empirical": 0.8118811881188119
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real": 0.019937507198561466,
+     "agent_mean": 0.025953097588288832,
+     "agent_lo95": 0.0030301103763410385,
+     "agent_hi95": 0.04538738590982855,
+     "n_sims_valid": 100,
+     "p_empirical": 0.5346534653465347
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real": 0.001123772981404314,
+     "agent_mean": 0.005152130393450165,
+     "agent_lo95": -0.01281897771536702,
+     "agent_hi95": 0.03159594314303072,
+     "n_sims_valid": 100,
+     "p_empirical": 0.8118811881188119
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real": 0.03531045587199355,
+     "agent_mean": 0.022431683525103576,
+     "agent_lo95": -0.012261459304572089,
+     "agent_hi95": 0.056145299825486786,
+     "n_sims_valid": 100,
+     "p_empirical": 0.5346534653465347
+    }
+   ],
+   "mean_across_animals": {
+    "Animal_Name": "mean_across_animals",
+    "real": 0.007313406079729123,
+    "agent_mean": 0.011863865018754588,
+    "agent_lo95": 0.001717320487418873,
+    "agent_hi95": 0.02410527836138933,
+    "n_sims_valid": 100,
+    "p_empirical": 0.4752475247524752
+   },
+   "paired_t_real_vs_agent_mean": {
+    "mean_real_minus_agent": -0.004550458939025465,
+    "sem": 0.005548335605665836,
+    "t": -0.820148466574127,
+    "df": 4,
+    "p": 0.4581907347086938
+   },
+   "real_one_sample_t_vs_0": {
+    "mean": 0.007313406079729123,
+    "sem": 0.00938540935091569,
+    "t": 0.779231443859781,
+    "df": 4,
+    "p": 0.47937118690323977,
+    "n_animals": 5
+   }
+  },
+  "lose_switch": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "real": 0.040274261603375494,
+     "agent_mean": -0.0029718364740661026,
+     "agent_lo95": -0.046817738134315466,
+     "agent_hi95": 0.040423178414173505,
+     "n_sims_valid": 100,
+     "p_empirical": 0.07920792079207921
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real": -0.0023830538393644907,
+     "agent_mean": 0.0005335913385113706,
+     "agent_lo95": -0.040653115663186745,
+     "agent_hi95": 0.04338082924290079,
+     "n_sims_valid": 100,
+     "p_empirical": 0.9306930693069307
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real": -0.016016806062747885,
+     "agent_mean": -0.003851611232291078,
+     "agent_lo95": -0.044281467101626004,
+     "agent_hi95": 0.02918855335724477,
+     "n_sims_valid": 100,
+     "p_empirical": 0.5742574257425742
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real": 0.020161216514282043,
+     "agent_mean": 0.004531684915723325,
+     "agent_lo95": -0.04359369664203468,
+     "agent_hi95": 0.05104460371427557,
+     "n_sims_valid": 100,
+     "p_empirical": 0.4752475247524752
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real": -0.009238845144356966,
+     "agent_mean": 0.004965660303878973,
+     "agent_lo95": -0.05699160954662863,
+     "agent_hi95": 0.0825782086377611,
+     "n_sims_valid": 100,
+     "p_empirical": 0.8118811881188119
+    }
+   ],
+   "mean_across_animals": {
+    "Animal_Name": "mean_across_animals",
+    "real": 0.006559354614237639,
+    "agent_mean": 0.0006414977703512975,
+    "agent_lo95": -0.01840313986344404,
+    "agent_hi95": 0.024508282758836757,
+    "n_sims_valid": 100,
+    "p_empirical": 0.5544554455445545
+   },
+   "paired_t_real_vs_agent_mean": {
+    "mean_real_minus_agent": 0.005917856843886342,
+    "sem": 0.010718369437969435,
+    "t": 0.5521228651554543,
+    "df": 4,
+    "p": 0.6102606026104962
+   },
+   "real_one_sample_t_vs_0": {
+    "mean": 0.006559354614237639,
+    "sem": 0.010394562078102852,
+    "t": 0.6310371293135622,
+    "df": 4,
+    "p": 0.5622767320983044,
+    "n_animals": 5
+   }
+  },
+  "q_adherence": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "real": -0.07799702802640218,
+     "agent_mean": -0.032602931047835904,
+     "agent_lo95": -0.07891664587618073,
+     "agent_hi95": 0.024991764187286408,
+     "n_sims_valid": 100,
+     "p_empirical": 0.09900990099009901
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "real": -0.05116239732403649,
+     "agent_mean": -0.01727108300400785,
+     "agent_lo95": -0.0474392737451322,
+     "agent_hi95": 0.013836033900553492,
+     "n_sims_valid": 100,
+     "p_empirical": 0.0594059405940594
+    },
+    {
+     "Animal_Name": "Sonic",
+     "real": 0.03576365568544104,
+     "agent_mean": 0.0380658851893915,
+     "agent_lo95": -0.0021201864193634676,
+     "agent_hi95": 0.07786455908203462,
+     "n_sims_valid": 100,
+     "p_empirical": 0.8316831683168316
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "real": -0.02018557802110521,
+     "agent_mean": -9.929496645696533e-05,
+     "agent_lo95": -0.029679178435727562,
+     "agent_hi95": 0.032931950003819745,
+     "n_sims_valid": 100,
+     "p_empirical": 0.2376237623762376
+    },
+    {
+     "Animal_Name": "Zazu",
+     "real": 0.03942614883791362,
+     "agent_mean": 0.0212056206297679,
+     "agent_lo95": -0.04819528349700419,
+     "agent_hi95": 0.10199788332933547,
+     "n_sims_valid": 100,
+     "p_empirical": 0.6138613861386139
+    }
+   ],
+   "mean_across_animals": {
+    "Animal_Name": "mean_across_animals",
+    "real": -0.014831039769637844,
+    "agent_mean": 0.001859639360171736,
+    "agent_lo95": -0.023140766272117246,
+    "agent_hi95": 0.023590070522808176,
+    "n_sims_valid": 100,
+    "p_empirical": 0.19801980198019803
+   },
+   "paired_t_real_vs_agent_mean": {
+    "mean_real_minus_agent": -0.01669067912980958,
+    "sem": 0.0113072942245068,
+    "t": -1.476098419163369,
+    "df": 4,
+    "p": 0.2139589731174575
+   },
+   "real_one_sample_t_vs_0": {
+    "mean": -0.014831039769637844,
+    "sem": 0.02328330562642821,
+    "t": -0.6369817073054935,
+    "df": 4,
+    "p": 0.5587674779634617,
+    "n_animals": 5
+   }
+  }
+ },
+ "panel_f_sensitivity_sticky_agent": {
   "pre_accuracy": {
    "per_animal": [
     {
@@ -2196,14 +4081,6 @@
     "t": -0.8263731036939006,
     "df": 4,
     "p": 0.4550340526579298
-   },
-   "real_one_sample_t_vs_0": {
-    "mean": -0.08940062307901711,
-    "sem": 0.024758817381060394,
-    "t": -3.610859989920414,
-    "df": 4,
-    "p": 0.022539374879354254,
-    "n_animals": 5
    }
   },
   "post_accuracy": {
@@ -2269,14 +4146,6 @@
     "t": 0.6386575348756226,
     "df": 4,
     "p": 0.5577809059683347
-   },
-   "real_one_sample_t_vs_0": {
-    "mean": 0.04765741844860687,
-    "sem": 0.03720097661880461,
-    "t": 1.2810797667208733,
-    "df": 4,
-    "p": 0.2693951950594992,
-    "n_animals": 5
    }
   },
   "Exploitation": {
@@ -2342,14 +4211,6 @@
     "t": 0.6392578290601977,
     "df": 4,
     "p": 0.557427799504574
-   },
-   "real_one_sample_t_vs_0": {
-    "mean": 0.06331317178410628,
-    "sem": 0.05265458222276464,
-    "t": 1.2024247294613142,
-    "df": 4,
-    "p": 0.295509423533983,
-    "n_animals": 5
    }
   },
   "Exploration": {
@@ -2415,14 +4276,6 @@
     "t": -1.5424744550583718,
     "df": 4,
     "p": 0.19782369528675353
-   },
-   "real_one_sample_t_vs_0": {
-    "mean": -0.001956195329264576,
-    "sem": 0.025140712762991405,
-    "t": -0.07780985955753052,
-    "df": 4,
-    "p": 0.9417160963523383,
-    "n_animals": 5
    }
   },
   "win_stay": {
@@ -2488,14 +4341,6 @@
     "t": 1.6664278702341746,
     "df": 4,
     "p": 0.1709566557749262
-   },
-   "real_one_sample_t_vs_0": {
-    "mean": 0.007313406079729123,
-    "sem": 0.00938540935091569,
-    "t": 0.779231443859781,
-    "df": 4,
-    "p": 0.47937118690323977,
-    "n_animals": 5
    }
   },
   "lose_switch": {
@@ -2561,14 +4406,6 @@
     "t": -1.8700611385835728,
     "df": 4,
     "p": 0.13482157503369202
-   },
-   "real_one_sample_t_vs_0": {
-    "mean": 0.006559354614237639,
-    "sem": 0.010394562078102852,
-    "t": 0.6310371293135622,
-    "df": 4,
-    "p": 0.5622767320983044,
-    "n_animals": 5
    }
   },
   "q_adherence": {
@@ -2634,16 +4471,8 @@
     "t": 0.1529754957496122,
     "df": 4,
     "p": 0.8858243161131074
-   },
-   "real_one_sample_t_vs_0": {
-    "mean": -0.014831039769637844,
-    "sem": 0.02328330562642821,
-    "t": -0.6369817073054935,
-    "df": 4,
-    "p": 0.5587674779634617,
-    "n_animals": 5
    }
   }
  },
- "runtime_total_s": 41.8
+ "runtime_total_s": 80.2
 }

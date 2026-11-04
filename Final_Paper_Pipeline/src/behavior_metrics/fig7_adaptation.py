@@ -18,12 +18,22 @@ whose own rolling window lies entirely after that classification window
 (Trials_Since_Transition >= adaptation_window + rolling_window - 1), so it
 cannot be definitionally tied to the split.
 
-Mode-free agent: the fitted Q-learning + choice-kernel model (alpha, beta,
-kappa; values and kernel reset every session), simulated on each animal's
-real sessions and block sequence (p = 0.8 / 0.2), its features recomputed
-exactly as for the animals, and labelled with the SAME K-means model.
-Q-values for the agent come from its generating parameters; for the animals
-from each animal's own fitted parameters.
+Single-process (mode-free) agents, simulated on each animal's real sessions
+and block sequence (p = 0.8 / 0.2), features recomputed exactly as for the
+animals, labelled with the SAME K-means model:
+
+  "history" (main, from 2026-11-04): history_agent.py, a 5-lag choice /
+            reward-history logistic regression fitted on each animal's own
+            80-20 data (fig8_kmeans.fit_history_checked), history reset every
+            session. It reproduces each animal's state occupancy.
+  "sticky"  (sensitivity): the fitted Q-learning + choice-kernel model
+            (alpha, beta, kappa; values and kernel reset every session).
+
+For BOTH agents, Q-values on the simulated data are computed exactly as for
+the animal: the animal's own fitted choice-kernel Q-learning model (50-start
+fit on its real data, values reset per session) is run over the simulated
+choices and outcomes (Q_right - Q_left depends only on that animal's alpha).
+Agent and animal data then go through identical analysis.
 """
 
 import math
@@ -33,6 +43,7 @@ from scipy import stats
 
 from . import kmeans_states as kms
 from . import kernel_models as km
+from . import history_agent
 from . import q_following_model as qmodel
 from . import random_exploration_null as ren
 from . import state_classifier
@@ -265,10 +276,26 @@ def exploration_occupancy(d, edges, state_col="KMeans_State_prev", rate_col="Pre
 
 
 # ---------------------------------------------------------------- all metrics for one data set
-def dataset_metrics(d, post_start, edges, min_trials, low_bin, high_bin, pre_n=10):
+def calibration_occupancy(d, post_rev_window, state_col="KMeans_State"):
+    """Per animal: fraction of labelled trials in Exploitation, Exploration and
+    Bias (Left + Right), excluding the first `post_rev_window` trials of every
+    reversal block (the post-reversal window), as fig8_kmeans.agent_calibration."""
+    x = d[d[state_col].notna() & ~(d["Adaptation_Speed"].notna() & (d["Trials_Since_Transition"] < post_rev_window))]
+    rows = []
+    for a, g in x.groupby("Animal_Name"):
+        vc = g[state_col].value_counts(normalize=True)
+        rows.append({"Animal_Name": a, EXPLOITATION: float(vc.get(EXPLOITATION, 0.0)),
+                     EXPLORATION: float(vc.get(EXPLORATION, 0.0)),
+                     "Bias": float(vc.get("Left Bias", 0.0) + vc.get("Right Bias", 0.0)), "n_trials": int(len(g))})
+    return pd.DataFrame(rows)
+
+
+def dataset_metrics(d, post_start, edges, min_trials, low_bin, high_bin, pre_n=10, post_rev_window=5):
     """Every per-animal statistic compared between animals and agent.
     Returns a dict of tidy DataFrames keyed by panel. `pre_n`: number of
-    trials before the reversal averaged for the pre-reversal accuracy."""
+    trials before the reversal averaged for the pre-reversal accuracy;
+    `post_rev_window`: trials excluded after each reversal for the
+    calibration occupancy."""
     dp = add_prev_outcome(d)
     blk = (d.dropna(subset=["Adaptation_Speed"]).groupby(["Session_ID", "BlockCount"], sort=False)
            [["Animal_Name", "Adaptation_Speed"]].first().reset_index().rename(columns={"Adaptation_Speed": "adaptation_speed"}))
@@ -296,14 +323,38 @@ def dataset_metrics(d, post_start, edges, min_trials, low_bin, high_bin, pre_n=1
     fs = pd.DataFrame({c: piv[(c, "fast")] - piv[(c, "slow")] for c in cols}).reset_index()
     return {"composition": comp, "wsls_q": wq, "post_accuracy": acc, "pre_accuracy": pre, "frac_fast": frac_fast, "slopes": sl,
             "gradient": grad, "interaction": inter, "occupancy": occ, "occupancy_canonical": occ_canon,
-            "fast_minus_slow": fs}
+            "fast_minus_slow": fs, "calibration_occupancy": calibration_occupancy(d, post_rev_window)}
 
 
 # ---------------------------------------------------------------- one simulated data set
-def simulate_and_label(df, params_by_animal, model, rolling_window, adaptation_window, fast_threshold, seed, sim_i):
+def simulate_history_feature_df(df_animal, theta, seed, rolling_window, p_high=0.8):
+    """Replace one animal's choices and outcomes with the history agent's (same
+    sessions, trial counts and block sequence; history reset per session) and
+    recompute every feature column exactly as for the animals."""
+    d = df_animal.sort_values(["Session_ID", "Trial"]).reset_index(drop=True).copy()
+    sess = d["Session_ID"].to_numpy()
+    start = np.r_[True, sess[1:] != sess[:-1]]
+    ch, rw = history_agent.simulate(theta, d["High_Prob_Is_Right"].to_numpy(bool), start, p_high,
+                                    np.random.default_rng(seed))
+    d["Choice_Binary"], d["Outcome_Binary"] = ch, rw
+    return ren._recompute_features(d, rolling_window)
+
+
+def simulate_and_label(df, params_by_animal, model, rolling_window, adaptation_window, fast_threshold, seed, sim_i,
+                       agent="sticky", theta_by_animal=None):
+    """One simulated data set (all animals). `params_by_animal` = each animal's
+    fitted choice-kernel parameters [alpha, beta, kappa]: the generating model
+    for agent='sticky', and in every case the model whose Q-values are run over
+    the simulated choices (Q_diff). agent='history' simulates from
+    `theta_by_animal` (history_agent coefficients)."""
     parts = []
     for k, (animal, g) in enumerate(df.groupby("Animal_Name", sort=True)):
-        sim = ren.simulate_feature_df(g, params_by_animal[animal], "single", seed + 1000 * k + sim_i, rolling_window)
+        if agent == "sticky":
+            sim = ren.simulate_feature_df(g, params_by_animal[animal], "single", seed + 1000 * k + sim_i, rolling_window)
+        elif agent == "history":
+            sim = simulate_history_feature_df(g, theta_by_animal[animal], seed + 1000 * k + sim_i, rolling_window)
+        else:
+            raise ValueError(agent)
         parts.append(ren.add_qdiff(sim, params_by_animal[animal][0]))
     d = pd.concat(parts, ignore_index=True)
     d, _ = label_trials(d, model, rolling_window, adaptation_window, fast_threshold)
@@ -312,12 +363,13 @@ def simulate_and_label(df, params_by_animal, model, rolling_window, adaptation_w
 
 def agent_job(args):
     """(sim index, df, params, kmeans model, rolling_window, adaptation_window,
-    fast_threshold, seed, post_start, edges, min_trials, low_bin, high_bin, pre_n)
-    -> dataset_metrics dict for one simulated data set (all animals), each
-    frame tagged with the sim index."""
-    (i, df, params, model, W, aw, thr, seed, post_start, edges, min_trials, low_bin, high_bin, pre_n) = args
-    d = simulate_and_label(df, params, model, W, aw, thr, seed, i)
-    out = dataset_metrics(d, post_start, edges, min_trials, low_bin, high_bin, pre_n)
+    fast_threshold, seed, post_start, edges, min_trials, low_bin, high_bin, pre_n,
+    agent, theta_by_animal) -> dataset_metrics dict for one simulated data set
+    (all animals), each frame tagged with the sim index."""
+    (i, df, params, model, W, aw, thr, seed, post_start, edges, min_trials, low_bin, high_bin, pre_n,
+     agent, theta) = args
+    d = simulate_and_label(df, params, model, W, aw, thr, seed, i, agent=agent, theta_by_animal=theta)
+    out = dataset_metrics(d, post_start, edges, min_trials, low_bin, high_bin, pre_n, post_rev_window=aw)
     for v in out.values():
         v.insert(0, "sim", i)
     return out

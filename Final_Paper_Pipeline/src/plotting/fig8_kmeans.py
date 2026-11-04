@@ -358,7 +358,8 @@ def _violin(ax, x, dist, width=0.5):
     ax.scatter([x], [dist.mean()], marker="D", s=10, color="#777777", zorder=4)
 
 
-def plot_panel_g(real_change_by_state, null_cmp_by_state, states, targets, base, config, out_path):
+def plot_panel_g(real_change_by_state, null_cmp_by_state, states, targets, base, config, out_path,
+                 null_desc="each animal's fixed 80-20 sticky Q-learning policy"):
     """Per state: real change in occupancy from `base` (per-animal dots, mean +/- SEM)
     next to the distribution, over simulations, of the across-animal mean change
     produced by each animal's fixed 80-20 policy (grey violin, 95% range, mean)."""
@@ -410,13 +411,13 @@ def plot_panel_g(real_change_by_state, null_cmp_by_state, states, targets, base,
                 "95% range over simulations of the across-animal mean change), empirical two-sided p")
     record(out_path, pd.DataFrame(nrows), suffix="null_distribution",
            note="One row per (state, change, simulation) (grey violins): across-animal mean change in occupancy "
-                "produced by each animal's fixed 80-20 sticky Q-learning policy on the real schedules")
+                f"produced by {null_desc} on the real schedules")
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300, bbox_extra_artists=(leg,))
     plt.close(fig)
 
 
-def plot_panel_h(real_wide, null_cmp, conditions, config, out_path, ylabel):
+def plot_panel_h(real_wide, null_cmp, conditions, config, out_path, ylabel, null_desc="the fixed-policy agents"):
     """Per schedule: real per-animal P(switch) after a single loss begun in
     Exploitation (dots, mean +/- SEM) beside the fixed-policy null (grey violin of the
     across-animal mean over simulations)."""
@@ -460,7 +461,7 @@ def plot_panel_h(real_wide, null_cmp, conditions, config, out_path, ylabel):
            note="One row per schedule: real mean +/- SEM across animals and fixed-policy null (mean, 95% range over "
                 "simulations of the across-animal mean), empirical two-sided p")
     record(out_path, pd.DataFrame(nrows), suffix="null_distribution",
-           note="One row per (schedule, simulation) (grey violins): across-animal mean of the fixed-policy agents")
+           note=f"One row per (schedule, simulation) (grey violins): across-animal mean of {null_desc}")
     plt.tight_layout()
     plt.savefig(out_path, bbox_inches="tight", dpi=300, bbox_extra_artists=(leg,))
     plt.close(fig)

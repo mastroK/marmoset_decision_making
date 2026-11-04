@@ -89,7 +89,8 @@
   ],
   "decomposition_states_plotted": [
    "Exploitation",
-   "Exploration"
+   "Exploration",
+   "Bias"
   ],
   "loss_run_onset_state": "Exploitation",
   "max_loss_run": 4,
@@ -120,19 +121,19 @@
   ],
   "centroids_standardised": [
    [
-    -0.42798849315729237,
+    -0.4279884931572924,
     -0.5651490050760102,
     1.200886506011469
    ],
    [
     1.447088225204374,
-    -0.734632734138336,
+    -0.7346327341383361,
     -0.1950806031492936
    ],
    [
-    -0.5266183766773982,
+    -0.5266183766773981,
     0.7323758664358019,
-    -0.6084595193151836
+    -0.6084595193151837
    ]
   ],
   "cluster_names": {
@@ -165,7 +166,7 @@
   "fit_n_animals": 5,
   "rolling_window": 5,
   "check_vs_Fig8_3cond_json": {
-   "max_abs_diff_centroids_standardised": 2.220446049250313e-16,
+   "max_abs_diff_centroids_standardised": 1.1102230246251565e-16,
    "max_abs_diff_scaler_mean": 0.0,
    "max_abs_diff_scaler_scale": 0.0,
    "cluster_names_equal": true,
@@ -2582,7 +2583,2021 @@
   }
  },
  "panel_e_task_vs_policy": {
-  "design": "each animal's 80-20 sticky Q-learning fit simulated n_sims times on (i) its own sessions, (ii) marmosets on all 80-20 sessions of each mouse group, (iii) mice on all marmoset 80-20 sessions; same features, same K-means labels, occupancy outside the post-reversal window; per animal = mean over simulations",
+  "design": "each animal's frozen choice-history agent (history_agent.py, 5 lags, fitted on its own 80-20 trials) simulated n_sims times on (i) its own 80-20 sessions, (ii) marmosets on all mouse 80-20 sessions, (iii) mice on all marmoset 80-20 sessions; same features, same K-means labels, occupancy outside the post-reversal window; per animal = mean over simulations",
+  "n_sims": 100,
+  "seed": 42,
+  "reward_prob_high": 0.8,
+  "structures": {
+   "marmoset": {
+    "n_trials": 36673,
+    "n_sessions": 100
+   },
+   "mouse_beron": {
+    "n_trials": 117334,
+    "n_sessions": 159
+   }
+  },
+  "decomposition_marmoset_minus_mouse": {
+   "mouse_beron": {
+    "Exploitation": {
+     "real_ref": 0.5604629609845413,
+     "real_other": 0.7970709248388316,
+     "real_gap_ref_minus_other": -0.23660796385429028,
+     "real_gap_welch": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.5604629609845413,
+      "mean_b": 0.7970709248388316,
+      "sem_a": 0.02291719865724852,
+      "sem_b": 0.012177968153888743,
+      "diff_a_minus_b": -0.23660796385429028,
+      "t": -9.117174500133308,
+      "df": 6.183507584426629,
+      "p": 8.226087814168459e-05,
+      "cohens_d": -5.804779960520352,
+      "mannwhitney_U": 0.0,
+      "mannwhitney_p": 0.004329004329004329
+     },
+     "cells": {
+      "ref_policy_ref_task": 0.533833433568313,
+      "ref_policy_other_task": 0.550452351082394,
+      "other_policy_ref_task": 0.629267487476613,
+      "other_policy_other_task": 0.7767613489066152
+     },
+     "cells_sem": {
+      "ref_policy_ref_task": 0.01930691769391715,
+      "ref_policy_other_task": 0.022749994940431388,
+      "other_policy_ref_task": 0.008307001666237004,
+      "other_policy_other_task": 0.01589962646647339
+     },
+     "simulated_gap_ref_minus_other": -0.24292791533830216,
+     "task_effect": -0.08205638947204158,
+     "policy_effect": -0.16087152586626058,
+     "fraction_task": 0.3377808159995511,
+     "fraction_policy": 0.6622191840004489,
+     "task_effect_ref_policies_RR_minus_RO": -0.016618917514080955,
+     "task_effect_other_policies_OR_minus_OO": -0.1474938614300022,
+     "policy_effect_on_ref_task_RR_minus_OR": -0.09543405390829995,
+     "policy_effect_on_other_task_RO_minus_OO": -0.2263089978242212,
+     "test_task_ref_policies_paired": {
+      "n": 5,
+      "mean_a": 0.533833433568313,
+      "mean_b": 0.550452351082394,
+      "mean_diff_b_minus_a": 0.016618917514081,
+      "sem_diff": 0.0036294895709819315,
+      "n_increase": 5,
+      "t": 4.578858043001588,
+      "df": 4,
+      "p": 0.010192250162461572
+     },
+     "test_task_other_policies_paired": {
+      "n": 6,
+      "mean_a": 0.629267487476613,
+      "mean_b": 0.7767613489066152,
+      "mean_diff_b_minus_a": 0.14749386143000215,
+      "sem_diff": 0.015765470269469103,
+      "n_increase": 6,
+      "t": 9.355500274269268,
+      "df": 5,
+      "p": 0.00023508374035041235
+     },
+     "test_policy_on_ref_task_welch": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.533833433568313,
+      "mean_b": 0.629267487476613,
+      "sem_a": 0.01930691769391715,
+      "sem_b": 0.008307001666237004,
+      "diff_a_minus_b": -0.09543405390829995,
+      "t": -4.540550730809212,
+      "df": 5.468156613366546,
+      "p": 0.004950612248509525,
+      "cohens_d": -2.9334900424233825,
+      "mannwhitney_U": 0.0,
+      "mannwhitney_p": 0.004329004329004329
+     },
+     "test_policy_on_other_task_welch": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.550452351082394,
+      "mean_b": 0.7767613489066152,
+      "sem_a": 0.022749994940431388,
+      "sem_b": 0.01589962646647339,
+      "diff_a_minus_b": -0.2263089978242212,
+      "t": -8.153702261172944,
+      "df": 7.441531958377327,
+      "p": 5.747749023329493e-05,
+      "cohens_d": -5.06955800737728,
+      "mannwhitney_U": 0.0,
+      "mannwhitney_p": 0.004329004329004329
+     }
+    },
+    "Exploration": {
+     "real_ref": 0.26647932937122115,
+     "real_other": 0.09324311588254408,
+     "real_gap_ref_minus_other": 0.17323621348867707,
+     "real_gap_welch": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.26647932937122115,
+      "mean_b": 0.09324311588254408,
+      "sem_a": 0.033044087802891496,
+      "sem_b": 0.01402843023650615,
+      "diff_a_minus_b": 0.17323621348867707,
+      "t": 4.825711119552639,
+      "df": 5.430660296615731,
+      "p": 0.0038303432709492708,
+      "cohens_d": 3.1202540420685234,
+      "mannwhitney_U": 30.0,
+      "mannwhitney_p": 0.004329004329004329
+     },
+     "cells": {
+      "ref_policy_ref_task": 0.2724947808245779,
+      "ref_policy_other_task": 0.27304919115219545,
+      "other_policy_ref_task": 0.11281483493270565,
+      "other_policy_other_task": 0.0991661535227698
+     },
+     "cells_sem": {
+      "ref_policy_ref_task": 0.028580756078692853,
+      "ref_policy_other_task": 0.02924761806133653,
+      "other_policy_ref_task": 0.01427338887616665,
+      "other_policy_other_task": 0.015405262947477823
+     },
+     "simulated_gap_ref_minus_other": 0.1733286273018081,
+     "task_effect": 0.006547135541159148,
+     "policy_effect": 0.16678149176064894,
+     "fraction_task": 0.03777296135715055,
+     "fraction_policy": 0.9622270386428494,
+     "task_effect_ref_policies_RR_minus_RO": -0.0005544103276175494,
+     "task_effect_other_policies_OR_minus_OO": 0.013648681409935845,
+     "policy_effect_on_ref_task_RR_minus_OR": 0.15967994589187223,
+     "policy_effect_on_other_task_RO_minus_OO": 0.17388303762942564,
+     "test_task_ref_policies_paired": {
+      "n": 5,
+      "mean_a": 0.2724947808245779,
+      "mean_b": 0.27304919115219545,
+      "mean_diff_b_minus_a": 0.0005544103276175383,
+      "sem_diff": 0.0007195208821133145,
+      "n_increase": 4,
+      "t": 0.7705270846193819,
+      "df": 4,
+      "p": 0.4839732227168214
+     },
+     "test_task_other_policies_paired": {
+      "n": 6,
+      "mean_a": 0.11281483493270565,
+      "mean_b": 0.0991661535227698,
+      "mean_diff_b_minus_a": -0.013648681409935864,
+      "sem_diff": 0.0018163024574541302,
+      "n_increase": 0,
+      "t": -7.514542169957151,
+      "df": 5,
+      "p": 0.0006602792092092781
+     },
+     "test_policy_on_ref_task_welch": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.2724947808245779,
+      "mean_b": 0.11281483493270565,
+      "sem_a": 0.028580756078692853,
+      "sem_b": 0.01427338887616665,
+      "diff_a_minus_b": 0.15967994589187223,
+      "t": 4.998329501410771,
+      "df": 5.948068985557285,
+      "p": 0.0025185303542170513,
+      "cohens_d": 3.1972187079485197,
+      "mannwhitney_U": 30.0,
+      "mannwhitney_p": 0.004329004329004329
+     },
+     "test_policy_on_other_task_welch": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.27304919115219545,
+      "mean_b": 0.0991661535227698,
+      "sem_a": 0.02924761806133653,
+      "sem_b": 0.015405262947477823,
+      "diff_a_minus_b": 0.17388303762942564,
+      "t": 5.260145376459614,
+      "df": 6.148726595989248,
+      "p": 0.0017624920551278537,
+      "cohens_d": 3.3513404781346328,
+      "mannwhitney_U": 30.0,
+      "mannwhitney_p": 0.004329004329004329
+     }
+    },
+    "Bias": {
+     "real_ref": 0.17305770964423758,
+     "real_other": 0.10968595927862433,
+     "real_gap_ref_minus_other": 0.06337175036561325,
+     "real_gap_welch": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.17305770964423758,
+      "mean_b": 0.10968595927862433,
+      "sem_a": 0.02187090156203131,
+      "sem_b": 0.005659862476713958,
+      "diff_a_minus_b": 0.06337175036561325,
+      "t": 2.805129869457592,
+      "df": 4.537417364812592,
+      "p": 0.0420923764047395,
+      "cohens_d": 1.852888206521786,
+      "mannwhitney_U": 28.0,
+      "mannwhitney_p": 0.017316017316017316
+     },
+     "cells": {
+      "ref_policy_ref_task": 0.19367178560710913,
+      "ref_policy_other_task": 0.17649845776541057,
+      "other_policy_ref_task": 0.2579176775906814,
+      "other_policy_other_task": 0.12407249757061507
+     },
+     "cells_sem": {
+      "ref_policy_ref_task": 0.01880376642138192,
+      "ref_policy_other_task": 0.017959958194665945,
+      "other_policy_ref_task": 0.017971122693876525,
+      "other_policy_other_task": 0.00671823238901397
+     },
+     "simulated_gap_ref_minus_other": 0.06959928803649405,
+     "task_effect": 0.07550925393088245,
+     "policy_effect": -0.005909965894388393,
+     "fraction_task": 1.0849141716979855,
+     "fraction_policy": -0.08491417169798533,
+     "task_effect_ref_policies_RR_minus_RO": 0.01717332784169856,
+     "task_effect_other_policies_OR_minus_OO": 0.13384518002006635,
+     "policy_effect_on_ref_task_RR_minus_OR": -0.06424589198357228,
+     "policy_effect_on_other_task_RO_minus_OO": 0.05242596019479549,
+     "test_task_ref_policies_paired": {
+      "n": 5,
+      "mean_a": 0.19367178560710913,
+      "mean_b": 0.17649845776541057,
+      "mean_diff_b_minus_a": -0.017173327841698567,
+      "sem_diff": 0.0029549199868845687,
+      "n_increase": 0,
+      "t": -5.811774233455555,
+      "df": 4,
+      "p": 0.004362296878219914
+     },
+     "test_task_other_policies_paired": {
+      "n": 6,
+      "mean_a": 0.2579176775906814,
+      "mean_b": 0.12407249757061507,
+      "mean_diff_b_minus_a": -0.1338451800200663,
+      "sem_diff": 0.014715642842336093,
+      "n_increase": 0,
+      "t": -9.09543548005943,
+      "df": 5,
+      "p": 0.0002688576601089305
+     },
+     "test_policy_on_ref_task_welch": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.19367178560710913,
+      "mean_b": 0.2579176775906814,
+      "sem_a": 0.01880376642138192,
+      "sem_b": 0.017971122693876525,
+      "diff_a_minus_b": -0.06424589198357228,
+      "t": -2.47000423828297,
+      "df": 8.782564801808041,
+      "p": 0.036186999809504884,
+      "cohens_d": -1.488755981318442,
+      "mannwhitney_U": 4.0,
+      "mannwhitney_p": 0.05194805194805195
+     },
+     "test_policy_on_other_task_welch": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.17649845776541057,
+      "mean_b": 0.12407249757061507,
+      "sem_a": 0.017959958194665945,
+      "sem_b": 0.00671823238901397,
+      "diff_a_minus_b": 0.05242596019479549,
+      "t": 2.734026262565087,
+      "df": 5.117568990703441,
+      "p": 0.04008823509382191,
+      "cohens_d": 1.780223294446956,
+      "mannwhitney_U": 28.0,
+      "mannwhitney_p": 0.017316017316017316
+     }
+    }
+   }
+  },
+  "cells_by_animal": {
+   "mouse_beron": {
+    "Exploitation": {
+     "RR": {
+      "Fiona": 0.6047990844354019,
+      "Knuckles": 0.5191826170699411,
+      "Sonic": 0.5412773451983686,
+      "Sunflower": 0.4943261275687217,
+      "Zazu": 0.5095819935691318
+     },
+     "RO": {
+      "Fiona": 0.6326565108711031,
+      "Knuckles": 0.534701410177805,
+      "Sonic": 0.5605928406357591,
+      "Sunflower": 0.4997156062821299,
+      "Zazu": 0.5245953874451729
+     },
+     "OR": {
+      "m1": 0.6436737280463517,
+      "m2": 0.6529375339489408,
+      "m3": 0.605369545536846,
+      "m4": 0.6454506608727141,
+      "m5": 0.6161434003259099,
+      "m6": 0.6120300561289155
+     },
+     "OO": {
+      "m1": 0.7967591635916359,
+      "m2": 0.7585404174994449,
+      "m3": 0.7632964335340435,
+      "m4": 0.8047228985507247,
+      "m5": 0.8222737412364564,
+      "m6": 0.7149754390273855
+     }
+    },
+    "Exploration": {
+     "RR": {
+      "Fiona": 0.2081917599186165,
+      "Knuckles": 0.31226555916696763,
+      "Sonic": 0.23379495736002964,
+      "Sunflower": 0.36379236722711505,
+      "Zazu": 0.24442926045016075
+     },
+     "RO": {
+      "Fiona": 0.20648153563175023,
+      "Knuckles": 0.31342791114464935,
+      "Sonic": 0.23432608593123613,
+      "Sunflower": 0.36649908031882283,
+      "Zazu": 0.24451134273451872
+     },
+     "OR": {
+      "m1": 0.11652181785261632,
+      "m2": 0.14585478906391455,
+      "m3": 0.10021075502444324,
+      "m4": 0.09513923592250588,
+      "m5": 0.062071700162954914,
+      "m6": 0.15709071156979904
+     },
+     "OO": {
+      "m1": 0.09760442804428043,
+      "m2": 0.13247945813901843,
+      "m3": 0.0895984251968504,
+      "m4": 0.07973275362318841,
+      "m5": 0.04518642447418739,
+      "m6": 0.1503954316590937
+     }
+    },
+    "Bias": {
+     "RR": {
+      "Fiona": 0.1870091556459817,
+      "Knuckles": 0.16855182376309139,
+      "Sonic": 0.2249276974416018,
+      "Sunflower": 0.14188150520416332,
+      "Zazu": 0.2459887459807074
+     },
+     "RO": {
+      "Fiona": 0.16086195349714663,
+      "Knuckles": 0.1518706786775456,
+      "Sonic": 0.20508107343300477,
+      "Sunflower": 0.1337853133990473,
+      "Zazu": 0.23089326982030844
+     },
+     "OR": {
+      "m1": 0.23980445410103204,
+      "m2": 0.20120767698714467,
+      "m3": 0.2944196994387108,
+      "m4": 0.25941010320478,
+      "m5": 0.32178489951113526,
+      "m6": 0.23087923230128551
+     },
+     "OO": {
+      "m1": 0.10563640836408364,
+      "m2": 0.10898012436153674,
+      "m3": 0.14710514126910607,
+      "m4": 0.11554434782608695,
+      "m5": 0.13253983428935628,
+      "m6": 0.1346291293135208
+     }
+    }
+   }
+  },
+  "own_model_reproduction": {
+   "tests_real_vs_sim_paired": {
+    "Exploitation": {
+     "marmoset": {
+      "n": 5,
+      "mean_a": 0.5604629609845413,
+      "mean_b": 0.533833433568313,
+      "mean_diff_b_minus_a": -0.02662952741622827,
+      "sem_diff": 0.004548601973744887,
+      "n_increase": 0,
+      "t": -5.8544422154185645,
+      "df": 4,
+      "p": 0.004247439536210818
+     },
+     "mouse_beron": {
+      "n": 6,
+      "mean_a": 0.7970709248388316,
+      "mean_b": 0.7767613489066152,
+      "mean_diff_b_minus_a": -0.020309575932216457,
+      "sem_diff": 0.00409134096817206,
+      "n_increase": 0,
+      "t": -4.964038952072583,
+      "df": 5,
+      "p": 0.004233418572819811
+     }
+    },
+    "Exploration": {
+     "marmoset": {
+      "n": 5,
+      "mean_a": 0.26647932937122115,
+      "mean_b": 0.2724947808245779,
+      "mean_diff_b_minus_a": 0.006015451453356785,
+      "sem_diff": 0.0048313096525030436,
+      "n_increase": 4,
+      "t": 1.2450974758449298,
+      "df": 4,
+      "p": 0.2810564270987618
+     },
+     "mouse_beron": {
+      "n": 6,
+      "mean_a": 0.09324311588254408,
+      "mean_b": 0.0991661535227698,
+      "mean_diff_b_minus_a": 0.005923037640225714,
+      "sem_diff": 0.0015872321778166447,
+      "n_increase": 6,
+      "t": 3.73167689201796,
+      "df": 5,
+      "p": 0.013547494282335313
+     }
+    },
+    "Left Bias": {
+     "marmoset": {
+      "n": 5,
+      "mean_a": 0.08943686193268313,
+      "mean_b": 0.09970754321238968,
+      "mean_diff_b_minus_a": 0.010270681279706553,
+      "sem_diff": 0.003343990848140081,
+      "n_increase": 4,
+      "t": 3.07138438653894,
+      "df": 4,
+      "p": 0.03724269471804005
+     },
+     "mouse_beron": {
+      "n": 6,
+      "mean_a": 0.04976837220783146,
+      "mean_b": 0.0572966764886085,
+      "mean_diff_b_minus_a": 0.007528304280777033,
+      "sem_diff": 0.0011433411316190184,
+      "n_increase": 6,
+      "t": 6.584477784085878,
+      "df": 5,
+      "p": 0.0012132341212557339
+     }
+    },
+    "Right Bias": {
+     "marmoset": {
+      "n": 5,
+      "mean_a": 0.08362084771155445,
+      "mean_b": 0.09396424239471943,
+      "mean_diff_b_minus_a": 0.010343394683164966,
+      "sem_diff": 0.0031139296163532923,
+      "n_increase": 4,
+      "t": 3.3216533311623353,
+      "df": 4,
+      "p": 0.02933320830974802
+     },
+     "mouse_beron": {
+      "n": 6,
+      "mean_a": 0.05991758707079286,
+      "mean_b": 0.0667758210820066,
+      "mean_diff_b_minus_a": 0.0068582340112137265,
+      "sem_diff": 0.003488973148707204,
+      "n_increase": 5,
+      "t": 1.9656883899364377,
+      "df": 5,
+      "p": 0.10650986483938714
+     }
+    },
+    "Bias": {
+     "marmoset": {
+      "n": 5,
+      "mean_a": 0.17305770964423758,
+      "mean_b": 0.19367178560710913,
+      "mean_diff_b_minus_a": 0.02061407596287152,
+      "sem_diff": 0.003383241495779507,
+      "n_increase": 5,
+      "t": 6.092995722766751,
+      "df": 4,
+      "p": 0.003669464188652513
+     },
+     "mouse_beron": {
+      "n": 6,
+      "mean_a": 0.10968595927862433,
+      "mean_b": 0.12407249757061507,
+      "mean_diff_b_minus_a": 0.014386538291990757,
+      "sem_diff": 0.002858270163915301,
+      "n_increase": 6,
+      "t": 5.033302475607787,
+      "df": 5,
+      "p": 0.003989586710625605
+     }
+    },
+    "switch_rate": {
+     "marmoset": {
+      "n": 5,
+      "mean_a": 0.18481524607130254,
+      "mean_b": 0.18392111344346312,
+      "mean_diff_b_minus_a": -0.0008941326278393668,
+      "sem_diff": 0.000688483676589964,
+      "n_increase": 2,
+      "t": -1.298698368954766,
+      "df": 4,
+      "p": 0.26385639726175797
+     },
+     "mouse_beron": {
+      "n": 6,
+      "mean_a": 0.06562922140585709,
+      "mean_b": 0.06773255187307853,
+      "mean_diff_b_minus_a": 0.0021033304672214356,
+      "sem_diff": 0.0005948014626310278,
+      "n_increase": 6,
+      "t": 3.5361891309372773,
+      "df": 5,
+      "p": 0.016629845567403635
+     }
+    },
+    "p_high": {
+     "marmoset": {
+      "n": 5,
+      "mean_a": 0.6782159043509255,
+      "mean_b": 0.6665796942660882,
+      "mean_diff_b_minus_a": -0.011636210084837307,
+      "sem_diff": 0.0030771193980711144,
+      "n_increase": 0,
+      "t": -3.7815269996125074,
+      "df": 4,
+      "p": 0.01941020435787805
+     },
+     "mouse_beron": {
+      "n": 6,
+      "mean_a": 0.8282690853659954,
+      "mean_b": 0.8149738851079396,
+      "mean_diff_b_minus_a": -0.01329520025805577,
+      "sem_diff": 0.0021752118475761493,
+      "n_increase": 0,
+      "t": -6.11214042111378,
+      "df": 5,
+      "p": 0.001699050619200766
+     }
+    }
+   },
+   "per_animal": [
+    {
+     "group": "marmoset",
+     "Animal_Name": "Fiona",
+     "state": "Exploitation",
+     "real": 0.6439471007121058,
+     "sim": 0.6047990844354019
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Knuckles",
+     "state": "Exploitation",
+     "real": 0.5523052846996509,
+     "sim": 0.5191826170699411
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sonic",
+     "state": "Exploitation",
+     "real": 0.5632183908045977,
+     "sim": 0.5412773451983686
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sunflower",
+     "state": "Exploitation",
+     "real": 0.5070723245262877,
+     "sim": 0.4943261275687217
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Zazu",
+     "state": "Exploitation",
+     "real": 0.5357717041800643,
+     "sim": 0.5095819935691318
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m1",
+     "state": "Exploitation",
+     "real": 0.8073308733087331,
+     "sim": 0.7967591635916359
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m2",
+     "state": "Exploitation",
+     "real": 0.7790361980901621,
+     "sim": 0.7585404174994449
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m3",
+     "state": "Exploitation",
+     "real": 0.7880500231588699,
+     "sim": 0.7632964335340435
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m4",
+     "state": "Exploitation",
+     "real": 0.8220289855072463,
+     "sim": 0.8047228985507247
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m5",
+     "state": "Exploitation",
+     "real": 0.8334926704907585,
+     "sim": 0.8222737412364564
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m6",
+     "state": "Exploitation",
+     "real": 0.7524867984772197,
+     "sim": 0.7149754390273855
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Fiona",
+     "state": "Exploration",
+     "real": 0.19455747711088506,
+     "sim": 0.2081917599186165
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Knuckles",
+     "state": "Exploration",
+     "real": 0.30697002527988443,
+     "sim": 0.31226555916696763
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sonic",
+     "state": "Exploration",
+     "real": 0.22506488691138302,
+     "sim": 0.23379495736002964
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sunflower",
+     "state": "Exploration",
+     "real": 0.3759007205764612,
+     "sim": 0.36379236722711505
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Zazu",
+     "state": "Exploration",
+     "real": 0.22990353697749197,
+     "sim": 0.24442926045016075
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m1",
+     "state": "Exploration",
+     "real": 0.09313653136531365,
+     "sim": 0.09760442804428043
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m2",
+     "state": "Exploration",
+     "real": 0.12413946258050189,
+     "sim": 0.13247945813901843
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m3",
+     "state": "Exploration",
+     "real": 0.08114867994441871,
+     "sim": 0.0895984251968504
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m4",
+     "state": "Exploration",
+     "real": 0.07739130434782608,
+     "sim": 0.07973275362318841
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m5",
+     "state": "Exploration",
+     "real": 0.04413639260675589,
+     "sim": 0.04518642447418739
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m6",
+     "state": "Exploration",
+     "real": 0.13950632445044825,
+     "sim": 0.1503954316590937
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Fiona",
+     "state": "Left Bias",
+     "real": 0.10376398779247202,
+     "sim": 0.1182502543234995
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Knuckles",
+     "state": "Left Bias",
+     "real": 0.0628385698808234,
+     "sim": 0.07590706632960155
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sonic",
+     "state": "Left Bias",
+     "real": 0.1827956989247312,
+     "sim": 0.19783092324805338
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sunflower",
+     "state": "Left Bias",
+     "real": 0.03749666399786496,
+     "sim": 0.049157993061115554
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Zazu",
+     "state": "Left Bias",
+     "real": 0.06028938906752412,
+     "sim": 0.05739147909967846
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m1",
+     "state": "Left Bias",
+     "real": 0.06568265682656826,
+     "sim": 0.07435079950799507
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m2",
+     "state": "Left Bias",
+     "real": 0.0406950921607817,
+     "sim": 0.04458971796580058
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m3",
+     "state": "Left Bias",
+     "real": 0.04187123668364984,
+     "sim": 0.051286706808707734
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m4",
+     "state": "Left Bias",
+     "real": 0.06185507246376812,
+     "sim": 0.0724295652173913
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m5",
+     "state": "Left Bias",
+     "real": 0.07241873804971319,
+     "sim": 0.08083652007648183
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m6",
+     "state": "Left Bias",
+     "real": 0.016087437062507676,
+     "sim": 0.020286749355274466
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Fiona",
+     "state": "Right Bias",
+     "real": 0.05773143438453713,
+     "sim": 0.06875890132248219
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Knuckles",
+     "state": "Right Bias",
+     "real": 0.07788612013964126,
+     "sim": 0.09264475743348984
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sonic",
+     "state": "Right Bias",
+     "real": 0.028921023359288096,
+     "sim": 0.027096774193548386
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sunflower",
+     "state": "Right Bias",
+     "real": 0.07953029089938618,
+     "sim": 0.09272351214304778
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Zazu",
+     "state": "Right Bias",
+     "real": 0.17403536977491962,
+     "sim": 0.18859726688102893
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m1",
+     "state": "Right Bias",
+     "real": 0.033849938499384995,
+     "sim": 0.03128560885608856
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m2",
+     "state": "Right Bias",
+     "real": 0.056129247168554296,
+     "sim": 0.06439040639573618
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m3",
+     "state": "Right Bias",
+     "real": 0.0889300602130616,
+     "sim": 0.09581843446039834
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m4",
+     "state": "Right Bias",
+     "real": 0.03872463768115942,
+     "sim": 0.043114782608695654
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m5",
+     "state": "Right Bias",
+     "real": 0.04995219885277247,
+     "sim": 0.05170331421287444
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m6",
+     "state": "Right Bias",
+     "real": 0.09191944000982438,
+     "sim": 0.11434237995824635
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Fiona",
+     "state": "Bias",
+     "real": 0.16149542217700916,
+     "sim": 0.1870091556459817
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Knuckles",
+     "state": "Bias",
+     "real": 0.14072469002046467,
+     "sim": 0.16855182376309139
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sonic",
+     "state": "Bias",
+     "real": 0.21171672228401928,
+     "sim": 0.2249276974416018
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sunflower",
+     "state": "Bias",
+     "real": 0.11702695489725114,
+     "sim": 0.14188150520416332
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Zazu",
+     "state": "Bias",
+     "real": 0.23432475884244375,
+     "sim": 0.2459887459807074
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m1",
+     "state": "Bias",
+     "real": 0.09953259532595327,
+     "sim": 0.10563640836408364
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m2",
+     "state": "Bias",
+     "real": 0.096824339329336,
+     "sim": 0.10898012436153674
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m3",
+     "state": "Bias",
+     "real": 0.13080129689671144,
+     "sim": 0.14710514126910607
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m4",
+     "state": "Bias",
+     "real": 0.10057971014492753,
+     "sim": 0.11554434782608695
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m5",
+     "state": "Bias",
+     "real": 0.12237093690248566,
+     "sim": 0.13253983428935628
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m6",
+     "state": "Bias",
+     "real": 0.10800687707233206,
+     "sim": 0.1346291293135208
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Fiona",
+     "state": "switch_rate",
+     "real": 0.1491362763915547,
+     "sim": 0.14697120921305185
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Knuckles",
+     "state": "switch_rate",
+     "real": 0.20703727215017684,
+     "sim": 0.20741180738188084
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sonic",
+     "state": "switch_rate",
+     "real": 0.16682967723906664,
+     "sim": 0.1650523962554143
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sunflower",
+     "state": "switch_rate",
+     "real": 0.23207604408939225,
+     "sim": 0.23003033673778947
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Zazu",
+     "state": "switch_rate",
+     "real": 0.16899696048632218,
+     "sim": 0.17013981762917932
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m1",
+     "state": "switch_rate",
+     "real": 0.06414825374198146,
+     "sim": 0.06555194226657163
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m2",
+     "state": "switch_rate",
+     "real": 0.08280574816601347,
+     "sim": 0.08587780122600744
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m3",
+     "state": "switch_rate",
+     "real": 0.061877250272125935,
+     "sim": 0.06392196265594909
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m4",
+     "state": "switch_rate",
+     "real": 0.05493755903032847,
+     "sim": 0.05623150383041242
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m5",
+     "state": "switch_rate",
+     "real": 0.03626350046491667,
+     "sim": 0.03662327444388813
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m6",
+     "state": "switch_rate",
+     "real": 0.09374301675977653,
+     "sim": 0.09818882681564245
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Fiona",
+     "state": "p_high",
+     "real": 0.7050153139356815,
+     "sim": 0.6880130168453293
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Knuckles",
+     "state": "p_high",
+     "real": 0.6958371040723982,
+     "sim": 0.6766099547511313
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sonic",
+     "state": "p_high",
+     "real": 0.6619718309859155,
+     "sim": 0.6560117138474411
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Sunflower",
+     "state": "p_high",
+     "real": 0.694478033051189,
+     "sim": 0.6817795243853285
+    },
+    {
+     "group": "marmoset",
+     "Animal_Name": "Zazu",
+     "state": "p_high",
+     "real": 0.6337772397094431,
+     "sim": 0.6304842615012106
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m1",
+     "state": "p_high",
+     "real": 0.8391244383147217,
+     "sim": 0.8326115584820039
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m2",
+     "state": "p_high",
+     "real": 0.8295705398354405,
+     "sim": 0.8178833032309853
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m3",
+     "state": "p_high",
+     "real": 0.811841445057702,
+     "sim": 0.7969877906004349
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m4",
+     "state": "p_high",
+     "real": 0.8431670509327185,
+     "sim": 0.8296284845944247
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m5",
+     "state": "p_high",
+     "real": 0.8310714285714286,
+     "sim": 0.8203628571428571
+    },
+    {
+     "group": "mouse_beron",
+     "Animal_Name": "m6",
+     "state": "p_high",
+     "real": 0.814839609483961,
+     "sim": 0.7923693165969317
+    }
+   ],
+   "summary": {
+    "Exploitation": {
+     "marmoset": {
+      "mean_sim_minus_real": -0.02662952741622827,
+      "max_abs_sim_minus_real": 0.039148016276703945
+     },
+     "mouse_beron": {
+      "mean_sim_minus_real": -0.020309575932216457,
+      "max_abs_sim_minus_real": 0.03751135944983419
+     }
+    },
+    "Exploration": {
+     "marmoset": {
+      "mean_sim_minus_real": 0.006015451453356785,
+      "max_abs_sim_minus_real": 0.014525723472668783
+     },
+     "mouse_beron": {
+      "mean_sim_minus_real": 0.005923037640225714,
+      "max_abs_sim_minus_real": 0.010889107208645443
+     }
+    },
+    "Bias": {
+     "marmoset": {
+      "mean_sim_minus_real": 0.02061407596287152,
+      "max_abs_sim_minus_real": 0.027827133742626714
+     },
+     "mouse_beron": {
+      "mean_sim_minus_real": 0.014386538291990757,
+      "max_abs_sim_minus_real": 0.02662225224118875
+     }
+    },
+    "switch_rate": {
+     "marmoset": {
+      "mean_sim_minus_real": -0.0008941326278393668,
+      "max_abs_sim_minus_real": 0.002165067178502844
+     },
+     "mouse_beron": {
+      "mean_sim_minus_real": 0.0021033304672214356,
+      "max_abs_sim_minus_real": 0.0044458100558659175
+     }
+    },
+    "p_high": {
+     "marmoset": {
+      "mean_sim_minus_real": -0.011636210084837307,
+      "max_abs_sim_minus_real": 0.0192271493212669
+     },
+     "mouse_beron": {
+      "mean_sim_minus_real": -0.01329520025805577,
+      "max_abs_sim_minus_real": 0.022470292887029286
+     }
+    }
+   }
+  },
+  "simulated_means_by_animal": [
+   {
+    "policy_group": "marmoset",
+    "Animal_Name": "Fiona",
+    "task_group": "marmoset",
+    "task_source": "own sessions",
+    "occ_excl|Exploitation": 0.6047990844354019,
+    "occ_excl|Exploration": 0.2081917599186165,
+    "occ_excl|Left Bias": 0.1182502543234995,
+    "occ_excl|Right Bias": 0.06875890132248219,
+    "occ_excl|Bias": 0.1870091556459817,
+    "occ_all|Exploitation": 0.499455350269438,
+    "occ_all|Exploration": 0.1985161662817552,
+    "occ_all|Left Bias": 0.17798691301000769,
+    "occ_all|Right Bias": 0.12404157043879907,
+    "occ_all|Bias": 0.3020284834488068,
+    "switch_rate": 0.14697120921305185,
+    "p_high": 0.6880130168453293
+   },
+   {
+    "policy_group": "marmoset",
+    "Animal_Name": "Fiona",
+    "task_group": "mouse_beron",
+    "task_source": "all 80-20 sessions of Mouse (Beron)",
+    "occ_excl|Exploitation": 0.6326565108711031,
+    "occ_excl|Exploration": 0.20648153563175023,
+    "occ_excl|Left Bias": 0.10461679950950337,
+    "occ_excl|Right Bias": 0.056245153987643265,
+    "occ_excl|Bias": 0.16086195349714663,
+    "occ_all|Exploitation": 0.5912155602652629,
+    "occ_all|Exploration": 0.20405602652628702,
+    "occ_all|Left Bias": 0.12735771176591235,
+    "occ_all|Right Bias": 0.07737070144253777,
+    "occ_all|Bias": 0.20472841320845014,
+    "switch_rate": 0.137641817793898,
+    "p_high": 0.744275998431827
+   },
+   {
+    "policy_group": "marmoset",
+    "Animal_Name": "Knuckles",
+    "task_group": "marmoset",
+    "task_source": "own sessions",
+    "occ_excl|Exploitation": 0.5191826170699411,
+    "occ_excl|Exploration": 0.31226555916696763,
+    "occ_excl|Left Bias": 0.07590706632960155,
+    "occ_excl|Right Bias": 0.09264475743348984,
+    "occ_excl|Bias": 0.16855182376309139,
+    "occ_all|Exploitation": 0.4388031624863686,
+    "occ_all|Exploration": 0.2979998182479099,
+    "occ_all|Left Bias": 0.12018084332969829,
+    "occ_all|Right Bias": 0.14301617593602325,
+    "occ_all|Bias": 0.26319701926572153,
+    "switch_rate": 0.20741180738188084,
+    "p_high": 0.6766099547511313
+   },
+   {
+    "policy_group": "marmoset",
+    "Animal_Name": "Knuckles",
+    "task_group": "mouse_beron",
+    "task_source": "all 80-20 sessions of Mouse (Beron)",
+    "occ_excl|Exploitation": 0.534701410177805,
+    "occ_excl|Exploration": 0.31342791114464935,
+    "occ_excl|Left Bias": 0.06589237372069989,
+    "occ_excl|Right Bias": 0.08597830495684572,
+    "occ_excl|Bias": 0.1518706786775456,
+    "occ_all|Exploitation": 0.5030258255281329,
+    "occ_all|Exploration": 0.30896535516510565,
+    "occ_all|Left Bias": 0.08339304026799754,
+    "occ_all|Right Bias": 0.10461577903876393,
+    "occ_all|Bias": 0.18800881930676147,
+    "switch_rate": 0.20031952208235546,
+    "p_high": 0.7160537440128181
+   },
+   {
+    "policy_group": "marmoset",
+    "Animal_Name": "Sonic",
+    "task_group": "marmoset",
+    "task_source": "own sessions",
+    "occ_excl|Exploitation": 0.5412773451983686,
+    "occ_excl|Exploration": 0.23379495736002964,
+    "occ_excl|Left Bias": 0.19783092324805338,
+    "occ_excl|Right Bias": 0.027096774193548386,
+    "occ_excl|Bias": 0.2249276974416018,
+    "occ_all|Exploitation": 0.4614531709365813,
+    "occ_all|Exploration": 0.22903261934761304,
+    "occ_all|Left Bias": 0.24461570768584628,
+    "occ_all|Right Bias": 0.06489850202995939,
+    "occ_all|Bias": 0.3095142097158057,
+    "switch_rate": 0.1650523962554143,
+    "p_high": 0.6560117138474411
+   },
+   {
+    "policy_group": "marmoset",
+    "Animal_Name": "Sonic",
+    "task_group": "mouse_beron",
+    "task_source": "all 80-20 sessions of Mouse (Beron)",
+    "occ_excl|Exploitation": 0.5605928406357591,
+    "occ_excl|Exploration": 0.23432608593123613,
+    "occ_excl|Left Bias": 0.18056058104985145,
+    "occ_excl|Right Bias": 0.02452049238315333,
+    "occ_excl|Bias": 0.20508107343300477,
+    "occ_all|Exploitation": 0.5285349866684897,
+    "occ_all|Exploration": 0.23291524236001915,
+    "occ_all|Left Bias": 0.20056248718124017,
+    "occ_all|Right Bias": 0.0379872837902509,
+    "occ_all|Bias": 0.23854977097149108,
+    "switch_rate": 0.15908444634094304,
+    "p_high": 0.696202123851569
+   },
+   {
+    "policy_group": "marmoset",
+    "Animal_Name": "Sunflower",
+    "task_group": "marmoset",
+    "task_source": "own sessions",
+    "occ_excl|Exploitation": 0.4943261275687217,
+    "occ_excl|Exploration": 0.36379236722711505,
+    "occ_excl|Left Bias": 0.049157993061115554,
+    "occ_excl|Right Bias": 0.09272351214304778,
+    "occ_excl|Bias": 0.14188150520416332,
+    "occ_all|Exploitation": 0.424995940734727,
+    "occ_all|Exploration": 0.34891313172315813,
+    "occ_all|Left Bias": 0.08427643596509032,
+    "occ_all|Right Bias": 0.14181449157702455,
+    "occ_all|Bias": 0.22609092754211488,
+    "switch_rate": 0.23003033673778947,
+    "p_high": 0.6817795243853285
+   },
+   {
+    "policy_group": "marmoset",
+    "Animal_Name": "Sunflower",
+    "task_group": "mouse_beron",
+    "task_source": "all 80-20 sessions of Mouse (Beron)",
+    "occ_excl|Exploitation": 0.4997156062821299,
+    "occ_excl|Exploration": 0.36649908031882283,
+    "occ_excl|Left Bias": 0.04317605999151063,
+    "occ_excl|Right Bias": 0.09060925340753666,
+    "occ_excl|Bias": 0.1337853133990473,
+    "occ_all|Exploitation": 0.4725802454365215,
+    "occ_all|Exploration": 0.3618772646475696,
+    "occ_all|Left Bias": 0.05742428385861762,
+    "occ_all|Right Bias": 0.10811820605729132,
+    "occ_all|Bias": 0.16554248991590892,
+    "switch_rate": 0.22414644762107958,
+    "p_high": 0.7097073312083454
+   },
+   {
+    "policy_group": "marmoset",
+    "Animal_Name": "Zazu",
+    "task_group": "marmoset",
+    "task_source": "own sessions",
+    "occ_excl|Exploitation": 0.5095819935691318,
+    "occ_excl|Exploration": 0.24442926045016075,
+    "occ_excl|Left Bias": 0.05739147909967846,
+    "occ_excl|Right Bias": 0.18859726688102893,
+    "occ_excl|Bias": 0.2459887459807074,
+    "occ_all|Exploitation": 0.43685592185592187,
+    "occ_all|Exploration": 0.23845543345543344,
+    "occ_all|Left Bias": 0.08824786324786325,
+    "occ_all|Right Bias": 0.23644078144078143,
+    "occ_all|Bias": 0.32468864468864467,
+    "switch_rate": 0.17013981762917932,
+    "p_high": 0.6304842615012106
+   },
+   {
+    "policy_group": "marmoset",
+    "Animal_Name": "Zazu",
+    "task_group": "mouse_beron",
+    "task_source": "all 80-20 sessions of Mouse (Beron)",
+    "occ_excl|Exploitation": 0.5245953874451729,
+    "occ_excl|Exploration": 0.24451134273451872,
+    "occ_excl|Left Bias": 0.04632391642692072,
+    "occ_excl|Right Bias": 0.18456935339338773,
+    "occ_excl|Bias": 0.23089326982030844,
+    "occ_all|Exploitation": 0.49658499692349767,
+    "occ_all|Exploration": 0.2435257571614138,
+    "occ_all|Left Bias": 0.05861019005947904,
+    "occ_all|Right Bias": 0.20127905585560948,
+    "occ_all|Bias": 0.2598892459150885,
+    "switch_rate": 0.166899679965863,
+    "p_high": 0.6646267066664394
+   },
+   {
+    "policy_group": "mouse_beron",
+    "Animal_Name": "m1",
+    "task_group": "marmoset",
+    "task_source": "all 80-20 sessions of Marmoset",
+    "occ_excl|Exploitation": 0.6436737280463517,
+    "occ_excl|Exploration": 0.11652181785261632,
+    "occ_excl|Left Bias": 0.15980988593155895,
+    "occ_excl|Right Bias": 0.0799945681694731,
+    "occ_excl|Bias": 0.23980445410103204,
+    "occ_all|Exploitation": 0.5102516930332026,
+    "occ_all|Exploration": 0.1050289255065391,
+    "occ_all|Left Bias": 0.22833767444410935,
+    "occ_all|Right Bias": 0.15638170701614892,
+    "occ_all|Bias": 0.3847193814602583,
+    "switch_rate": 0.09331938862002023,
+    "p_high": 0.668025795544406
+   },
+   {
+    "policy_group": "mouse_beron",
+    "Animal_Name": "m1",
+    "task_group": "mouse_beron",
+    "task_source": "own sessions",
+    "occ_excl|Exploitation": 0.7967591635916359,
+    "occ_excl|Exploration": 0.09760442804428043,
+    "occ_excl|Left Bias": 0.07435079950799507,
+    "occ_excl|Right Bias": 0.03128560885608856,
+    "occ_excl|Bias": 0.10563640836408364,
+    "occ_all|Exploitation": 0.7351951469735493,
+    "occ_all|Exploration": 0.09642312324367724,
+    "occ_all|Left Bias": 0.1069731031714171,
+    "occ_all|Right Bias": 0.061408626611356446,
+    "occ_all|Bias": 0.16838172978277352,
+    "switch_rate": 0.06555194226657163,
+    "p_high": 0.8326115584820039
+   },
+   {
+    "policy_group": "mouse_beron",
+    "Animal_Name": "m2",
+    "task_group": "marmoset",
+    "task_source": "all 80-20 sessions of Marmoset",
+    "occ_excl|Exploitation": 0.6529375339489408,
+    "occ_excl|Exploration": 0.14585478906391455,
+    "occ_excl|Left Bias": 0.08498098859315589,
+    "occ_excl|Right Bias": 0.11622668839398877,
+    "occ_excl|Bias": 0.20120767698714467,
+    "occ_all|Exploitation": 0.5234513201546349,
+    "occ_all|Exploration": 0.1335853919337592,
+    "occ_all|Left Bias": 0.15304554053683547,
+    "occ_all|Right Bias": 0.18991774737477038,
+    "occ_all|Bias": 0.34296328791160585,
+    "switch_rate": 0.10874360867306483,
+    "p_high": 0.6929201319772039
+   },
+   {
+    "policy_group": "mouse_beron",
+    "Animal_Name": "m2",
+    "task_group": "mouse_beron",
+    "task_source": "own sessions",
+    "occ_excl|Exploitation": 0.7585404174994449,
+    "occ_excl|Exploration": 0.13247945813901843,
+    "occ_excl|Left Bias": 0.04458971796580058,
+    "occ_excl|Right Bias": 0.06439040639573618,
+    "occ_excl|Bias": 0.10898012436153674,
+    "occ_all|Exploitation": 0.7019459541062802,
+    "occ_all|Exploration": 0.13083283011272143,
+    "occ_all|Left Bias": 0.07263586956521739,
+    "occ_all|Right Bias": 0.09458534621578099,
+    "occ_all|Bias": 0.16722121578099838,
+    "switch_rate": 0.08587780122600744,
+    "p_high": 0.8178833032309853
+   },
+   {
+    "policy_group": "mouse_beron",
+    "Animal_Name": "m3",
+    "task_group": "marmoset",
+    "task_source": "all 80-20 sessions of Marmoset",
+    "occ_excl|Exploitation": 0.605369545536846,
+    "occ_excl|Exploration": 0.10021075502444324,
+    "occ_excl|Left Bias": 0.11242657975737824,
+    "occ_excl|Right Bias": 0.1819931196813326,
+    "occ_excl|Bias": 0.2944196994387108,
+    "occ_all|Exploitation": 0.4891259287692265,
+    "occ_all|Exploration": 0.09295341759657828,
+    "occ_all|Left Bias": 0.1716576645737943,
+    "occ_all|Right Bias": 0.24626298906040084,
+    "occ_all|Bias": 0.41792065363419517,
+    "switch_rate": 0.08432969677084187,
+    "p_high": 0.630922204346522
+   },
+   {
+    "policy_group": "mouse_beron",
+    "Animal_Name": "m3",
+    "task_group": "mouse_beron",
+    "task_source": "own sessions",
+    "occ_excl|Exploitation": 0.7632964335340435,
+    "occ_excl|Exploration": 0.0895984251968504,
+    "occ_excl|Left Bias": 0.051286706808707734,
+    "occ_excl|Right Bias": 0.09581843446039834,
+    "occ_excl|Bias": 0.14710514126910607,
+    "occ_all|Exploitation": 0.7069483568075117,
+    "occ_all|Exploration": 0.08884012407780012,
+    "occ_all|Left Bias": 0.07901156941649899,
+    "occ_all|Right Bias": 0.12519994969818915,
+    "occ_all|Bias": 0.20421151911468813,
+    "switch_rate": 0.06392196265594909,
+    "p_high": 0.7969877906004349
+   },
+   {
+    "policy_group": "mouse_beron",
+    "Animal_Name": "m4",
+    "task_group": "marmoset",
+    "task_source": "all 80-20 sessions of Marmoset",
+    "occ_excl|Exploitation": 0.6454506608727141,
+    "occ_excl|Exploration": 0.09513923592250588,
+    "occ_excl|Left Bias": 0.15346261089987326,
+    "occ_excl|Right Bias": 0.10594749230490676,
+    "occ_excl|Bias": 0.25941010320478,
+    "occ_all|Exploitation": 0.5118183313684095,
+    "occ_all|Exploration": 0.08611438598415265,
+    "occ_all|Left Bias": 0.2211054752830861,
+    "occ_all|Right Bias": 0.18096180736435172,
+    "occ_all|Bias": 0.4020672826474378,
+    "switch_rate": 0.08176633035299265,
+    "p_high": 0.6584050936656396
+   },
+   {
+    "policy_group": "mouse_beron",
+    "Animal_Name": "m4",
+    "task_group": "mouse_beron",
+    "task_source": "own sessions",
+    "occ_excl|Exploitation": 0.8047228985507247,
+    "occ_excl|Exploration": 0.07973275362318841,
+    "occ_excl|Left Bias": 0.0724295652173913,
+    "occ_excl|Right Bias": 0.043114782608695654,
+    "occ_excl|Bias": 0.11554434782608695,
+    "occ_all|Exploitation": 0.7430742959226566,
+    "occ_all|Exploration": 0.07914354770912148,
+    "occ_all|Left Bias": 0.10399274905422447,
+    "occ_all|Right Bias": 0.07378940731399748,
+    "occ_all|Bias": 0.17778215636822192,
+    "switch_rate": 0.05623150383041242,
+    "p_high": 0.8296284845944247
+   },
+   {
+    "policy_group": "mouse_beron",
+    "Animal_Name": "m5",
+    "task_group": "marmoset",
+    "task_source": "all 80-20 sessions of Marmoset",
+    "occ_excl|Exploitation": 0.6161434003259099,
+    "occ_excl|Exploration": 0.062071700162954914,
+    "occ_excl|Left Bias": 0.18798406663045447,
+    "occ_excl|Right Bias": 0.1338008328806808,
+    "occ_excl|Bias": 0.32178489951113526,
+    "occ_all|Exploitation": 0.4914745153949497,
+    "occ_all|Exploration": 0.057252488141913194,
+    "occ_all|Left Bias": 0.24866394319085353,
+    "occ_all|Right Bias": 0.20260905327228362,
+    "occ_all|Bias": 0.45127299646313707,
+    "switch_rate": 0.05990047302654964,
+    "p_high": 0.6157401903307611
+   },
+   {
+    "policy_group": "mouse_beron",
+    "Animal_Name": "m5",
+    "task_group": "mouse_beron",
+    "task_source": "own sessions",
+    "occ_excl|Exploitation": 0.8222737412364564,
+    "occ_excl|Exploration": 0.04518642447418739,
+    "occ_excl|Left Bias": 0.08083652007648183,
+    "occ_excl|Right Bias": 0.05170331421287444,
+    "occ_excl|Bias": 0.13253983428935628,
+    "occ_all|Exploitation": 0.7557405815785704,
+    "occ_all|Exploration": 0.0459690588740868,
+    "occ_all|Left Bias": 0.11302177338490188,
+    "occ_all|Right Bias": 0.08526858616244092,
+    "occ_all|Bias": 0.1982903595473428,
+    "switch_rate": 0.03662327444388813,
+    "p_high": 0.8203628571428571
+   },
+   {
+    "policy_group": "mouse_beron",
+    "Animal_Name": "m6",
+    "task_group": "marmoset",
+    "task_source": "all 80-20 sessions of Marmoset",
+    "occ_excl|Exploitation": 0.6120300561289155,
+    "occ_excl|Exploration": 0.15709071156979904,
+    "occ_excl|Left Bias": 0.04918051783451023,
+    "occ_excl|Right Bias": 0.1816987144667753,
+    "occ_excl|Bias": 0.23087923230128551,
+    "occ_all|Exploitation": 0.49556658350012334,
+    "occ_all|Exploration": 0.14550050722452224,
+    "occ_all|Left Bias": 0.10937488004825488,
+    "occ_all|Right Bias": 0.2495580292270995,
+    "occ_all|Bias": 0.3589329092753544,
+    "switch_rate": 0.1169780985973259,
+    "p_high": 0.6689349112426035
+   },
+   {
+    "policy_group": "mouse_beron",
+    "Animal_Name": "m6",
+    "task_group": "mouse_beron",
+    "task_source": "own sessions",
+    "occ_excl|Exploitation": 0.7149754390273855,
+    "occ_excl|Exploration": 0.1503954316590937,
+    "occ_excl|Left Bias": 0.020286749355274466,
+    "occ_excl|Right Bias": 0.11434237995824635,
+    "occ_excl|Bias": 0.1346291293135208,
+    "occ_all|Exploitation": 0.6660078321678321,
+    "occ_all|Exploration": 0.1482495104895105,
+    "occ_all|Left Bias": 0.0436386013986014,
+    "occ_all|Right Bias": 0.14210405594405595,
+    "occ_all|Bias": 0.18574265734265732,
+    "switch_rate": 0.09818882681564245,
+    "p_high": 0.7923693165969317
+   }
+  ],
+  "agent": "history",
+  "states_plotted": [
+   "Exploitation",
+   "Exploration",
+   "Bias"
+  ],
+  "history_agent_fits": {
+   "marmoset": {
+    "Fiona": {
+     "theta": [
+      -0.20377947822937337,
+      1.244448367677418,
+      1.2069860917309863,
+      0.439173098500978,
+      0.11598047942379586,
+      -0.06851102430512201,
+      1.0356673877388811,
+      -0.7386915860029318,
+      -0.01812138634696379,
+      -0.07736995346849225,
+      0.01339867001373338
+     ],
+     "schedule": "80-20",
+     "attempts": [
+      {
+       "schedule": "80-20",
+       "n_trials": 5224,
+       "n_sessions": 14,
+       "theta": [
+        -0.20377947822937337,
+        1.244448367677418,
+        1.2069860917309863,
+        0.439173098500978,
+        0.11598047942379586,
+        -0.06851102430512201,
+        1.0356673877388811,
+        -0.7386915860029318,
+        -0.01812138634696379,
+        -0.07736995346849225,
+        0.01339867001373338
+       ],
+       "max_abs_theta": 1.244448367677418,
+       "warnings": [],
+       "ok": true,
+       "reason": null
+      }
+     ]
+    },
+    "Knuckles": {
+     "theta": [
+      0.08149749697417911,
+      1.4531306461650209,
+      0.798183851225698,
+      0.17135211187535665,
+      0.030365420341374957,
+      -0.0474852124991614,
+      0.41475492788930346,
+      -0.27527977407181603,
+      -0.04482458760536547,
+      0.024515126974551493,
+      0.025125037918261324
+     ],
+     "schedule": "80-20",
+     "attempts": [
+      {
+       "schedule": "80-20",
+       "n_trials": 11050,
+       "n_sessions": 23,
+       "theta": [
+        0.08149749697417911,
+        1.4531306461650209,
+        0.798183851225698,
+        0.17135211187535665,
+        0.030365420341374957,
+        -0.0474852124991614,
+        0.41475492788930346,
+        -0.27527977407181603,
+        -0.04482458760536547,
+        0.024515126974551493,
+        0.025125037918261324
+       ],
+       "max_abs_theta": 1.4531306461650209,
+       "warnings": [],
+       "ok": true,
+       "reason": null
+      }
+     ]
+    },
+    "Sonic": {
+     "theta": [
+      -0.6747984224049097,
+      1.37560962952638,
+      0.8582701364336667,
+      0.4001398268306965,
+      0.14406016082558312,
+      0.015659951507138132,
+      0.7636161031910529,
+      -0.5464006306032775,
+      -0.1381401689581919,
+      -0.08917530618153878,
+      -0.02215792218173142
+     ],
+     "schedule": "80-20",
+     "attempts": [
+      {
+       "schedule": "80-20",
+       "n_trials": 7171,
+       "n_sessions": 14,
+       "theta": [
+        -0.6747984224049097,
+        1.37560962952638,
+        0.8582701364336667,
+        0.4001398268306965,
+        0.14406016082558312,
+        0.015659951507138132,
+        0.7636161031910529,
+        -0.5464006306032775,
+        -0.1381401689581919,
+        -0.08917530618153878,
+        -0.02215792218173142
+       ],
+       "max_abs_theta": 1.37560962952638,
+       "warnings": [],
+       "ok": true,
+       "reason": null
+      }
+     ]
+    },
+    "Sunflower": {
+     "theta": [
+      0.23014545958632887,
+      1.9189535181627144,
+      0.7161217270943753,
+      -0.009603814255472883,
+      0.004036502498838152,
+      -0.08278550977540429,
+      0.16730611701759449,
+      -0.4093977492093063,
+      -0.010843264488588616,
+      0.08836409441103249,
+      0.07752027541736858
+     ],
+     "schedule": "80-20",
+     "attempts": [
+      {
+       "schedule": "80-20",
+       "n_trials": 9924,
+       "n_sessions": 35,
+       "theta": [
+        0.23014545958632887,
+        1.9189535181627144,
+        0.7161217270943753,
+        -0.009603814255472883,
+        0.004036502498838152,
+        -0.08278550977540429,
+        0.16730611701759449,
+        -0.4093977492093063,
+        -0.010843264488588616,
+        0.08836409441103249,
+        0.07752027541736858
+       ],
+       "max_abs_theta": 1.9189535181627144,
+       "warnings": [],
+       "ok": true,
+       "reason": null
+      }
+     ]
+    },
+    "Zazu": {
+     "theta": [
+      0.46861154688736056,
+      0.8959528412700939,
+      0.6735740992517899,
+      0.0421879065060207,
+      0.2577510329765538,
+      0.12482146030554321,
+      1.163555702712416,
+      -0.6190181979367019,
+      0.012017833590779571,
+      -0.25122634851538284,
+      0.14076268718057086
+     ],
+     "schedule": "80-20",
+     "attempts": [
+      {
+       "schedule": "80-20",
+       "n_trials": 3304,
+       "n_sessions": 14,
+       "theta": [
+        0.46861154688736056,
+        0.8959528412700939,
+        0.6735740992517899,
+        0.0421879065060207,
+        0.2577510329765538,
+        0.12482146030554321,
+        1.163555702712416,
+        -0.6190181979367019,
+        0.012017833590779571,
+        -0.25122634851538284,
+        0.14076268718057086
+       ],
+       "max_abs_theta": 1.163555702712416,
+       "warnings": [],
+       "ok": true,
+       "reason": null
+      }
+     ]
+    }
+   },
+   "mouse_beron": {
+    "m1": {
+     "theta": [
+      -0.2972953869742482,
+      2.4682314660924414,
+      1.2468672286079017,
+      0.5685905955350001,
+      0.30410406439735166,
+      0.40326223137017975,
+      0.6367752439212598,
+      -0.2847121012063882,
+      -0.08999224588764214,
+      0.1350432932577979,
+      0.03558764505166593
+     ],
+     "schedule": "80-20",
+     "attempts": [
+      {
+       "schedule": "80-20",
+       "n_trials": 22477,
+       "n_sessions": 29,
+       "theta": [
+        -0.2972953869742482,
+        2.4682314660924414,
+        1.2468672286079017,
+        0.5685905955350001,
+        0.30410406439735166,
+        0.40326223137017975,
+        0.6367752439212598,
+        -0.2847121012063882,
+        -0.08999224588764214,
+        0.1350432932577979,
+        0.03558764505166593
+       ],
+       "max_abs_theta": 2.4682314660924414,
+       "warnings": [],
+       "ok": true,
+       "reason": null
+      }
+     ]
+    },
+    "m2": {
+     "theta": [
+      0.1233731100137444,
+      2.4997567218160013,
+      0.982290723861846,
+      0.423484730888557,
+      0.3122731877838256,
+      0.01092131965654472,
+      0.6841545860919216,
+      -0.38089827171025475,
+      -0.06987614721313778,
+      0.04092027428495121,
+      0.21659811428918968
+     ],
+     "schedule": "80-20",
+     "attempts": [
+      {
+       "schedule": "80-20",
+       "n_trials": 19932,
+       "n_sessions": 30,
+       "theta": [
+        0.1233731100137444,
+        2.4997567218160013,
+        0.982290723861846,
+        0.423484730888557,
+        0.3122731877838256,
+        0.01092131965654472,
+        0.6841545860919216,
+        -0.38089827171025475,
+        -0.06987614721313778,
+        0.04092027428495121,
+        0.21659811428918968
+       ],
+       "max_abs_theta": 2.4997567218160013,
+       "warnings": [],
+       "ok": true,
+       "reason": null
+      }
+     ]
+    },
+    "m3": {
+     "theta": [
+      0.20019963967796708,
+      1.9714791747104947,
+      0.9860420514695021,
+      0.4921893623138337,
+      0.19630667123530757,
+      0.09842193911226647,
+      1.1088474500995655,
+      -0.23398271733869072,
+      -0.09657434046212264,
+      0.02773985775852697,
+      0.24915408764883057
+     ],
+     "schedule": "80-20",
+     "attempts": [
+      {
+       "schedule": "80-20",
+       "n_trials": 23916,
+       "n_sessions": 30,
+       "theta": [
+        0.20019963967796708,
+        1.9714791747104947,
+        0.9860420514695021,
+        0.4921893623138337,
+        0.19630667123530757,
+        0.09842193911226647,
+        1.1088474500995655,
+        -0.23398271733869072,
+        -0.09657434046212264,
+        0.02773985775852697,
+        0.24915408764883057
+       ],
+       "max_abs_theta": 1.9714791747104947,
+       "warnings": [],
+       "ok": true,
+       "reason": null
+      }
+     ]
+    },
+    "m4": {
+     "theta": [
+      -0.15767609370217214,
+      2.548505554520336,
+      1.3515817307984963,
+      0.5751260202589203,
+      0.2863434265212095,
+      0.2198782425238963,
+      0.8501816544832475,
+      -0.24040026091974154,
+      -0.13842686904108795,
+      0.04195225071434956,
+      0.15849746340693427
+     ],
+     "schedule": "80-20",
+     "attempts": [
+      {
+       "schedule": "80-20",
+       "n_trials": 19084,
+       "n_sessions": 26,
+       "theta": [
+        -0.15767609370217214,
+        2.548505554520336,
+        1.3515817307984963,
+        0.5751260202589203,
+        0.2863434265212095,
+        0.2198782425238963,
+        0.8501816544832475,
+        -0.24040026091974154,
+        -0.13842686904108795,
+        0.04195225071434956,
+        0.15849746340693427
+       ],
+       "max_abs_theta": 2.548505554520336,
+       "warnings": [],
+       "ok": true,
+       "reason": null
+      }
+     ]
+    },
+    "m5": {
+     "theta": [
+      -0.16385510363653882,
+      2.9795052727442,
+      1.443226207903358,
+      0.690139019178011,
+      0.30282298576008526,
+      0.33345723868472094,
+      1.5524776496721264,
+      -0.5797572289901415,
+      -0.2837180120972921,
+      0.025570832925390283,
+      0.2698447317043419
+     ],
+     "schedule": "80-20",
+     "attempts": [
+      {
+       "schedule": "80-20",
+       "n_trials": 14000,
+       "n_sessions": 19,
+       "theta": [
+        -0.16385510363653882,
+        2.9795052727442,
+        1.443226207903358,
+        0.690139019178011,
+        0.30282298576008526,
+        0.33345723868472094,
+        1.5524776496721264,
+        -0.5797572289901415,
+        -0.2837180120972921,
+        0.025570832925390283,
+        0.2698447317043419
+       ],
+       "max_abs_theta": 2.9795052727442,
+       "warnings": [],
+       "ok": true,
+       "reason": null
+      }
+     ]
+    },
+    "m6": {
+     "theta": [
+      0.47236445725868886,
+      2.320698877727174,
+      0.8349166566977478,
+      0.44485531874633744,
+      0.252327297771992,
+      0.09896498306070665,
+      0.45458708801997694,
+      -0.13807555651802006,
+      -0.09630259813293116,
+      0.019783711530905503,
+      0.297180830664641
+     ],
+     "schedule": "80-20",
+     "attempts": [
+      {
+       "schedule": "80-20",
+       "n_trials": 17925,
+       "n_sessions": 25,
+       "theta": [
+        0.47236445725868886,
+        2.320698877727174,
+        0.8349166566977478,
+        0.44485531874633744,
+        0.252327297771992,
+        0.09896498306070665,
+        0.45458708801997694,
+        -0.13807555651802006,
+        -0.09630259813293116,
+        0.019783711530905503,
+        0.297180830664641
+       ],
+       "max_abs_theta": 2.320698877727174,
+       "warnings": [],
+       "ok": true,
+       "reason": null
+      }
+     ]
+    }
+   }
+  }
+ },
+ "panel_e_task_vs_policy_sensitivity_sticky_qlearning": {
+  "design": "each animal's 80-20 sticky Q-learning fit (panel c) simulated n_sims times on (i) its own 80-20 sessions, (ii) marmosets on all mouse 80-20 sessions, (iii) mice on all marmoset 80-20 sessions; same features, same K-means labels, occupancy outside the post-reversal window; per animal = mean over simulations",
   "n_sims": 100,
   "seed": 42,
   "reward_prob_high": 0.8,
@@ -2876,15 +4891,10 @@
       "mannwhitney_U": 24.0,
       "mannwhitney_p": 0.12554112554112554
      },
-     "flag": "NOT INTERPRETABLE, not plotted: each animal's own fitted model overestimates Bias occupancy by 0.05-0.10 (own_model_reproduction), so the Bias decomposition reflects model misfit"
+     "flag": "NOT INTERPRETABLE: the sticky Q-learning model overestimates each animal's own Bias occupancy by 0.05-0.10 (own_model_reproduction), so its Bias decomposition reflects model misfit"
     }
    }
   },
-  "states_plotted": [
-   "Exploitation",
-   "Exploration"
-  ],
-  "bias_flag": "NOT INTERPRETABLE, not plotted: each animal's own fitted model overestimates Bias occupancy by 0.05-0.10 (own_model_reproduction), so the Bias decomposition reflects model misfit",
   "cells_by_animal": {
    "mouse_beron": {
     "Exploitation": {
@@ -3696,7 +5706,59 @@
      "real": 0.814839609483961,
      "sim": 0.775091771269177
     }
-   ]
+   ],
+   "summary": {
+    "Exploitation": {
+     "marmoset": {
+      "mean_sim_minus_real": -0.0951858829308097,
+      "max_abs_sim_minus_real": 0.13967700915564596
+     },
+     "mouse_beron": {
+      "mean_sim_minus_real": -0.05599899207341125,
+      "max_abs_sim_minus_real": 0.06513942001274697
+     }
+    },
+    "Exploration": {
+     "marmoset": {
+      "mean_sim_minus_real": -0.004282919137299096,
+      "max_abs_sim_minus_real": 0.017731518548171843
+     },
+     "mouse_beron": {
+      "mean_sim_minus_real": 0.0030044297610679837,
+      "max_abs_sim_minus_real": 0.0061570064401510055
+     }
+    },
+    "Bias": {
+     "marmoset": {
+      "mean_sim_minus_real": 0.09946880206810883,
+      "max_abs_sim_minus_real": 0.12781536113936928
+     },
+     "mouse_beron": {
+      "mean_sim_minus_real": 0.052994562312343306,
+      "max_abs_sim_minus_real": 0.06260629921259844
+     }
+    },
+    "switch_rate": {
+     "marmoset": {
+      "mean_sim_minus_real": -0.0003536344220618437,
+      "max_abs_sim_minus_real": 0.0021429219189262605
+     },
+     "mouse_beron": {
+      "mean_sim_minus_real": 0.001657018193273567,
+      "max_abs_sim_minus_real": 0.004772887147020413
+     }
+    },
+    "p_high": {
+     "marmoset": {
+      "mean_sim_minus_real": -0.07432362075578332,
+      "max_abs_sim_minus_real": 0.10020673813169989
+     },
+     "mouse_beron": {
+      "mean_sim_minus_real": -0.04895895765002217,
+      "max_abs_sim_minus_real": 0.057820714285714225
+     }
+    }
+   }
   },
   "simulated_means_by_animal": [
    {
@@ -4095,7 +6157,765 @@
     "switch_rate": 0.09507150837988826,
     "p_high": 0.775091771269177
    }
-  ]
+  ],
+  "agent": "sticky Q-learning (previous main analysis)",
+  "bias_flag": "NOT INTERPRETABLE: the sticky Q-learning model overestimates each animal's own Bias occupancy by 0.05-0.10 (own_model_reproduction), so its Bias decomposition reflects model misfit"
+ },
+ "calibration": {
+  "description": "occupancy per animal, real vs agent replayed (n_sims, mean) on its own sessions of the schedule the agent was fitted on; post-reversal window excluded (rows with window=all_trials also given); used for the panel f nulls",
+  "n_sims": 100,
+  "history_agent": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "schedule": "100-0",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.6663596592217361,
+     "agent|Exploitation": 0.648355975132397,
+     "real|Exploration": 0.1333179829610868,
+     "agent|Exploration": 0.14215749481924936,
+     "real|Bias": 0.20032235781717705,
+     "agent|Bias": 0.20948653004835366,
+     "agent_minus_real|Exploitation": -0.018003684089339167,
+     "agent_minus_real|Exploration": 0.008839511858162563,
+     "agent_minus_real|Bias": 0.009164172231176604,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "schedule": "100-0",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.6862547796337292,
+     "agent|Exploitation": 0.6628436305091567,
+     "real|Exploration": 0.17689675991145098,
+     "agent|Exploration": 0.19240088549003823,
+     "real|Bias": 0.13684846045481988,
+     "agent|Bias": 0.14475548400080498,
+     "agent_minus_real|Exploitation": -0.023411149124572428,
+     "agent_minus_real|Exploration": 0.015504125578587241,
+     "agent_minus_real|Bias": 0.007907023545985103,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Sonic",
+     "schedule": "100-0",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.7150703741846893,
+     "agent|Exploitation": 0.701963611397185,
+     "real|Exploration": 0.12976313079299692,
+     "agent|Exploration": 0.14660487469962238,
+     "real|Bias": 0.15516649502231378,
+     "agent|Bias": 0.1514315139031926,
+     "agent_minus_real|Exploitation": -0.013106762787504334,
+     "agent_minus_real|Exploration": 0.01684174390662546,
+     "agent_minus_real|Bias": -0.0037349811191211835,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "schedule": "100-0",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.7458699472759227,
+     "agent|Exploitation": 0.7330439367311072,
+     "real|Exploration": 0.14938488576449913,
+     "agent|Exploration": 0.14888576449912125,
+     "real|Bias": 0.1047451669595782,
+     "agent|Bias": 0.11807029876977153,
+     "agent_minus_real|Exploitation": -0.01282601054481547,
+     "agent_minus_real|Exploration": -0.0004991212653778776,
+     "agent_minus_real|Bias": 0.013325131810193333,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Zazu",
+     "schedule": "100-0",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.748388320060675,
+     "agent|Exploitation": 0.7374592339780053,
+     "real|Exploration": 0.07679180887372014,
+     "agent|Exploration": 0.09094804702313235,
+     "real|Bias": 0.17481987106560487,
+     "agent|Bias": 0.17159271899886233,
+     "agent_minus_real|Exploitation": -0.010929086082669737,
+     "agent_minus_real|Exploration": 0.014156238149412206,
+     "agent_minus_real|Bias": -0.003227152066742539,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Fiona",
+     "schedule": "100-0",
+     "window": "all_trials",
+     "real|Exploitation": 0.5647687488483508,
+     "agent|Exploitation": 0.5502395430256126,
+     "real|Exploration": 0.12843191450156624,
+     "agent|Exploration": 0.13208402432283028,
+     "real|Bias": 0.3067993366500829,
+     "agent|Bias": 0.31767643265155704,
+     "agent_minus_real|Exploitation": -0.0145292058227382,
+     "agent_minus_real|Exploration": 0.0036521098212640435,
+     "agent_minus_real|Bias": 0.01087709600147413,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "schedule": "100-0",
+     "window": "all_trials",
+     "real|Exploitation": 0.5633106856084003,
+     "agent|Exploitation": 0.5459913526868437,
+     "real|Exploration": 0.16306361951822113,
+     "agent|Exploration": 0.17233014206300187,
+     "real|Bias": 0.2736256948733786,
+     "agent|Bias": 0.2816785052501544,
+     "agent_minus_real|Exploitation": -0.01731933292155652,
+     "agent_minus_real|Exploration": 0.009266522544780748,
+     "agent_minus_real|Bias": 0.008052810376775799,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Sonic",
+     "schedule": "100-0",
+     "window": "all_trials",
+     "real|Exploitation": 0.6117874930824571,
+     "agent|Exploitation": 0.6036358605423353,
+     "real|Exploration": 0.11842833425567238,
+     "agent|Exploration": 0.1372661870503597,
+     "real|Bias": 0.2697841726618705,
+     "agent|Bias": 0.25909795240730493,
+     "agent_minus_real|Exploitation": -0.008151632540121745,
+     "agent_minus_real|Exploration": 0.018837852794687318,
+     "agent_minus_real|Bias": -0.01068622025456556,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "schedule": "100-0",
+     "window": "all_trials",
+     "real|Exploitation": 0.6211430104641803,
+     "agent|Exploitation": 0.6132868258653071,
+     "real|Exploration": 0.1363026562919238,
+     "agent|Exploration": 0.13567748859672657,
+     "real|Bias": 0.24255433324389591,
+     "agent|Bias": 0.2510356855379662,
+     "agent_minus_real|Exploitation": -0.007856184598873162,
+     "agent_minus_real|Exploration": -0.0006251676951972429,
+     "agent_minus_real|Bias": 0.008481352294070266,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Zazu",
+     "schedule": "100-0",
+     "window": "all_trials",
+     "real|Exploitation": 0.6028348278854498,
+     "agent|Exploitation": 0.5950824414231993,
+     "real|Exploration": 0.07390801272779866,
+     "agent|Exploration": 0.08086635811397165,
+     "real|Bias": 0.3232571593867515,
+     "agent|Bias": 0.3240512004628291,
+     "agent_minus_real|Exploitation": -0.007752386462250516,
+     "agent_minus_real|Exploration": 0.006958345386172987,
+     "agent_minus_real|Bias": 0.0007940410760776118,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "m1",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.8353031104839184,
+     "agent|Exploitation": 0.8274704533427412,
+     "real|Exploration": 0.1020756159228553,
+     "agent|Exploration": 0.10170929617216441,
+     "real|Bias": 0.06262127359322632,
+     "agent|Bias": 0.07082025048509437,
+     "agent_minus_real|Exploitation": -0.007832657141177202,
+     "agent_minus_real|Exploration": -0.0003663197506908883,
+     "agent_minus_real|Bias": 0.008198976891868048,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m2",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.7981180496150556,
+     "agent|Exploitation": 0.7917621899059024,
+     "real|Exploration": 0.12509047838389156,
+     "agent|Exploration": 0.12991379877607423,
+     "real|Bias": 0.07679147200105284,
+     "agent|Bias": 0.0783240113180233,
+     "agent_minus_real|Exploitation": -0.0063558597091532,
+     "agent_minus_real|Exploration": 0.004823320392182667,
+     "agent_minus_real|Bias": 0.0015325393169704632,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m3",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.7876897483884383,
+     "agent|Exploitation": 0.7778394676647952,
+     "real|Exploration": 0.13897553198863244,
+     "agent|Exploration": 0.14108546475358702,
+     "real|Bias": 0.07333471962292923,
+     "agent|Bias": 0.08107506758161781,
+     "agent_minus_real|Exploitation": -0.009850280723643134,
+     "agent_minus_real|Exploration": 0.0021099327649545807,
+     "agent_minus_real|Bias": 0.0077403479586885815,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m4",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.838783474633293,
+     "agent|Exploitation": 0.8409911182882519,
+     "real|Exploration": 0.09857354326470193,
+     "agent|Exploration": 0.09596016686852375,
+     "real|Bias": 0.06264298210200511,
+     "agent|Bias": 0.06304871484322433,
+     "agent_minus_real|Exploitation": 0.0022076436549589573,
+     "agent_minus_real|Exploration": -0.002613376396178174,
+     "agent_minus_real|Bias": 0.0004057327412192169,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m5",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.8423415644966327,
+     "agent|Exploitation": 0.8344690036263167,
+     "real|Exploration": 0.08962182697288897,
+     "agent|Exploration": 0.09067230760375296,
+     "real|Bias": 0.06803660853047833,
+     "agent|Bias": 0.07485868876993035,
+     "agent_minus_real|Exploitation": -0.007872560870315959,
+     "agent_minus_real|Exploration": 0.0010504806308639925,
+     "agent_minus_real|Bias": 0.006822080239452022,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m6",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.8066423750074667,
+     "agent|Exploitation": 0.7905322262708322,
+     "real|Exploration": 0.13457977420703662,
+     "agent|Exploration": 0.14476375365868227,
+     "real|Bias": 0.05877785078549669,
+     "agent|Bias": 0.06470402007048563,
+     "agent_minus_real|Exploitation": -0.016110148736634522,
+     "agent_minus_real|Exploration": 0.010183979451645647,
+     "agent_minus_real|Bias": 0.005926169284988944,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m1",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.7741745283018868,
+     "agent|Exploitation": 0.7675418096054888,
+     "real|Exploration": 0.09921740994854203,
+     "agent|Exploration": 0.10024335334476843,
+     "real|Bias": 0.12660806174957118,
+     "agent|Bias": 0.1322148370497427,
+     "agent_minus_real|Exploitation": -0.006632718696398032,
+     "agent_minus_real|Exploration": 0.0010259433962264003,
+     "agent_minus_real|Bias": 0.005606775300171535,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m2",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.7361061525645602,
+     "agent|Exploitation": 0.7317386647625849,
+     "real|Exploration": 0.12180173747471142,
+     "agent|Exploration": 0.1273313102463406,
+     "real|Bias": 0.1420921099607283,
+     "agent|Bias": 0.14093002499107463,
+     "agent_minus_real|Exploitation": -0.004367487801975378,
+     "agent_minus_real|Exploration": 0.005529572771629174,
+     "agent_minus_real|Bias": -0.0011620849696536706,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m3",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.7322735301539238,
+     "agent|Exploitation": 0.7234342669694677,
+     "real|Exploration": 0.13562957355538732,
+     "agent|Exploration": 0.13837370678778702,
+     "real|Bias": 0.13209689629068888,
+     "agent|Bias": 0.1381920262427454,
+     "agent_minus_real|Exploitation": -0.008839263184456159,
+     "agent_minus_real|Exploration": 0.0027441332323996925,
+     "agent_minus_real|Bias": 0.006095129952056522,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m4",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.7679728665737993,
+     "agent|Exploitation": 0.7707576767003816,
+     "real|Exploration": 0.09860093271152565,
+     "agent|Exploration": 0.09479074556356368,
+     "real|Bias": 0.13342620071467506,
+     "agent|Bias": 0.13445157773605476,
+     "agent_minus_real|Exploitation": 0.002784810126582382,
+     "agent_minus_real|Exploration": -0.0038101871479619687,
+     "agent_minus_real|Bias": 0.0010253770213796976,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m5",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.7692109068374303,
+     "agent|Exploitation": 0.7630618673827722,
+     "real|Exploration": 0.08851476967568685,
+     "agent|Exploration": 0.08906785788060319,
+     "real|Bias": 0.14227432348688288,
+     "agent|Bias": 0.14787027473662467,
+     "agent_minus_real|Exploitation": -0.006149039454658167,
+     "agent_minus_real|Exploration": 0.000553088204916341,
+     "agent_minus_real|Bias": 0.0055959512497417985,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m6",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.7414089347079038,
+     "agent|Exploitation": 0.727733032646048,
+     "real|Exploration": 0.13364475945017182,
+     "agent|Exploration": 0.14195017182130584,
+     "real|Bias": 0.1249463058419244,
+     "agent|Bias": 0.13031679553264605,
+     "agent_minus_real|Exploitation": -0.01367590206185576,
+     "agent_minus_real|Exploration": 0.008305412371134024,
+     "agent_minus_real|Bias": 0.005370489690721653,
+     "group": "mouse_beron"
+    }
+   ],
+   "summary": {
+    "marmoset": {
+     "Exploitation": {
+      "mean_agent_minus_real": -0.015655338525780226,
+      "max_abs_agent_minus_real": 0.023411149124572428,
+      "real_mean": 0.7123886160753505,
+      "agent_mean": 0.6967332775495703
+     },
+     "Exploration": {
+      "mean_agent_minus_real": 0.01096849964548192,
+      "max_abs_agent_minus_real": 0.01684174390662546,
+      "real_mean": 0.13323091366075082,
+      "agent_mean": 0.1441994133062327
+     },
+     "Bias": {
+      "mean_agent_minus_real": 0.0046868388802982636,
+      "max_abs_agent_minus_real": 0.013325131810193333,
+      "real_mean": 0.15438047026389876,
+      "agent_mean": 0.159067309144197
+     }
+    },
+    "mouse_beron": {
+     "Exploitation": {
+      "mean_agent_minus_real": -0.007635643920994177,
+      "max_abs_agent_minus_real": 0.016110148736634522,
+      "real_mean": 0.8181463871041341,
+      "agent_mean": 0.8105107431831399
+     },
+     "Exploration": {
+      "mean_agent_minus_real": 0.0025313361821296377,
+      "max_abs_agent_minus_real": 0.010183979451645647,
+      "real_mean": 0.11481946179000113,
+      "agent_mean": 0.11735079797213077
+     },
+     "Bias": {
+      "mean_agent_minus_real": 0.005104307738864546,
+      "max_abs_agent_minus_real": 0.008198976891868048,
+      "real_mean": 0.06703415110586475,
+      "agent_mean": 0.0721384588447293
+     }
+    }
+   }
+  },
+  "sticky_qlearning": {
+   "per_animal": [
+    {
+     "Animal_Name": "Fiona",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.7066508313539193,
+     "agent|Exploitation": 0.5575210537680847,
+     "real|Exploration": 0.15342258691427338,
+     "agent|Exploration": 0.16254804577844958,
+     "real|Bias": 0.1399265817318074,
+     "agent|Bias": 0.27993090045346575,
+     "agent_minus_real|Exploitation": -0.14912977758583457,
+     "agent_minus_real|Exploration": 0.009125458864176206,
+     "agent_minus_real|Bias": 0.14000431872165836,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.629392446633826,
+     "agent|Exploitation": 0.5119934318555008,
+     "real|Exploration": 0.2619047619047619,
+     "agent|Exploration": 0.2837848932676519,
+     "real|Bias": 0.10870279146141215,
+     "agent|Bias": 0.2042216748768473,
+     "agent_minus_real|Exploitation": -0.11739901477832515,
+     "agent_minus_real|Exploration": 0.021880131362889965,
+     "agent_minus_real|Bias": 0.09551888341543516,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Sonic",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.6643584521384929,
+     "agent|Exploitation": 0.5490672097759675,
+     "real|Exploration": 0.19266802443991854,
+     "agent|Exploration": 0.20211405295315682,
+     "real|Bias": 0.1429735234215886,
+     "agent|Bias": 0.24881873727087578,
+     "agent_minus_real|Exploitation": -0.11529124236252541,
+     "agent_minus_real|Exploration": 0.00944602851323828,
+     "agent_minus_real|Bias": 0.10584521384928719,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Zazu",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.6853246199744282,
+     "agent|Exploitation": 0.5455703935218071,
+     "real|Exploration": 0.15371501633754794,
+     "agent|Exploration": 0.15648529620684756,
+     "real|Bias": 0.16096036368802386,
+     "agent|Bias": 0.2979443102713454,
+     "agent_minus_real|Exploitation": -0.13975422645262103,
+     "agent_minus_real|Exploration": 0.002770279869299619,
+     "agent_minus_real|Bias": 0.13698394658332153,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Fiona",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.5865866688583874,
+     "agent|Exploitation": 0.4669532341579683,
+     "real|Exploration": 0.1499958905235473,
+     "agent|Exploration": 0.1564954384811375,
+     "real|Bias": 0.26341744061806527,
+     "agent|Bias": 0.3765513273608942,
+     "agent_minus_real|Exploitation": -0.1196334347004191,
+     "agent_minus_real|Exploration": 0.006499547957590196,
+     "agent_minus_real|Bias": 0.11313388674282893,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Knuckles",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.5346044323387397,
+     "agent|Exploitation": 0.4281812554166151,
+     "real|Exploration": 0.2619784573480253,
+     "agent|Exploration": 0.2706685650612851,
+     "real|Bias": 0.20341711031323512,
+     "agent|Bias": 0.30115017952209977,
+     "agent_minus_real|Exploitation": -0.10642317692212455,
+     "agent_minus_real|Exploration": 0.008690107713259843,
+     "agent_minus_real|Bias": 0.09773306920886465,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Sonic",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.566231343283582,
+     "agent|Exploitation": 0.46508084577114434,
+     "real|Exploration": 0.18625621890547264,
+     "agent|Exploration": 0.19475435323383083,
+     "real|Bias": 0.24751243781094528,
+     "agent|Bias": 0.3401648009950249,
+     "agent_minus_real|Exploitation": -0.10115049751243771,
+     "agent_minus_real|Exploration": 0.008498134328358192,
+     "agent_minus_real|Bias": 0.0926523631840796,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Zazu",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.5777777777777777,
+     "agent|Exploitation": 0.4642211434735707,
+     "real|Exploration": 0.15048543689320387,
+     "agent|Exploration": 0.15318122977346277,
+     "real|Bias": 0.27173678532901835,
+     "agent|Bias": 0.3825976267529666,
+     "agent_minus_real|Exploitation": -0.11355663430420704,
+     "agent_minus_real|Exploration": 0.002695792880258896,
+     "agent_minus_real|Bias": 0.11086084142394825,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "schedule": "80-20",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.5345693987177266,
+     "agent|Exploitation": 0.47673540114364926,
+     "real|Exploration": 0.3375498180557962,
+     "agent|Exploration": 0.3293519320741639,
+     "real|Bias": 0.12788078322647722,
+     "agent|Bias": 0.19391266678218677,
+     "agent_minus_real|Exploitation": -0.05783399757407731,
+     "agent_minus_real|Exploration": -0.008197885981632291,
+     "agent_minus_real|Bias": 0.06603188355570955,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "Sunflower",
+     "schedule": "80-20",
+     "window": "all_trials",
+     "real|Exploitation": 0.4551193529295719,
+     "agent|Exploitation": 0.40423094627474193,
+     "real|Exploration": 0.32583678569080027,
+     "agent|Exploration": 0.3139955283750904,
+     "real|Bias": 0.2190438613796278,
+     "agent|Bias": 0.2817735253501677,
+     "agent_minus_real|Exploitation": -0.050888406654829965,
+     "agent_minus_real|Exploration": -0.011841257315709841,
+     "agent_minus_real|Bias": 0.06272966397053989,
+     "group": "marmoset"
+    },
+    {
+     "Animal_Name": "m1",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.8353031104839184,
+     "agent|Exploitation": 0.7892714764508731,
+     "real|Exploration": 0.1020756159228553,
+     "agent|Exploration": 0.09972011524666315,
+     "real|Bias": 0.06262127359322632,
+     "agent|Bias": 0.1110084083024637,
+     "agent_minus_real|Exploitation": -0.04603163403304522,
+     "agent_minus_real|Exploration": -0.0023555006761921543,
+     "agent_minus_real|Bias": 0.048387134709237375,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m2",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.7981180496150556,
+     "agent|Exploitation": 0.7588826742120155,
+     "real|Exploration": 0.12509047838389156,
+     "agent|Exploration": 0.13045074685793248,
+     "real|Bias": 0.07679147200105284,
+     "agent|Bias": 0.110666578930052,
+     "agent_minus_real|Exploitation": -0.03923537540304012,
+     "agent_minus_real|Exploration": 0.005360268474040919,
+     "agent_minus_real|Bias": 0.03387510692899916,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m3",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.7876897483884383,
+     "agent|Exploitation": 0.7529548762736537,
+     "real|Exploration": 0.13897553198863244,
+     "agent|Exploration": 0.13675677549039994,
+     "real|Bias": 0.07333471962292923,
+     "agent|Bias": 0.11028834823594649,
+     "agent_minus_real|Exploitation": -0.034734872114784654,
+     "agent_minus_real|Exploration": -0.002218756498232499,
+     "agent_minus_real|Bias": 0.036953628613017264,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m4",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.838783474633293,
+     "agent|Exploitation": 0.807396716458081,
+     "real|Exploration": 0.09857354326470193,
+     "agent|Exploration": 0.09850894899744315,
+     "real|Bias": 0.06264298210200511,
+     "agent|Bias": 0.09409433454447585,
+     "agent_minus_real|Exploitation": -0.03138675817521197,
+     "agent_minus_real|Exploration": -6.459426725877182e-05,
+     "agent_minus_real|Bias": 0.03145135244247074,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m5",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.8423415644966327,
+     "agent|Exploitation": 0.7860663097910551,
+     "real|Exploration": 0.08962182697288897,
+     "agent|Exploration": 0.09453462269038163,
+     "real|Bias": 0.06803660853047833,
+     "agent|Bias": 0.11939906751856329,
+     "agent_minus_real|Exploitation": -0.05627525470557759,
+     "agent_minus_real|Exploration": 0.00491279571749266,
+     "agent_minus_real|Bias": 0.05136245898808496,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m6",
+     "schedule": "90-10",
+     "window": "excluding_post_reversal",
+     "real|Exploitation": 0.8066423750074667,
+     "agent|Exploitation": 0.7615046890866735,
+     "real|Exploration": 0.13457977420703662,
+     "agent|Exploration": 0.1419413416163909,
+     "real|Bias": 0.05877785078549669,
+     "agent|Bias": 0.09655396929693566,
+     "agent_minus_real|Exploitation": -0.04513768592079326,
+     "agent_minus_real|Exploration": 0.007361567409354286,
+     "agent_minus_real|Bias": 0.03777611851143897,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m1",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.7741745283018868,
+     "agent|Exploitation": 0.7346237135506003,
+     "real|Exploration": 0.09921740994854203,
+     "agent|Exploration": 0.09744157375643224,
+     "real|Bias": 0.12660806174957118,
+     "agent|Bias": 0.16793471269296742,
+     "agent_minus_real|Exploitation": -0.03955081475128652,
+     "agent_minus_real|Exploration": -0.0017758361921097893,
+     "agent_minus_real|Bias": 0.04132665094339624,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m2",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.7361061525645602,
+     "agent|Exploitation": 0.7019100321313816,
+     "real|Exploration": 0.12180173747471142,
+     "agent|Exploration": 0.1270445079138403,
+     "real|Bias": 0.1420921099607283,
+     "agent|Bias": 0.17104545995477805,
+     "agent_minus_real|Exploitation": -0.034196120433178656,
+     "agent_minus_real|Exploration": 0.005242770439128894,
+     "agent_minus_real|Bias": 0.02895334999404975,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m3",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.7322735301539238,
+     "agent|Exploitation": 0.7002687358062074,
+     "real|Exploration": 0.13562957355538732,
+     "agent|Exploration": 0.13320148877113297,
+     "real|Bias": 0.13209689629068888,
+     "agent|Bias": 0.16652977542265962,
+     "agent_minus_real|Exploitation": -0.032004794347716414,
+     "agent_minus_real|Exploration": -0.002428084784254353,
+     "agent_minus_real|Bias": 0.03443287913197074,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m4",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.7679728665737993,
+     "agent|Exploitation": 0.7420792199139967,
+     "real|Exploration": 0.09860093271152565,
+     "agent|Exploration": 0.09612985282538913,
+     "real|Bias": 0.13342620071467506,
+     "agent|Bias": 0.16179092726061411,
+     "agent_minus_real|Exploitation": -0.02589364665980254,
+     "agent_minus_real|Exploration": -0.0024710798861365124,
+     "agent_minus_real|Bias": 0.02836472654593905,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m5",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.7692109068374303,
+     "agent|Exploitation": 0.7215663086139227,
+     "real|Exploration": 0.08851476967568685,
+     "agent|Exploration": 0.09205329477380707,
+     "real|Bias": 0.14227432348688288,
+     "agent|Bias": 0.18638039661227018,
+     "agent_minus_real|Exploitation": -0.04764459822350764,
+     "agent_minus_real|Exploration": 0.003538525098120221,
+     "agent_minus_real|Bias": 0.04410607312538731,
+     "group": "mouse_beron"
+    },
+    {
+     "Animal_Name": "m6",
+     "schedule": "90-10",
+     "window": "all_trials",
+     "real|Exploitation": 0.7414089347079038,
+     "agent|Exploitation": 0.7020065506872852,
+     "real|Exploration": 0.13364475945017182,
+     "agent|Exploration": 0.1380519759450172,
+     "real|Bias": 0.1249463058419244,
+     "agent|Bias": 0.1599414733676976,
+     "agent_minus_real|Exploitation": -0.039402384020618575,
+     "agent_minus_real|Exploration": 0.0044072164948453785,
+     "agent_minus_real|Bias": 0.034995167525773196,
+     "group": "mouse_beron"
+    }
+   ],
+   "summary": {
+    "marmoset": {
+     "Exploitation": {
+      "mean_agent_minus_real": -0.1158816517506767,
+      "max_abs_agent_minus_real": 0.14912977758583457,
+      "real_mean": 0.6440591497636786,
+      "agent_mean": 0.5281774980130018
+     },
+     "Exploration": {
+      "mean_agent_minus_real": 0.0070048025255943554,
+      "max_abs_agent_minus_real": 0.021880131362889965,
+      "real_mean": 0.2198520415304596,
+      "agent_mean": 0.22685684405605397
+     },
+     "Bias": {
+      "mean_agent_minus_real": 0.10887684922508237,
+      "max_abs_agent_minus_real": 0.14000431872165836,
+      "real_mean": 0.13608880870586185,
+      "agent_mean": 0.24496565793094421
+     }
+    },
+    "mouse_beron": {
+     "Exploitation": {
+      "mean_agent_minus_real": -0.042133596725408805,
+      "max_abs_agent_minus_real": 0.05627525470557759,
+      "real_mean": 0.8181463871041341,
+      "agent_mean": 0.7760127903787253
+     },
+     "Exploration": {
+      "mean_agent_minus_real": 0.0021659633598674066,
+      "max_abs_agent_minus_real": 0.007361567409354286,
+      "real_mean": 0.11481946179000113,
+      "agent_mean": 0.11698542514986855
+     },
+     "Bias": {
+      "mean_agent_minus_real": 0.03996763336554141,
+      "max_abs_agent_minus_real": 0.05136245898808496,
+      "real_mean": 0.06703415110586475,
+      "agent_mean": 0.10700178447140618
+     }
+    }
+   }
+  }
  },
  "panel_f_predictability": {
   "schedules_most_to_least_predictable": {
@@ -5164,6 +7984,3118 @@
     }
    }
   },
+  "null_agent": "history (history_agent.py: 5-lag choice/reward-history logistic regression, history reset each session)",
+  "change_vs_fixed_policy_null": {
+   "marmoset": {
+    "Exploitation": {
+     "90-10 minus 100-0": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": -0.03542673032862649,
+      "real_group_sem": 0.019130051934970027,
+      "null_group_mean": -0.06058216819096305,
+      "null_group_ci95": [
+       -0.07751253021605886,
+       -0.03976854851082319
+      ],
+      "real_minus_null_group": 0.02515543786233656,
+      "p_two_sided_group": 0.039603960396039604,
+      "n_animals_outside_own_null_ci95": 3,
+      "n_animals_real_above_null_mean": 3,
+      "per_animal": {
+       "Fiona": {
+        "real": 0.04029117213218314,
+        "null_mean": -0.03337432969944512,
+        "null_ci95": [
+         -0.06504190219055046,
+         -0.0014113925202386402
+        ],
+        "real_minus_null_mean": 0.07366550183162826,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Knuckles": {
+        "real": -0.056862332999903176,
+        "null_mean": -0.05583377829240801,
+        "null_ci95": [
+         -0.08612717981204325,
+         -0.026507727219103275
+        ],
+        "real_minus_null_mean": -0.0010285547074951676,
+        "p_two_sided": 0.9504950495049505
+       },
+       "Sonic": {
+        "real": -0.050711922046196456,
+        "null_mean": -0.07321004724239888,
+        "null_ci95": [
+         -0.12439145959226248,
+         -0.02565901992822399
+        ],
+        "real_minus_null_mean": 0.022498125196202423,
+        "p_two_sided": 0.37623762376237624
+       },
+       "Sunflower": {
+        "real": -0.046786868642969104,
+        "null_mean": -0.10162131933738673,
+        "null_ci95": [
+         -0.1413833050676545,
+         -0.06598637534054326
+        ],
+        "real_minus_null_mean": 0.05483445069441763,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Zazu": {
+        "real": -0.06306370008624684,
+        "null_mean": -0.038871366383176495,
+        "null_ci95": [
+         -0.062292835091860246,
+         -0.012376110766587208
+        ],
+        "real_minus_null_mean": -0.02419233370307035,
+        "p_two_sided": 0.07920792079207921
+       }
+      }
+     },
+     "80-20 minus 100-0": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": -0.14460605574140015,
+      "real_group_sem": 0.02539998522400212,
+      "null_group_mean": -0.1672213405096959,
+      "null_group_ci95": [
+       -0.1854665266975409,
+       -0.14821141856196954
+      ],
+      "real_minus_null_group": 0.022615284768295746,
+      "p_two_sided_group": 0.039603960396039604,
+      "n_animals_outside_own_null_ci95": 2,
+      "n_animals_real_above_null_mean": 4,
+      "per_animal": {
+       "Fiona": {
+        "real": -0.06894381427103913,
+        "null_mean": -0.12450127718385337,
+        "null_ci95": [
+         -0.15234847320557549,
+         -0.09447075846732096
+        ],
+        "real_minus_null_mean": 0.05555746291281424,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Knuckles": {
+        "real": -0.18668430451313178,
+        "null_mean": -0.15943915023426083,
+        "null_ci95": [
+         -0.19220601051039002,
+         -0.12940480533261153
+        ],
+        "real_minus_null_mean": -0.027245154278870948,
+        "p_two_sided": 0.1188118811881188
+       },
+       "Sonic": {
+        "real": -0.14239519835765102,
+        "null_mean": -0.17713422874545282,
+        "null_ci95": [
+         -0.22126010584630773,
+         -0.1394233254973371
+        ],
+        "real_minus_null_mean": 0.034739030387801795,
+        "p_two_sided": 0.13861386138613863
+       },
+       "Sunflower": {
+        "real": -0.21130054855819613,
+        "null_mean": -0.2275171649411228,
+        "null_ci95": [
+         -0.259860909906785,
+         -0.19008818789420107
+        ],
+        "real_minus_null_mean": 0.01621661638292668,
+        "p_two_sided": 0.3564356435643564
+       },
+       "Zazu": {
+        "real": -0.1137064130069827,
+        "null_mean": -0.14751488144378963,
+        "null_ci95": [
+         -0.17663523068783013,
+         -0.12091391590445057
+        ],
+        "real_minus_null_mean": 0.03380846843680693,
+        "p_two_sided": 0.0594059405940594
+       }
+      }
+     }
+    },
+    "Exploration": {
+     "90-10 minus 100-0": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": 0.0662909364174826,
+      "real_group_sem": 0.012282075586498901,
+      "null_group_mean": 0.08173799919187759,
+      "null_group_ci95": [
+       0.06892099714116003,
+       0.09523946266011604
+      ],
+      "real_minus_null_group": -0.01544706277439499,
+      "p_two_sided_group": 0.0594059405940594,
+      "n_animals_outside_own_null_ci95": 1,
+      "n_animals_real_above_null_mean": 2,
+      "per_animal": {
+       "Fiona": {
+        "real": 0.020104603953186584,
+        "null_mean": 0.06580730759923475,
+        "null_ci95": [
+         0.04140594713230368,
+         0.0864879071318721
+        ],
+        "real_minus_null_mean": -0.04570270364604817,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Knuckles": {
+        "real": 0.08500800199331093,
+        "null_mean": 0.08011471385314732,
+        "null_ci95": [
+         0.05147681140311312,
+         0.10633423283470816
+        ],
+        "real_minus_null_mean": 0.0048932881401636125,
+        "p_two_sided": 0.7524752475247525
+       },
+       "Sonic": {
+        "real": 0.06290489364692162,
+        "null_mean": 0.08316294607430835,
+        "null_ci95": [
+         0.050265237718689224,
+         0.11439655298986283
+        ],
+        "real_minus_null_mean": -0.020258052427386736,
+        "p_two_sided": 0.21782178217821782
+       },
+       "Sunflower": {
+        "real": 0.08651397503016606,
+        "null_mean": 0.1118060943505592,
+        "null_ci95": [
+         0.08419533398996303,
+         0.14604900257882608
+        ],
+        "real_minus_null_mean": -0.025292119320393144,
+        "p_two_sided": 0.09900990099009901
+       },
+       "Zazu": {
+        "real": 0.0769232074638278,
+        "null_mean": 0.06779893408213829,
+        "null_ci95": [
+         0.05010020758714532,
+         0.08253688359501801
+        ],
+        "real_minus_null_mean": 0.009124273381689516,
+        "p_two_sided": 0.25742574257425743
+       }
+      }
+     },
+     "80-20 minus 100-0": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": 0.13102450893050863,
+      "real_group_sem": 0.023314938743870903,
+      "null_group_mean": 0.13682415689490246,
+      "null_group_ci95": [
+       0.12340999771214846,
+       0.14821125615379055
+      ],
+      "real_minus_null_group": -0.005799647964393834,
+      "p_two_sided_group": 0.4158415841584158,
+      "n_animals_outside_own_null_ci95": 4,
+      "n_animals_real_above_null_mean": 3,
+      "per_animal": {
+       "Fiona": {
+        "real": 0.07806136646654552,
+        "null_mean": 0.10701058859908906,
+        "null_ci95": [
+         0.08533642316336203,
+         0.12873009870038818
+        ],
+        "real_minus_null_mean": -0.028949222132543542,
+        "p_two_sided": 0.039603960396039604
+       },
+       "Knuckles": {
+        "real": 0.17518147969735098,
+        "null_mean": 0.13357942244625995,
+        "null_ci95": [
+         0.1079978779953587,
+         0.15722419894112014
+        ],
+        "real_minus_null_mean": 0.041602057251091035,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Sonic": {
+        "real": 0.07784301664123075,
+        "null_mean": 0.13883013441733516,
+        "null_ci95": [
+         0.11507736917270996,
+         0.1647638320802267
+        ],
+        "real_minus_null_mean": -0.06098711777610441,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Sunflower": {
+        "real": 0.18816493229129708,
+        "null_mean": 0.18779938538824661,
+        "null_ci95": [
+         0.16020070353586,
+         0.21130607205471635
+        ],
+        "real_minus_null_mean": 0.0003655469030504621,
+        "p_two_sided": 0.9306930693069307
+       },
+       "Zazu": {
+        "real": 0.13587174955611894,
+        "null_mean": 0.11690125362358145,
+        "null_ci95": [
+         0.09517551645535298,
+         0.134994251404447
+        ],
+        "real_minus_null_mean": 0.018970495932537496,
+        "p_two_sided": 0.039603960396039604
+       }
+      }
+     }
+    },
+    "Bias": {
+     "90-10 minus 100-0": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": -0.030864206088856115,
+      "real_group_sem": 0.008932608375129433,
+      "null_group_mean": -0.021155831000914543,
+      "null_group_ci95": [
+       -0.034474522725652254,
+       -0.0069144075932057675
+      ],
+      "real_minus_null_group": -0.009708375087941572,
+      "p_two_sided_group": 0.15841584158415842,
+      "n_animals_outside_own_null_ci95": 2,
+      "n_animals_real_above_null_mean": 1,
+      "per_animal": {
+       "Fiona": {
+        "real": -0.06039577608536967,
+        "null_mean": -0.03243297789978965,
+        "null_ci95": [
+         -0.05870309114267776,
+         -0.0018260452377890008
+        ],
+        "real_minus_null_mean": -0.02796279818558002,
+        "p_two_sided": 0.0594059405940594
+       },
+       "Knuckles": {
+        "real": -0.02814566899340773,
+        "null_mean": -0.02428093556073932,
+        "null_ci95": [
+         -0.043523338954390804,
+         -0.0032075964576433473
+        ],
+        "real_minus_null_mean": -0.00386473343266841,
+        "p_two_sided": 0.8712871287128713
+       },
+       "Sonic": {
+        "real": -0.012192971600725189,
+        "null_mean": -0.009952898831909487,
+        "null_ci95": [
+         -0.05152712784812515,
+         0.041079020725269
+        ],
+        "real_minus_null_mean": -0.0022400727688157013,
+        "p_two_sided": 0.9306930693069307
+       },
+       "Sunflower": {
+        "real": -0.03972710638719698,
+        "null_mean": -0.010184775013172472,
+        "null_ci95": [
+         -0.039008167666179476,
+         0.020099336810508274
+        ],
+        "real_minus_null_mean": -0.02954233137402451,
+        "p_two_sided": 0.0594059405940594
+       },
+       "Zazu": {
+        "real": -0.013859507377581015,
+        "null_mean": -0.028927567698961796,
+        "null_ci95": [
+         -0.052922331715659895,
+         -0.005409839286971662
+        ],
+        "real_minus_null_mean": 0.01506806032138078,
+        "p_two_sided": 0.19801980198019803
+       }
+      }
+     },
+     "80-20 minus 100-0": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": 0.013581546810891493,
+      "real_group_sem": 0.014977809780861755,
+      "null_group_mean": 0.03039718361479346,
+      "null_group_ci95": [
+       0.016602437064487576,
+       0.042315597804063645
+      ],
+      "real_minus_null_group": -0.016815636803901968,
+      "p_two_sided_group": 0.039603960396039604,
+      "n_animals_outside_own_null_ci95": 1,
+      "n_animals_real_above_null_mean": 1,
+      "per_animal": {
+       "Fiona": {
+        "real": -0.009117552195506418,
+        "null_mean": 0.017490688584764314,
+        "null_ci95": [
+         -0.013164234055440196,
+         0.039938604774341545
+        ],
+        "real_minus_null_mean": -0.02660824078027073,
+        "p_two_sided": 0.09900990099009901
+       },
+       "Knuckles": {
+        "real": 0.011502824815780799,
+        "null_mean": 0.025859727788000927,
+        "null_ci95": [
+         0.006202957111598002,
+         0.04848281675071095
+        ],
+        "real_minus_null_mean": -0.014356902972220129,
+        "p_two_sided": 0.15841584158415842
+       },
+       "Sonic": {
+        "real": 0.06455218171642027,
+        "null_mean": 0.038304094328117655,
+        "null_ci95": [
+         0.004191592878373398,
+         0.07298546580539558
+        ],
+        "real_minus_null_mean": 0.026248087388302616,
+        "p_two_sided": 0.1782178217821782
+       },
+       "Sunflower": {
+        "real": 0.02313561626689903,
+        "null_mean": 0.03971777955287619,
+        "null_ci95": [
+         0.011775910337701461,
+         0.06359959378128138
+        ],
+        "real_minus_null_mean": -0.016582163285977163,
+        "p_two_sided": 0.27722772277227725
+       },
+       "Zazu": {
+        "real": -0.022165336549136216,
+        "null_mean": 0.030613627820208204,
+        "null_ci95": [
+         0.004904363885114665,
+         0.05833788179175382
+        ],
+        "real_minus_null_mean": -0.05277896436934442,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     }
+    },
+    "Left Bias": {
+     "90-10 minus 100-0": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": -0.029225994153664347,
+      "real_group_sem": 0.01599297664842485,
+      "null_group_mean": -0.009824315559906795,
+      "null_group_ci95": [
+       -0.018786055451502585,
+       0.00024093956083864806
+      ],
+      "real_minus_null_group": -0.019401678593757552,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 4,
+      "n_animals_real_above_null_mean": 1,
+      "per_animal": {
+       "Fiona": {
+        "real": -0.06250069297931285,
+        "null_mean": -0.01873556371822345,
+        "null_ci95": [
+         -0.041780624576847565,
+         0.004772956857084363
+        ],
+        "real_minus_null_mean": -0.0437651292610894,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Knuckles": {
+        "real": -0.02264212171291234,
+        "null_mean": -0.014759721438765997,
+        "null_ci95": [
+         -0.03163730977710409,
+         0.0022708419458441886
+        ],
+        "real_minus_null_mean": -0.007882400274146344,
+        "p_two_sided": 0.39603960396039606
+       },
+       "Sonic": {
+        "real": -0.039445200705035294,
+        "null_mean": 0.0028285758832342976,
+        "null_ci95": [
+         -0.02179587536172911,
+         0.03268597892864557
+        ],
+        "real_minus_null_mean": -0.04227377658826959,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Sunflower": {
+        "real": -0.05064167892760682,
+        "null_mean": -0.005921593139277605,
+        "null_ci95": [
+         -0.028582307329071584,
+         0.019029526850604366
+        ],
+        "real_minus_null_mean": -0.044720085788329214,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Zazu": {
+        "real": 0.02909972355654554,
+        "null_mean": -0.01253327538650122,
+        "null_ci95": [
+         -0.025897841879171157,
+         0.001549908056004998
+        ],
+        "real_minus_null_mean": 0.041632998943046756,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     },
+     "80-20 minus 100-0": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": -3.762719008024856e-05,
+      "real_group_sem": 0.018556878713592195,
+      "null_group_mean": 0.01865382833603241,
+      "null_group_ci95": [
+       0.008925624868324288,
+       0.030119917220885323
+      ],
+      "real_minus_null_group": -0.01869145552611266,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 4,
+      "n_animals_real_above_null_mean": 1,
+      "per_animal": {
+       "Fiona": {
+        "real": 0.008705790595190721,
+        "null_mean": 0.011774083127772221,
+        "null_ci95": [
+         -0.013848141157868504,
+         0.035159694238957255
+        ],
+        "real_minus_null_mean": -0.0030682925325815,
+        "p_two_sided": 0.8316831683168316
+       },
+       "Knuckles": {
+        "real": -0.01949177346518613,
+        "null_mean": 0.019191471362186522,
+        "null_ci95": [
+         0.003330873446691761,
+         0.038851319600940334
+        ],
+        "real_minus_null_mean": -0.03868324482737265,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Sonic": {
+        "real": 0.06873830983026301,
+        "null_mean": 0.02592251529485764,
+        "null_ci95": [
+         0.0023692073607751406,
+         0.049217281183853295
+        ],
+        "real_minus_null_mean": 0.04281579453540537,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Sunflower": {
+        "real": -0.03192768277482193,
+        "null_mean": 0.02151952782517521,
+        "null_ci95": [
+         -0.0014991477598890704,
+         0.03921899281876931
+        ],
+        "real_minus_null_mean": -0.05344721059999714,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Zazu": {
+        "real": -0.026212780135846915,
+        "null_mean": 0.01486154407017048,
+        "null_ci95": [
+         -0.0009844717625712698,
+         0.030107237963310367
+        ],
+        "real_minus_null_mean": -0.04107432420601739,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     }
+    },
+    "Right Bias": {
+     "90-10 minus 100-0": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": -0.001638211935191758,
+      "real_group_sem": 0.011680343367001933,
+      "null_group_mean": -0.011331515441007745,
+      "null_group_ci95": [
+       -0.01977238559444037,
+       -0.0016006317338720334
+      ],
+      "real_minus_null_group": 0.009693303505815987,
+      "p_two_sided_group": 0.07920792079207921,
+      "n_animals_outside_own_null_ci95": 3,
+      "n_animals_real_above_null_mean": 4,
+      "per_animal": {
+       "Fiona": {
+        "real": 0.002104916893943168,
+        "null_mean": -0.0136974141815662,
+        "null_ci95": [
+         -0.027316756008584343,
+         0.0020643238438631307
+        ],
+        "real_minus_null_mean": 0.015802331075509365,
+        "p_two_sided": 0.07920792079207921
+       },
+       "Knuckles": {
+        "real": -0.005503547280495395,
+        "null_mean": -0.009521214121973312,
+        "null_ci95": [
+         -0.019065224919955284,
+         0.002223257100426573
+        ],
+        "real_minus_null_mean": 0.0040176668414779165,
+        "p_two_sided": 0.43564356435643564
+       },
+       "Sonic": {
+        "real": 0.027252229104310133,
+        "null_mean": -0.012781474715143784,
+        "null_ci95": [
+         -0.04295530325117477,
+         0.014163462755272894
+        ],
+        "real_minus_null_mean": 0.04003370381945392,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Sunflower": {
+        "real": 0.010914572540409832,
+        "null_mean": -0.0042631818738948675,
+        "null_ci95": [
+         -0.01942460583905605,
+         0.014661905694366366
+        ],
+        "real_minus_null_mean": 0.0151777544143047,
+        "p_two_sided": 0.1188118811881188
+       },
+       "Zazu": {
+        "real": -0.04295923093412653,
+        "null_mean": -0.01639429231246057,
+        "null_ci95": [
+         -0.03244429917330946,
+         -0.0007088446174229606
+        ],
+        "real_minus_null_mean": -0.026564938621665958,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     },
+     "80-20 minus 100-0": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": 0.013619174000971738,
+      "real_group_sem": 0.013070576762370867,
+      "null_group_mean": 0.011743355278761042,
+      "null_group_ci95": [
+       0.0017179764050796861,
+       0.02104738878466113
+      ],
+      "real_minus_null_group": 0.0018758187222106953,
+      "p_two_sided_group": 0.693069306930693,
+      "n_animals_outside_own_null_ci95": 3,
+      "n_animals_real_above_null_mean": 2,
+      "per_animal": {
+       "Fiona": {
+        "real": -0.017823342790697153,
+        "null_mean": 0.005716605456992091,
+        "null_ci95": [
+         -0.008113393319832199,
+         0.022783898310282064
+        ],
+        "real_minus_null_mean": -0.023539948247689242,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Knuckles": {
+        "real": 0.03099459828096692,
+        "null_mean": 0.0066682564258144115,
+        "null_ci95": [
+         -0.003242536489068415,
+         0.014691681500037563
+        ],
+        "real_minus_null_mean": 0.02432634185515251,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Sonic": {
+        "real": -0.004186128113842724,
+        "null_mean": 0.012381579033260015,
+        "null_ci95": [
+         -0.010894155078325534,
+         0.03341924157786898
+        ],
+        "real_minus_null_mean": -0.01656770714710274,
+        "p_two_sided": 0.2376237623762376
+       },
+       "Sunflower": {
+        "real": 0.055063299041720935,
+        "null_mean": 0.018198251727700985,
+        "null_ci95": [
+         0.0005051117657251798,
+         0.03346948898178548
+        ],
+        "real_minus_null_mean": 0.03686504731401995,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Zazu": {
+        "real": 0.004047443586710706,
+        "null_mean": 0.015752083750037713,
+        "null_ci95": [
+         -0.00273388444109541,
+         0.03562394911361523
+        ],
+        "real_minus_null_mean": -0.011704640163327007,
+        "p_two_sided": 0.25742574257425743
+       }
+      }
+     }
+    }
+   },
+   "mouse_beron": {
+    "Exploitation": {
+     "80-20 minus 90-10": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": -0.02107546226530251,
+      "real_group_sem": 0.00768870286039074,
+      "null_group_mean": -0.10737315252738411,
+      "null_group_ci95": [
+       -0.11627936761355381,
+       -0.09757532779552398
+      ],
+      "real_minus_null_group": 0.0862976902620816,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 6,
+      "n_animals_real_above_null_mean": 6,
+      "per_animal": {
+       "m1": {
+        "real": -0.027972237175185266,
+        "null_mean": -0.10560329467115448,
+        "null_ci95": [
+         -0.12383511087359944,
+         -0.08709278098425716
+        ],
+        "real_minus_null_mean": 0.07763105749596921,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m2": {
+        "real": -0.0190818515248935,
+        "null_mean": -0.11329727762520073,
+        "null_ci95": [
+         -0.1313158854812723,
+         -0.09173253762624324
+        ],
+        "real_minus_null_mean": 0.09421542610030723,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": 0.00036027477043154565,
+        "null_mean": -0.11035822634937136,
+        "null_ci95": [
+         -0.13297408599997437,
+         -0.09055822371355902
+        ],
+        "real_minus_null_mean": 0.1107185011198029,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m4": {
+        "real": -0.0167544891260466,
+        "null_mean": -0.09818358205636787,
+        "null_ci95": [
+         -0.11340924973524548,
+         -0.07942636195023195
+        ],
+        "real_minus_null_mean": 0.08142909293032127,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m5": {
+        "real": -0.008848894005874186,
+        "null_mean": -0.10433197367093108,
+        "null_ci95": [
+         -0.12440252899518048,
+         -0.08450565454306531
+        ],
+        "real_minus_null_mean": 0.0954830796650569,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m6": {
+        "real": -0.05415557653024705,
+        "null_mean": -0.11246456079127913,
+        "null_ci95": [
+         -0.13285203215933739,
+         -0.09080194271410248
+        ],
+        "real_minus_null_mean": 0.05830898426103208,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     },
+     "70-30 minus 90-10": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": -0.20949536219883177,
+      "real_group_sem": 0.009373088279821236,
+      "null_group_mean": -0.2711689812415652,
+      "null_group_ci95": [
+       -0.28164006853689755,
+       -0.2632063451830301
+      ],
+      "real_minus_null_group": 0.06167361904273341,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 6,
+      "n_animals_real_above_null_mean": 6,
+      "per_animal": {
+       "m1": {
+        "real": -0.1915612720129437,
+        "null_mean": -0.27708067850201473,
+        "null_ci95": [
+         -0.2960367213339312,
+         -0.2579789758270073
+        ],
+        "real_minus_null_mean": 0.08551940648907103,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m2": {
+        "real": -0.19179895846254824,
+        "null_mean": -0.2716757422908621,
+        "null_ci95": [
+         -0.29002303724200057,
+         -0.25285448932627475
+        ],
+        "real_minus_null_mean": 0.07987678382831387,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": -0.18336768495170075,
+        "null_mean": -0.26254842548982127,
+        "null_ci95": [
+         -0.2807628061521396,
+         -0.24307399794250273
+        ],
+        "real_minus_null_mean": 0.07918074053812052,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m4": {
+        "real": -0.23138763336586965,
+        "null_mean": -0.2755352572173402,
+        "null_ci95": [
+         -0.2942568731627697,
+         -0.2563971740049074
+        ],
+        "real_minus_null_mean": 0.04414762385147053,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m5": {
+        "real": -0.22472314618961453,
+        "null_mean": -0.27011308792763133,
+        "null_ci95": [
+         -0.2914043075474135,
+         -0.25244889010028887
+        ],
+        "real_minus_null_mean": 0.045389941738016804,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m6": {
+        "real": -0.23413347821031372,
+        "null_mean": -0.2700606960217218,
+        "null_ci95": [
+         -0.3126812006307739,
+         -0.23809890694442296
+        ],
+        "real_minus_null_mean": 0.03592721781140806,
+        "p_two_sided": 0.039603960396039604
+       }
+      }
+     }
+    },
+    "Exploration": {
+     "80-20 minus 90-10": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": -0.021576345907457054,
+      "real_group_sem": 0.010284952028939169,
+      "null_group_mean": 0.052182951836312455,
+      "null_group_ci95": [
+       0.044802053239992326,
+       0.057535825234706205
+      ],
+      "real_minus_null_group": -0.0737592977437695,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 6,
+      "n_animals_real_above_null_mean": 0,
+      "per_animal": {
+       "m1": {
+        "real": -0.008939084557541652,
+        "null_mean": 0.049420347124268564,
+        "null_ci95": [
+         0.03849717860911189,
+         0.06090828977084971
+        ],
+        "real_minus_null_mean": -0.058359431681810216,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m2": {
+        "real": -0.0009510158033896737,
+        "null_mean": 0.05381094028677277,
+        "null_ci95": [
+         0.03749200996210973,
+         0.06898906656600629
+        ],
+        "real_minus_null_mean": -0.05476195609016244,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": -0.05782685204421373,
+        "null_mean": 0.05326099193932636,
+        "null_ci95": [
+         0.038396095283234725,
+         0.06977931155728574
+        ],
+        "real_minus_null_mean": -0.11108784398354009,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m4": {
+        "real": -0.021182238916875845,
+        "null_mean": 0.04922070269669364,
+        "null_ci95": [
+         0.03610313317301785,
+         0.05999514314300257
+        ],
+        "real_minus_null_mean": -0.07040294161356948,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m5": {
+        "real": -0.04548543436613307,
+        "null_mean": 0.04766978927323876,
+        "null_ci95": [
+         0.03182575818733252,
+         0.06084471193514823
+        ],
+        "real_minus_null_mean": -0.09315522363937184,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m6": {
+        "real": 0.004926550243411626,
+        "null_mean": 0.05971493969757462,
+        "null_ci95": [
+         0.04434043571907779,
+         0.0732214053615117
+        ],
+        "real_minus_null_mean": -0.05478838945416299,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     },
+     "70-30 minus 90-10": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": 0.010685038038628997,
+      "real_group_sem": 0.0163863263459145,
+      "null_group_mean": 0.14287951255201492,
+      "null_group_ci95": [
+       0.1362776504468103,
+       0.15015018513605105
+      ],
+      "real_minus_null_group": -0.13219447451338592,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 6,
+      "n_animals_real_above_null_mean": 0,
+      "per_animal": {
+       "m1": {
+        "real": 0.015212975743481613,
+        "null_mean": 0.13710832085921543,
+        "null_ci95": [
+         0.1264800784869797,
+         0.14977355131106737
+        ],
+        "real_minus_null_mean": -0.12189534511573381,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m2": {
+        "real": 0.05048233269364352,
+        "null_mean": 0.14832205785858896,
+        "null_ci95": [
+         0.13521863055818517,
+         0.16185658257094698
+        ],
+        "real_minus_null_mean": -0.09783972516494543,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": 0.036695433504570774,
+        "null_mean": 0.14607765828579955,
+        "null_ci95": [
+         0.13118513959160702,
+         0.16026164392057288
+        ],
+        "real_minus_null_mean": -0.10938222478122878,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m4": {
+        "real": 0.03841327979874541,
+        "null_mean": 0.1356134487914656,
+        "null_ci95": [
+         0.12452335152378961,
+         0.1495167722189547
+        ],
+        "real_minus_null_mean": -0.0972001689927202,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m5": {
+        "real": -0.02841295168597236,
+        "null_mean": 0.13219025064901188,
+        "null_ci95": [
+         0.12333375645986619,
+         0.14535407141990722
+        ],
+        "real_minus_null_mean": -0.16060320233498424,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m6": {
+        "real": -0.048280841822694986,
+        "null_mean": 0.15796533886800812,
+        "null_ci95": [
+         0.13153590181296757,
+         0.1892262897379821
+        ],
+        "real_minus_null_mean": -0.2062461806907031,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     }
+    },
+    "Bias": {
+     "80-20 minus 90-10": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": 0.04265180817275957,
+      "real_group_sem": 0.005674563448605484,
+      "null_group_mean": 0.05519020069107165,
+      "null_group_ci95": [
+       0.0471303316339753,
+       0.06136185245218857
+      ],
+      "real_minus_null_group": -0.012538392518312083,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 2,
+      "n_animals_real_above_null_mean": 1,
+      "per_animal": {
+       "m1": {
+        "real": 0.036911321732726945,
+        "null_mean": 0.05618294754688596,
+        "null_ci95": [
+         0.04065975980804084,
+         0.07188269926622354
+        ],
+        "real_minus_null_mean": -0.01927162581415901,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m2": {
+        "real": 0.02003286732828316,
+        "null_mean": 0.05948633733842797,
+        "null_ci95": [
+         0.04170889393106516,
+         0.0737599026274091
+        ],
+        "real_minus_null_mean": -0.03945347001014481,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": 0.05746657727378221,
+        "null_mean": 0.05709723441004501,
+        "null_ci95": [
+         0.03983936682330326,
+         0.07343904650308128
+        ],
+        "real_minus_null_mean": 0.0003693428637372015,
+        "p_two_sided": 0.9306930693069307
+       },
+       "m4": {
+        "real": 0.03793672804292242,
+        "null_mean": 0.04896287935967423,
+        "null_ci95": [
+         0.034631939056713065,
+         0.06454928296852784
+        ],
+        "real_minus_null_mean": -0.01102615131675181,
+        "p_two_sided": 0.13861386138613863
+       },
+       "m5": {
+        "real": 0.05433432837200733,
+        "null_mean": 0.056662184397692335,
+        "null_ci95": [
+         0.04076728531636144,
+         0.07292420395255202
+        ],
+        "real_minus_null_mean": -0.002327856025685006,
+        "p_two_sided": 0.7920792079207921
+       },
+       "m6": {
+        "real": 0.04922902628683537,
+        "null_mean": 0.052749621093704464,
+        "null_ci95": [
+         0.03743932654124119,
+         0.06518293305019382
+        ],
+        "real_minus_null_mean": -0.0035205948068690943,
+        "p_two_sided": 0.7722772277227723
+       }
+      }
+     },
+     "70-30 minus 90-10": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": 0.1988103241602028,
+      "real_group_sem": 0.02345451132607269,
+      "null_group_mean": 0.1282894686895503,
+      "null_group_ci95": [
+       0.12074900784539364,
+       0.13652482870272284
+      ],
+      "real_minus_null_group": 0.07052085547065251,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 6,
+      "n_animals_real_above_null_mean": 6,
+      "per_animal": {
+       "m1": {
+        "real": 0.17634829626946213,
+        "null_mean": 0.13997235764279925,
+        "null_ci95": [
+         0.12354329209546909,
+         0.1535044865233748
+        ],
+        "real_minus_null_mean": 0.036375938626662885,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m2": {
+        "real": 0.1413166257689047,
+        "null_mean": 0.12335368443227315,
+        "null_ci95": [
+         0.10687305069207599,
+         0.1376719040212044
+        ],
+        "real_minus_null_mean": 0.017962941336631538,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": 0.14667225144713003,
+        "null_mean": 0.11647076720402179,
+        "null_ci95": [
+         0.10139688119389444,
+         0.12906147288365122
+        ],
+        "real_minus_null_mean": 0.030201484243108243,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m4": {
+        "real": 0.1929743535671243,
+        "null_mean": 0.1399218084258746,
+        "null_ci95": [
+         0.1257500531792227,
+         0.15360586776565643
+        ],
+        "real_minus_null_mean": 0.05305254514124971,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m5": {
+        "real": 0.2531360978755869,
+        "null_mean": 0.13792283727861943,
+        "null_ci95": [
+         0.12182461913877718,
+         0.14879939312641127
+        ],
+        "real_minus_null_mean": 0.11521326059696746,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m6": {
+        "real": 0.28241432003300865,
+        "null_mean": 0.11209535715371366,
+        "null_ci95": [
+         0.08728693536613182,
+         0.1438358291681024
+        ],
+        "real_minus_null_mean": 0.170318962879295,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     }
+    },
+    "Left Bias": {
+     "80-20 minus 90-10": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": 0.014046930121661354,
+      "real_group_sem": 0.008274543560862465,
+      "null_group_mean": 0.030478649409368508,
+      "null_group_ci95": [
+       0.026115314646816698,
+       0.035258439169035836
+      ],
+      "real_minus_null_group": -0.016431719287707154,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 3,
+      "n_animals_real_above_null_mean": 2,
+      "per_animal": {
+       "m1": {
+        "real": 0.0292270797112628,
+        "null_mean": 0.033742066181995385,
+        "null_ci95": [
+         0.01985985670758101,
+         0.045657816175974426
+        ],
+        "real_minus_null_mean": -0.0045149864707325835,
+        "p_two_sided": 0.49504950495049505
+       },
+       "m2": {
+        "real": -0.006024655157768011,
+        "null_mean": 0.0408169828538485,
+        "null_ci95": [
+         0.0293897261227923,
+         0.05239262700229341
+        ],
+        "real_minus_null_mean": -0.04684163801161651,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": 0.006035650629723173,
+        "null_mean": 0.025403669037902494,
+        "null_ci95": [
+         0.015241097929160086,
+         0.03535598852545178
+        ],
+        "real_minus_null_mean": -0.01936801840817932,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m4": {
+        "real": 0.029625224529438957,
+        "null_mean": 0.028304792262730152,
+        "null_ci95": [
+         0.018870049089302746,
+         0.03848558915939688
+        ],
+        "real_minus_null_mean": 0.0013204322667088042,
+        "p_two_sided": 0.8712871287128713
+       },
+       "m5": {
+        "real": 0.03627069223148951,
+        "null_mean": 0.03398890448234051,
+        "null_ci95": [
+         0.021026450876114988,
+         0.04754307317270739
+        ],
+        "real_minus_null_mean": 0.002281787749149,
+        "p_two_sided": 0.7128712871287128
+       },
+       "m6": {
+        "real": -0.010852411214178306,
+        "null_mean": 0.020615481637393972,
+        "null_ci95": [
+         0.012980335017622946,
+         0.02928929810451746
+        ],
+        "real_minus_null_mean": -0.03146789285157228,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     },
+     "70-30 minus 90-10": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": 0.08830897082382522,
+      "real_group_sem": 0.030187560953463803,
+      "null_group_mean": 0.06940886698514283,
+      "null_group_ci95": [
+       0.06404797353688753,
+       0.07602114759901202
+      ],
+      "real_minus_null_group": 0.01890010383868239,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 6,
+      "n_animals_real_above_null_mean": 4,
+      "per_animal": {
+       "m1": {
+        "real": 0.10156824465668614,
+        "null_mean": 0.08508787766424854,
+        "null_ci95": [
+         0.07343237961053715,
+         0.09862565057899315
+        ],
+        "real_minus_null_mean": 0.0164803669924376,
+        "p_two_sided": 0.0594059405940594
+       },
+       "m2": {
+        "real": 0.015973899164256393,
+        "null_mean": 0.0825134674994577,
+        "null_ci95": [
+         0.0687771412655806,
+         0.09298887948225273
+        ],
+        "real_minus_null_mean": -0.0665395683352013,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": 0.06824248993073698,
+        "null_mean": 0.05133953955229418,
+        "null_ci95": [
+         0.040677373337814494,
+         0.061048692262385226
+        ],
+        "real_minus_null_mean": 0.016902950378442798,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m4": {
+        "real": 0.1362902221395531,
+        "null_mean": 0.07320552874497271,
+        "null_ci95": [
+         0.06475724749550282,
+         0.08576891444245391
+        ],
+        "real_minus_null_mean": 0.0630846933945804,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m5": {
+        "real": 0.2006885682180843,
+        "null_mean": 0.07678854406361882,
+        "null_ci95": [
+         0.06660913010609801,
+         0.0872849844798821
+        ],
+        "real_minus_null_mean": 0.1239000241544655,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m6": {
+        "real": 0.007090400833634304,
+        "null_mean": 0.047518244386265014,
+        "null_ci95": [
+         0.029243224794817252,
+         0.07063040664703037
+        ],
+        "real_minus_null_mean": -0.04042784355263071,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     }
+    },
+    "Right Bias": {
+     "80-20 minus 90-10": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": 0.02860487805109822,
+      "real_group_sem": 0.009090110290076716,
+      "null_group_mean": 0.024711551281703156,
+      "null_group_ci95": [
+       0.02047906658500819,
+       0.02934250408300037
+      ],
+      "real_minus_null_group": 0.003893326769395064,
+      "p_two_sided_group": 0.1188118811881188,
+      "n_animals_outside_own_null_ci95": 4,
+      "n_animals_real_above_null_mean": 3,
+      "per_animal": {
+       "m1": {
+        "real": 0.007684242021464137,
+        "null_mean": 0.02244088136489055,
+        "null_ci95": [
+         0.015056623743164582,
+         0.03242973774419346
+        ],
+        "real_minus_null_mean": -0.014756639343426414,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m2": {
+        "real": 0.02605752248605117,
+        "null_mean": 0.018669354484579466,
+        "null_ci95": [
+         0.011189362805675488,
+         0.027526442966648496
+        ],
+        "real_minus_null_mean": 0.007388168001471705,
+        "p_two_sided": 0.1188118811881188
+       },
+       "m3": {
+        "real": 0.05143092664405904,
+        "null_mean": 0.03169356537214251,
+        "null_ci95": [
+         0.020452661838153873,
+         0.041941841298864094
+        ],
+        "real_minus_null_mean": 0.019737361271916526,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m4": {
+        "real": 0.008311503513483469,
+        "null_mean": 0.020658087096944056,
+        "null_ci95": [
+         0.008786706687027903,
+         0.029317641724152053
+        ],
+        "real_minus_null_mean": -0.012346583583460587,
+        "p_two_sided": 0.039603960396039604
+       },
+       "m5": {
+        "real": 0.01806363614051782,
+        "null_mean": 0.022673279915351823,
+        "null_ci95": [
+         0.01166558547972123,
+         0.03617439175358257
+        ],
+        "real_minus_null_mean": -0.004609643774834003,
+        "p_two_sided": 0.4752475247524752
+       },
+       "m6": {
+        "real": 0.060081437501013676,
+        "null_mean": 0.0321341394563105,
+        "null_ci95": [
+         0.02267207870972339,
+         0.044049694967347265
+        ],
+        "real_minus_null_mean": 0.027947298044703174,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     },
+     "70-30 minus 90-10": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": 0.1105013533363776,
+      "real_group_sem": 0.03462074657127137,
+      "null_group_mean": 0.05888060170440749,
+      "null_group_ci95": [
+       0.05337753633079164,
+       0.06421779914001934
+      ],
+      "real_minus_null_group": 0.051620751631970115,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 4,
+      "n_animals_real_above_null_mean": 4,
+      "per_animal": {
+       "m1": {
+        "real": 0.07478005161277598,
+        "null_mean": 0.054884479978550706,
+        "null_ci95": [
+         0.04532349003992581,
+         0.06472208880827376
+        ],
+        "real_minus_null_mean": 0.019895571634225277,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m2": {
+        "real": 0.1253427266046483,
+        "null_mean": 0.04084021693281542,
+        "null_ci95": [
+         0.03489810451282832,
+         0.05023094831424467
+        ],
+        "real_minus_null_mean": 0.08450250967183287,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": 0.07842976151639305,
+        "null_mean": 0.06513122765172763,
+        "null_ci95": [
+         0.05212500848311144,
+         0.0753346674135912
+        ],
+        "real_minus_null_mean": 0.013298533864665424,
+        "p_two_sided": 0.039603960396039604
+       },
+       "m4": {
+        "real": 0.05668413142757121,
+        "null_mean": 0.06671627968090191,
+        "null_ci95": [
+         0.0559063164288646,
+         0.07659794352079038
+        ],
+        "real_minus_null_mean": -0.010032148253330694,
+        "p_two_sided": 0.09900990099009901
+       },
+       "m5": {
+        "real": 0.05244752965750261,
+        "null_mean": 0.06113429321500059,
+        "null_ci95": [
+         0.05165897780276647,
+         0.07110702905875763
+        ],
+        "real_minus_null_mean": -0.008686763557497985,
+        "p_two_sided": 0.09900990099009901
+       },
+       "m6": {
+        "real": 0.2753239191993744,
+        "null_mean": 0.06457711276744865,
+        "null_ci95": [
+         0.04450506058813988,
+         0.08806254133256068
+        ],
+        "real_minus_null_mean": 0.21074680643192573,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     }
+    }
+   }
+  },
+  "fixed_policy_absolute_occupancy": {
+   "marmoset": {
+    "Exploitation": {
+     "100-0": {
+      "real": 0.7123886160753505,
+      "fixed_policy": 0.6967332775495703
+     },
+     "90-10": {
+      "real": 0.6769618857467241,
+      "fixed_policy": 0.6361511093586073
+     },
+     "80-20": {
+      "real": 0.5677825603339504,
+      "fixed_policy": 0.5295119370398743
+     }
+    },
+    "Exploration": {
+     "100-0": {
+      "real": 0.13323091366075082,
+      "fixed_policy": 0.14419941330623273
+     },
+     "90-10": {
+      "real": 0.19952185007823336,
+      "fixed_policy": 0.2259374124981103
+     },
+     "80-20": {
+      "real": 0.26425542259125945,
+      "fixed_policy": 0.2810235702011352
+     }
+    },
+    "Bias": {
+     "100-0": {
+      "real": 0.15438047026389876,
+      "fixed_policy": 0.159067309144197
+     },
+     "90-10": {
+      "real": 0.12351626417504265,
+      "fixed_policy": 0.13791147814328247
+     },
+     "80-20": {
+      "real": 0.16796201707479025,
+      "fixed_policy": 0.1894644927589905
+     }
+    },
+    "Left Bias": {
+     "100-0": {
+      "real": 0.09251195021138266,
+      "fixed_policy": 0.0953626595086779
+     },
+     "90-10": {
+      "real": 0.0632859560577183,
+      "fixed_policy": 0.08553834394877112
+     },
+     "80-20": {
+      "real": 0.0924743230213024,
+      "fixed_policy": 0.1140164878447103
+     }
+    },
+    "Right Bias": {
+     "100-0": {
+      "real": 0.0618685200525161,
+      "fixed_policy": 0.06370464963551913
+     },
+     "90-10": {
+      "real": 0.06023030811732433,
+      "fixed_policy": 0.052373134194511374
+     },
+     "80-20": {
+      "real": 0.07548769405348783,
+      "fixed_policy": 0.07544800491428016
+     }
+    }
+   },
+   "mouse_beron": {
+    "Exploitation": {
+     "90-10": {
+      "real": 0.8181463871041341,
+      "fixed_policy": 0.8105107431831398
+     },
+     "80-20": {
+      "real": 0.7970709248388316,
+      "fixed_policy": 0.7031375906557558
+     },
+     "70-30": {
+      "real": 0.6086510249053023,
+      "fixed_policy": 0.5393417619415747
+     }
+    },
+    "Exploration": {
+     "90-10": {
+      "real": 0.11481946179000113,
+      "fixed_policy": 0.11735079797213079
+     },
+     "80-20": {
+      "real": 0.09324311588254408,
+      "fixed_policy": 0.16953374980844324
+     },
+     "70-30": {
+      "real": 0.12550449982863013,
+      "fixed_policy": 0.26023031052414575
+     }
+    },
+    "Bias": {
+     "90-10": {
+      "real": 0.06703415110586475,
+      "fixed_policy": 0.07213845884472929
+     },
+     "80-20": {
+      "real": 0.10968595927862433,
+      "fixed_policy": 0.12732865953580094
+     },
+     "70-30": {
+      "real": 0.2658444752660675,
+      "fixed_policy": 0.20042792753427957
+     }
+    },
+    "Left Bias": {
+     "90-10": {
+      "real": 0.03572144208617011,
+      "fixed_policy": 0.0394939296198539
+     },
+     "80-20": {
+      "real": 0.04976837220783146,
+      "fixed_policy": 0.06997257902922241
+     },
+     "70-30": {
+      "real": 0.1240304129099953,
+      "fixed_policy": 0.10890279660499674
+     }
+    },
+    "Right Bias": {
+     "90-10": {
+      "real": 0.031312709019694636,
+      "fixed_policy": 0.032644529224875395
+     },
+     "80-20": {
+      "real": 0.05991758707079286,
+      "fixed_policy": 0.05735608050657855
+     },
+     "70-30": {
+      "real": 0.14181406235607222,
+      "fixed_policy": 0.09152513092928288
+     }
+    }
+   }
+  },
+  "shared_step_80_20_minus_90_10": {
+   "per_species_vs_null": {
+    "marmoset": {
+     "Exploitation": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": -0.10917932541277367,
+      "real_group_sem": 0.019000867691471923,
+      "null_group_mean": -0.10663917231873282,
+      "null_group_ci95": [
+       -0.12050652928305665,
+       -0.09137100591877496
+      ],
+      "real_minus_null_group": -0.002540153094040848,
+      "p_two_sided_group": 0.8712871287128713,
+      "n_animals_outside_own_null_ci95": 3,
+      "n_animals_real_above_null_mean": 2,
+      "per_animal": {
+       "Fiona": {
+        "real": -0.10923498640322227,
+        "null_mean": -0.09112694748440829,
+        "null_ci95": [
+         -0.11444971492790394,
+         -0.05957441544599638
+        ],
+        "real_minus_null_mean": -0.018108038918813976,
+        "p_two_sided": 0.21782178217821782
+       },
+       "Knuckles": {
+        "real": -0.1298219715132286,
+        "null_mean": -0.10360537194185283,
+        "null_ci95": [
+         -0.12731179491486377,
+         -0.07461305298818997
+        ],
+        "real_minus_null_mean": -0.026216599571375773,
+        "p_two_sided": 0.0594059405940594
+       },
+       "Sonic": {
+        "real": -0.09168327631145456,
+        "null_mean": -0.10392418150305392,
+        "null_ci95": [
+         -0.14119231342598654,
+         -0.06683402840076845
+        ],
+        "real_minus_null_mean": 0.012240905191599358,
+        "p_two_sided": 0.6534653465346535
+       },
+       "Sunflower": {
+        "real": -0.16451367991522703,
+        "null_mean": -0.12589584560373607,
+        "null_ci95": [
+         -0.16240701175247996,
+         -0.0841224005744102
+        ],
+        "real_minus_null_mean": -0.03861783431149096,
+        "p_two_sided": 0.0594059405940594
+       },
+       "Zazu": {
+        "real": -0.050642712920735855,
+        "null_mean": -0.10864351506061316,
+        "null_ci95": [
+         -0.13926819767511048,
+         -0.07846179593567502
+        ],
+        "real_minus_null_mean": 0.05800080213987731,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     },
+     "Exploration": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": 0.06473357251302606,
+      "real_group_sem": 0.015114662742315646,
+      "null_group_mean": 0.05508615770302485,
+      "null_group_ci95": [
+       0.042594393630716265,
+       0.06634329960474816
+      ],
+      "real_minus_null_group": 0.009647414810001205,
+      "p_two_sided_group": 0.15841584158415842,
+      "n_animals_outside_own_null_ci95": 2,
+      "n_animals_real_above_null_mean": 4,
+      "per_animal": {
+       "Fiona": {
+        "real": 0.057956762513358934,
+        "null_mean": 0.041203280999854305,
+        "null_ci95": [
+         0.022614780319483118,
+         0.06237990039137465
+        ],
+        "real_minus_null_mean": 0.01675348151350463,
+        "p_two_sided": 0.13861386138613863
+       },
+       "Knuckles": {
+        "real": 0.09017347770404005,
+        "null_mean": 0.05346470859311261,
+        "null_ci95": [
+         0.02864431949142343,
+         0.07534679942929667
+        ],
+        "real_minus_null_mean": 0.03670876911092744,
+        "p_two_sided": 0.039603960396039604
+       },
+       "Sonic": {
+        "real": 0.014938122994309133,
+        "null_mean": 0.055667188343026794,
+        "null_ci95": [
+         0.023427987972088365,
+         0.0876277037203659
+        ],
+        "real_minus_null_mean": -0.04072906534871766,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Sunflower": {
+        "real": 0.10165095726113102,
+        "null_mean": 0.0759932910376874,
+        "null_ci95": [
+         0.03953194559281157,
+         0.10238388638153928
+        ],
+        "real_minus_null_mean": 0.02565766622344362,
+        "p_two_sided": 0.1188118811881188
+       },
+       "Zazu": {
+        "real": 0.05894854209229114,
+        "null_mean": 0.049102319541443167,
+        "null_ci95": [
+         0.03149686454585544,
+         0.06914526453618924
+        ],
+        "real_minus_null_mean": 0.009846222550847973,
+        "p_two_sided": 0.27722772277227725
+       }
+      }
+     },
+     "Bias": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": 0.04444575289974761,
+      "real_group_sem": 0.014551394792070797,
+      "null_group_mean": 0.05155301461570799,
+      "null_group_ci95": [
+       0.04057509315448287,
+       0.06243224821490894
+      ],
+      "real_minus_null_group": -0.007107261715960385,
+      "p_two_sided_group": 0.2376237623762376,
+      "n_animals_outside_own_null_ci95": 1,
+      "n_animals_real_above_null_mean": 3,
+      "per_animal": {
+       "Fiona": {
+        "real": 0.05127822388986325,
+        "null_mean": 0.049923666484553965,
+        "null_ci95": [
+         0.019605197473584548,
+         0.07056189093291901
+        ],
+        "real_minus_null_mean": 0.0013545574053092854,
+        "p_two_sided": 0.9504950495049505
+       },
+       "Knuckles": {
+        "real": 0.03964849380918853,
+        "null_mean": 0.05014066334874024,
+        "null_ci95": [
+         0.03665224202004407,
+         0.06914950113373514
+        ],
+        "real_minus_null_mean": -0.010492169539551711,
+        "p_two_sided": 0.2376237623762376
+       },
+       "Sonic": {
+        "real": 0.07674515331714546,
+        "null_mean": 0.04825699316002715,
+        "null_ci95": [
+         0.015228153387704405,
+         0.07807833262332292
+        ],
+        "real_minus_null_mean": 0.02848816015711831,
+        "p_two_sided": 0.09900990099009901
+       },
+       "Sunflower": {
+        "real": 0.06286272265409601,
+        "null_mean": 0.04990255456604866,
+        "null_ci95": [
+         0.022237752294445936,
+         0.0733982956720539
+        ],
+        "real_minus_null_mean": 0.012960168088047348,
+        "p_two_sided": 0.33663366336633666
+       },
+       "Zazu": {
+        "real": -0.008305829171555201,
+        "null_mean": 0.05954119551916999,
+        "null_ci95": [
+         0.03588849971532391,
+         0.08323205129763782
+        ],
+        "real_minus_null_mean": -0.06784702469072519,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     },
+     "Left Bias": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": 0.0291883669635841,
+      "real_group_sem": 0.028225735451527328,
+      "null_group_mean": 0.028478143895939202,
+      "null_group_ci95": [
+       0.019560254617607537,
+       0.03618551077213321
+      ],
+      "real_minus_null_group": 0.0007102230676448995,
+      "p_two_sided_group": 0.9504950495049505,
+      "n_animals_outside_own_null_ci95": 4,
+      "n_animals_real_above_null_mean": 2,
+      "per_animal": {
+       "Fiona": {
+        "real": 0.07120648357450357,
+        "null_mean": 0.030509646845995674,
+        "null_ci95": [
+         0.01136155605455237,
+         0.04487787215120331
+        ],
+        "real_minus_null_mean": 0.04069683672850789,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Knuckles": {
+        "real": 0.003150348247726212,
+        "null_mean": 0.03395119280095252,
+        "null_ci95": [
+         0.0215225382017811,
+         0.04953936888217299
+        ],
+        "real_minus_null_mean": -0.030800844553226306,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Sonic": {
+        "real": 0.1081835105352983,
+        "null_mean": 0.02309393941162334,
+        "null_ci95": [
+         -0.0017193926732235118,
+         0.04623627880648229
+        ],
+        "real_minus_null_mean": 0.08508957112367496,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Sunflower": {
+        "real": 0.01871399615278489,
+        "null_mean": 0.02744112096445281,
+        "null_ci95": [
+         0.007875722038924832,
+         0.04176850408831002
+        ],
+        "real_minus_null_mean": -0.00872712481166792,
+        "p_two_sided": 0.39603960396039606
+       },
+       "Zazu": {
+        "real": -0.055312503692392455,
+        "null_mean": 0.027394819456671705,
+        "null_ci95": [
+         0.01297632877573075,
+         0.04061217831743394
+        ],
+        "real_minus_null_mean": -0.08270732314906416,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     },
+     "Right Bias": {
+      "kind": "change",
+      "n_animals": 5,
+      "n_sims": 100,
+      "real_group_mean": 0.015257385936163496,
+      "real_group_sem": 0.01690032372653056,
+      "null_group_mean": 0.02307487071976879,
+      "null_group_ci95": [
+       0.01580667604472936,
+       0.029245374153497622
+      ],
+      "real_minus_null_group": -0.007817484783605295,
+      "p_two_sided_group": 0.0594059405940594,
+      "n_animals_outside_own_null_ci95": 4,
+      "n_animals_real_above_null_mean": 3,
+      "per_animal": {
+       "Fiona": {
+        "real": -0.01992825968464032,
+        "null_mean": 0.019414019638558287,
+        "null_ci95": [
+         0.005046535841167957,
+         0.031725234832019784
+        ],
+        "real_minus_null_mean": -0.03934227932319861,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Knuckles": {
+        "real": 0.03649814556146232,
+        "null_mean": 0.016189470547787722,
+        "null_ci95": [
+         0.005922478327629661,
+         0.02298004274523961
+        ],
+        "real_minus_null_mean": 0.020308675013674594,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Sonic": {
+        "real": -0.03143835721815286,
+        "null_mean": 0.025163053748403805,
+        "null_ci95": [
+         0.0037951928672871294,
+         0.04438063974144658
+        ],
+        "real_minus_null_mean": -0.05660141096655666,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Sunflower": {
+        "real": 0.0441487265013111,
+        "null_mean": 0.022461433601595856,
+        "null_ci95": [
+         0.008117029393934829,
+         0.03586260026502866
+        ],
+        "real_minus_null_mean": 0.021687292899715247,
+        "p_two_sided": 0.019801980198019802
+       },
+       "Zazu": {
+        "real": 0.04700667452083723,
+        "null_mean": 0.03214637606249829,
+        "null_ci95": [
+         0.01489555291404307,
+         0.04724984680777835
+        ],
+        "real_minus_null_mean": 0.014860298458338944,
+        "p_two_sided": 0.1188118811881188
+       }
+      }
+     }
+    },
+    "mouse_beron": {
+     "Exploitation": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": -0.02107546226530251,
+      "real_group_sem": 0.00768870286039074,
+      "null_group_mean": -0.10737315252738411,
+      "null_group_ci95": [
+       -0.11627936761355381,
+       -0.09757532779552398
+      ],
+      "real_minus_null_group": 0.0862976902620816,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 6,
+      "n_animals_real_above_null_mean": 6,
+      "per_animal": {
+       "m1": {
+        "real": -0.027972237175185266,
+        "null_mean": -0.10560329467115448,
+        "null_ci95": [
+         -0.12383511087359944,
+         -0.08709278098425716
+        ],
+        "real_minus_null_mean": 0.07763105749596921,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m2": {
+        "real": -0.0190818515248935,
+        "null_mean": -0.11329727762520073,
+        "null_ci95": [
+         -0.1313158854812723,
+         -0.09173253762624324
+        ],
+        "real_minus_null_mean": 0.09421542610030723,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": 0.00036027477043154565,
+        "null_mean": -0.11035822634937136,
+        "null_ci95": [
+         -0.13297408599997437,
+         -0.09055822371355902
+        ],
+        "real_minus_null_mean": 0.1107185011198029,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m4": {
+        "real": -0.0167544891260466,
+        "null_mean": -0.09818358205636787,
+        "null_ci95": [
+         -0.11340924973524548,
+         -0.07942636195023195
+        ],
+        "real_minus_null_mean": 0.08142909293032127,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m5": {
+        "real": -0.008848894005874186,
+        "null_mean": -0.10433197367093108,
+        "null_ci95": [
+         -0.12440252899518048,
+         -0.08450565454306531
+        ],
+        "real_minus_null_mean": 0.0954830796650569,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m6": {
+        "real": -0.05415557653024705,
+        "null_mean": -0.11246456079127913,
+        "null_ci95": [
+         -0.13285203215933739,
+         -0.09080194271410248
+        ],
+        "real_minus_null_mean": 0.05830898426103208,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     },
+     "Exploration": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": -0.021576345907457054,
+      "real_group_sem": 0.010284952028939169,
+      "null_group_mean": 0.052182951836312455,
+      "null_group_ci95": [
+       0.044802053239992326,
+       0.057535825234706205
+      ],
+      "real_minus_null_group": -0.0737592977437695,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 6,
+      "n_animals_real_above_null_mean": 0,
+      "per_animal": {
+       "m1": {
+        "real": -0.008939084557541652,
+        "null_mean": 0.049420347124268564,
+        "null_ci95": [
+         0.03849717860911189,
+         0.06090828977084971
+        ],
+        "real_minus_null_mean": -0.058359431681810216,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m2": {
+        "real": -0.0009510158033896737,
+        "null_mean": 0.05381094028677277,
+        "null_ci95": [
+         0.03749200996210973,
+         0.06898906656600629
+        ],
+        "real_minus_null_mean": -0.05476195609016244,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": -0.05782685204421373,
+        "null_mean": 0.05326099193932636,
+        "null_ci95": [
+         0.038396095283234725,
+         0.06977931155728574
+        ],
+        "real_minus_null_mean": -0.11108784398354009,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m4": {
+        "real": -0.021182238916875845,
+        "null_mean": 0.04922070269669364,
+        "null_ci95": [
+         0.03610313317301785,
+         0.05999514314300257
+        ],
+        "real_minus_null_mean": -0.07040294161356948,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m5": {
+        "real": -0.04548543436613307,
+        "null_mean": 0.04766978927323876,
+        "null_ci95": [
+         0.03182575818733252,
+         0.06084471193514823
+        ],
+        "real_minus_null_mean": -0.09315522363937184,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m6": {
+        "real": 0.004926550243411626,
+        "null_mean": 0.05971493969757462,
+        "null_ci95": [
+         0.04434043571907779,
+         0.0732214053615117
+        ],
+        "real_minus_null_mean": -0.05478838945416299,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     },
+     "Bias": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": 0.04265180817275957,
+      "real_group_sem": 0.005674563448605484,
+      "null_group_mean": 0.05519020069107165,
+      "null_group_ci95": [
+       0.0471303316339753,
+       0.06136185245218857
+      ],
+      "real_minus_null_group": -0.012538392518312083,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 2,
+      "n_animals_real_above_null_mean": 1,
+      "per_animal": {
+       "m1": {
+        "real": 0.036911321732726945,
+        "null_mean": 0.05618294754688596,
+        "null_ci95": [
+         0.04065975980804084,
+         0.07188269926622354
+        ],
+        "real_minus_null_mean": -0.01927162581415901,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m2": {
+        "real": 0.02003286732828316,
+        "null_mean": 0.05948633733842797,
+        "null_ci95": [
+         0.04170889393106516,
+         0.0737599026274091
+        ],
+        "real_minus_null_mean": -0.03945347001014481,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": 0.05746657727378221,
+        "null_mean": 0.05709723441004501,
+        "null_ci95": [
+         0.03983936682330326,
+         0.07343904650308128
+        ],
+        "real_minus_null_mean": 0.0003693428637372015,
+        "p_two_sided": 0.9306930693069307
+       },
+       "m4": {
+        "real": 0.03793672804292242,
+        "null_mean": 0.04896287935967423,
+        "null_ci95": [
+         0.034631939056713065,
+         0.06454928296852784
+        ],
+        "real_minus_null_mean": -0.01102615131675181,
+        "p_two_sided": 0.13861386138613863
+       },
+       "m5": {
+        "real": 0.05433432837200733,
+        "null_mean": 0.056662184397692335,
+        "null_ci95": [
+         0.04076728531636144,
+         0.07292420395255202
+        ],
+        "real_minus_null_mean": -0.002327856025685006,
+        "p_two_sided": 0.7920792079207921
+       },
+       "m6": {
+        "real": 0.04922902628683537,
+        "null_mean": 0.052749621093704464,
+        "null_ci95": [
+         0.03743932654124119,
+         0.06518293305019382
+        ],
+        "real_minus_null_mean": -0.0035205948068690943,
+        "p_two_sided": 0.7722772277227723
+       }
+      }
+     },
+     "Left Bias": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": 0.014046930121661354,
+      "real_group_sem": 0.008274543560862465,
+      "null_group_mean": 0.030478649409368508,
+      "null_group_ci95": [
+       0.026115314646816698,
+       0.035258439169035836
+      ],
+      "real_minus_null_group": -0.016431719287707154,
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 3,
+      "n_animals_real_above_null_mean": 2,
+      "per_animal": {
+       "m1": {
+        "real": 0.0292270797112628,
+        "null_mean": 0.033742066181995385,
+        "null_ci95": [
+         0.01985985670758101,
+         0.045657816175974426
+        ],
+        "real_minus_null_mean": -0.0045149864707325835,
+        "p_two_sided": 0.49504950495049505
+       },
+       "m2": {
+        "real": -0.006024655157768011,
+        "null_mean": 0.0408169828538485,
+        "null_ci95": [
+         0.0293897261227923,
+         0.05239262700229341
+        ],
+        "real_minus_null_mean": -0.04684163801161651,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m3": {
+        "real": 0.006035650629723173,
+        "null_mean": 0.025403669037902494,
+        "null_ci95": [
+         0.015241097929160086,
+         0.03535598852545178
+        ],
+        "real_minus_null_mean": -0.01936801840817932,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m4": {
+        "real": 0.029625224529438957,
+        "null_mean": 0.028304792262730152,
+        "null_ci95": [
+         0.018870049089302746,
+         0.03848558915939688
+        ],
+        "real_minus_null_mean": 0.0013204322667088042,
+        "p_two_sided": 0.8712871287128713
+       },
+       "m5": {
+        "real": 0.03627069223148951,
+        "null_mean": 0.03398890448234051,
+        "null_ci95": [
+         0.021026450876114988,
+         0.04754307317270739
+        ],
+        "real_minus_null_mean": 0.002281787749149,
+        "p_two_sided": 0.7128712871287128
+       },
+       "m6": {
+        "real": -0.010852411214178306,
+        "null_mean": 0.020615481637393972,
+        "null_ci95": [
+         0.012980335017622946,
+         0.02928929810451746
+        ],
+        "real_minus_null_mean": -0.03146789285157228,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     },
+     "Right Bias": {
+      "kind": "change",
+      "n_animals": 6,
+      "n_sims": 100,
+      "real_group_mean": 0.02860487805109822,
+      "real_group_sem": 0.009090110290076716,
+      "null_group_mean": 0.024711551281703156,
+      "null_group_ci95": [
+       0.02047906658500819,
+       0.02934250408300037
+      ],
+      "real_minus_null_group": 0.003893326769395064,
+      "p_two_sided_group": 0.1188118811881188,
+      "n_animals_outside_own_null_ci95": 4,
+      "n_animals_real_above_null_mean": 3,
+      "per_animal": {
+       "m1": {
+        "real": 0.007684242021464137,
+        "null_mean": 0.02244088136489055,
+        "null_ci95": [
+         0.015056623743164582,
+         0.03242973774419346
+        ],
+        "real_minus_null_mean": -0.014756639343426414,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m2": {
+        "real": 0.02605752248605117,
+        "null_mean": 0.018669354484579466,
+        "null_ci95": [
+         0.011189362805675488,
+         0.027526442966648496
+        ],
+        "real_minus_null_mean": 0.007388168001471705,
+        "p_two_sided": 0.1188118811881188
+       },
+       "m3": {
+        "real": 0.05143092664405904,
+        "null_mean": 0.03169356537214251,
+        "null_ci95": [
+         0.020452661838153873,
+         0.041941841298864094
+        ],
+        "real_minus_null_mean": 0.019737361271916526,
+        "p_two_sided": 0.019801980198019802
+       },
+       "m4": {
+        "real": 0.008311503513483469,
+        "null_mean": 0.020658087096944056,
+        "null_ci95": [
+         0.008786706687027903,
+         0.029317641724152053
+        ],
+        "real_minus_null_mean": -0.012346583583460587,
+        "p_two_sided": 0.039603960396039604
+       },
+       "m5": {
+        "real": 0.01806363614051782,
+        "null_mean": 0.022673279915351823,
+        "null_ci95": [
+         0.01166558547972123,
+         0.03617439175358257
+        ],
+        "real_minus_null_mean": -0.004609643774834003,
+        "p_two_sided": 0.4752475247524752
+       },
+       "m6": {
+        "real": 0.060081437501013676,
+        "null_mean": 0.0321341394563105,
+        "null_ci95": [
+         0.02267207870972339,
+         0.044049694967347265
+        ],
+        "real_minus_null_mean": 0.027947298044703174,
+        "p_two_sided": 0.019801980198019802
+       }
+      }
+     }
+    }
+   },
+   "between_species": {
+    "Exploitation": {
+     "real_change_welch_marmoset_vs_mouse": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": -0.10917932541277367,
+      "mean_b": -0.02107546226530251,
+      "sem_a": 0.019000867691471923,
+      "sem_b": 0.00768870286039074,
+      "diff_a_minus_b": -0.08810386314747116,
+      "t": -4.298265322848986,
+      "df": 5.303425382289926,
+      "p": 0.006764265230535628,
+      "cohens_d": -2.786995630495942,
+      "mannwhitney_U": 1.0,
+      "mannwhitney_p": 0.008658008658008658
+     },
+     "change_beyond_own_null_welch_marmoset_vs_mouse": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": -0.002540153094040809,
+      "mean_b": 0.08629769026208158,
+      "sem_a": 0.01730349562018323,
+      "sem_b": 0.007361203138372319,
+      "diff_a_minus_b": -0.08883784335612238,
+      "t": -4.724359521459966,
+      "df": 5.436402726276953,
+      "p": 0.004204503071274481,
+      "cohens_d": -3.054340350564425,
+      "mannwhitney_U": 0.0,
+      "mannwhitney_p": 0.004329004329004329
+     },
+     "marmoset_vs_null": {
+      "real_group_mean": -0.10917932541277367,
+      "null_group_mean": -0.10663917231873282,
+      "null_group_ci95": [
+       -0.12050652928305665,
+       -0.09137100591877496
+      ],
+      "p_two_sided_group": 0.8712871287128713,
+      "n_animals_outside_own_null_ci95": 3
+     },
+     "mouse_vs_null": {
+      "real_group_mean": -0.02107546226530251,
+      "null_group_mean": -0.10737315252738411,
+      "null_group_ci95": [
+       -0.11627936761355381,
+       -0.09757532779552398
+      ],
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 6
+     }
+    },
+    "Exploration": {
+     "real_change_welch_marmoset_vs_mouse": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.06473357251302606,
+      "mean_b": -0.021576345907457054,
+      "sem_a": 0.015114662742315646,
+      "sem_b": 0.010284952028939169,
+      "diff_a_minus_b": 0.0863099184204831,
+      "t": 4.72102030602389,
+      "df": 7.30831382157418,
+      "p": 0.0019179940663333686,
+      "cohens_d": 2.9426747211919144,
+      "mannwhitney_U": 30.0,
+      "mannwhitney_p": 0.004329004329004329
+     },
+     "change_beyond_own_null_welch_marmoset_vs_mouse": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.009647414810001202,
+      "mean_b": -0.0737592977437695,
+      "sem_a": 0.01337342609172412,
+      "sem_b": 0.00955482017650069,
+      "diff_a_minus_b": 0.0834067125537707,
+      "t": 5.074626149565273,
+      "df": 7.551741220289953,
+      "p": 0.0011441673620745058,
+      "cohens_d": 3.148529693445957,
+      "mannwhitney_U": 30.0,
+      "mannwhitney_p": 0.004329004329004329
+     },
+     "marmoset_vs_null": {
+      "real_group_mean": 0.06473357251302606,
+      "null_group_mean": 0.05508615770302485,
+      "null_group_ci95": [
+       0.042594393630716265,
+       0.06634329960474816
+      ],
+      "p_two_sided_group": 0.15841584158415842,
+      "n_animals_outside_own_null_ci95": 2
+     },
+     "mouse_vs_null": {
+      "real_group_mean": -0.021576345907457054,
+      "null_group_mean": 0.052182951836312455,
+      "null_group_ci95": [
+       0.044802053239992326,
+       0.057535825234706205
+      ],
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 6
+     }
+    },
+    "Bias": {
+     "real_change_welch_marmoset_vs_mouse": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.04444575289974761,
+      "mean_b": 0.04265180817275957,
+      "sem_a": 0.014551394792070797,
+      "sem_b": 0.005674563448605484,
+      "diff_a_minus_b": 0.001793944726988038,
+      "t": 0.11485878040324117,
+      "df": 5.212659481211669,
+      "p": 0.9128510759291516,
+      "cohens_d": 0.07462628388057857,
+      "mannwhitney_U": 19.0,
+      "mannwhitney_p": 0.5367965367965368
+     },
+     "change_beyond_own_null_welch_marmoset_vs_mouse": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": -0.007107261715960392,
+      "mean_b": -0.012538392518312088,
+      "sem_a": 0.016495627583252372,
+      "sem_b": 0.006121628498431174,
+      "diff_a_minus_b": 0.0054311308023516965,
+      "t": 0.3086766433573712,
+      "df": 5.100237135353551,
+      "p": 0.7697789869524424,
+      "cohens_d": 0.20107111215442683,
+      "mannwhitney_U": 21.0,
+      "mannwhitney_p": 0.32900432900432897
+     },
+     "marmoset_vs_null": {
+      "real_group_mean": 0.04444575289974761,
+      "null_group_mean": 0.05155301461570799,
+      "null_group_ci95": [
+       0.04057509315448287,
+       0.06243224821490894
+      ],
+      "p_two_sided_group": 0.2376237623762376,
+      "n_animals_outside_own_null_ci95": 1
+     },
+     "mouse_vs_null": {
+      "real_group_mean": 0.04265180817275957,
+      "null_group_mean": 0.05519020069107165,
+      "null_group_ci95": [
+       0.0471303316339753,
+       0.06136185245218857
+      ],
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 2
+     }
+    },
+    "Left Bias": {
+     "real_change_welch_marmoset_vs_mouse": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.0291883669635841,
+      "mean_b": 0.014046930121661354,
+      "sem_a": 0.028225735451527328,
+      "sem_b": 0.008274543560862465,
+      "diff_a_minus_b": 0.015141436841922748,
+      "t": 0.5147766270379238,
+      "df": 4.6893589550895864,
+      "p": 0.6300384487611487,
+      "cohens_d": 0.3386868175465374,
+      "mannwhitney_U": 17.0,
+      "mannwhitney_p": 0.7922077922077921
+     },
+     "change_beyond_own_null_welch_marmoset_vs_mouse": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.000710223067644894,
+      "mean_b": -0.01643171928770715,
+      "sem_a": 0.02894762648719482,
+      "sem_b": 0.008096942378089216,
+      "diff_a_minus_b": 0.017141942355352043,
+      "t": 0.5702821917554394,
+      "df": 4.627724746293023,
+      "p": 0.5950494232733339,
+      "cohens_d": 0.37580056784973287,
+      "mannwhitney_U": 17.0,
+      "mannwhitney_p": 0.7922077922077921
+     },
+     "marmoset_vs_null": {
+      "real_group_mean": 0.0291883669635841,
+      "null_group_mean": 0.028478143895939202,
+      "null_group_ci95": [
+       0.019560254617607537,
+       0.03618551077213321
+      ],
+      "p_two_sided_group": 0.9504950495049505,
+      "n_animals_outside_own_null_ci95": 4
+     },
+     "mouse_vs_null": {
+      "real_group_mean": 0.014046930121661354,
+      "null_group_mean": 0.030478649409368508,
+      "null_group_ci95": [
+       0.026115314646816698,
+       0.035258439169035836
+      ],
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 3
+     }
+    },
+    "Right Bias": {
+     "real_change_welch_marmoset_vs_mouse": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": 0.015257385936163496,
+      "mean_b": 0.02860487805109822,
+      "sem_a": 0.01690032372653056,
+      "sem_b": 0.009090110290076716,
+      "diff_a_minus_b": -0.013347492114934724,
+      "t": -0.6955489154008206,
+      "df": 6.23191549832239,
+      "p": 0.511802558736244,
+      "cohens_d": -0.4424293490679265,
+      "mannwhitney_U": 12.0,
+      "mannwhitney_p": 0.6623376623376623
+     },
+     "change_beyond_own_null_welch_marmoset_vs_mouse": {
+      "n_a": 5,
+      "n_b": 6,
+      "mean_a": -0.007817484783605297,
+      "mean_b": 0.003893326769395067,
+      "sem_a": 0.016657699043445526,
+      "sem_b": 0.007131379742663328,
+      "diff_a_minus_b": -0.011710811553000364,
+      "t": -0.6462909314687856,
+      "df": 5.454045065040708,
+      "p": 0.5443049382441649,
+      "cohens_d": -0.417673144945194,
+      "mannwhitney_U": 14.0,
+      "mannwhitney_p": 0.9307359307359306
+     },
+     "marmoset_vs_null": {
+      "real_group_mean": 0.015257385936163496,
+      "null_group_mean": 0.02307487071976879,
+      "null_group_ci95": [
+       0.01580667604472936,
+       0.029245374153497622
+      ],
+      "p_two_sided_group": 0.0594059405940594,
+      "n_animals_outside_own_null_ci95": 4
+     },
+     "mouse_vs_null": {
+      "real_group_mean": 0.02860487805109822,
+      "null_group_mean": 0.024711551281703156,
+      "null_group_ci95": [
+       0.02047906658500819,
+       0.02934250408300037
+      ],
+      "p_two_sided_group": 0.1188118811881188,
+      "n_animals_outside_own_null_ci95": 4
+     }
+    }
+   }
+  },
+  "fixed_policy": {
+   "rule": "each animal's history agent fitted at its most predictable schedule; on a failed fit (exception, statsmodels convergence/perfect-separation warning, non-finite or |coefficient| > 15) the next schedule is used",
+   "theta_by_animal": {
+    "marmoset": {
+     "Fiona": [
+      -0.29667808482766916,
+      1.0668995420962872,
+      0.922168655452993,
+      0.3402497462605343,
+      0.1120627926773012,
+      -0.5162133819412273,
+      1.0289659084067428,
+      -0.6736168261845723,
+      0.02553977067326913,
+      -0.05426717879586747,
+      0.2300928371896665
+     ],
+     "Knuckles": [
+      -0.36737058717479687,
+      1.6245720748646995,
+      0.7017168671079194,
+      0.3007398166582098,
+      0.30431192570183596,
+      -0.42456970341235917,
+      0.4255511356890027,
+      -0.5076911665529525,
+      -0.05757092045647519,
+      -0.17450392854792376,
+      0.2238918026891993
+     ],
+     "Sonic": [
+      -0.022247300400598937,
+      1.9536355496134188,
+      1.0211491034225764,
+      -0.1638159439355467,
+      -0.552397825396973,
+      -0.34772483272937477,
+      0.49458637766885705,
+      -0.568571157000113,
+      0.37375045994579603,
+      0.17982207069145215,
+      0.24164852109874072
+     ],
+     "Sunflower": [
+      -0.12838210374388803,
+      2.6861799144838887,
+      0.38263882935593885,
+      0.22239901291272204,
+      -0.32325815868638036,
+      -0.8014143168565907,
+      0.1424953847909214,
+      -0.41420099631610036,
+      0.1680728884945508,
+      0.17784449192063512,
+      0.5071489593807942
+     ],
+     "Zazu": [
+      0.19432174206795186,
+      1.5132586585285321,
+      0.6264777429426164,
+      0.6568685984374969,
+      -0.09692889104166809,
+      0.05703986956755827,
+      1.1507609417732376,
+      -0.6480530480755131,
+      -0.3138343560223769,
+      -0.020176233473938182,
+      -0.04997939809975198
+     ]
+    },
+    "mouse_beron": {
+     "m1": [
+      -0.1522524516470359,
+      2.1770226672257778,
+      0.7846837262969938,
+      0.43164005625103724,
+      0.20483047575965316,
+      -0.21830950436424823,
+      0.5037323402757646,
+      -0.01671335665006475,
+      -0.07432534306135041,
+      0.06078738712089472,
+      0.43163886539251106
+     ],
+     "m2": [
+      -0.21756931440215535,
+      1.983296650111516,
+      0.6822156432472793,
+      0.23154320225056294,
+      0.22786168879354388,
+      0.1591013720369397,
+      0.5769593220065387,
+      -0.08487193841378869,
+      -0.05259805557916067,
+      -0.0478830895026303,
+      0.06171604270188851
+     ],
+     "m3": [
+      0.07880511534922303,
+      1.9699748099430145,
+      0.6734658007701726,
+      0.2048958964819357,
+      0.07608987356277423,
+      -0.0416732107971104,
+      0.5819565568959935,
+      -0.17937404661865128,
+      0.05527652696719027,
+      0.09448968794708758,
+      0.2114911316247182
+     ],
+     "m4": [
+      -0.04423952728576231,
+      2.020261128288627,
+      0.8761710068135291,
+      0.5419250063510684,
+      0.1664392125177241,
+      0.1084849613027386,
+      0.512085147365843,
+      -0.08105094746515061,
+      -0.020615722339703,
+      0.038372274162276634,
+      0.22671639345570613
+     ],
+     "m5": [
+      -0.0928873771548012,
+      2.0780941670902733,
+      0.9253701573131515,
+      0.372909524906016,
+      0.19273502630074021,
+      0.08820543212106045,
+      0.8095752598734255,
+      -0.2892805112007668,
+      -0.03144522647904167,
+      0.012214555056577363,
+      0.10688167880431174
+     ],
+     "m6": [
+      0.08046583581554424,
+      2.127778856252814,
+      0.6226659616387061,
+      0.4370012458886763,
+      0.18668541876155081,
+      -0.039751255313913346,
+      0.38107852974885364,
+      -0.09785720085009499,
+      0.0031145975463093365,
+      -0.004340046502773724,
+      0.1465193087655969
+     ]
+    }
+   },
+   "source_by_animal": {
+    "marmoset": {
+     "Fiona": {
+      "schedule": "100-0",
+      "attempts": [
+       {
+        "schedule": "100-0",
+        "n_trials": 5463,
+        "n_sessions": 18,
+        "theta": [
+         -0.29667808482766916,
+         1.0668995420962872,
+         0.922168655452993,
+         0.3402497462605343,
+         0.1120627926773012,
+         -0.5162133819412273,
+         1.0289659084067428,
+         -0.6736168261845723,
+         0.02553977067326913,
+         -0.05426717879586747,
+         0.2300928371896665
+        ],
+        "max_abs_theta": 1.0668995420962872,
+        "warnings": [],
+        "ok": true,
+        "reason": null
+       }
+      ]
+     },
+     "Knuckles": {
+      "schedule": "100-0",
+      "attempts": [
+       {
+        "schedule": "100-0",
+        "n_trials": 6506,
+        "n_sessions": 15,
+        "theta": [
+         -0.36737058717479687,
+         1.6245720748646995,
+         0.7017168671079194,
+         0.3007398166582098,
+         0.30431192570183596,
+         -0.42456970341235917,
+         0.4255511356890027,
+         -0.5076911665529525,
+         -0.05757092045647519,
+         -0.17450392854792376,
+         0.2238918026891993
+        ],
+        "max_abs_theta": 1.6245720748646995,
+        "warnings": [],
+        "ok": true,
+        "reason": null
+       }
+      ]
+     },
+     "Sonic": {
+      "schedule": "100-0",
+      "attempts": [
+       {
+        "schedule": "100-0",
+        "n_trials": 3646,
+        "n_sessions": 16,
+        "theta": [
+         -0.022247300400598937,
+         1.9536355496134188,
+         1.0211491034225764,
+         -0.1638159439355467,
+         -0.552397825396973,
+         -0.34772483272937477,
+         0.49458637766885705,
+         -0.568571157000113,
+         0.37375045994579603,
+         0.17982207069145215,
+         0.24164852109874072
+        ],
+        "max_abs_theta": 1.9536355496134188,
+        "warnings": [],
+        "ok": true,
+        "reason": null
+       }
+      ]
+     },
+     "Sunflower": {
+      "schedule": "100-0",
+      "attempts": [
+       {
+        "schedule": "100-0",
+        "n_trials": 3755,
+        "n_sessions": 14,
+        "theta": [
+         -0.12838210374388803,
+         2.6861799144838887,
+         0.38263882935593885,
+         0.22239901291272204,
+         -0.32325815868638036,
+         -0.8014143168565907,
+         0.1424953847909214,
+         -0.41420099631610036,
+         0.1680728884945508,
+         0.17784449192063512,
+         0.5071489593807942
+        ],
+        "max_abs_theta": 2.6861799144838887,
+        "warnings": [],
+        "ok": true,
+        "reason": null
+       }
+      ]
+     },
+     "Zazu": {
+      "schedule": "100-0",
+      "attempts": [
+       {
+        "schedule": "100-0",
+        "n_trials": 6952,
+        "n_sessions": 19,
+        "theta": [
+         0.19432174206795186,
+         1.5132586585285321,
+         0.6264777429426164,
+         0.6568685984374969,
+         -0.09692889104166809,
+         0.05703986956755827,
+         1.1507609417732376,
+         -0.6480530480755131,
+         -0.3138343560223769,
+         -0.020176233473938182,
+         -0.04997939809975198
+        ],
+        "max_abs_theta": 1.5132586585285321,
+        "warnings": [],
+        "ok": true,
+        "reason": null
+       }
+      ]
+     }
+    },
+    "mouse_beron": {
+     "m1": {
+      "schedule": "90-10",
+      "attempts": [
+       {
+        "schedule": "90-10",
+        "n_trials": 18716,
+        "n_sessions": 30,
+        "theta": [
+         -0.1522524516470359,
+         2.1770226672257778,
+         0.7846837262969938,
+         0.43164005625103724,
+         0.20483047575965316,
+         -0.21830950436424823,
+         0.5037323402757646,
+         -0.01671335665006475,
+         -0.07432534306135041,
+         0.06078738712089472,
+         0.43163886539251106
+        ],
+        "max_abs_theta": 2.1770226672257778,
+        "warnings": [],
+        "ok": true,
+        "reason": null
+       }
+      ]
+     },
+     "m2": {
+      "schedule": "90-10",
+      "attempts": [
+       {
+        "schedule": "90-10",
+        "n_trials": 16864,
+        "n_sessions": 29,
+        "theta": [
+         -0.21756931440215535,
+         1.983296650111516,
+         0.6822156432472793,
+         0.23154320225056294,
+         0.22786168879354388,
+         0.1591013720369397,
+         0.5769593220065387,
+         -0.08487193841378869,
+         -0.05259805557916067,
+         -0.0478830895026303,
+         0.06171604270188851
+        ],
+        "max_abs_theta": 1.983296650111516,
+        "warnings": [],
+        "ok": true,
+        "reason": null
+       }
+      ]
+     },
+     "m3": {
+      "schedule": "90-10",
+      "attempts": [
+       {
+        "schedule": "90-10",
+        "n_trials": 15902,
+        "n_sessions": 25,
+        "theta": [
+         0.07880511534922303,
+         1.9699748099430145,
+         0.6734658007701726,
+         0.2048958964819357,
+         0.07608987356277423,
+         -0.0416732107971104,
+         0.5819565568959935,
+         -0.17937404661865128,
+         0.05527652696719027,
+         0.09448968794708758,
+         0.2114911316247182
+        ],
+        "max_abs_theta": 1.9699748099430145,
+        "warnings": [],
+        "ok": true,
+        "reason": null
+       }
+      ]
+     },
+     "m4": {
+      "schedule": "90-10",
+      "attempts": [
+       {
+        "schedule": "90-10",
+        "n_trials": 16557,
+        "n_sessions": 23,
+        "theta": [
+         -0.04423952728576231,
+         2.020261128288627,
+         0.8761710068135291,
+         0.5419250063510684,
+         0.1664392125177241,
+         0.1084849613027386,
+         0.512085147365843,
+         -0.08105094746515061,
+         -0.020615722339703,
+         0.038372274162276634,
+         0.22671639345570613
+        ],
+        "max_abs_theta": 2.020261128288627,
+        "warnings": [],
+        "ok": true,
+        "reason": null
+       }
+      ]
+     },
+     "m5": {
+      "schedule": "90-10",
+      "attempts": [
+       {
+        "schedule": "90-10",
+        "n_trials": 19422,
+        "n_sessions": 29,
+        "theta": [
+         -0.0928873771548012,
+         2.0780941670902733,
+         0.9253701573131515,
+         0.372909524906016,
+         0.19273502630074021,
+         0.08820543212106045,
+         0.8095752598734255,
+         -0.2892805112007668,
+         -0.03144522647904167,
+         0.012214555056577363,
+         0.10688167880431174
+        ],
+        "max_abs_theta": 2.0780941670902733,
+        "warnings": [],
+        "ok": true,
+        "reason": null
+       }
+      ]
+     },
+     "m6": {
+      "schedule": "90-10",
+      "attempts": [
+       {
+        "schedule": "90-10",
+        "n_trials": 18684,
+        "n_sessions": 30,
+        "theta": [
+         0.08046583581554424,
+         2.127778856252814,
+         0.6226659616387061,
+         0.4370012458886763,
+         0.18668541876155081,
+         -0.039751255313913346,
+         0.38107852974885364,
+         -0.09785720085009499,
+         0.0031145975463093365,
+         -0.004340046502773724,
+         0.1465193087655969
+        ],
+        "max_abs_theta": 2.127778856252814,
+        "warnings": [],
+        "ok": true,
+        "reason": null
+       }
+      ]
+     }
+    }
+   }
+  },
+  "mechanical_choice_deviation": {
+   "100-0": {
+    "p_high": 1.0,
+    "choice_deviation_if_always_on_high_side": 0.0
+   },
+   "90-10": {
+    "p_high": 0.9,
+    "choice_deviation_if_always_on_high_side": 0.1
+   },
+   "80-20": {
+    "p_high": 0.8,
+    "choice_deviation_if_always_on_high_side": 0.2
+   },
+   "70-30": {
+    "p_high": 0.7,
+    "choice_deviation_if_always_on_high_side": 0.3
+   }
+  },
+  "bias_note": "Bias kept: this panel compares only within-simulation CHANGES across schedules with real changes",
+  "n_sims": 100,
+  "seed": 42
+ },
+ "panel_f_predictability_sensitivity_sticky_qlearning": {
+  "agent": "sticky Q-learning (previous main null)",
   "change_vs_fixed_policy_null": {
    "marmoset": {
     "Exploitation": {
@@ -7572,7 +13504,8 @@
        -0.08663340733662701,
        -0.05263593050838834
       ],
-      "p_two_sided_group": 0.019801980198019802
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 3
      },
      "mouse_vs_null": {
       "real_group_mean": -0.02107546226530251,
@@ -7581,7 +13514,8 @@
        -0.09657813397574311,
        -0.08042698122025146
       ],
-      "p_two_sided_group": 0.019801980198019802
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 6
      }
     },
     "Exploration": {
@@ -7622,7 +13556,8 @@
        0.01743397974515485,
        0.03824656949921008
       ],
-      "p_two_sided_group": 0.019801980198019802
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 4
      },
      "mouse_vs_null": {
       "real_group_mean": -0.021576345907457054,
@@ -7631,7 +13566,8 @@
        0.026709826387594896,
        0.03634702859878491
       ],
-      "p_two_sided_group": 0.019801980198019802
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 6
      }
     },
     "Bias": {
@@ -7672,7 +13608,8 @@
        0.024527357052995195,
        0.05459506982785401
       ],
-      "p_two_sided_group": 0.6534653465346535
+      "p_two_sided_group": 0.6534653465346535,
+      "n_animals_outside_own_null_ci95": 1
      },
      "mouse_vs_null": {
       "real_group_mean": 0.04265180817275957,
@@ -7681,7 +13618,8 @@
        0.049379792376953696,
        0.06400982543779603
       ],
-      "p_two_sided_group": 0.019801980198019802
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 2
      }
     },
     "Left Bias": {
@@ -7722,7 +13660,8 @@
        0.00924635996523628,
        0.03080052126402278
       ],
-      "p_two_sided_group": 0.13861386138613863
+      "p_two_sided_group": 0.13861386138613863,
+      "n_animals_outside_own_null_ci95": 4
      },
      "mouse_vs_null": {
       "real_group_mean": 0.014046930121661354,
@@ -7731,7 +13670,8 @@
        0.02302807750516824,
        0.03322528711576534
       ],
-      "p_two_sided_group": 0.019801980198019802
+      "p_two_sided_group": 0.019801980198019802,
+      "n_animals_outside_own_null_ci95": 3
      }
     },
     "Right Bias": {
@@ -7772,7 +13712,8 @@
        0.010221437800634428,
        0.03017602012675442
       ],
-      "p_two_sided_group": 0.37623762376237624
+      "p_two_sided_group": 0.37623762376237624,
+      "n_animals_outside_own_null_ci95": 5
      },
      "mouse_vs_null": {
       "real_group_mean": 0.02860487805109822,
@@ -7781,7 +13722,8 @@
        0.023400860594658932,
        0.033998468384944566
       ],
-      "p_two_sided_group": 0.7722772277227723
+      "p_two_sided_group": 0.7722772277227723,
+      "n_animals_outside_own_null_ci95": 4
      }
     }
    }
@@ -8263,25 +14205,6 @@
    },
    "marmoset_fits_max_abs_diff_vs_Fig8_3cond_json": 0.0
   },
-  "mechanical_choice_deviation": {
-   "100-0": {
-    "p_high": 1.0,
-    "choice_deviation_if_always_on_high_side": 0.0
-   },
-   "90-10": {
-    "p_high": 0.9,
-    "choice_deviation_if_always_on_high_side": 0.1
-   },
-   "80-20": {
-    "p_high": 0.8,
-    "choice_deviation_if_always_on_high_side": 0.2
-   },
-   "70-30": {
-    "p_high": 0.7,
-    "choice_deviation_if_always_on_high_side": 0.3
-   }
-  },
-  "bias_note": "Bias kept although each animal's own model overestimates absolute Bias occupancy by 0.05-0.10 (Supp Fig 5c): this panel compares only within-simulation CHANGES across schedules with real changes",
   "n_sims": 100,
   "seed": 42
  },
@@ -8552,5 +14475,5 @@
   },
   "min_decisions": 10
  },
- "runtime_seconds": 173.9
+ "runtime_seconds": 268.0
 }

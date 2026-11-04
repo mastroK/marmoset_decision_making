@@ -38,6 +38,7 @@ from scipy import stats
 
 from . import kmeans_states as kms
 from . import fig8_kmeans as f8
+from . import history_agent
 from ..features import state_features
 
 STATES_4 = kms.STATES_4                       # Exploitation, Exploration, Left Bias, Right Bias
@@ -328,8 +329,11 @@ def _sim_job(job, model, window, n_sims):
     rows = []
     for sim in range(n_sims):
         rng = np.random.default_rng(list(job["seed_key"]) + [sim])
-        ch, rw = f8.simulate_sticky_on_schedule(p["alpha"], p["beta"], p["kappa"], st["hp"], st["start"],
-                                                job["p_high"], rng)
+        if job.get("agent", "sticky") == "history":
+            ch, rw = history_agent.simulate(p["theta"], st["hp"], st["start"], job["p_high"], rng)
+        else:
+            ch, rw = f8.simulate_sticky_on_schedule(p["alpha"], p["beta"], p["kappa"], st["hp"], st["start"],
+                                                    job["p_high"], rng)
         f = f8.features_from_choices(ch, rw, st["start"], st["hp"], job["p_high"], window)
         lab = kms.assign_states(f, model)
         s4 = lab["KMeans_State"].to_numpy(object)
@@ -352,7 +356,8 @@ def _sim_job(job, model, window, n_sims):
 def run_simulations(jobs, model, window, n_sims, n_jobs=-1):
     """jobs: dicts with policy_group, Animal_Name, params {alpha, beta, kappa},
     task_group, task_source, structure (structure_arrays), p_high, seed_key (tuple
-    of ints). One row per (job, simulation)."""
+    of ints), and optionally agent ("sticky", default, params {alpha, beta, kappa}; or
+    "history", params {"theta"}: history_agent.simulate). One row per (job, simulation)."""
     from joblib import Parallel, delayed
     res = Parallel(n_jobs=n_jobs)(delayed(_sim_job)(j, model, window, n_sims) for j in jobs)
     return pd.DataFrame([r for rows in res for r in rows])

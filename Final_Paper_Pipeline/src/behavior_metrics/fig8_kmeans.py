@@ -43,6 +43,7 @@ import pandas as pd
 from scipy import stats
 
 from . import kmeans_states as kms
+from . import history_agent
 from ..features import state_features
 
 RULE_BASED_COLS = ["Behavioral_State"]
@@ -388,7 +389,7 @@ def features_from_choices(choice, outcome, start, hp_is_right, p_high, window):
 
 
 def _null_one(df_cond_animal, condition, params, model, window, p_high, n_sims, seed, states,
-              onset_state, max_streak):
+              onset_state, max_streak, agent="sticky"):
     d = df_cond_animal.sort_values(["Session_ID", "Trial"]).reset_index(drop=True)
     sess = d["Session_ID"].to_numpy()
     start = np.r_[True, sess[1:] != sess[:-1]]
@@ -398,7 +399,10 @@ def _null_one(df_cond_animal, condition, params, model, window, p_high, n_sims, 
     rows = []
     for sim in range(n_sims):
         rng = np.random.default_rng([seed, sim])
-        ch, rw = simulate_sticky_on_schedule(params["alpha"], params["beta"], params["kappa"], hp, start, p_high, rng)
+        if agent == "history":
+            ch, rw = history_agent.simulate(params["theta"], hp, start, p_high, rng)
+        else:
+            ch, rw = simulate_sticky_on_schedule(params["alpha"], params["beta"], params["kappa"], hp, start, p_high, rng)
         f = features_from_choices(ch, rw, start, hp, p_high, window)
         lab = kms.assign_states(f, model)["KMeans_State"].to_numpy(object)
         sim_df = pd.DataFrame({"Animal_Name": animal, "Session_ID": sess, "Trial": d["Trial"].to_numpy(),
@@ -423,13 +427,18 @@ def _null_one(df_cond_animal, condition, params, model, window, p_high, n_sims, 
 
 
 def simulate_fixed_policy_null(dfs, params_by_animal, model, conditions, p_high_by_condition, window,
-                               n_sims, seed, states, onset_state, max_streak, n_jobs=-1):
+                               n_sims, seed, states, onset_state, max_streak, n_jobs=-1, agent="sticky"):
     """For every animal and condition: replay the animal's fixed (80-20) policy on
     that condition's real schedule (block sides, block lengths and session breaks)
     `n_sims` times, label with the fixed K-means model and compute occupancy (with
     and without the post-reversal window) and P(switch) after k losses begun in
     `onset_state`. Seeds are (seed, sim), so the same sim index uses the same
-    random stream in every condition. One row per (animal, condition, sim)."""
+    random stream in every condition. One row per (animal, condition, sim).
+
+    agent: "sticky" (default; params {alpha, beta, kappa}, `simulate_sticky_on_schedule`)
+    or "history" (params {"theta": ...} from `fit_history_by_animal`,
+    `history_agent.simulate`: 5-lag choice/reward-history logistic regression, history
+    reset every session)."""
     from joblib import Parallel, delayed
     jobs = []
     for c in conditions:
@@ -438,7 +447,8 @@ def simulate_fixed_policy_null(dfs, params_by_animal, model, conditions, p_high_
             if len(d):
                 jobs.append((d, c, p))
     res = Parallel(n_jobs=n_jobs)(
-        delayed(_null_one)(d, c, p, model, window, p_high_by_condition[c], n_sims, seed, states, onset_state, max_streak)
+        delayed(_null_one)(d, c, p, model, window, p_high_by_condition[c], n_sims, seed, states, onset_state, max_streak,
+                           agent)
         for d, c, p in jobs)
     return pd.DataFrame([r for rows in res for r in rows])
 
@@ -495,3 +505,93 @@ def compare_to_null(real_wide, null_df, metric_col, conditions, base, animals):
                     "per_animal": per_animal,
                     "_null_group_distribution": grp_null}
     return out
+
+
+# --------------------------------------------------------------------------- history-agent null (added 2026-11-04)
+def fit_history_checked(df_animal, theta_abs_max=15.0):
+    """`history_agent.fit` on one animal's trials (ordered by Session_ID, Trial;
+    history reset each session) with a failure check: any exception, a statsmodels
+    convergence or perfect-separation warning, a non-finite coefficient, or a
+    coefficient larger than `theta_abs_max` in absolute value (quasi-separation)
+    marks the fit as failed. Returns (theta or None, status dict)."""
+    import warnings
+    d = df_animal.sort_values(["Session_ID", "Trial"])
+    sess = d["Session_ID"].to_numpy()
+    start = np.r_[True, sess[1:] != sess[:-1]]
+    ch, rw = d["Choice_Binary"].to_numpy(int), d["Outcome_Binary"].to_numpy(int)
+    status = {"n_trials": int(len(d)), "n_sessions": int(len(np.unique(sess)))}
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter("always")
+        try:
+            theta = history_agent.fit(ch, rw, start)
+        except Exception as e:  # noqa: BLE001 -- any failure is a failed fit
+            return None, {**status, "ok": False, "reason": f"exception: {type(e).__name__}: {e}"}
+    msgs = [f"{type(x.message).__name__}: {x.message}" for x in w
+            if "Convergence" in type(x.message).__name__ or "Separation" in type(x.message).__name__]
+    status.update({"theta": [float(v) for v in theta], "max_abs_theta": float(np.max(np.abs(theta))), "warnings": msgs})
+    if msgs:
+        return None, {**status, "ok": False, "reason": "; ".join(msgs)}
+    if not np.all(np.isfinite(theta)) or np.max(np.abs(theta)) > theta_abs_max:
+        return None, {**status, "ok": False, "reason": f"coefficient magnitude > {theta_abs_max} or non-finite"}
+    return theta, {**status, "ok": True, "reason": None}
+
+
+def fit_history_by_animal(dfs, animals, conditions_most_to_least, n_jobs=-1):
+    """For each animal, the history agent fitted at the first schedule in
+    `conditions_most_to_least` whose fit succeeds (`fit_history_checked`); earlier
+    failures are recorded. Returns ({animal: {"theta": array}}, {animal: {schedule,
+    attempts}})."""
+    from joblib import Parallel, delayed
+    jobs = [(a, c) for a in animals for c in conditions_most_to_least if (dfs[c]["Animal_Name"] == a).any()]
+    res = Parallel(n_jobs=n_jobs)(delayed(fit_history_checked)(dfs[c][dfs[c]["Animal_Name"] == a]) for a, c in jobs)
+    by = {(a, c): r for (a, c), r in zip(jobs, res)}
+    params, source = {}, {}
+    for a in animals:
+        attempts = []
+        for c in conditions_most_to_least:
+            if (a, c) not in by:
+                continue
+            theta, st = by[(a, c)]
+            attempts.append({"schedule": c, **st})
+            if theta is not None:
+                params[a] = {"theta": np.asarray(theta, float)}
+                source[a] = {"schedule": c, "attempts": attempts}
+                break
+        else:
+            source[a] = {"schedule": None, "attempts": attempts}
+    return params, source
+
+
+def agent_calibration(df, params_by_animal, model, condition, p_high, window, n_sims, seed, agent="history",
+                      states=("Exploitation", "Exploration", "Left Bias", "Right Bias")):
+    """Real vs agent occupancy per animal on its own sessions of `condition` (the
+    schedule the agent was fitted on), post-reversal window excluded and over all
+    trials. Agent value = mean over `n_sims` replays. Bias = Left + Right Bias.
+    One row per animal."""
+    sims = simulate_fixed_policy_null({condition: df}, params_by_animal, model, [condition], {condition: p_high}, window,
+                                      n_sims, seed, list(states), "Exploitation", 4, agent=agent)
+    rows = []
+    for tag, excl in (("excl", True), ("all", False)):
+        real = occupancy_by_animal(df[df["Animal_Name"].isin(params_by_animal)], list(states), excl).pivot(
+            index="Animal_Name", columns="state", values="occupancy")
+        simm = sims.groupby("Animal_Name")[[f"occ_{tag}|{s}" for s in states]].mean()
+        simm.columns = list(states)
+        for a in real.index:
+            row = {"Animal_Name": a, "schedule": condition, "window": "excluding_post_reversal" if excl else "all_trials"}
+            for s in ("Exploitation", "Exploration"):
+                row[f"real|{s}"], row[f"agent|{s}"] = float(real.loc[a, s]), float(simm.loc[a, s])
+            row["real|Bias"] = float(real.loc[a, "Left Bias"] + real.loc[a, "Right Bias"])
+            row["agent|Bias"] = float(simm.loc[a, "Left Bias"] + simm.loc[a, "Right Bias"])
+            for s in ("Exploitation", "Exploration", "Bias"):
+                row[f"agent_minus_real|{s}"] = row[f"agent|{s}"] - row[f"real|{s}"]
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def calibration_summary(cal):
+    """Mean and max |agent - real| over animals per state, post-reversal window excluded."""
+    c = cal[cal["window"] == "excluding_post_reversal"]
+    return {s: {"mean_agent_minus_real": float(c[f"agent_minus_real|{s}"].mean()),
+                "max_abs_agent_minus_real": float(c[f"agent_minus_real|{s}"].abs().max()),
+                "real_mean": float(c[f"real|{s}"].mean()), "agent_mean": float(c[f"agent|{s}"].mean())}
+            for s in ("Exploitation", "Exploration", "Bias")}
