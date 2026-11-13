@@ -138,6 +138,8 @@ def dataset_metrics(d, rolling_window, min_trials, hmm_fit=None):
            "lag_kmeans": lag_return(d, "KMeans_State3", rolling_window, STATES_3),
            "slopes": psychometric_by_state(d, "KMeans_State_prev", STATES_4, min_trials),
            "slopes_canonical": psychometric_by_state(d, "KMeans_State", STATES_4, min_trials),
+           # reference: the same slope over all trials, no state split (the frozen agent is fitted to match this)
+           "slopes_all": psychometric_by_state(d.assign(_all="all trials"), "_all", ["all trials"], min_trials),
            "wsls_prev": f6.wsls_by_state_animal(d, "KMeans_State_prev", STATES_4).rename(columns={"animal": "Animal_Name"})}
     s = out["slopes"].pivot(index="Animal_Name", columns="state", values="slope")
     out["slope_gap"] = pd.DataFrame({"Animal_Name": s.index,

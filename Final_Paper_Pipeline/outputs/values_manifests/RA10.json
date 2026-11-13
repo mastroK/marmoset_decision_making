@@ -61,9 +61,9 @@
   "history": "frozen choice-history agent (history_agent.py, 5 lags), fitted on each animal's 80-20 trials (the Figs 7-9 null)",
   "common": "run on each animal's real sessions and block sequence; features recomputed; labelled by the same K-means model; Q-values from the animal's own choice-kernel model run over the simulated choices",
   "runtime_s": {
-   "shuffle": 233.4,
-   "sticky": 147.7,
-   "history": 161.2
+   "shuffle": 275.6,
+   "sticky": 189.2,
+   "history": 217.8
   }
  },
  "persistence": {
@@ -6162,6 +6162,146 @@
      }
     }
    }
+  },
+  "all_trials_no_state_split_vs_null": {
+   "sticky": {
+    "all trials": {
+     "per_animal": [
+      {
+       "Animal_Name": "Fiona",
+       "real": 2.3676045550615203,
+       "agent_mean": 2.308272553731618,
+       "agent_lo95": 2.0395188875123895,
+       "agent_hi95": 2.5676137621045294,
+       "n_sims_valid": 100,
+       "p_empirical": 0.5544554455445545
+      },
+      {
+       "Animal_Name": "Knuckles",
+       "real": 1.8120258887196792,
+       "agent_mean": 1.810596314769596,
+       "agent_lo95": 1.6947730677519968,
+       "agent_hi95": 1.9040031561494546,
+       "n_sims_valid": 100,
+       "p_empirical": 0.9900990099009901
+      },
+      {
+       "Animal_Name": "Sonic",
+       "real": 1.6362991228418693,
+       "agent_mean": 1.3216590753165596,
+       "agent_lo95": 1.1406796286439647,
+       "agent_hi95": 1.4883530367535813,
+       "n_sims_valid": 100,
+       "p_empirical": 0.019801980198019802
+      },
+      {
+       "Animal_Name": "Sunflower",
+       "real": 1.8831456426877748,
+       "agent_mean": 1.8439970542354975,
+       "agent_lo95": 1.7450244849481371,
+       "agent_hi95": 1.9355555771328676,
+       "n_sims_valid": 100,
+       "p_empirical": 0.5346534653465347
+      },
+      {
+       "Animal_Name": "Zazu",
+       "real": 1.4333917221332246,
+       "agent_mean": 1.2622862284799428,
+       "agent_lo95": 1.0454304550780391,
+       "agent_hi95": 1.4783400067778478,
+       "n_sims_valid": 100,
+       "p_empirical": 0.1782178217821782
+      }
+     ],
+     "mean_across_animals": {
+      "Animal_Name": "mean_across_animals",
+      "real": 1.8264933862888135,
+      "agent_mean": 1.7093622453066428,
+      "agent_lo95": 1.6432912174467103,
+      "agent_hi95": 1.7872269424386908,
+      "n_sims_valid": 100,
+      "p_empirical": 0.019801980198019802
+     },
+     "paired_t_real_vs_null_mean": {
+      "mean_real_minus_agent": 0.11713114098217088,
+      "sem": 0.056891067210693355,
+      "t": 2.058867001885925,
+      "df": 4,
+      "p": 0.1085920041030633
+     },
+     "n_animals_outside_null_95": 1,
+     "n_animals_real_above_null_mean": 5
+    }
+   },
+   "history": {
+    "all trials": {
+     "per_animal": [
+      {
+       "Animal_Name": "Fiona",
+       "real": 2.3676045550615203,
+       "agent_mean": 2.508336047956981,
+       "agent_lo95": 2.2802040997189303,
+       "agent_hi95": 2.756347896763893,
+       "n_sims_valid": 100,
+       "p_empirical": 0.31683168316831684
+      },
+      {
+       "Animal_Name": "Knuckles",
+       "real": 1.8120258887196792,
+       "agent_mean": 1.978782516825818,
+       "agent_lo95": 1.8527680416706307,
+       "agent_hi95": 2.0966567404177043,
+       "n_sims_valid": 100,
+       "p_empirical": 0.019801980198019802
+      },
+      {
+       "Animal_Name": "Sonic",
+       "real": 1.6362991228418693,
+       "agent_mean": 1.8280222030786732,
+       "agent_lo95": 1.669350198161114,
+       "agent_hi95": 1.993112626158147,
+       "n_sims_valid": 100,
+       "p_empirical": 0.019801980198019802
+      },
+      {
+       "Animal_Name": "Sunflower",
+       "real": 1.8831456426877748,
+       "agent_mean": 1.8628594474151858,
+       "agent_lo95": 1.7682454699154857,
+       "agent_hi95": 1.9883976818961755,
+       "n_sims_valid": 100,
+       "p_empirical": 0.8118811881188119
+      },
+      {
+       "Animal_Name": "Zazu",
+       "real": 1.4333917221332246,
+       "agent_mean": 1.4706674965123403,
+       "agent_lo95": 1.221999222637057,
+       "agent_hi95": 1.660320670945663,
+       "n_sims_valid": 100,
+       "p_empirical": 0.7128712871287128
+      }
+     ],
+     "mean_across_animals": {
+      "Animal_Name": "mean_across_animals",
+      "real": 1.8264933862888135,
+      "agent_mean": 1.9297335423578,
+      "agent_lo95": 1.8605774519511329,
+      "agent_hi95": 2.000438653281643,
+      "n_sims_valid": 100,
+      "p_empirical": 0.019801980198019802
+     },
+     "paired_t_real_vs_null_mean": {
+      "mean_real_minus_agent": -0.103240156068986,
+      "sem": 0.04054579482132489,
+      "t": -2.546260506766222,
+      "df": 4,
+      "p": 0.0635570570558003
+     },
+     "n_animals_outside_null_95": 2,
+     "n_animals_real_above_null_mean": 1
+    }
+   }
   }
  },
  "schedules_from_fig8g": {
@@ -8850,6 +8990,164 @@
      }
     }
    },
+   "all_trials_no_state_split_vs_null": {
+    "sticky": {
+     "all trials": {
+      "per_animal": [
+       {
+        "Animal_Name": "m1",
+        "real": 5.0511307155919605,
+        "agent_mean": 4.646444720426358,
+        "agent_lo95": 4.477877864819496,
+        "agent_hi95": 4.792881277279281,
+        "n_sims_valid": 100,
+        "p_empirical": 0.019801980198019802
+       },
+       {
+        "Animal_Name": "m2",
+        "real": 3.995082334936912,
+        "agent_mean": 3.886550573764743,
+        "agent_lo95": 3.7626796423666238,
+        "agent_hi95": 3.9947635583320587,
+        "n_sims_valid": 100,
+        "p_empirical": 0.07920792079207921
+       },
+       {
+        "Animal_Name": "m3",
+        "real": 4.01239587582938,
+        "agent_mean": 3.8874908244587703,
+        "agent_lo95": 3.708120997461979,
+        "agent_hi95": 4.086332532986552,
+        "n_sims_valid": 100,
+        "p_empirical": 0.25742574257425743
+       },
+       {
+        "Animal_Name": "m4",
+        "real": 5.3198994514275615,
+        "agent_mean": 5.204932571730531,
+        "agent_lo95": 4.970115951381231,
+        "agent_hi95": 5.441968965107563,
+        "n_sims_valid": 100,
+        "p_empirical": 0.31683168316831684
+       },
+       {
+        "Animal_Name": "m5",
+        "real": 5.854603412042058,
+        "agent_mean": 5.770585734917278,
+        "agent_lo95": 5.421239900527621,
+        "agent_hi95": 6.0976992623692405,
+        "n_sims_valid": 100,
+        "p_empirical": 0.6732673267326733
+       },
+       {
+        "Animal_Name": "m6",
+        "real": 4.050030533247681,
+        "agent_mean": 3.5328029887684402,
+        "agent_lo95": 3.3927494604269555,
+        "agent_hi95": 3.6758992864518083,
+        "n_sims_valid": 100,
+        "p_empirical": 0.019801980198019802
+       }
+      ],
+      "mean_across_animals": {
+       "Animal_Name": "mean_across_animals",
+       "real": 4.713857053845926,
+       "agent_mean": 4.48813456901102,
+       "agent_lo95": 4.408972025170051,
+       "agent_hi95": 4.566596362991708,
+       "n_sims_valid": 100,
+       "p_empirical": 0.019801980198019802
+      },
+      "paired_t_real_vs_null_mean": {
+       "mean_real_minus_agent": 0.22572248483490553,
+       "sem": 0.07599298542819084,
+       "t": 2.970306845599595,
+       "df": 5,
+       "p": 0.03114606384826904
+      },
+      "n_animals_outside_null_95": 3,
+      "n_animals_real_above_null_mean": 6
+     }
+    },
+    "history": {
+     "all trials": {
+      "per_animal": [
+       {
+        "Animal_Name": "m1",
+        "real": 5.0511307155919605,
+        "agent_mean": 5.261036666384477,
+        "agent_lo95": 5.025925076778242,
+        "agent_hi95": 5.510429773185606,
+        "n_sims_valid": 100,
+        "p_empirical": 0.1188118811881188
+       },
+       {
+        "Animal_Name": "m2",
+        "real": 3.995082334936912,
+        "agent_mean": 4.097946481608069,
+        "agent_lo95": 3.924431740224557,
+        "agent_hi95": 4.338602414838272,
+        "n_sims_valid": 100,
+        "p_empirical": 0.39603960396039606
+       },
+       {
+        "Animal_Name": "m3",
+        "real": 4.01239587582938,
+        "agent_mean": 4.246887101986465,
+        "agent_lo95": 4.013647456980906,
+        "agent_hi95": 4.471017252583799,
+        "n_sims_valid": 100,
+        "p_empirical": 0.07920792079207921
+       },
+       {
+        "Animal_Name": "m4",
+        "real": 5.3198994514275615,
+        "agent_mean": 5.301923261533684,
+        "agent_lo95": 5.012607549198936,
+        "agent_hi95": 5.572735785784629,
+        "n_sims_valid": 100,
+        "p_empirical": 0.9108910891089109
+       },
+       {
+        "Animal_Name": "m5",
+        "real": 5.854603412042058,
+        "agent_mean": 5.996570078228697,
+        "agent_lo95": 5.515034172005016,
+        "agent_hi95": 6.517387621604265,
+        "n_sims_valid": 100,
+        "p_empirical": 0.7128712871287128
+       },
+       {
+        "Animal_Name": "m6",
+        "real": 4.050030533247681,
+        "agent_mean": 3.948784526125564,
+        "agent_lo95": 3.7842921642765015,
+        "agent_hi95": 4.2003316995293964,
+        "n_sims_valid": 100,
+        "p_empirical": 0.4158415841584158
+       }
+      ],
+      "mean_across_animals": {
+       "Animal_Name": "mean_across_animals",
+       "real": 4.713857053845926,
+       "agent_mean": 4.8088580193111605,
+       "agent_lo95": 4.69530288730144,
+       "agent_hi95": 4.939485074383485,
+       "n_sims_valid": 100,
+       "p_empirical": 0.1782178217821782
+      },
+      "paired_t_real_vs_null_mean": {
+       "mean_real_minus_agent": -0.09500096546523366,
+       "sem": 0.05360503926143841,
+       "t": -1.7722394531212302,
+       "df": 5,
+       "p": 0.13655310886686742
+      },
+      "n_animals_outside_null_95": 1,
+      "n_animals_real_above_null_mean": 2
+     }
+    }
+   },
    "gap_exploitation_minus_exploration_vs_null": {
     "sticky": {
      "per_animal": [
@@ -9230,5 +9528,5 @@
    }
   }
  },
- "runtime_total_s": 1979.1
+ "runtime_total_s": 2694.3
 }
