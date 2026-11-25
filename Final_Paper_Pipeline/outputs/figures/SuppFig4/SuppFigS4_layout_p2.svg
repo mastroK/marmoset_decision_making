@@ -766,7 +766,7 @@ L 475.717031 18.210469
    <rect x="409.477031" y="18.210469" width="66.24" height="66.24"/>
   </clipPath>
  </defs>
-</g><g id="panel_f_panel_d_rf_confusion_importance" transform="translate(39.60 220.10)">
+</g><g id="panel_f_panel_d_rf_confusion_importance" transform="translate(39.60 212.90)">
  
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
@@ -1486,7 +1486,7 @@ z
    <rect x="250.911701" y="7.2" width="141.145368" height="131.58625"/>
   </clipPath>
  </defs>
-</g><g id="panel_g_S4_window_sensitivity" transform="translate(39.60 411.84)">
+</g><g id="panel_g_S4_window_sensitivity" transform="translate(39.60 397.44)">
  
  <defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
@@ -5392,4 +5392,1072 @@ z
    <rect x="476.65625" y="159.12" width="54.72" height="87.84"/>
   </clipPath>
  </defs>
-</g><text id="letter_e" x="23.76" y="77.68" style="font-family:Arial;font-weight:bold;font-size:17px">e</text><text id="letter_f" x="23.76" y="229.38" style="font-family:Arial;font-weight:bold;font-size:17px">f</text><text id="letter_g" x="23.76" y="421.12" style="font-family:Arial;font-weight:bold;font-size:17px">g</text></svg>
+</g><g id="panel_h_S4h_win_stay_by_state_vs_controls" transform="translate(39.60 684.72)">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="panel_h_S4h_win_stay_by_state_vs_controls_figure_1">
+  
+  <g id="panel_h_S4h_win_stay_by_state_vs_controls_axes_1">
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_2">
+    <path d="M 40.53 91.44 
+L 249.33 91.44 
+L 249.33 1.44 
+L 40.53 1.44 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_matplotlib.axis_1">
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_xtick_1">
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_1">
+      <defs>
+       <path id="panel_h_S4h_win_stay_by_state_vs_controls_m3a6262ebfd" d="M 0 0 
+L 0 2 
+" style="stroke: #000000; stroke-width: 0.5"/>
+      </defs>
+      <g>
+       <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m3a6262ebfd" x="68.539756" y="91.44" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_1">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="68.539756" y="102.66625" transform="rotate(-0 68.539756 102.66625)">Exploitation</text>
+     </g>
+    </g>
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_xtick_2">
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_2">
+      <g>
+       <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m3a6262ebfd" x="119.466585" y="91.44" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_2">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="119.466585" y="102.66625" transform="rotate(-0 119.466585 102.66625)">Exploration</text>
+     </g>
+    </g>
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_xtick_3">
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_3">
+      <g>
+       <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m3a6262ebfd" x="170.393415" y="91.44" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_3">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="170.393415" y="102.66625" transform="rotate(-0 170.393415 102.66625)">Left Bias</text>
+     </g>
+    </g>
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_xtick_4">
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_4">
+      <g>
+       <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m3a6262ebfd" x="221.320244" y="91.44" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_4">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="221.320244" y="102.66625" transform="rotate(-0 221.320244 102.66625)">Right Bias</text>
+     </g>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_matplotlib.axis_2">
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_ytick_1">
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_5">
+      <defs>
+       <path id="panel_h_S4h_win_stay_by_state_vs_controls_mae1091f130" d="M 0 0 
+L -2 0 
+" style="stroke: #000000; stroke-width: 0.5"/>
+      </defs>
+      <g>
+       <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_mae1091f130" x="40.53" y="91.44" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_5">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end" x="35.03" y="94.303125" transform="rotate(-0 35.03 94.303125)">0.7</text>
+     </g>
+    </g>
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_ytick_2">
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_6">
+      <g>
+       <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_mae1091f130" x="40.53" y="65.725714" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_6">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end" x="35.03" y="68.588839" transform="rotate(-0 35.03 68.588839)">0.8</text>
+     </g>
+    </g>
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_ytick_3">
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_7">
+      <g>
+       <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_mae1091f130" x="40.53" y="40.011429" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_7">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end" x="35.03" y="42.874554" transform="rotate(-0 35.03 42.874554)">0.9</text>
+     </g>
+    </g>
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_ytick_4">
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_8">
+      <g>
+       <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_mae1091f130" x="40.53" y="14.297143" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_8">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end" x="35.03" y="17.160268" transform="rotate(-0 35.03 17.160268)">1.0</text>
+     </g>
+    </g>
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_9">
+     <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="7.16625" y="46.44" transform="rotate(-90 7.16625 46.44)">win-stay probability</text>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_3">
+    <path d="M 71.595366 271.44 
+L 83.817805 271.44 
+L 83.817805 33.738781 
+L 71.595366 33.738781 
+z
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: #1abc9c; opacity: 0.85"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_4">
+    <path d="M 122.522195 271.44 
+L 134.744634 271.44 
+L 134.744634 47.567356 
+L 122.522195 47.567356 
+z
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: #f39c12; opacity: 0.85"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_5">
+    <path d="M 173.449024 271.44 
+L 185.671463 271.44 
+L 185.671463 40.351602 
+L 173.449024 40.351602 
+z
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: #3498db; opacity: 0.85"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_6">
+    <path d="M 224.375854 271.44 
+L 236.598293 271.44 
+L 236.598293 40.93595 
+L 224.375854 40.93595 
+z
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: #e74c3c; opacity: 0.85"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_7">
+    <path d="M 83.817805 106.79 
+L 83.817805 33.738781 
+L 71.595366 33.738781 
+L 71.595366 106.79 
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_8">
+    <path d="M 134.744634 106.79 
+L 134.744634 47.567356 
+L 122.522195 47.567356 
+L 122.522195 106.79 
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_9">
+    <path d="M 185.671463 106.79 
+L 185.671463 40.351602 
+L 173.449024 40.351602 
+L 173.449024 106.79 
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_10">
+    <path d="M 236.598293 106.79 
+L 236.598293 40.93595 
+L 224.375854 40.93595 
+L 224.375854 106.79 
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_11">
+    <path d="M 52.243171 46.159347 
+L 59.372927 46.159347 
+L 59.372927 43.225346 
+L 52.243171 43.225346 
+z
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: #555555"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_12">
+    <path d="M 61.41 36.57573 
+L 68.539756 36.57573 
+L 68.539756 34.033153 
+L 61.41 34.033153 
+z
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: #b0b0b0"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_9">
+    <path d="M 64.974878 23.563632 
+L 64.974878 20.863632 
+L 77.706585 20.863632 
+L 77.706585 23.563632 
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_13">
+    <path d="M 103.17 47.16075 
+L 110.299756 47.16075 
+L 110.299756 42.039974 
+L 103.17 42.039974 
+z
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: #555555"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_14">
+    <path d="M 112.336829 40.371196 
+L 119.466585 40.371196 
+L 119.466585 36.095276 
+L 112.336829 36.095276 
+z
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: #b0b0b0"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_10">
+    <path d="M 115.901707 31.595276 
+L 115.901707 28.895276 
+L 128.633415 28.895276 
+L 128.633415 31.595276 
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_15">
+    <path d="M 154.096829 48.668294 
+L 161.226585 48.668294 
+L 161.226585 41.371211 
+L 154.096829 41.371211 
+z
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: #555555"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_16">
+    <path d="M 163.263659 45.616028 
+L 170.393415 45.616028 
+L 170.393415 37.211326 
+L 163.263659 37.211326 
+z
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: #b0b0b0"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_11">
+    <path d="M 166.828537 32.711326 
+L 166.828537 30.011326 
+L 179.560244 30.011326 
+L 179.560244 32.711326 
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_17">
+    <path d="M 205.023659 51.454865 
+L 212.153415 51.454865 
+L 212.153415 41.72112 
+L 205.023659 41.72112 
+z
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: #555555"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_18">
+    <path d="M 214.190488 44.939007 
+L 221.320244 44.939007 
+L 221.320244 37.613618 
+L 214.190488 37.613618 
+z
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: #b0b0b0"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_12">
+    <path d="M 217.755366 29.577363 
+L 217.755366 26.877363 
+L 230.487073 26.877363 
+L 230.487073 29.577363 
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_19">
+    <path d="M 40.53 91.44 
+L 40.53 1.44 
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_20">
+    <path d="M 40.53 91.44 
+L 249.33 91.44 
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_LineCollection_1">
+    <path d="M 77.706585 36.182441 
+L 77.706585 31.295122 
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: none; stroke: #000000; stroke-width: 0.8"/>
+    <path d="M 128.633415 49.816686 
+L 128.633415 45.318026 
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: none; stroke: #000000; stroke-width: 0.8"/>
+    <path d="M 179.560244 41.228386 
+L 179.560244 39.474817 
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: none; stroke: #000000; stroke-width: 0.8"/>
+    <path d="M 230.487073 44.250629 
+L 230.487073 37.621272 
+" clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)" style="fill: none; stroke: #000000; stroke-width: 0.8"/>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_13">
+    <defs>
+     <path id="panel_h_S4h_win_stay_by_state_vs_controls_m67564479de" d="M 3 0 
+L -3 -0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+    </defs>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m67564479de" x="77.706585" y="36.182441" style="stroke: #000000; stroke-width: 0.8"/>
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m67564479de" x="128.633415" y="49.816686" style="stroke: #000000; stroke-width: 0.8"/>
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m67564479de" x="179.560244" y="41.228386" style="stroke: #000000; stroke-width: 0.8"/>
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m67564479de" x="230.487073" y="44.250629" style="stroke: #000000; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_14">
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m67564479de" x="77.706585" y="31.295122" style="stroke: #000000; stroke-width: 0.8"/>
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m67564479de" x="128.633415" y="45.318026" style="stroke: #000000; stroke-width: 0.8"/>
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m67564479de" x="179.560244" y="39.474817" style="stroke: #000000; stroke-width: 0.8"/>
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m67564479de" x="230.487073" y="37.621272" style="stroke: #000000; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_PathCollection_1">
+    <defs>
+     <path id="panel_h_S4h_win_stay_by_state_vs_controls_me2b0294b94" d="M -1.581139 1.581139 
+L 1.581139 1.581139 
+L 1.581139 -1.581139 
+L -1.581139 -1.581139 
+z
+" style="stroke: #555555; stroke-width: 0.85"/>
+    </defs>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_me2b0294b94" x="55.808049" y="44.492582" style="fill: #ffffff; stroke: #555555; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_PathCollection_2">
+    <defs>
+     <path id="panel_h_S4h_win_stay_by_state_vs_controls_m68eabea4bf" d="M -0 2.345208 
+L 2.345208 0 
+L 0 -2.345208 
+L -2.345208 -0 
+z
+" style="stroke: #b0b0b0; stroke-width: 0.85"/>
+    </defs>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m68eabea4bf" x="64.974878" y="35.4576" style="fill: #ffffff; stroke: #b0b0b0; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_10">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="71.340732" y="20.353632" transform="rotate(-0 71.340732 20.353632)">*</text>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_PathCollection_3">
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_me2b0294b94" x="106.734878" y="44.572773" style="fill: #ffffff; stroke: #555555; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_PathCollection_4">
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m68eabea4bf" x="115.901707" y="38.513147" style="fill: #ffffff; stroke: #b0b0b0; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_11">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="122.267561" y="28.385276" transform="rotate(-0 122.267561 28.385276)">*</text>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_PathCollection_5">
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_me2b0294b94" x="157.661707" y="45.195283" style="fill: #ffffff; stroke: #555555; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_PathCollection_6">
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m68eabea4bf" x="166.828537" y="41.204023" style="fill: #ffffff; stroke: #b0b0b0; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_12">
+    <text style="font-size: 6px; font-family: 'Arial'; text-anchor: middle" x="173.19439" y="27.738826" transform="rotate(-0 173.19439 27.738826)">ns</text>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_PathCollection_7">
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_me2b0294b94" x="208.588537" y="45.63645" style="fill: #ffffff; stroke: #555555; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_PathCollection_8">
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m68eabea4bf" x="217.755366" y="41.13559" style="fill: #ffffff; stroke: #b0b0b0; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_13">
+    <text style="font-size: 6px; font-family: 'Arial'; text-anchor: middle" x="224.12122" y="24.604863" transform="rotate(-0 224.12122 24.604863)">ns</text>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_PathCollection_9">
+    <defs>
+     <path id="panel_h_S4h_win_stay_by_state_vs_controls_C0_0_49a3a84553" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 -0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+"/>
+    </defs>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C0_0_49a3a84553" x="78.404088" y="28.063632" style="fill: #e91e63; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C0_0_49a3a84553" x="76.534182" y="32.045477" style="fill: #e67e22; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C0_0_49a3a84553" x="75.368909" y="29.979118" style="fill: #34495e; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C0_0_49a3a84553" x="75.244414" y="41.340272" style="fill: #3498db; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C0_0_49a3a84553" x="79.301971" y="37.265407" style="fill: #1abc9c; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_PathCollection_10">
+    <defs>
+     <path id="panel_h_S4h_win_stay_by_state_vs_controls_C1_0_b40c799451" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 -0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+"/>
+    </defs>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C1_0_b40c799451" x="130.735448" y="45.773136" style="fill: #e91e63; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C1_0_b40c799451" x="129.176477" y="55.939711" style="fill: #e67e22; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C1_0_b40c799451" x="129.802168" y="47.921053" style="fill: #34495e; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C1_0_b40c799451" x="128.855583" y="45.465974" style="fill: #3498db; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C1_0_b40c799451" x="130.849101" y="42.736906" style="fill: #1abc9c; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_PathCollection_11">
+    <defs>
+     <path id="panel_h_S4h_win_stay_by_state_vs_controls_C2_0_20cf7e6ffc" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 -0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+"/>
+    </defs>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C2_0_20cf7e6ffc" x="181.168786" y="39.533975" style="fill: #e91e63; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C2_0_20cf7e6ffc" x="177.027849" y="41.062942" style="fill: #e67e22; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C2_0_20cf7e6ffc" x="181.380391" y="38.06998" style="fill: #34495e; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C2_0_20cf7e6ffc" x="177.184943" y="43.298217" style="fill: #3498db; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C2_0_20cf7e6ffc" x="180.729806" y="39.792894" style="fill: #1abc9c; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_PathCollection_12">
+    <defs>
+     <path id="panel_h_S4h_win_stay_by_state_vs_controls_C3_0_cfed81d055" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 -0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+"/>
+    </defs>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C3_0_cfed81d055" x="228.83529" y="34.077363" style="fill: #e91e63; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C3_0_cfed81d055" x="232.336628" y="44.27085" style="fill: #e67e22; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C3_0_cfed81d055" x="230.698222" y="51.927805" style="fill: #34495e; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C3_0_cfed81d055" x="229.467069" y="39.738839" style="fill: #3498db; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e)">
+     <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_C3_0_cfed81d055" x="230.093344" y="34.664894" style="fill: #1abc9c; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="panel_h_S4h_win_stay_by_state_vs_controls_legend_1">
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_21">
+     <path d="M 43.13 8.775859 
+L 50.28 8.775859 
+L 50.28 4.225859 
+L 43.13 4.225859 
+z
+" style="fill: #555555"/>
+    </g>
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_15">
+     <defs>
+      <path id="panel_h_S4h_win_stay_by_state_vs_controls_m0ba498c631" d="M -1.5 1.5 
+L 1.5 1.5 
+L 1.5 -1.5 
+L -1.5 -1.5 
+z
+" style="stroke: #555555; stroke-width: 0.85; stroke-linejoin: miter"/>
+     </defs>
+     <g>
+      <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_m0ba498c631" x="46.705" y="6.500859" style="fill: #ffffff; stroke: #555555; stroke-width: 0.85; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_14">
+     <text style="font-size: 6.5px; font-family: 'Arial'; text-anchor: start" x="52.88" y="8.775859" transform="rotate(-0 52.88 8.775859)">Q-learning model</text>
+    </g>
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_patch_22">
+     <path d="M 109.233984 8.775859 
+L 116.383984 8.775859 
+L 116.383984 4.225859 
+L 109.233984 4.225859 
+z
+" style="fill: #b0b0b0"/>
+    </g>
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_line2d_16">
+     <defs>
+      <path id="panel_h_S4h_win_stay_by_state_vs_controls_mbd679172fb" d="M -0 2.404163 
+L 2.404163 0 
+L 0 -2.404163 
+L -2.404163 -0 
+z
+" style="stroke: #b0b0b0; stroke-width: 0.85; stroke-linejoin: miter"/>
+     </defs>
+     <g>
+      <use xlink:href="#panel_h_S4h_win_stay_by_state_vs_controls_mbd679172fb" x="112.808984" y="6.500859" style="fill: #ffffff; stroke: #b0b0b0; stroke-width: 0.85; stroke-linejoin: miter"/>
+     </g>
+    </g>
+    <g id="panel_h_S4h_win_stay_by_state_vs_controls_text_15">
+     <text style="font-size: 6.5px; font-family: 'Arial'; text-anchor: start" x="118.983984" y="8.775859" transform="rotate(-0 118.983984 8.775859)">frozen strategy</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="panel_h_S4h_win_stay_by_state_vs_controls_p7509d5393e">
+   <rect x="40.53" y="1.44" width="208.8" height="90"/>
+  </clipPath>
+ </defs>
+</g><g id="panel_h2_S4h_lose_switch_by_state_vs_controls" transform="translate(311.98 684.72)">
+ 
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_figure_1">
+  
+  <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_axes_1">
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_2">
+    <path d="M 40.53 91.44 
+L 249.33 91.44 
+L 249.33 1.44 
+L 40.53 1.44 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_matplotlib.axis_1">
+    <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_xtick_1">
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_1">
+      <defs>
+       <path id="panel_h2_S4h_lose_switch_by_state_vs_controls_m685fc58233" d="M 0 0 
+L 0 2 
+" style="stroke: #000000; stroke-width: 0.5"/>
+      </defs>
+      <g>
+       <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m685fc58233" x="68.539756" y="91.44" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_1">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="68.539756" y="102.66625" transform="rotate(-0 68.539756 102.66625)">Exploitation</text>
+     </g>
+    </g>
+    <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_xtick_2">
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_2">
+      <g>
+       <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m685fc58233" x="119.466585" y="91.44" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_2">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="119.466585" y="102.66625" transform="rotate(-0 119.466585 102.66625)">Exploration</text>
+     </g>
+    </g>
+    <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_xtick_3">
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_3">
+      <g>
+       <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m685fc58233" x="170.393415" y="91.44" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_3">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="170.393415" y="102.66625" transform="rotate(-0 170.393415 102.66625)">Left Bias</text>
+     </g>
+    </g>
+    <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_xtick_4">
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_4">
+      <g>
+       <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m685fc58233" x="221.320244" y="91.44" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_4">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="221.320244" y="102.66625" transform="rotate(-0 221.320244 102.66625)">Right Bias</text>
+     </g>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_matplotlib.axis_2">
+    <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_ytick_1">
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_5">
+      <defs>
+       <path id="panel_h2_S4h_lose_switch_by_state_vs_controls_m3e740064e3" d="M 0 0 
+L -2 0 
+" style="stroke: #000000; stroke-width: 0.5"/>
+      </defs>
+      <g>
+       <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m3e740064e3" x="40.53" y="91.44" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_5">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end" x="35.03" y="94.303125" transform="rotate(-0 35.03 94.303125)">0.0</text>
+     </g>
+    </g>
+    <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_ytick_2">
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_6">
+      <g>
+       <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m3e740064e3" x="40.53" y="65.725714" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_6">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end" x="35.03" y="68.588839" transform="rotate(-0 35.03 68.588839)">0.2</text>
+     </g>
+    </g>
+    <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_ytick_3">
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_7">
+      <g>
+       <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m3e740064e3" x="40.53" y="40.011429" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_7">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end" x="35.03" y="42.874554" transform="rotate(-0 35.03 42.874554)">0.4</text>
+     </g>
+    </g>
+    <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_ytick_4">
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_8">
+      <g>
+       <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m3e740064e3" x="40.53" y="14.297143" style="stroke: #000000; stroke-width: 0.5"/>
+      </g>
+     </g>
+     <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_8">
+      <text style="font-size: 8px; font-family: 'Arial'; text-anchor: end" x="35.03" y="17.160268" transform="rotate(-0 35.03 17.160268)">0.6</text>
+     </g>
+    </g>
+    <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_9">
+     <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="7.16625" y="46.44" transform="rotate(-90 7.16625 46.44)">lose-switch probability</text>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_3">
+    <path d="M 71.595366 91.44 
+L 83.817805 91.44 
+L 83.817805 59.155298 
+L 71.595366 59.155298 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: #1abc9c; opacity: 0.85"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_4">
+    <path d="M 122.522195 91.44 
+L 134.744634 91.44 
+L 134.744634 46.890831 
+L 122.522195 46.890831 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: #f39c12; opacity: 0.85"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_5">
+    <path d="M 173.449024 91.44 
+L 185.671463 91.44 
+L 185.671463 43.141888 
+L 173.449024 43.141888 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: #3498db; opacity: 0.85"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_6">
+    <path d="M 224.375854 91.44 
+L 236.598293 91.44 
+L 236.598293 46.514123 
+L 224.375854 46.514123 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: #e74c3c; opacity: 0.85"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_7">
+    <path d="M 71.595366 91.44 
+L 83.817805 91.44 
+L 83.817805 59.155298 
+L 71.595366 59.155298 
+L 71.595366 91.44 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_8">
+    <path d="M 122.522195 91.44 
+L 134.744634 91.44 
+L 134.744634 46.890831 
+L 122.522195 46.890831 
+L 122.522195 91.44 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_9">
+    <path d="M 173.449024 91.44 
+L 185.671463 91.44 
+L 185.671463 43.141888 
+L 173.449024 43.141888 
+L 173.449024 91.44 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_10">
+    <path d="M 224.375854 91.44 
+L 236.598293 91.44 
+L 236.598293 46.514123 
+L 224.375854 46.514123 
+L 224.375854 91.44 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_11">
+    <path d="M 52.243171 57.219566 
+L 59.372927 57.219566 
+L 59.372927 53.314288 
+L 52.243171 53.314288 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: #555555"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_12">
+    <path d="M 61.41 56.633451 
+L 68.539756 56.633451 
+L 68.539756 52.645859 
+L 61.41 52.645859 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: #b0b0b0"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_9">
+    <path d="M 64.974878 35.002235 
+L 64.974878 32.302235 
+L 77.706585 32.302235 
+L 77.706585 35.002235 
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_13">
+    <path d="M 103.17 55.484853 
+L 110.299756 55.484853 
+L 110.299756 52.299781 
+L 103.17 52.299781 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: #555555"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_14">
+    <path d="M 112.336829 49.943238 
+L 119.466585 49.943238 
+L 119.466585 46.336564 
+L 112.336829 46.336564 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: #b0b0b0"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_10">
+    <path d="M 115.901707 29.231372 
+L 115.901707 26.531372 
+L 128.633415 26.531372 
+L 128.633415 29.231372 
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_15">
+    <path d="M 154.096829 59.908171 
+L 161.226585 59.908171 
+L 161.226585 56.193106 
+L 154.096829 56.193106 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: #555555"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_16">
+    <path d="M 163.263659 47.024054 
+L 170.393415 47.024054 
+L 170.393415 42.774768 
+L 163.263659 42.774768 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: #b0b0b0"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_11">
+    <path d="M 166.828537 18.229763 
+L 166.828537 15.529763 
+L 179.560244 15.529763 
+L 179.560244 18.229763 
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_17">
+    <path d="M 205.023659 60.091296 
+L 212.153415 60.091296 
+L 212.153415 56.646757 
+L 205.023659 56.646757 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: #555555"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_18">
+    <path d="M 214.190488 47.197234 
+L 221.320244 47.197234 
+L 221.320244 43.614749 
+L 214.190488 43.614749 
+z
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: #b0b0b0"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_12">
+    <path d="M 217.755366 34.09624 
+L 217.755366 31.39624 
+L 230.487073 31.39624 
+L 230.487073 34.09624 
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linecap: square"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_19">
+    <path d="M 40.53 91.44 
+L 40.53 1.44 
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_patch_20">
+    <path d="M 40.53 91.44 
+L 249.33 91.44 
+" style="fill: none; stroke: #000000; stroke-width: 0.5; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_LineCollection_1">
+    <path d="M 77.706585 64.786402 
+L 77.706585 53.524194 
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: none; stroke: #000000; stroke-width: 0.8"/>
+    <path d="M 128.633415 51.011597 
+L 128.633415 42.770065 
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: none; stroke: #000000; stroke-width: 0.8"/>
+    <path d="M 179.560244 49.203587 
+L 179.560244 37.08019 
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: none; stroke: #000000; stroke-width: 0.8"/>
+    <path d="M 230.487073 50.498737 
+L 230.487073 42.529509 
+" clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)" style="fill: none; stroke: #000000; stroke-width: 0.8"/>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_13">
+    <defs>
+     <path id="panel_h2_S4h_lose_switch_by_state_vs_controls_m798700d41c" d="M 3 0 
+L -3 -0 
+" style="stroke: #000000; stroke-width: 0.8"/>
+    </defs>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m798700d41c" x="77.706585" y="64.786402" style="stroke: #000000; stroke-width: 0.8"/>
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m798700d41c" x="128.633415" y="51.011597" style="stroke: #000000; stroke-width: 0.8"/>
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m798700d41c" x="179.560244" y="49.203587" style="stroke: #000000; stroke-width: 0.8"/>
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m798700d41c" x="230.487073" y="50.498737" style="stroke: #000000; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_line2d_14">
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m798700d41c" x="77.706585" y="53.524194" style="stroke: #000000; stroke-width: 0.8"/>
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m798700d41c" x="128.633415" y="42.770065" style="stroke: #000000; stroke-width: 0.8"/>
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m798700d41c" x="179.560244" y="37.08019" style="stroke: #000000; stroke-width: 0.8"/>
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m798700d41c" x="230.487073" y="42.529509" style="stroke: #000000; stroke-width: 0.8"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_PathCollection_1">
+    <defs>
+     <path id="panel_h2_S4h_lose_switch_by_state_vs_controls_m946660390d" d="M -1.581139 1.581139 
+L 1.581139 1.581139 
+L 1.581139 -1.581139 
+L -1.581139 -1.581139 
+z
+" style="stroke: #555555; stroke-width: 0.85"/>
+    </defs>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m946660390d" x="55.808049" y="55.418008" style="fill: #ffffff; stroke: #555555; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_PathCollection_2">
+    <defs>
+     <path id="panel_h2_S4h_lose_switch_by_state_vs_controls_m1e603c4528" d="M -0 2.345208 
+L 2.345208 0 
+L 0 -2.345208 
+L -2.345208 -0 
+z
+" style="stroke: #b0b0b0; stroke-width: 0.85"/>
+    </defs>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m1e603c4528" x="64.974878" y="54.538861" style="fill: #ffffff; stroke: #b0b0b0; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_10">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: middle" x="71.340732" y="31.792235" transform="rotate(-0 71.340732 31.792235)">*</text>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_PathCollection_3">
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m946660390d" x="106.734878" y="53.792557" style="fill: #ffffff; stroke: #555555; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_PathCollection_4">
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m1e603c4528" x="115.901707" y="48.222675" style="fill: #ffffff; stroke: #b0b0b0; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_11">
+    <text style="font-size: 6px; font-family: 'Arial'; text-anchor: middle" x="122.267561" y="24.258872" transform="rotate(-0 122.267561 24.258872)">ns</text>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_PathCollection_5">
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m946660390d" x="157.661707" y="58.153576" style="fill: #ffffff; stroke: #555555; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_PathCollection_6">
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m1e603c4528" x="166.828537" y="44.77698" style="fill: #ffffff; stroke: #b0b0b0; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_12">
+    <text style="font-size: 6px; font-family: 'Arial'; text-anchor: middle" x="173.19439" y="13.257263" transform="rotate(-0 173.19439 13.257263)">ns</text>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_PathCollection_7">
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m946660390d" x="208.588537" y="58.498175" style="fill: #ffffff; stroke: #555555; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_PathCollection_8">
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_m1e603c4528" x="217.755366" y="45.34578" style="fill: #ffffff; stroke: #b0b0b0; stroke-width: 0.85"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_text_13">
+    <text style="font-size: 6px; font-family: 'Arial'; text-anchor: middle" x="224.12122" y="29.12374" transform="rotate(-0 224.12122 29.12374)">ns</text>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_PathCollection_9">
+    <defs>
+     <path id="panel_h2_S4h_lose_switch_by_state_vs_controls_C0_0_87a8ce5701" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 -0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+"/>
+    </defs>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C0_0_87a8ce5701" x="78.404088" y="71.115209" style="fill: #e91e63; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C0_0_87a8ce5701" x="76.534182" y="54.221955" style="fill: #e67e22; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C0_0_87a8ce5701" x="75.368909" y="64.815772" style="fill: #34495e; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C0_0_87a8ce5701" x="75.244414" y="66.121319" style="fill: #3498db; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C0_0_87a8ce5701" x="79.301971" y="39.502235" style="fill: #1abc9c; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_PathCollection_10">
+    <defs>
+     <path id="panel_h2_S4h_lose_switch_by_state_vs_controls_C1_0_d1e8d40fdb" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 -0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+"/>
+    </defs>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C1_0_d1e8d40fdb" x="130.735448" y="53.237424" style="fill: #e91e63; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C1_0_d1e8d40fdb" x="129.176477" y="40.805692" style="fill: #e67e22; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C1_0_d1e8d40fdb" x="129.802168" y="51.614216" style="fill: #34495e; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C1_0_d1e8d40fdb" x="128.855583" y="55.06545" style="fill: #3498db; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C1_0_d1e8d40fdb" x="130.849101" y="33.731372" style="fill: #1abc9c; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_PathCollection_11">
+    <defs>
+     <path id="panel_h2_S4h_lose_switch_by_state_vs_controls_C2_0_6aa8aa3f39" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 -0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+"/>
+    </defs>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C2_0_6aa8aa3f39" x="181.168786" y="52.28004" style="fill: #e91e63; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C2_0_6aa8aa3f39" x="177.027849" y="35.908461" style="fill: #e67e22; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C2_0_6aa8aa3f39" x="181.380391" y="54.755536" style="fill: #34495e; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C2_0_6aa8aa3f39" x="177.184943" y="50.035642" style="fill: #3498db; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C2_0_6aa8aa3f39" x="180.729806" y="22.729763" style="fill: #1abc9c; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+   <g id="panel_h2_S4h_lose_switch_by_state_vs_controls_PathCollection_12">
+    <defs>
+     <path id="panel_h2_S4h_lose_switch_by_state_vs_controls_C3_0_2cfe229932" d="M 0 1.5 
+C 0.397805 1.5 0.77937 1.341951 1.06066 1.06066 
+C 1.341951 0.77937 1.5 0.397805 1.5 -0 
+C 1.5 -0.397805 1.341951 -0.77937 1.06066 -1.06066 
+C 0.77937 -1.341951 0.397805 -1.5 0 -1.5 
+C -0.397805 -1.5 -0.77937 -1.341951 -1.06066 -1.06066 
+C -1.341951 -0.77937 -1.5 -0.397805 -1.5 0 
+C -1.5 0.397805 -1.341951 0.77937 -1.06066 1.06066 
+C -0.77937 1.341951 -0.397805 1.5 0 1.5 
+z
+"/>
+    </defs>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C3_0_2cfe229932" x="228.83529" y="50.041346" style="fill: #e91e63; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C3_0_2cfe229932" x="232.336628" y="43.570595" style="fill: #e67e22; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C3_0_2cfe229932" x="230.698222" y="40.011429" style="fill: #34495e; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C3_0_2cfe229932" x="229.467069" y="60.351007" style="fill: #3498db; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+    <g clip-path="url(#panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789)">
+     <use xlink:href="#panel_h2_S4h_lose_switch_by_state_vs_controls_C3_0_2cfe229932" x="230.093344" y="38.59624" style="fill: #1abc9c; stroke: #ffffff; stroke-width: 0.4"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="panel_h2_S4h_lose_switch_by_state_vs_controls_pff49acc789">
+   <rect x="40.53" y="1.44" width="208.8" height="90"/>
+  </clipPath>
+ </defs>
+</g><text id="letter_e" x="23.76" y="77.68" style="font-family:Arial;font-weight:bold;font-size:17px">e</text><text id="letter_f" x="23.76" y="222.18" style="font-family:Arial;font-weight:bold;font-size:17px">f</text><text id="letter_g" x="23.76" y="406.72" style="font-family:Arial;font-weight:bold;font-size:17px">g</text><text id="letter_h" x="23.76" y="694.00" style="font-family:Arial;font-weight:bold;font-size:17px">h</text></svg>

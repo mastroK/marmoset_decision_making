@@ -1,7 +1,7 @@
 {
  "title": "Supplementary Figure S4",
  "out": "SuppFig4/SuppFigS4_layout.pdf",
- "note": "State model (24 Nov 2026): b moved from Figure 6 with P(right) added; e from RA17. g: window sensitivity (RA15, restyled 25 Nov; moved from the controls figure).",
+ "note": "State model (24 Nov 2026): b moved from Figure 6 with P(right) added; e from RA17. g: window sensitivity (RA15, restyled 25 Nov; moved from the controls figure). h: win-stay and lose-switch by state vs the Q-learning model and frozen strategy (RA10, added 25 Nov).",
  "pages": [
   {
    "row_gap": 0.3,
@@ -33,7 +33,7 @@
    ]
   },
   {
-   "row_gap": 0.3,
+   "row_gap": 0.2,
    "rows": [
     [
      [
@@ -52,8 +52,19 @@
       "g",
       "RA15/S4_window_sensitivity.svg"
      ]
+    ],
+    [
+     [
+      "h",
+      "RA10/S4h_win_stay_by_state_vs_controls.svg"
+     ],
+     [
+      "",
+      "RA10/S4h_lose_switch_by_state_vs_controls.svg"
+     ]
     ]
-   ]
+   ],
+   "col_gap": 0.3
   }
  ]
 }
