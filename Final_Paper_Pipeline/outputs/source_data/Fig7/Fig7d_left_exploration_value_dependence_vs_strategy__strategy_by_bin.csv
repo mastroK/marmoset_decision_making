@@ -1,0 +1,6 @@
+# grey: frozen strategy (each animal's 5-lag history model replayed on its own sessions), across-animal mean slope per bin: mean (open diamond) and 2.5-97.5 percentiles (band) over simulated data sets; p_empirical = animals' mean vs that distribution, two-sided (stars)
+bin,agent_mean,agent_lo95,agent_hi95,label,p_empirical_mean_vs_strategy
+1,1.4062992772803682,1.051390430464541,1.6790731944148392,"[0.2, 0.4)",0.019801980198019802
+2,1.5258657500263384,1.3595618895391304,1.6725782383509147,"[0.4, 0.6)",0.019801980198019802
+3,1.9012992536734137,1.7140132001254647,2.065328169065425,"[0.6, 0.8)",0.019801980198019802
+4,2.2592471430803336,1.9253444604025505,2.6141485730157843,"[0.8, 1.0]",0.019801980198019802

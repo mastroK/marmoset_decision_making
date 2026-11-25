@@ -112,13 +112,26 @@
     ]
   },
   "cross_validated_ari": {
+    "features_kmeans": [
+      "Signed_Deviation",
+      "Choice_Deviation",
+      "Rolling_Accuracy",
+      "Rolling_Switch_Rate"
+    ],
+    "features_hmm": [
+      "Choice_Deviation",
+      "Rolling_Accuracy",
+      "Rolling_Switch_Rate"
+    ],
+    "hmm_model": "categorical_joint",
+    "hmm_emission_prior": 2.0,
     "per_fold": [
       {
         "fold": 0,
         "kmeans_ari_test": 0.8500138386540735,
         "kmeans_ari_train": 0.8479308034548341,
-        "hmm_ari_test": 0.45910763627840173,
-        "hmm_ari_train": 0.46173012822394244,
+        "hmm_ari_test": 0.45148875580955966,
+        "hmm_ari_train": 0.45378729422739655,
         "kmeans_best_k_silhouette": 4,
         "kmeans_best_k_bic": 8,
         "kmeans_silhouette_by_k": [
@@ -144,8 +157,8 @@
         "fold": 1,
         "kmeans_ari_test": 0.8504147961602996,
         "kmeans_ari_train": 0.847768232228176,
-        "hmm_ari_test": 0.4704601943422585,
-        "hmm_ari_train": 0.4542965936522356,
+        "hmm_ari_test": 0.44127138451170217,
+        "hmm_ari_train": 0.4559873298620417,
         "kmeans_best_k_silhouette": 3,
         "kmeans_best_k_bic": 8,
         "kmeans_silhouette_by_k": [
@@ -171,8 +184,8 @@
         "fold": 2,
         "kmeans_ari_test": 0.8479303878186819,
         "kmeans_ari_train": 0.8484855969234922,
-        "hmm_ari_test": 0.45667351505521553,
-        "hmm_ari_train": 0.46049126639724675,
+        "hmm_ari_test": 0.4596208692907692,
+        "hmm_ari_train": 0.4506640263509058,
         "kmeans_best_k_silhouette": 4,
         "kmeans_best_k_bic": 8,
         "kmeans_silhouette_by_k": [
@@ -198,8 +211,8 @@
         "fold": 3,
         "kmeans_ari_test": 0.8447678534686213,
         "kmeans_ari_train": 0.8492639295979376,
-        "hmm_ari_test": 0.44081919663907937,
-        "hmm_ari_train": 0.460815449821897,
+        "hmm_ari_test": 0.467637720000788,
+        "hmm_ari_train": 0.4494387262937994,
         "kmeans_best_k_silhouette": 4,
         "kmeans_best_k_bic": 8,
         "kmeans_silhouette_by_k": [
@@ -225,8 +238,8 @@
         "fold": 4,
         "kmeans_ari_test": 0.8479357002231162,
         "kmeans_ari_train": 0.8485467160773251,
-        "hmm_ari_test": 0.47152638021914406,
-        "hmm_ari_train": 0.4568845008013574,
+        "hmm_ari_test": 0.44989183369890723,
+        "hmm_ari_train": 0.4562333670945393,
         "kmeans_best_k_silhouette": 4,
         "kmeans_best_k_bic": 8,
         "kmeans_silhouette_by_k": [
@@ -256,14 +269,14 @@
       "n_folds": 5
     },
     "hmm_summary": {
-      "mean": 0.4597173845068198,
-      "ci95_low": 0.4442383758301909,
-      "ci95_high": 0.47519639318344875,
+      "mean": 0.4539821126623452,
+      "ci95_low": 0.4415223839660154,
+      "ci95_high": 0.46644184135867506,
       "n_folds": 5
     },
     "original_single_split_ari": {
       "kmeans": 0.8512892780043468,
-      "hmm": 0.471551313289314
+      "hmm": 0.4594712111027858
     },
     "note": "Replaces the manuscript's single-split ARI numbers -- see this notebook's intro cell for why."
   },
@@ -970,7 +983,7 @@
   },
   "response_manifest": {
     "R2-Maj1_cross_validated_ari": {
-      "sentence": "5-fold, session-level, animal-stratified cross-validation (replacing the manuscript's single 80/20 session holdout) gives a K-Means ARI of 0.848 (95% CI [0.845, 0.851], n=5 folds) and an HMM ARI of 0.460 (95% CI [0.444, 0.475], n=5 folds) on held-out sessions -- close to the manuscript's original single-split values (0.851 K-Means, 0.472 HMM, Fig 6, unchanged here), so this disclosed upgrade to k-fold CV does not change the reported numbers materially, only their uncertainty.",
+      "sentence": "5-fold, session-level, animal-stratified cross-validation (replacing the manuscript's single 80/20 session holdout) gives a K-Means ARI of 0.848 (95% CI [0.845, 0.851], n=5 folds) and an HMM ARI of 0.454 (95% CI [0.442, 0.466], n=5 folds) on held-out sessions -- close to the manuscript's original single-split values (0.851 K-Means, 0.459 HMM, Fig 6, unchanged here), so this disclosed upgrade to k-fold CV does not change the reported numbers materially, only their uncertainty.",
       "test": "StratifiedKFold(k=5) on unique Session_ID, stratified by Animal_Name; K-Means/HMM refit per fold",
       "kmeans_ari": {
         "mean": 0.8482125152649586,
@@ -979,14 +992,14 @@
         "n_folds": 5
       },
       "hmm_ari": {
-        "mean": 0.4597173845068198,
-        "ci95_low": 0.4442383758301909,
-        "ci95_high": 0.47519639318344875,
+        "mean": 0.4539821126623452,
+        "ci95_low": 0.4415223839660154,
+        "ci95_high": 0.46644184135867506,
         "n_folds": 5
       },
       "original_single_split_ari": {
         "kmeans": 0.8512892780043468,
-        "hmm": 0.471551313289314
+        "hmm": 0.4594712111027858
       },
       "replaces_manuscript_single_split": true
     },

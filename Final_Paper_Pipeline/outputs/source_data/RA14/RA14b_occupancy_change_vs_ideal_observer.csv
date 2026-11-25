@@ -1,0 +1,272 @@
+# Change in state occupancy (labelled trials outside the 5-trial post-reversal window) between schedules: observed per animal, and the ideal observer's group-mean change (mean and 2.5-97.5 percentiles over 100 runs on each animal's own sessions) for each choice rule.
+state,step,policy,mean,lo95,hi95,animal,change
+Exploitation,"marm.
+90→80",thompson,-0.15516605061196695,-0.17126405484666016,-0.141595759295735,,
+Exploitation,"marm.
+90→80",greedy,-0.12965030392892962,-0.14016075629730584,-0.11705523790582448,,
+Exploitation,"marm.
+90→80",observed,,,,Fiona,-0.10923498640322227
+Exploitation,"marm.
+90→80",observed,,,,Knuckles,-0.1298219715132286
+Exploitation,"marm.
+90→80",observed,,,,Sonic,-0.09168327631145456
+Exploitation,"marm.
+90→80",observed,,,,Sunflower,-0.16451367991522703
+Exploitation,"marm.
+90→80",observed,,,,Zazu,-0.050642712920735855
+Exploitation,"Beron
+90→80",thompson,-0.11300587268665796,-0.12070557321890119,-0.10532931563206557,,
+Exploitation,"Beron
+90→80",greedy,-0.04386280357043459,-0.04968645327978792,-0.039084334760330706,,
+Exploitation,"Beron
+90→80",observed,,,,m1,-0.027972237175185266
+Exploitation,"Beron
+90→80",observed,,,,m2,-0.0190818515248935
+Exploitation,"Beron
+90→80",observed,,,,m3,0.00036027477043154565
+Exploitation,"Beron
+90→80",observed,,,,m4,-0.0167544891260466
+Exploitation,"Beron
+90→80",observed,,,,m5,-0.008848894005874186
+Exploitation,"Beron
+90→80",observed,,,,m6,-0.05415557653024705
+Exploitation,"Beron
+90→70",thompson,-0.32378593657156096,-0.330991010451656,-0.3168932196832408,,
+Exploitation,"Beron
+90→70",greedy,-0.2269575665421892,-0.234700271012268,-0.21858894988782757,,
+Exploitation,"Beron
+90→70",observed,,,,m1,-0.1915612720129437
+Exploitation,"Beron
+90→70",observed,,,,m2,-0.19179895846254824
+Exploitation,"Beron
+90→70",observed,,,,m3,-0.18336768495170075
+Exploitation,"Beron
+90→70",observed,,,,m4,-0.23138763336586965
+Exploitation,"Beron
+90→70",observed,,,,m5,-0.22472314618961453
+Exploitation,"Beron
+90→70",observed,,,,m6,-0.23413347821031372
+Exploitation,"this study
+80→90",thompson,0.15551297989401722,0.1399958748689874,0.1681210588542945,,
+Exploitation,"this study
+80→90",greedy,0.13069933382624327,0.11909602669075058,0.1421991579213238,,
+Exploitation,"this study
+80→90",observed,,,,PT10N,0.09385825221199773
+Exploitation,"this study
+80→90",observed,,,,PT10R,0.20665463891408464
+Exploitation,"this study
+80→90",observed,,,,PT11L,0.1919706155252161
+Exploitation,"this study
+80→90",observed,,,,PT1L,0.14750103202652942
+Exploitation,"this study
+80→90",observed,,,,PT1N,0.19711682851136247
+Exploitation,"this study
+80→90",observed,,,,PT7N,0.1689244403376874
+Exploitation,"this study
+80→90",observed,,,,PT7R,0.18162942911390112
+Exploitation,"this study
+80→90",observed,,,,PT8L,0.12107894565812805
+Exploitation,"this study
+80→90",observed,,,,PT9N,0.17702626490493079
+Exploitation,"this study
+80→70",thompson,-0.19207937314082016,-0.20443750749694664,-0.1799759358000152,,
+Exploitation,"this study
+80→70",greedy,-0.173635703004507,-0.18835201948232475,-0.15927294522566376,,
+Exploitation,"this study
+80→70",observed,,,,PT10L,-0.07334945259929387
+Exploitation,"this study
+80→70",observed,,,,PT11N,0.0049206836692348155
+Exploitation,"this study
+80→70",observed,,,,PT11R,0.008802899715484869
+Exploitation,"this study
+80→70",observed,,,,PT1R,-0.07658596435824305
+Exploitation,"this study
+80→70",observed,,,,PT7L,-0.056442678265893276
+Exploitation,"this study
+80→70",observed,,,,PT8N,-0.09222522956888646
+Exploitation,"this study
+80→70",observed,,,,PT8R,-0.023994429321071653
+Exploitation,"this study
+80→70",observed,,,,PT9L,-0.1250630316881609
+Exploitation,"this study
+80→70",observed,,,,PT9R,-0.10523517966596235
+Exploration,"marm.
+90→80",thompson,0.12284399531466937,0.1085601928743463,0.13817244313258709,,
+Exploration,"marm.
+90→80",greedy,0.09168833679694478,0.07906252668421238,0.10183940846469973,,
+Exploration,"marm.
+90→80",observed,,,,Fiona,0.057956762513358934
+Exploration,"marm.
+90→80",observed,,,,Knuckles,0.09017347770404005
+Exploration,"marm.
+90→80",observed,,,,Sonic,0.014938122994309133
+Exploration,"marm.
+90→80",observed,,,,Sunflower,0.10165095726113102
+Exploration,"marm.
+90→80",observed,,,,Zazu,0.05894854209229114
+Exploration,"Beron
+90→80",thompson,0.0941931555862751,0.08677477442009851,0.10168481291119613,,
+Exploration,"Beron
+90→80",greedy,0.021460931139154864,0.01716933762020831,0.0265508413225914,,
+Exploration,"Beron
+90→80",observed,,,,m1,-0.008939084557541652
+Exploration,"Beron
+90→80",observed,,,,m2,-0.0009510158033896737
+Exploration,"Beron
+90→80",observed,,,,m3,-0.05782685204421373
+Exploration,"Beron
+90→80",observed,,,,m4,-0.021182238916875845
+Exploration,"Beron
+90→80",observed,,,,m5,-0.04548543436613307
+Exploration,"Beron
+90→80",observed,,,,m6,0.004926550243411626
+Exploration,"Beron
+90→70",thompson,0.25808823568361805,0.25125144938666716,0.2658816739392935,,
+Exploration,"Beron
+90→70",greedy,0.07868271072425459,0.07301286138820647,0.08434119950686426,,
+Exploration,"Beron
+90→70",observed,,,,m1,0.015212975743481613
+Exploration,"Beron
+90→70",observed,,,,m2,0.05048233269364352
+Exploration,"Beron
+90→70",observed,,,,m3,0.036695433504570774
+Exploration,"Beron
+90→70",observed,,,,m4,0.03841327979874541
+Exploration,"Beron
+90→70",observed,,,,m5,-0.02841295168597236
+Exploration,"Beron
+90→70",observed,,,,m6,-0.048280841822694986
+Exploration,"this study
+80→90",thompson,-0.1231725233035271,-0.13762139640269433,-0.1088770477168496,,
+Exploration,"this study
+80→90",greedy,-0.09271812286176374,-0.10466725371016486,-0.08354583008245067,,
+Exploration,"this study
+80→90",observed,,,,PT10N,-0.004395987061325796
+Exploration,"this study
+80→90",observed,,,,PT10R,-0.02523315952606381
+Exploration,"this study
+80→90",observed,,,,PT11L,-0.015321227004136989
+Exploration,"this study
+80→90",observed,,,,PT1L,-0.02394885714308735
+Exploration,"this study
+80→90",observed,,,,PT1N,-0.09752214246222404
+Exploration,"this study
+80→90",observed,,,,PT7N,-0.015682305010710246
+Exploration,"this study
+80→90",observed,,,,PT7R,-0.10708667399068307
+Exploration,"this study
+80→90",observed,,,,PT8L,-0.005704519359620713
+Exploration,"this study
+80→90",observed,,,,PT9N,-0.02788919709037338
+Exploration,"this study
+80→70",thompson,0.17740189586262997,0.16559619679254692,0.18822598096073478,,
+Exploration,"this study
+80→70",greedy,0.09519252527294332,0.08141304813917605,0.10861174327815297,,
+Exploration,"this study
+80→70",observed,,,,PT10L,-0.05303314895656569
+Exploration,"this study
+80→70",observed,,,,PT11N,-0.010210292024556089
+Exploration,"this study
+80→70",observed,,,,PT11R,-0.04172522774595419
+Exploration,"this study
+80→70",observed,,,,PT1R,0.07684700927264779
+Exploration,"this study
+80→70",observed,,,,PT7L,0.025550491204310938
+Exploration,"this study
+80→70",observed,,,,PT8N,0.05223983449117456
+Exploration,"this study
+80→70",observed,,,,PT8R,-0.06535889993371102
+Exploration,"this study
+80→70",observed,,,,PT9L,0.04998866336543867
+Exploration,"this study
+80→70",observed,,,,PT9R,0.07945352847125453
+Bias,"marm.
+90→80",thompson,0.03232205529729755,0.029119395085007237,0.03575884296134498,,
+Bias,"marm.
+90→80",greedy,0.03796196713198486,0.034572709404879276,0.04150957203597371,,
+Bias,"marm.
+90→80",observed,,,,Fiona,0.05127822388986325
+Bias,"marm.
+90→80",observed,,,,Knuckles,0.03964849380918853
+Bias,"marm.
+90→80",observed,,,,Sonic,0.07674515331714546
+Bias,"marm.
+90→80",observed,,,,Sunflower,0.06286272265409601
+Bias,"marm.
+90→80",observed,,,,Zazu,-0.008305829171555201
+Bias,"Beron
+90→80",thompson,0.01881271710038286,0.017383952857135888,0.020645176521798238,,
+Bias,"Beron
+90→80",greedy,0.02240187243127972,0.0203755628758153,0.024170530591896684,,
+Bias,"Beron
+90→80",observed,,,,m1,0.036911321732726945
+Bias,"Beron
+90→80",observed,,,,m2,0.02003286732828316
+Bias,"Beron
+90→80",observed,,,,m3,0.05746657727378221
+Bias,"Beron
+90→80",observed,,,,m4,0.03793672804292242
+Bias,"Beron
+90→80",observed,,,,m5,0.05433432837200733
+Bias,"Beron
+90→80",observed,,,,m6,0.04922902628683537
+Bias,"Beron
+90→70",thompson,0.06569770088794297,0.06329017546796058,0.06847195178677125,,
+Bias,"Beron
+90→70",greedy,0.14827485581793462,0.14466752277775327,0.1515676684829532,,
+Bias,"Beron
+90→70",observed,,,,m1,0.17634829626946213
+Bias,"Beron
+90→70",observed,,,,m2,0.1413166257689047
+Bias,"Beron
+90→70",observed,,,,m3,0.14667225144713003
+Bias,"Beron
+90→70",observed,,,,m4,0.1929743535671243
+Bias,"Beron
+90→70",observed,,,,m5,0.2531360978755869
+Bias,"Beron
+90→70",observed,,,,m6,0.28241432003300865
+Bias,"this study
+80→90",thompson,-0.03234045659049015,-0.03769291803858599,-0.027901072257893515,,
+Bias,"this study
+80→90",greedy,-0.037981210964479574,-0.0415899173094781,-0.03418210549050673,,
+Bias,"this study
+80→90",observed,,,,PT10N,-0.0894622651506719
+Bias,"this study
+80→90",observed,,,,PT10R,-0.18142147938802095
+Bias,"this study
+80→90",observed,,,,PT11L,-0.17664938852107911
+Bias,"this study
+80→90",observed,,,,PT1L,-0.12355217488344211
+Bias,"this study
+80→90",observed,,,,PT1N,-0.09959468604913851
+Bias,"this study
+80→90",observed,,,,PT7N,-0.1532421353269772
+Bias,"this study
+80→90",observed,,,,PT7R,-0.07454275512321798
+Bias,"this study
+80→90",observed,,,,PT8L,-0.11537442629850737
+Bias,"this study
+80→90",observed,,,,PT9N,-0.14913706781455735
+Bias,"this study
+80→70",thompson,0.014677477278190179,0.009798018678084988,0.02024854754792806,,
+Bias,"this study
+80→70",greedy,0.07844317773156372,0.07209345524693424,0.08380821003480148,,
+Bias,"this study
+80→70",observed,,,,PT10L,0.12638260155585954
+Bias,"this study
+80→70",observed,,,,PT11N,0.005289608355321329
+Bias,"this study
+80→70",observed,,,,PT11R,0.032922328030469294
+Bias,"this study
+80→70",observed,,,,PT1R,-0.00026104491440465116
+Bias,"this study
+80→70",observed,,,,PT7L,0.030892187061582366
+Bias,"this study
+80→70",observed,,,,PT8N,0.03998539507771193
+Bias,"this study
+80→70",observed,,,,PT8R,0.08935332925478265
+Bias,"this study
+80→70",observed,,,,PT9L,0.07507436832272227
+Bias,"this study
+80→70",observed,,,,PT9R,0.02578165119470785

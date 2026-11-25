@@ -18,7 +18,8 @@
     "age_trend_epoch_means": "../../outputs/figures/reviewer_analyses/RA6/age_trend_epoch_means.svg",
     "age_coverage_by_animal": "../../outputs/figures/reviewer_analyses/RA6/age_coverage_by_animal.svg",
     "age_trend_grid_metrics_by_animal_quadratic": "../../outputs/figures/reviewer_analyses/RA6/age_trend_grid_metrics_by_animal_quadratic.svg",
-    "age_trend_pooled_nonlinear_fit": "../../outputs/figures/reviewer_analyses/RA6/age_trend_pooled_nonlinear_fit.svg"
+    "age_trend_pooled_nonlinear_fit": "../../outputs/figures/reviewer_analyses/RA6/age_trend_pooled_nonlinear_fit.svg",
+    "life_stage_metric_cdf_by_animal": "../../outputs/figures/reviewer_analyses/RA6/life_stage_metric_cdf_by_animal.svg"
   },
   "n_trials": 180718,
   "n_sessions": 564,
@@ -5270,6 +5271,638 @@
       "session_quad_to_spline_p": 0.5493715728141442
     }
   ],
+  "life_stage_bin_summary": [
+    {
+      "Animal_Name": "Fiona",
+      "Life_Stage": "Adult",
+      "n_sessions": 107,
+      "age_min": 6.075290896646132,
+      "age_max": 10.494182067077347,
+      "age_mean": 8.331024071337644
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Life_Stage": "Adolescent",
+      "n_sessions": 45,
+      "age_min": 1.1690622861054072,
+      "age_max": 1.705681040383299,
+      "age_mean": 1.3064415544908359
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Life_Stage": "Adult",
+      "n_sessions": 44,
+      "age_min": 3.9972621492128675,
+      "age_max": 4.219028062970567,
+      "age_mean": 4.122145479435007
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Life_Stage": "Adolescent",
+      "n_sessions": 36,
+      "age_min": 1.226557152635181,
+      "age_max": 1.4483230663928812,
+      "age_mean": 1.333181230511826
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Life_Stage": "Adult",
+      "n_sessions": 46,
+      "age_min": 3.98631074606434,
+      "age_max": 4.219028062970567,
+      "age_mean": 4.116061065976252
+    },
+    {
+      "Animal_Name": "Sunflower",
+      "Life_Stage": "Adult",
+      "n_sessions": 113,
+      "age_min": 2.0698151950718686,
+      "age_max": 5.067761806981521,
+      "age_mean": 3.365545480426184
+    },
+    {
+      "Animal_Name": "Zazu",
+      "Life_Stage": "Adult",
+      "n_sessions": 173,
+      "age_min": 3.0910335386721424,
+      "age_max": 7.507186858316222,
+      "age_mean": 4.922355026448747
+    }
+  ],
+  "life_stage_condition_mix": [
+    {
+      "Animal_Name": "Knuckles",
+      "Life_Stage": "Adolescent",
+      "prob_Condition": "100-0",
+      "n": 2034,
+      "proportion": 0.105
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Life_Stage": "Adolescent",
+      "prob_Condition": "80-20",
+      "n": 16263,
+      "proportion": 0.837
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Life_Stage": "Adolescent",
+      "prob_Condition": "90-10",
+      "n": 1137,
+      "proportion": 0.059
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Life_Stage": "Adult",
+      "prob_Condition": "100-0",
+      "n": 6472,
+      "proportion": 0.273
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Life_Stage": "Adult",
+      "prob_Condition": "80-20",
+      "n": 9085,
+      "proportion": 0.384
+    },
+    {
+      "Animal_Name": "Knuckles",
+      "Life_Stage": "Adult",
+      "prob_Condition": "90-10",
+      "n": 8107,
+      "proportion": 0.343
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Life_Stage": "Adolescent",
+      "prob_Condition": "100-0",
+      "n": 1921,
+      "proportion": 0.135
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Life_Stage": "Adolescent",
+      "prob_Condition": "80-20",
+      "n": 10702,
+      "proportion": 0.751
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Life_Stage": "Adolescent",
+      "prob_Condition": "90-10",
+      "n": 1624,
+      "proportion": 0.114
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Life_Stage": "Adult",
+      "prob_Condition": "100-0",
+      "n": 3646,
+      "proportion": 0.359
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Life_Stage": "Adult",
+      "prob_Condition": "80-20",
+      "n": 3023,
+      "proportion": 0.298
+    },
+    {
+      "Animal_Name": "Sonic",
+      "Life_Stage": "Adult",
+      "prob_Condition": "90-10",
+      "n": 3486,
+      "proportion": 0.343
+    }
+  ],
+  "life_stage_comparison": [
+    {
+      "animal": "Knuckles",
+      "metric": "P_High_Prob",
+      "label": "P(choose high-prob side)",
+      "n_adolescent": 45,
+      "n_adult": 44,
+      "median_adolescent": 0.6875,
+      "median_adult": 0.7198490682954897,
+      "iqr_adolescent": 0.055132475708736695,
+      "iqr_adult": 0.09715905075191045,
+      "u_stat": 702.0,
+      "p": 0.018311738150342878
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Switch_Rate",
+      "label": "P(switch)",
+      "n_adolescent": 45,
+      "n_adult": 44,
+      "median_adolescent": 0.2053388090349076,
+      "median_adult": 0.2147538246136851,
+      "iqr_adolescent": 0.07397346412626546,
+      "iqr_adult": 0.07828233804978149,
+      "u_stat": 852.0,
+      "p": 0.2591769192498916
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Reward_Rate",
+      "label": "P(rewarded)",
+      "n_adolescent": 45,
+      "n_adult": 44,
+      "median_adolescent": 0.6036217303822937,
+      "median_adult": 0.6712316176470587,
+      "iqr_adolescent": 0.04539297900213901,
+      "iqr_adult": 0.1699807826793165,
+      "u_stat": 624.0,
+      "p": 0.002705746660944134
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Win_Stay",
+      "label": "P(stay | previous rewarded)",
+      "n_adolescent": 45,
+      "n_adult": 44,
+      "median_adolescent": 0.8949044585987261,
+      "median_adult": 0.8795507901468166,
+      "iqr_adolescent": 0.06626310184406703,
+      "iqr_adult": 0.07368471192561077,
+      "u_stat": 1139.0,
+      "p": 0.22299386153439427
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Lose_Shift",
+      "label": "P(switch | previous unrewarded)",
+      "n_adolescent": 45,
+      "n_adult": 44,
+      "median_adolescent": 0.35406698564593303,
+      "median_adult": 0.40862173649058897,
+      "iqr_adolescent": 0.1161191749427044,
+      "iqr_adult": 0.050251108934902255,
+      "u_stat": 537.0,
+      "p": 0.00020455538710680176
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Choice_Entropy_Bits",
+      "label": "Choice entropy (bits)",
+      "n_adolescent": 45,
+      "n_adult": 44,
+      "median_adolescent": 0.9944854624834631,
+      "median_adult": 0.974935453990134,
+      "iqr_adolescent": 0.019594873161193127,
+      "iqr_adult": 0.023017228965221626,
+      "u_stat": 1331.0,
+      "p": 0.005203201571039928
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Median_ITI_sec",
+      "label": "Median inter-trial interval (s)",
+      "n_adolescent": 45,
+      "n_adult": 44,
+      "median_adolescent": 3.8165441999998877,
+      "median_adult": 3.000031325004282,
+      "iqr_adolescent": 1.4000209999999278,
+      "iqr_adult": 0.21459200000498102,
+      "u_stat": 1815.0,
+      "p": 1.3245653489470457e-11
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "N_Trials",
+      "label": "Trials per session",
+      "n_adolescent": 45,
+      "n_adult": 44,
+      "median_adolescent": 478.0,
+      "median_adult": 547.5,
+      "iqr_adolescent": 92.0,
+      "iqr_adult": 75.5,
+      "u_stat": 272.0,
+      "p": 3.897097225149222e-09
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Session_Duration_sec",
+      "label": "Session duration (s)",
+      "n_adolescent": 45,
+      "n_adult": 44,
+      "median_adolescent": 3622.1116927999997,
+      "median_adult": 3650.97112415,
+      "iqr_adolescent": 943.9152870999997,
+      "iqr_adult": 1541.5736187000002,
+      "u_stat": 933.0,
+      "p": 0.6429023833717764
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Exploit",
+      "label": "Exploit occupancy",
+      "n_adolescent": 45,
+      "n_adult": 44,
+      "median_adolescent": 0.3821138211382114,
+      "median_adult": 0.45123563776539316,
+      "iqr_adolescent": 0.07042271454036159,
+      "iqr_adult": 0.2104385516728201,
+      "u_stat": 718.0,
+      "p": 0.02588345014666102
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "PC1",
+      "label": "PC1 (demeaned PCA aging axis)",
+      "n_adolescent": 45,
+      "n_adult": 44,
+      "median_adolescent": -0.3667088926739329,
+      "median_adult": 0.6609182696937906,
+      "iqr_adolescent": 1.508977279818882,
+      "iqr_adult": 3.254054793638271,
+      "u_stat": 721.0,
+      "p": 0.027570956480998565
+    },
+    {
+      "animal": "Sonic",
+      "metric": "P_High_Prob",
+      "label": "P(choose high-prob side)",
+      "n_adolescent": 36,
+      "n_adult": 46,
+      "median_adolescent": 0.7152806652806654,
+      "median_adult": 0.7103132297695197,
+      "iqr_adolescent": 0.09100624609902419,
+      "iqr_adult": 0.0903352170562548,
+      "u_stat": 828.5,
+      "p": 1.0
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Switch_Rate",
+      "label": "P(switch)",
+      "n_adolescent": 36,
+      "n_adult": 46,
+      "median_adolescent": 0.17120202394174996,
+      "median_adult": 0.14506615654391836,
+      "iqr_adolescent": 0.046225937611143214,
+      "iqr_adult": 0.04024619206692756,
+      "u_stat": 1114.5,
+      "p": 0.007532365290935929
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Reward_Rate",
+      "label": "P(rewarded)",
+      "n_adolescent": 36,
+      "n_adult": 46,
+      "median_adolescent": 0.6344291338582677,
+      "median_adult": 0.6624397106109325,
+      "iqr_adolescent": 0.0988428456381103,
+      "iqr_adult": 0.1475496136836868,
+      "u_stat": 772.0,
+      "p": 0.6040547997248649
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Win_Stay",
+      "label": "P(stay | previous rewarded)",
+      "n_adolescent": 36,
+      "n_adult": 46,
+      "median_adolescent": 0.9098477146828772,
+      "median_adult": 0.9367137355584083,
+      "iqr_adolescent": 0.043323154379569795,
+      "iqr_adult": 0.0343748108776849,
+      "u_stat": 593.0,
+      "p": 0.028441217350413432
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Lose_Shift",
+      "label": "P(switch | previous unrewarded)",
+      "n_adolescent": 36,
+      "n_adult": 46,
+      "median_adolescent": 0.32951884181392377,
+      "median_adult": 0.30142022562449633,
+      "iqr_adolescent": 0.10462186247458222,
+      "iqr_adult": 0.17735437012317812,
+      "u_stat": 882.5,
+      "p": 0.6138582743549514
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Choice_Entropy_Bits",
+      "label": "Choice entropy (bits)",
+      "n_adolescent": 36,
+      "n_adult": 46,
+      "median_adolescent": 0.946384460942568,
+      "median_adult": 0.9606404151057475,
+      "iqr_adolescent": 0.050319040366157974,
+      "iqr_adult": 0.056334069237073514,
+      "u_stat": 783.0,
+      "p": 0.677558505214463
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Median_ITI_sec",
+      "label": "Median inter-trial interval (s)",
+      "n_adolescent": 36,
+      "n_adult": 46,
+      "median_adolescent": 3.895831524999987,
+      "median_adult": 3.849992499999411,
+      "iqr_adolescent": 1.0381258124972952,
+      "iqr_adult": 1.1041666000061814,
+      "u_stat": 690.0,
+      "p": 0.19887399052314758
+    },
+    {
+      "animal": "Sonic",
+      "metric": "N_Trials",
+      "label": "Trials per session",
+      "n_adolescent": 36,
+      "n_adult": 46,
+      "median_adolescent": 427.0,
+      "median_adult": 226.5,
+      "iqr_adolescent": 168.5,
+      "iqr_adult": 137.75,
+      "u_stat": 1389.0,
+      "p": 1.628524513873972e-07
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Session_Duration_sec",
+      "label": "Session duration (s)",
+      "n_adolescent": 36,
+      "n_adult": 46,
+      "median_adolescent": 3444.456180300005,
+      "median_adult": 3550.402610750015,
+      "iqr_adolescent": 414.55559942499985,
+      "iqr_adult": 1463.8295544499988,
+      "u_stat": 816.0,
+      "p": 0.9144294713978869
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Exploit",
+      "label": "Exploit occupancy",
+      "n_adolescent": 36,
+      "n_adult": 46,
+      "median_adolescent": 0.43705521970219496,
+      "median_adult": 0.4628458440557712,
+      "iqr_adolescent": 0.09243101477180654,
+      "iqr_adult": 0.16154347381757028,
+      "u_stat": 716.0,
+      "p": 0.29748851995013126
+    },
+    {
+      "animal": "Sonic",
+      "metric": "PC1",
+      "label": "PC1 (demeaned PCA aging axis)",
+      "n_adolescent": 36,
+      "n_adult": 46,
+      "median_adolescent": 0.07085406873594333,
+      "median_adult": -0.021504813847541358,
+      "iqr_adolescent": 2.0935414662553518,
+      "iqr_adult": 2.2366042281275638,
+      "u_stat": 833.0,
+      "p": 0.9664613148066111
+    }
+  ],
+  "life_stage_comparison_adjusted": [
+    {
+      "animal": "Knuckles",
+      "metric": "P_High_Prob",
+      "label": "P(choose high-prob side)",
+      "n_sessions": 89,
+      "adj_coef": 0.0069497691573265595,
+      "adj_p": 0.6037403225730699,
+      "note": ""
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Switch_Rate",
+      "label": "P(switch)",
+      "n_sessions": 89,
+      "adj_coef": 0.05351246581674341,
+      "adj_p": 0.0014496376700361068,
+      "note": ""
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Reward_Rate",
+      "label": "P(rewarded)",
+      "n_sessions": 89,
+      "adj_coef": 0.013503926855589685,
+      "adj_p": 0.2606135279199112,
+      "note": ""
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Win_Stay",
+      "label": "P(stay | previous rewarded)",
+      "n_sessions": 89,
+      "adj_coef": -0.03479906872063833,
+      "adj_p": 0.03453351902031057,
+      "note": ""
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Lose_Shift",
+      "label": "P(switch | previous unrewarded)",
+      "n_sessions": 89,
+      "adj_coef": 0.1030757534172273,
+      "adj_p": 0.00013259458340430185,
+      "note": ""
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Choice_Entropy_Bits",
+      "label": "Choice entropy (bits)",
+      "n_sessions": 89,
+      "adj_coef": 0.003182655601240862,
+      "adj_p": 0.8015115294767077,
+      "note": ""
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Median_ITI_sec",
+      "label": "Median inter-trial interval (s)",
+      "n_sessions": 89,
+      "adj_coef": -2.023653357376205,
+      "adj_p": 0.4628037066226517,
+      "note": ""
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "N_Trials",
+      "label": "Trials per session",
+      "n_sessions": 89,
+      "adj_coef": 147.5669728932745,
+      "adj_p": 1.984119453133185e-08,
+      "note": ""
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Session_Duration_sec",
+      "label": "Session duration (s)",
+      "n_sessions": 89,
+      "adj_coef": -105.71357442999019,
+      "adj_p": 0.6236560484922832,
+      "note": ""
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "Exploit",
+      "label": "Exploit occupancy",
+      "n_sessions": 89,
+      "adj_coef": -0.0032602428368897988,
+      "adj_p": 0.8824381334144056,
+      "note": ""
+    },
+    {
+      "animal": "Knuckles",
+      "metric": "PC1",
+      "label": "PC1 (demeaned PCA aging axis)",
+      "n_sessions": 89,
+      "adj_coef": -0.06249170961669498,
+      "adj_p": 0.8664606961145407,
+      "note": ""
+    },
+    {
+      "animal": "Sonic",
+      "metric": "P_High_Prob",
+      "label": "P(choose high-prob side)",
+      "n_sessions": 82,
+      "adj_coef": -0.021648397326944152,
+      "adj_p": 0.23147848027395684,
+      "note": ""
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Switch_Rate",
+      "label": "P(switch)",
+      "n_sessions": 82,
+      "adj_coef": -0.017064832404960706,
+      "adj_p": 0.1385343371574889,
+      "note": ""
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Reward_Rate",
+      "label": "P(rewarded)",
+      "n_sessions": 82,
+      "adj_coef": -0.01895677950399549,
+      "adj_p": 0.25156550232149544,
+      "note": ""
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Win_Stay",
+      "label": "P(stay | previous rewarded)",
+      "n_sessions": 82,
+      "adj_coef": -0.000793968653490535,
+      "adj_p": 0.9535627076055657,
+      "note": ""
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Lose_Shift",
+      "label": "P(switch | previous unrewarded)",
+      "n_sessions": 82,
+      "adj_coef": -0.030823974990924246,
+      "adj_p": 0.13819720384537873,
+      "note": ""
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Choice_Entropy_Bits",
+      "label": "Choice entropy (bits)",
+      "n_sessions": 82,
+      "adj_coef": -0.025391690893910506,
+      "adj_p": 0.20570692662170809,
+      "note": ""
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Median_ITI_sec",
+      "label": "Median inter-trial interval (s)",
+      "n_sessions": 82,
+      "adj_coef": 1.0377550309485435,
+      "adj_p": 0.28668918666811427,
+      "note": ""
+    },
+    {
+      "animal": "Sonic",
+      "metric": "N_Trials",
+      "label": "Trials per session",
+      "n_sessions": 82,
+      "adj_coef": -158.90863894250458,
+      "adj_p": 2.0116304723575574e-07,
+      "note": ""
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Session_Duration_sec",
+      "label": "Session duration (s)",
+      "n_sessions": 82,
+      "adj_coef": -85.60933118710227,
+      "adj_p": 0.6976664928940313,
+      "note": ""
+    },
+    {
+      "animal": "Sonic",
+      "metric": "Exploit",
+      "label": "Exploit occupancy",
+      "n_sessions": 82,
+      "adj_coef": -0.0032197944502564933,
+      "adj_p": 0.8651256385101795,
+      "note": ""
+    },
+    {
+      "animal": "Sonic",
+      "metric": "PC1",
+      "label": "PC1 (demeaned PCA aging axis)",
+      "n_sessions": 82,
+      "adj_coef": -0.5316842237202367,
+      "adj_p": 0.1929508699438719,
+      "note": ""
+    }
+  ],
   "response_manifest": {
     "R6_age_coverage": "Each animal's tested age window (min-max Age_Years across its own sessions): Knuckles 1.17-4.22 yr (89 sessions); Sonic 1.23-4.22 yr (82 sessions); Sunflower 2.07-5.07 yr (113 sessions); Zazu 3.09-7.51 yr (173 sessions); Fiona 6.08-10.49 yr (107 sessions). The cohort forms a staircase of largely non-overlapping windows, not a continuous 0-10+ year sample: no animal was tested before 1.17 yr, and only Fiona was ever tested past 7.51 yr. Any pooled curve shape in a region covered by fewer than 2 animals (shaded in the figures) reflects that one animal, not a cohort pattern.",
     "R6_nonlinear_per_animal": "Within-animal curvature test (metric ~ age + age^2; 30 (animal, metric) tests, 30 estimable given >= 15 sessions and 1.5+ yr span): 11/30 estimable tests show significant curvature (p<0.05): Fiona/P(high-prob) quad=+0.0132 (p=0.036), \u0394AIC=+2.5, vertex=8.16yr; Zazu/P(high-prob) quad=+0.00805 (p=0.031), \u0394AIC=+2.7, vertex=3.96yr; Fiona/Exploit occ. quad=+0.0152 (p=0.045), \u0394AIC=+2.1, vertex=8.22yr; Zazu/Exploit occ. quad=+0.0104 (p=0.030), \u0394AIC=+2.8, vertex=4.04yr; Fiona/Win-stay quad=+0.0178 (p=0.024), \u0394AIC=+3.2, vertex=8.15yr; Zazu/Win-stay quad=+0.0198 (p<0.001), \u0394AIC=+14.1, vertex=5.04yr; Fiona/P(switch) quad=-0.0114 (p=0.008), \u0394AIC=+5.4, vertex=8.30yr; Sonic/P(switch) quad=-0.0574 (p=0.048), \u0394AIC=+2.1, vertex=2.68yr; Zazu/P(switch) quad=-0.0147 (p<0.001), \u0394AIC=+19.1, vertex=5.06yr; Fiona/PC1 (aging axis) quad=+0.313 (p=0.040), \u0394AIC=+2.4, vertex=8.09yr; Zazu/PC1 (aging axis) quad=+0.3 (p=0.002), \u0394AIC=+7.4, vertex=4.47yr With this many comparisons run uncorrected, isolated significant rows are leads, not confirmed findings.",
@@ -5295,6 +5928,7 @@
     "R6_epoch_structure": "Sessions come in discrete testing epochs (new epoch after a gap > 30 days; the between-epoch gaps here are 94-927 days, so the split is threshold-insensitive): Fiona 4 epochs, Knuckles 3 epochs, Sonic 2 epochs, Sunflower 2 epochs, Zazu 4 epochs (15 total; 1 with < 5 sessions excluded from the epoch-level regressions). Within an animal, age is therefore perfectly collinear with cumulative task experience and with anything else that changed between epochs; session-level p-values above are pseudoreplicated relative to this structure.",
     "R6_epoch_level_tests": "Epoch as the unit of replication (epoch means ~ age + C(animal), epochs with >= 5 sessions), unadjusted partial r for age (p) and then with the epoch's condition-mix proportions as covariates: P(high-prob): +0.48 (p=0.156) -> +0.22 (p=0.603), df=8/6; P(rewarded): +0.67 (p=0.033) -> +0.30 (p=0.469), df=8/6; Exploit occ.: +0.60 (p=0.065) -> +0.17 (p=0.689), df=8/6; Win-stay: +0.35 (p=0.328) -> +0.05 (p=0.914), df=8/6; P(switch): -0.33 (p=0.349) -> -0.10 (p=0.821), df=8/6; PC1 (aging axis): +0.53 (p=0.115) -> +0.20 (p=0.634), df=8/6. 1/6 metrics significant unadjusted, 0/6 after adjusting for condition mix.",
     "R6_mixed_model": "Session-level linear mixed model per metric (metric ~ age + C(prob_Condition), animal random intercept + epoch variance component, REML), age coefficient per year +/- SE (p): P(high-prob) +0.009803 +/- 0.0175 (p=0.574); P(rewarded) +0.008245 +/- 0.0119 (p=0.490); Exploit occ. +0.01294 +/- 0.0131 (p=0.321); Win-stay +0.007349 +/- 0.0159 (p=0.644); P(switch) -0.006155 +/- 0.00473 (p=0.193); PC1 (aging axis) +0.2999 +/- 0.502 (p=0.551). 0/6 significant. The epoch variance component is of the same order as the residual (session) variance for every metric (see manifest['mixed_model_age_effects']), confirming that sessions within an epoch are not independent replicates.",
-    "R6_interpretation": "What the age effect is, as established here: in a minority of animals (those with a significant condition-adjusted within-animal trend on the aging axis, listed above) behavior on the reversal task becomes more exploitative and efficient over that animal's own recorded history -- accuracy, reward rate, Exploit occupancy and win-stay rise, switching falls. It is NOT a cohort-level effect: with the animal as the unit, or the epoch as the unit, or in the mixed model, no metric's age effect is significant once condition mix is controlled. Because each animal's sessions fall in 2-5 discrete epochs, within-animal age is inseparable from cumulative task experience and from anything else that changed between epochs; the pattern is exactly a task-mastery signature, so 'improvement with practice' is the more parsimonious reading than 'aging'. No metric shows a decline with age in any animal, including the only animal reaching the colony's conventional 'aged' range (Fiona, to 10.5 yr). Across-animal (n=5) comparisons are descriptive only: age is confounded with animal identity, and Sonic/Knuckles are likely littermates (identical recorded birth date, adjacent facility IDs)."
+    "R6_interpretation": "What the age effect is, as established here: in a minority of animals (those with a significant condition-adjusted within-animal trend on the aging axis, listed above) behavior on the reversal task becomes more exploitative and efficient over that animal's own recorded history -- accuracy, reward rate, Exploit occupancy and win-stay rise, switching falls. It is NOT a cohort-level effect: with the animal as the unit, or the epoch as the unit, or in the mixed model, no metric's age effect is significant once condition mix is controlled. Because each animal's sessions fall in 2-5 discrete epochs, within-animal age is inseparable from cumulative task experience and from anything else that changed between epochs; the pattern is exactly a task-mastery signature, so 'improvement with practice' is the more parsimonious reading than 'aging'. No metric shows a decline with age in any animal, including the only animal reaching the colony's conventional 'aged' range (Fiona, to 10.5 yr). Across-animal (n=5) comparisons are descriptive only: age is confounded with animal identity, and Sonic/Knuckles are likely littermates (identical recorded birth date, adjacent facility IDs).",
+    "R6_life_stage_comparison": "Within-animal Adolescent (age < 2.0yr) vs. Adult session-level comparison, Knuckles and Sonic ONLY (the only 2 of 5 animals with any pre-age-2 sessions; they share an identical recorded birth date and are almost certainly littermates, so these are two SEPARATE within-animal comparisons, not one pooled 'adolescent cohort'). CONFOUND, disclosed not adjusted-away: each animal's own prob_Condition mix shifts sharply between life stages (e.g. Knuckles is 84%% 80-20 as an adolescent vs. 38%% as an adult -- see life_stage_condition_mix); state occupancy/accuracy differ by condition throughout this pipeline, so the RAW comparison below conflates maturation with that mix shift. Raw Mann-Whitney U (unpaired) across 11 metrics: Knuckles/P(choose high-prob side) median 0.688 (adolescent, n=45) vs. 0.72 (adult, n=44), p=0.018; Knuckles/P(switch) median 0.205 (adolescent, n=45) vs. 0.215 (adult, n=44), p=0.259; Knuckles/P(rewarded) median 0.604 (adolescent, n=45) vs. 0.671 (adult, n=44), p=0.003; Knuckles/P(stay | previous rewarded) median 0.895 (adolescent, n=45) vs. 0.88 (adult, n=44), p=0.223; Knuckles/P(switch | previous unrewarded) median 0.354 (adolescent, n=45) vs. 0.409 (adult, n=44), p<0.001; Knuckles/Choice entropy (bits) median 0.994 (adolescent, n=45) vs. 0.975 (adult, n=44), p=0.005; Knuckles/Median inter-trial interval (s) median 3.82 (adolescent, n=45) vs. 3 (adult, n=44), p<0.001; Knuckles/Trials per session median 478 (adolescent, n=45) vs. 548 (adult, n=44), p<0.001; Knuckles/Session duration (s) median 3.62e+03 (adolescent, n=45) vs. 3.65e+03 (adult, n=44), p=0.643; Knuckles/Exploit occupancy median 0.382 (adolescent, n=45) vs. 0.451 (adult, n=44), p=0.026; Knuckles/PC1 (demeaned PCA aging axis) median -0.367 (adolescent, n=45) vs. 0.661 (adult, n=44), p=0.028; Sonic/P(choose high-prob side) median 0.715 (adolescent, n=36) vs. 0.71 (adult, n=46), p=1.000; Sonic/P(switch) median 0.171 (adolescent, n=36) vs. 0.145 (adult, n=46), p=0.008; Sonic/P(rewarded) median 0.634 (adolescent, n=36) vs. 0.662 (adult, n=46), p=0.604; Sonic/P(stay | previous rewarded) median 0.91 (adolescent, n=36) vs. 0.937 (adult, n=46), p=0.028; Sonic/P(switch | previous unrewarded) median 0.33 (adolescent, n=36) vs. 0.301 (adult, n=46), p=0.614; Sonic/Choice entropy (bits) median 0.946 (adolescent, n=36) vs. 0.961 (adult, n=46), p=0.678; Sonic/Median inter-trial interval (s) median 3.9 (adolescent, n=36) vs. 3.85 (adult, n=46), p=0.199; Sonic/Trials per session median 427 (adolescent, n=36) vs. 226 (adult, n=46), p<0.001; Sonic/Session duration (s) median 3.44e+03 (adolescent, n=36) vs. 3.55e+03 (adult, n=46), p=0.914; Sonic/Exploit occupancy median 0.437 (adolescent, n=36) vs. 0.463 (adult, n=46), p=0.297; Sonic/PC1 (demeaned PCA aging axis) median 0.0709 (adolescent, n=36) vs. -0.0215 (adult, n=46), p=0.966. 11/22 raw comparisons significant at p<0.05. CONDITION-ADJUSTED (OLS, prob_Condition as covariate) -- the more honest test: Knuckles/P(choose high-prob side) adj.coef=+0.00695 (p=0.604); Knuckles/P(switch) adj.coef=+0.0535 (p=0.001); Knuckles/P(rewarded) adj.coef=+0.0135 (p=0.261); Knuckles/P(stay | previous rewarded) adj.coef=-0.0348 (p=0.035); Knuckles/P(switch | previous unrewarded) adj.coef=+0.103 (p<0.001); Knuckles/Choice entropy (bits) adj.coef=+0.00318 (p=0.802); Knuckles/Median inter-trial interval (s) adj.coef=-2.02 (p=0.463); Knuckles/Trials per session adj.coef=+148 (p<0.001); Knuckles/Session duration (s) adj.coef=-106 (p=0.624); Knuckles/Exploit occupancy adj.coef=-0.00326 (p=0.882); Knuckles/PC1 (demeaned PCA aging axis) adj.coef=-0.0625 (p=0.866); Sonic/P(choose high-prob side) adj.coef=-0.0216 (p=0.231); Sonic/P(switch) adj.coef=-0.0171 (p=0.139); Sonic/P(rewarded) adj.coef=-0.019 (p=0.252); Sonic/P(stay | previous rewarded) adj.coef=-0.000794 (p=0.954); Sonic/P(switch | previous unrewarded) adj.coef=-0.0308 (p=0.138); Sonic/Choice entropy (bits) adj.coef=-0.0254 (p=0.206); Sonic/Median inter-trial interval (s) adj.coef=+1.04 (p=0.287); Sonic/Trials per session adj.coef=-159 (p<0.001); Sonic/Session duration (s) adj.coef=-85.6 (p=0.698); Sonic/Exploit occupancy adj.coef=-0.00322 (p=0.865); Sonic/PC1 (demeaned PCA aging axis) adj.coef=-0.532 (p=0.193). 5/22 condition-adjusted comparisons remain significant at p<0.05: Knuckles/P(switch); Knuckles/P(stay | previous rewarded); Knuckles/P(switch | previous unrewarded); Knuckles/Trials per session; Sonic/Trials per session"
   }
 }

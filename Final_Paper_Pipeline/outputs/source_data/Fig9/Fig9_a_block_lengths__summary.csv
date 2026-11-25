@@ -1,0 +1,5 @@
+# One row per group: median (dotted line; in the legend), IQR and other summaries of trials per complete block at 80-20; the x axis stops at 150 trials (fraction of longer blocks in the last column)
+group,n_complete_blocks,median,mean,min,max,p95,n_blocks_all,median_blocks_per_session,iqr_low,iqr_high,fraction_of_blocks_longer_than_150_not_drawn
+Marmoset,1679,20.0,20.0,20,20,20.0,1879,18.0,20.0,20.0,0.0
+Mouse (this study),4132,20.0,19.963455953533398,10,30,29.0,4492,25.0,15.0,25.0,0.0
+Mouse (Beron et al.),2144,34.0,47.97434701492537,1,369,141.8499999999999,2462,15.0,14.0,67.0,0.04151119402985075

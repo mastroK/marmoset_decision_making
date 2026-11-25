@@ -344,3 +344,48 @@ def episode_length_by_age_bin(episodes_df, bin_summary_df, session_to_bin_map, a
             bin_summary_df[[animal_col, age_bin_col, "age_mean"]], on=[animal_col, age_bin_col], how="left",
         )
     return summary_df
+
+
+# ---------------------------------------------------------------------------
+# Adolescent-vs-adult addition (user request, 2026-09-22): unlike
+# `assign_age_terciles` above (per-animal RELATIVE bins, always
+# `len(labels)` nearly-equal-count groups regardless of absolute age),
+# this uses one ABSOLUTE age cutoff shared across animals -- the maturity
+# boundary is a real, fixed point in a marmoset's life, not something
+# that should shift depending on which years of an individual animal
+# happen to have been tested. Only meaningful for animals with sessions
+# on both sides of the cutoff: per `age_coverage_by_animal`, that is
+# Knuckles (1.17-4.22yr) and Sonic (1.23-4.22yr) only -- Sunflower/Zazu/
+# Fiona were never tested before age 2, so they cannot contribute an
+# "Adolescent" bin at all. Knuckles and Sonic share an identical recorded
+# birth date (2022-06-09, adjacent facility IDs) -- almost certainly
+# littermates -- so this is reported as two separate within-animal
+# comparisons, never pooled into one n=2 "adolescent cohort" claim.
+# ---------------------------------------------------------------------------
+
+def assign_life_stage_bin(df, maturity_age_years=2.0, session_col="Session_ID", animal_col="Animal_Name",
+                           age_col="Age_Years"):
+    """Split sessions into 'Adolescent' (age < `maturity_age_years`) vs
+    'Adult' (age >= `maturity_age_years`), an ABSOLUTE cutoff shared
+    across animals -- not per-animal terciles. No upper bound on 'Adult':
+    a fixed upper cutoff (e.g. 8yr) has no basis in marmoset biology
+    (captive lifespan runs well past that) and would arbitrarily exclude
+    an older animal's own later sessions from 'Adult' rather than
+    including them, so every session at or above the maturity cutoff
+    counts as Adult regardless of how old.
+
+    Returns (df_with_Life_Stage, bin_summary_df) -- same shape/convention
+    as `assign_age_terciles`.
+    """
+    d = df.copy()
+    d["Life_Stage"] = pd.Categorical(
+        np.where(d[age_col] < maturity_age_years, "Adolescent", "Adult"),
+        categories=["Adolescent", "Adult"], ordered=True,
+    )
+    bin_summary_df = (
+        d.groupby([animal_col, "Life_Stage"], observed=True)
+        .agg(n_sessions=(session_col, "nunique"), age_min=(age_col, "min"), age_max=(age_col, "max"),
+             age_mean=(age_col, "mean"))
+        .reset_index()
+    )
+    return d, bin_summary_df

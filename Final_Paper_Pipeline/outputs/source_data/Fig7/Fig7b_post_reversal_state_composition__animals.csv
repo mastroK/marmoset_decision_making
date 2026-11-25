@@ -1,0 +1,42 @@
+# one row per state x speed x animal: fraction of that animal's post-window trials (canonical K-means label) after fast (F) or slow (S) reversals
+state,Adaptation_Speed,Animal_Name,fraction
+Exploitation,fast,Fiona,0.6660914581535806
+Exploitation,slow,Fiona,0.711096520026264
+Exploitation,fast,Knuckles,0.562262849258365
+Exploitation,slow,Knuckles,0.5618213660245184
+Exploitation,fast,Sonic,0.6710945802337939
+Exploitation,slow,Sonic,0.5178666666666667
+Exploitation,fast,Zazu,0.6795366795366795
+Exploitation,slow,Zazu,0.45647058823529413
+Exploitation,fast,Sunflower,0.5026236881559221
+Exploitation,slow,Sunflower,0.5177882554650665
+Exploration,fast,Fiona,0.21311475409836064
+Exploration,slow,Fiona,0.1608667104399212
+Exploration,fast,Knuckles,0.31390134529147984
+Exploration,slow,Knuckles,0.2980735551663748
+Exploration,fast,Sonic,0.1944739638682253
+Exploration,slow,Sonic,0.2144
+Exploration,fast,Zazu,0.1776061776061776
+Exploration,slow,Zazu,0.26823529411764707
+Exploration,fast,Sunflower,0.3931784107946027
+Exploration,slow,Sunflower,0.3604800685812259
+Left Bias,fast,Fiona,0.09663503019844694
+Left Bias,slow,Fiona,0.08535784635587657
+Left Bias,fast,Knuckles,0.06795446705760608
+Left Bias,slow,Knuckles,0.04868651488616462
+Left Bias,fast,Sonic,0.10573857598299681
+Left Bias,slow,Sonic,0.248
+Left Bias,fast,Zazu,0.05662805662805663
+Left Bias,slow,Zazu,0.03882352941176471
+Left Bias,fast,Sunflower,0.04572713643178411
+Left Bias,slow,Sunflower,0.015859408486926702
+Right Bias,fast,Fiona,0.024158757549611734
+Right Bias,slow,Fiona,0.04267892317793828
+Right Bias,fast,Knuckles,0.055881338392549156
+Right Bias,slow,Knuckles,0.0914185639229422
+Right Bias,fast,Sonic,0.028692879914984058
+Right Bias,slow,Sonic,0.019733333333333332
+Right Bias,fast,Zazu,0.08622908622908623
+Right Bias,slow,Zazu,0.23647058823529413
+Right Bias,fast,Sunflower,0.05847076461769116
+Right Bias,slow,Sunflower,0.10587226746678097

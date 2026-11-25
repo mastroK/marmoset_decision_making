@@ -1,0 +1,131 @@
+{
+  "_stage": "RA18 BIC: Q-learning (alpha, beta) vs Q-learning with choice kernel (alpha, beta, kappa); 80/20, all sessions per animal, reset per session, 50 starts",
+  "submitted_value": "546 +/- 102 (source not reproducible in the rebuilt pipeline)",
+  "fitter": "kernel_models.multistart, model 'single'; plain = kappa bounded to [0, 0]",
+  "bic": "k ln n + 2 NLL, n = animal's trials",
+  "sign": "plain minus kernel; positive favours the choice kernel",
+  "bounds": {
+    "alpha": [
+      0.0001,
+      0.9999
+    ],
+    "beta": [
+      0.001,
+      50.0
+    ],
+    "kappa": [
+      -10.0,
+      10.0
+    ]
+  },
+  "n_starts": 50,
+  "seed": 42,
+  "kernel_fit_equals_SuppFig3": true,
+  "per_animal": [
+    {
+      "animal": "Fiona",
+      "n_trials": 5224,
+      "plain_alpha": 0.5802809079429597,
+      "plain_beta": 2.354076302031344,
+      "plain_nll": 2742.93667963783,
+      "kernel_alpha": 0.5881396266818403,
+      "kernel_beta": 1.4637725584154182,
+      "kernel_kappa": 1.4462024824400492,
+      "kernel_nll": 2018.450393865055,
+      "bic_plain": 5502.995396617573,
+      "bic_kernel": 4062.583843742979,
+      "delta_bic_plain_minus_kernel": 1440.4115528745938,
+      "delta_aic_plain_minus_kernel": 1446.9725715455497,
+      "delta_bic_per_trial": 0.27572962344460067,
+      "plain_n_starts_at_best": 46,
+      "kernel_n_starts_at_best": 31
+    },
+    {
+      "animal": "Knuckles",
+      "n_trials": 11050,
+      "plain_alpha": 0.6881300315402782,
+      "plain_beta": 1.8129622545693516,
+      "plain_nll": 6269.244773100653,
+      "kernel_alpha": 0.6909647255638052,
+      "kernel_beta": 1.228609537128308,
+      "kernel_kappa": 1.0982700836901775,
+      "kernel_nll": 5215.176394143304,
+      "bic_plain": 12557.109917615198,
+      "bic_kernel": 10458.283345407444,
+      "delta_bic_plain_minus_kernel": 2098.826572207754,
+      "delta_aic_plain_minus_kernel": 2106.136757914699,
+      "delta_bic_per_trial": 0.18993905630839403,
+      "plain_n_starts_at_best": 43,
+      "kernel_n_starts_at_best": 32
+    },
+    {
+      "animal": "Sonic",
+      "n_trials": 7171,
+      "plain_alpha": 0.835862654236647,
+      "plain_beta": 1.334683044192142,
+      "plain_nll": 4339.640411991578,
+      "kernel_alpha": 0.8407229958004908,
+      "kernel_beta": 0.8228335174551268,
+      "kernel_kappa": 1.4646832760246715,
+      "kernel_nll": 3098.668940395148,
+      "bic_plain": 8697.03642477092,
+      "bic_kernel": 6223.971281971944,
+      "delta_bic_plain_minus_kernel": 2473.065142798976,
+      "delta_aic_plain_minus_kernel": 2479.9429431928593,
+      "delta_bic_per_trial": 0.34487033088815733,
+      "plain_n_starts_at_best": 36,
+      "kernel_n_starts_at_best": 25
+    },
+    {
+      "animal": "Sunflower",
+      "n_trials": 9924,
+      "plain_alpha": 0.869660022656606,
+      "plain_beta": 1.8619454133314455,
+      "plain_nll": 5267.477881221709,
+      "kernel_alpha": 0.8756654465470776,
+      "kernel_beta": 1.3707107771871774,
+      "kernel_kappa": 0.8253796161861675,
+      "kernel_nll": 4773.970926974571,
+      "bic_plain": 10553.361185133042,
+      "bic_kernel": 9575.549987983577,
+      "delta_bic_plain_minus_kernel": 977.8111971494654,
+      "delta_aic_plain_minus_kernel": 985.0139084942766,
+      "delta_bic_per_trial": 0.09852994731453703,
+      "plain_n_starts_at_best": 47,
+      "kernel_n_starts_at_best": 34
+    },
+    {
+      "animal": "Zazu",
+      "n_trials": 3304,
+      "plain_alpha": 0.6897517419919924,
+      "plain_beta": 1.271706608041827,
+      "plain_nll": 2062.234414235269,
+      "kernel_alpha": 0.6984165014850154,
+      "kernel_beta": 0.7810444144281072,
+      "kernel_kappa": 1.4831027624497535,
+      "kernel_nll": 1454.2002087840347,
+      "bic_plain": 4140.67460673982,
+      "bic_kernel": 2932.709084971992,
+      "delta_bic_plain_minus_kernel": 1207.9655217678278,
+      "delta_aic_plain_minus_kernel": 1214.0684109024687,
+      "delta_bic_per_trial": 0.36560699811374936,
+      "plain_n_starts_at_best": 43,
+      "kernel_n_starts_at_best": 28
+    }
+  ],
+  "summary": {
+    "delta_bic_mean": 1639.6159973597235,
+    "delta_bic_sem": 280.1340721376425,
+    "delta_bic_min": 977.8111971494654,
+    "delta_bic_max": 2473.065142798976,
+    "delta_bic_per_trial_mean": 0.2549351912138877,
+    "delta_bic_per_trial_sem": 0.04972729857652478,
+    "delta_aic_mean": 1646.4269184099708,
+    "delta_aic_sem": 280.20217569554103,
+    "n_animals_kernel_preferred": 5,
+    "n_animals": 5,
+    "one_sample_t_vs_0": 5.852968847552776,
+    "p": 0.004251343389850077,
+    "df": 4
+  }
+}

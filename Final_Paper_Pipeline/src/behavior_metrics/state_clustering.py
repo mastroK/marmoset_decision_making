@@ -4,14 +4,27 @@
 Ported from _source_archive/by_figure/Fig6/07b_KMEANS_Final.ipynb,
 CHUNK 2 (K-Means, lines 4033-4155) and CHUNK 3 (HMM, lines 5964-6175).
 
-Both methods here use the SAME 4-feature set (see config.yaml's
-`state_taxonomy.features`), fixing the REVIEWER_AUDIT.md-documented
-inconsistency where the source's K-Means used
-['Signed_Deviation','Choice_Deviation','Rolling_Accuracy','Rolling_Switch_Rate']
-but its HMM used ['Abs_Deviation','Choice_Deviation','Rolling_Accuracy',
-'Rolling_Switch_Rate'] -- the same absolute-deviation quantity computed
-twice under different names (Abs_Deviation == Choice_Deviation; see
-src/features/state_features.py's docstring), with no signed feature.
+Feature sets (every function takes an explicit `features` list; the
+callers read it from config.yaml): K-Means uses `state_taxonomy.features`
+(['Signed_Deviation','Choice_Deviation','Rolling_Accuracy','Rolling_Switch_Rate']).
+
+HMM (Fig 6 panels d/e, Supp Fig 4c, RA2, RA5). Since 2026-10-16 (evening)
+the published model is `run_categorical_hmm_validation`: a categorical-
+emission HMM on the native lattice levels of the three direction-free
+features `state_taxonomy.hmm.features`
+(['Choice_Deviation','Rolling_Accuracy','Rolling_Switch_Rate']), no signed
+feature, no weighting, no standardization, no jitter. The previous published
+model, `run_hmm_validation` (diagonal Gaussian HMM on
+`state_taxonomy.hmm.gaussian.features` =
+['Abs_Deviation','Choice_Deviation','Rolling_Accuracy','Rolling_Switch_Rate'],
+the source's as-run CHUNK 3 FEATURES_HMM with Abs_Deviation ==
+Choice_Deviation, i.e. the absolute deviation at weight 2 after
+standardization), is kept for the Fig 6 diagnostics
+(`hmm_feature_set_check`, `hmm_principled_alternatives`), which document why
+the Gaussian needs that weighting (lattice collapse) and why the joint
+categorical model does not. The two feature lists were unified (HMM given
+the K-Means list) from 2026-09 until 2026-10-16; that gave the Gaussian HMM a
+one-sided Bias state, see Fig6.json `hmm_feature_set_check`.
 """
 
 import numpy as np
@@ -148,11 +161,38 @@ def run_kmeans_validation(df, target_col, classes, features, train_sessions, tes
     }
 
 
+class _CovarianceFlooredGaussianHMM(hmmlearn.GaussianHMM):
+    """GaussianHMM whose per-state diagonal variances are floored at
+    `covariance_floor` after EVERY M-step. hmmlearn (0.3.x) applies its
+    `min_covar` constructor argument only when initialising `covars_`
+    (``_init``), never inside ``_do_mstep`` -- so raising `min_covar` does
+    not stop EM from shrinking a state's variance onto one quantization
+    level of the 0.2-step rolling features. Diagnostic only (Fig 6
+    `hmm_feature_set_check`, variant `abs_only_covfloor`); the default
+    pipeline fit never uses this class.
+    """
+
+    def __init__(self, *args, covariance_floor=0.0, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.covariance_floor = covariance_floor
+
+    def _do_mstep(self, stats):
+        super()._do_mstep(stats)
+        if self.covariance_floor > 0 and self.covariance_type == "diag":
+            self._covars_ = np.maximum(self._covars_, self.covariance_floor)
+
+
 def run_hmm_validation(df, target_3_col, target_v3_col, features, train_sessions, test_sessions,
-                         n_states, n_trials_drop, n_restarts, seed):
+                         n_states, n_trials_drop, n_restarts, seed, covariance_floor=None):
     """Gaussian-HMM validation, K-Means-initialized emission means, ARI on a
     held-out test split, plus transition matrix / dwell times.
     (lines 6002-6175)
+
+    `covariance_floor` (optional, default None -- unchanged behaviour): a
+    floor on every state's diagonal variance in STANDARDIZED feature units,
+    enforced after each EM M-step via `_CovarianceFlooredGaussianHMM` (and
+    also passed as hmmlearn's init-only `min_covar`). Added for the Fig 6
+    HMM feature-set check only; the pipeline's default fit passes None.
     """
     def _prepare(sessions):
         out = (
@@ -187,19 +227,64 @@ def run_hmm_validation(df, target_3_col, target_v3_col, features, train_sessions
     init_means = km3.cluster_centers_[order_init]
 
     best_model, best_ll = None, -np.inf
+    restart_diagnostics = []
     for restart in range(n_restarts):
         try:
-            model = hmmlearn.GaussianHMM(
-                n_components=n_states, covariance_type="diag", n_iter=200,
-                random_state=seed + restart, verbose=False, init_params="stc", params="stmc",
-            )
+            if covariance_floor is None:
+                model = hmmlearn.GaussianHMM(
+                    n_components=n_states, covariance_type="diag", n_iter=200,
+                    random_state=seed + restart, verbose=False, init_params="stc", params="stmc",
+                )
+            else:
+                model = _CovarianceFlooredGaussianHMM(
+                    n_components=n_states, covariance_type="diag", n_iter=200,
+                    random_state=seed + restart, verbose=False, init_params="stc", params="stmc",
+                    min_covar=covariance_floor, covariance_floor=covariance_floor,
+                )
             model.means_ = init_means.copy()
             model.fit(X_train_fit, lengths=train_lengths)
             ll = model.score(X_train_fit, lengths=train_lengths)
             if ll > best_ll:
                 best_ll, best_model = ll, model
         except ValueError:
+            restart_diagnostics.append({"restart": restart, "fit_failed": True})
             continue
+        # Per-restart diagnostics (additive; reported alongside the selected
+        # model, never used to select it -- selection stays max train
+        # log-likelihood, as above). Added for the Fig 6 HMM feature-set
+        # check (notebooks/Fig6.ipynb, manifest key `hmm_feature_set_check`):
+        # the rolling features are quantized in 0.2 steps (5-trial windows),
+        # so some restarts collapse a state onto one quantization level and
+        # win on likelihood without recovering any Bias trials. Recording
+        # every restart's held-out ARI and Left/Right-Bias recall into the
+        # HMM Bias state makes that visible instead of hidden.
+        map_r = hungarian_match(
+            df_train[target_3_col], model.predict(X_train_fit, lengths=train_lengths), classes_3, n_states
+        )
+        pred_r = pd.Series(model.predict(X_test_fit, lengths=test_lengths)).map(map_r).values
+        true_v3 = df_test[target_v3_col].values
+        # "Bias" for the 3-state target; {"Left Bias", "Right Bias"} when the
+        # target itself is the 4-class label (n_states=4 diagnostic variant).
+        bias_labels = [c for c in classes_3 if "Bias" in c]
+        in_bias = np.isin(pred_r, bias_labels)
+        diag = {
+            "restart": restart,
+            "train_loglik": float(ll),
+            "converged": bool(model.monitor_.converged),
+            "ari_test_3state": float(adjusted_rand_score(df_test[target_3_col], pred_r)),
+            "min_state_variance_standardized": float(min(np.diag(c).min() for c in model.covars_)),
+        }
+        for side in ("Left Bias", "Right Bias"):
+            is_side = true_v3 == side
+            key = side.lower().replace(" ", "_")
+            diag[f"frac_{key}_in_hmm_bias"] = (
+                float((in_bias & is_side).sum() / is_side.sum()) if is_side.sum() else None
+            )
+            if side in classes_3:   # 4-state target: recall into the SAME-side HMM state
+                diag[f"frac_{key}_in_hmm_{key}"] = (
+                    float(((pred_r == side) & is_side).sum() / is_side.sum()) if is_side.sum() else None
+                )
+        restart_diagnostics.append(diag)
 
     train_raw = best_model.predict(X_train_fit, lengths=train_lengths)
     mapping_train = hungarian_match(df_train[target_3_col], train_raw, classes_3, n_states)
@@ -242,6 +327,206 @@ def run_hmm_validation(df, target_3_col, target_v3_col, features, train_sessions
         "state_stickiness": {classes_3[i]: float(stickiness[i]) for i in range(n_states)},
         "mean_dwell_trials": {classes_3[i]: float(mean_dwells[i]) for i in range(n_states)},
         "emission_means": pd.DataFrame(means_orig, index=classes_3, columns=features).round(4).to_dict(orient="index"),
+        "restart_diagnostics": restart_diagnostics,
+        "covariance_floor": covariance_floor,
+        "selected_min_state_variance_standardized": float(min(np.diag(c).min() for c in best_model.covars_)),
+        "df_test_classified": df_test,
+    }
+
+
+def run_categorical_hmm_validation(df, target_3_col, target_v3_col, features, train_sessions, test_sessions,
+                                   n_states, n_trials_drop, n_restarts, seed, emission_prior=2.0,
+                                   max_levels_per_feature=6):
+    """Categorical-emission HMM validation on the NATIVE lattice levels of the
+    rolling features (the pipeline's published Fig 6 / Supp Fig 4c model since
+    2026-10-16; `state_taxonomy.hmm.model = categorical_joint`).
+
+    Why this model: the three direction-free features are 5-trial rolling
+    means, so after the warm-up drop each takes at most six values (0.2 steps).
+    A Gaussian HMM on that lattice can shrink a state onto one grid point and
+    win the max-likelihood restart selection with a ~1e-4 variance and no
+    Bias state (Fig6.json `hmm_feature_set_check`, variant
+    abs_only_manuscript_text); the submitted analysis avoided that by entering
+    the absolute deviation twice (a x2 weighting, `run_hmm_validation` on
+    `state_taxonomy.hmm.gaussian.features`). A categorical likelihood is
+    bounded, so the collapse cannot happen, and a JOINT emission table over
+    the level triple (hmmlearn `CategoricalHMM` on one symbol per trial, the
+    discrete analogue of a full-covariance Gaussian) recovers a two-sided Bias
+    state with no weighting, standardization or jitter; a product of
+    independent per-feature categoricals (the diagonal analogue) does not
+    (Fig6.json `hmm_principled_alternatives`).
+
+    Procedure (identical split / warm-up drop / restarts to
+    `run_hmm_validation`): features are binned to their lattice levels (levels
+    = sorted unique values over train + test, at most `max_levels_per_feature`
+    each) and combined into one joint symbol; emission tables are initialized
+    from the level-triple frequencies within the pipeline's K-Means clusters
+    (the same `KMeans(n_init=20)` on standardized train features, Hungarian-
+    ordered to `target_3_col`, plus one pseudo-count); start and transition
+    probabilities are drawn per restart with `random_state = seed + restart`;
+    the M-step uses a Dirichlet prior `emission_prior` on every emission cell
+    (2.0 = add-one smoothing, so held-out symbols never have zero
+    probability); the restart with the highest training log-likelihood is
+    selected and Hungarian-matched to `target_3_col` on the training set.
+    Returns the same keys as `run_hmm_validation` (with `emission_means` =
+    the expected feature value per state, directly comparable to Gaussian
+    emission means) plus `model`, `emission_prior`, `lattice_levels`,
+    `n_joint_symbols`, `emission_marginals` (per feature, per state, the
+    marginal level distribution) and `emission_joint_table`.
+    """
+    def _prepare(sessions):
+        out = (
+            df.loc[df["Session_ID"].isin(sessions)]
+            .loc[df[target_v3_col] != "Unknown"]
+            .dropna(subset=features + [target_3_col, target_v3_col, "High_Prob_Is_Right"])
+            .sort_values(["Session_ID", "Trial"])
+            .copy().reset_index(drop=True)
+        )
+        out["_tis"] = out.groupby("Session_ID").cumcount()
+        out = out[out["_tis"] >= n_trials_drop].drop("_tis", axis=1).reset_index(drop=True)
+        return out
+
+    df_train = _prepare(train_sessions)
+    df_test = _prepare(test_sessions)
+    train_lengths = df_train.groupby("Session_ID", sort=False).size().values
+    test_lengths = df_test.groupby("Session_ID", sort=False).size().values
+
+    # Native lattice (train + test), verified rather than assumed.
+    levels = {f: np.unique(np.round(np.concatenate([df_train[f].values, df_test[f].values]), 6)) for f in features}
+    for f, lv in levels.items():
+        if len(lv) > max_levels_per_feature:
+            raise ValueError(f"{f} has {len(lv)} distinct values; the categorical HMM expects at most "
+                             f"{max_levels_per_feature} lattice levels per feature")
+    n_levels = [len(levels[f]) for f in features]
+    level_values = [levels[f] for f in features]
+    n_joint = int(np.prod(n_levels))
+
+    def _to_joint_symbol(d):
+        codes = np.column_stack([np.searchsorted(levels[f], np.round(d[f].values, 6)) for f in features]).astype(np.int64)
+        sym = np.zeros(len(d), dtype=np.int64)
+        for j in range(len(n_levels)):
+            sym = sym * n_levels[j] + codes[:, j]
+        return sym[:, None]
+
+    J_train, J_test = _to_joint_symbol(df_train), _to_joint_symbol(df_test)
+    # value of each feature for each joint symbol (for expected values and marginals)
+    joint_level_values = np.array([[level_values[j][(s // int(np.prod(n_levels[j + 1:]))) % n_levels[j]]
+                                    for j in range(len(n_levels))] for s in range(n_joint)])
+
+    # K-Means initialization: same clustering as run_hmm_validation (standardized train features, n_init=20).
+    classes_3 = sorted(df_train[target_3_col].unique())
+    scaler = StandardScaler()
+    X_train = scaler.fit_transform(df_train[features])
+    km3 = KMeans(n_clusters=n_states, random_state=seed, n_init=20)
+    km3.fit(X_train)
+    km3_labels = km3.predict(X_train)
+    mapping_km3 = hungarian_match(df_train[target_3_col], km3_labels, classes_3, n_states)
+    order_init = [k for k, v in sorted(mapping_km3.items(), key=lambda x: classes_3.index(x[1]))]
+    init_emission = np.zeros((n_states, n_joint))
+    for s_idx, cluster in enumerate(order_init):
+        init_emission[s_idx] = np.bincount(J_train[km3_labels == cluster, 0], minlength=n_joint) + 1.0
+    init_emission /= init_emission.sum(axis=1, keepdims=True)
+
+    best_model, best_ll = None, -np.inf
+    restart_diagnostics = []
+    true_v3_test = df_test[target_v3_col].values
+    for restart in range(n_restarts):
+        try:
+            model = hmmlearn.CategoricalHMM(
+                n_components=n_states, n_features=n_joint, n_iter=200, random_state=seed + restart,
+                init_params="st", params="ste", emissionprob_prior=emission_prior,
+            )
+            model.emissionprob_ = init_emission.copy()
+            model.fit(J_train, lengths=train_lengths)
+            ll = model.score(J_train, lengths=train_lengths)
+            if ll > best_ll:
+                best_ll, best_model = ll, model
+        except ValueError:
+            restart_diagnostics.append({"restart": restart, "fit_failed": True})
+            continue
+        map_r = hungarian_match(df_train[target_3_col], model.predict(J_train, lengths=train_lengths), classes_3, n_states)
+        pred_r = pd.Series(model.predict(J_test, lengths=test_lengths)).map(map_r).values
+        in_bias = pred_r == "Bias"
+        n_params = int(sum(model._get_n_fit_scalars_per_param().values()))
+        diag = {
+            "restart": restart,
+            "train_loglik": float(ll),
+            "test_loglik": float(model.score(J_test, lengths=test_lengths)),
+            "bic_train": float(-2 * ll + n_params * np.log(len(J_train))),
+            "n_free_params": n_params,
+            "converged": bool(model.monitor_.converged),
+            "ari_test_3state": float(adjusted_rand_score(df_test[target_3_col], pred_r)),
+        }
+        for side in ("Left Bias", "Right Bias"):
+            is_side = true_v3_test == side
+            diag[f"frac_{side.lower().replace(' ', '_')}_in_hmm_bias"] = (
+                float((in_bias & is_side).sum() / is_side.sum()) if is_side.sum() else None
+            )
+        restart_diagnostics.append(diag)
+
+    train_raw = best_model.predict(J_train, lengths=train_lengths)
+    mapping_train = hungarian_match(df_train[target_3_col], train_raw, classes_3, n_states)
+    df_train = df_train.copy()
+    df_train["HMM_3State"] = pd.Series(train_raw).map(mapping_train).values
+    test_raw = best_model.predict(J_test, lengths=test_lengths)
+    df_test = df_test.copy()
+    df_test["HMM_3State"] = pd.Series(test_raw).map(mapping_train).values
+    for d in (df_train, df_test):
+        d["HMM_4State"] = d.apply(
+            lambda r: (
+                "Left Bias" if r["HMM_3State"] == "Bias" and r["High_Prob_Is_Right"] == 1
+                else "Right Bias" if r["HMM_3State"] == "Bias" and r["High_Prob_Is_Right"] == 0
+                else r["HMM_3State"]
+            ), axis=1,
+        )
+
+    ari_train_3 = float(adjusted_rand_score(df_train[target_3_col], df_train["HMM_3State"]))
+    ari_test_3 = float(adjusted_rand_score(df_test[target_3_col], df_test["HMM_3State"]))
+    ari_test_4 = float(adjusted_rand_score(df_test[target_v3_col], df_test["HMM_4State"]))
+
+    state_order = [k for k, v in sorted(mapping_train.items(), key=lambda x: classes_3.index(x[1]))]
+    trans_mat = best_model.transmat_[np.ix_(state_order, state_order)]
+    stickiness = np.diag(trans_mat)
+    mean_dwells = [1 / max(1 - s, 1e-6) for s in stickiness]
+    emission = best_model.emissionprob_[state_order]                    # (n_states, n_joint), class order
+    expected_values = emission @ joint_level_values                      # (n_states, n_features)
+    marginals = {}
+    for j, f in enumerate(features):
+        marg = np.zeros((n_states, n_levels[j]))
+        for sym in range(n_joint):
+            marg[:, (sym // int(np.prod(n_levels[j + 1:]))) % n_levels[j]] += emission[:, sym]
+        marginals[f] = {classes_3[i]: {str(level_values[j][k]): round(float(marg[i, k]), 5) for k in range(n_levels[j])}
+                        for i in range(n_states)}
+    joint_table = {
+        classes_3[i]: {",".join(str(v) for v in joint_level_values[sym]): round(float(emission[i, sym]), 6) for sym in range(n_joint)}
+        for i in range(n_states)
+    }
+
+    return {
+        "model": "categorical_joint",
+        "emission_prior": float(emission_prior),
+        "classes_3": classes_3,
+        "features": list(features),
+        "lattice_levels": {f: [float(v) for v in lv] for f, lv in levels.items()},
+        "n_joint_symbols": n_joint,
+        "n_train_trials": int(len(df_train)),
+        "n_test_trials": int(len(df_test)),
+        "converged": bool(best_model.monitor_.converged),
+        "train_loglik": float(best_ll),
+        "selected_restart": int(max(range(len(restart_diagnostics)),
+                                    key=lambda i: restart_diagnostics[i].get("train_loglik", -np.inf))),
+        "ari_train_3state": ari_train_3,
+        "ari_test_3state": ari_test_3,
+        "ari_test_4state_posthoc_direction": ari_test_4,
+        "transition_matrix": pd.DataFrame(trans_mat, index=classes_3, columns=classes_3).round(4).to_dict(orient="index"),
+        "state_stickiness": {classes_3[i]: float(stickiness[i]) for i in range(n_states)},
+        "mean_dwell_trials": {classes_3[i]: float(mean_dwells[i]) for i in range(n_states)},
+        "emission_means": pd.DataFrame(expected_values, index=classes_3, columns=features).round(4).to_dict(orient="index"),
+        "emission_means_note": ("expected value of each feature under the state's emission distribution "
+                                "(sum over lattice levels of level x probability); comparable to Gaussian emission means"),
+        "emission_marginals": marginals,
+        "emission_joint_table": joint_table,
+        "restart_diagnostics": restart_diagnostics,
         "df_test_classified": df_test,
     }
 

@@ -1,180 +1,369 @@
 """Panel rendering for Figure 4 (Q-learning model with choice kernel).
 
-Panels a, c, d, e, f are rendered here (panel b is the model-equations box,
-rendered as a markdown cell directly in the notebook -- not a matplotlib
-figure, per the manuscript's own panel b, which is a text/equation box, not
-a data plot).
+Restyled 2026-11-20 to reproduce the SUBMITTED Figure 4 (v11 forSUB page 4,
+ForBernardo/After_Lab_review/Figures_For_Submit_BioRXiv): the source notebook's
+drawing code (_source_archive/by_figure/Fig4/06_Fig3_2ABT_v2_candidate.ipynb, cells
+36 (e), 38 (f), 40 (d), 42 (a), 45 (c)) plus the edits made afterwards in Illustrator
+(lower-case labels, darker block shading, 9 pt type on a/c/d). Every axes is drawn at
+the size measured from the submitted page (config fig4.panel_axes_in, inches) with the
+type sizes measured there (config fig4.panel_fonts), so the panels drop into the
+submitted layout unchanged. The previous drawings are kept at
+outputs/figures/Fig4/_previous_2026-11-20_pipeline_style/.
 
-All panels use the SAME sticky Q-learning + choice-kernel model already
-fitted by q_following_model.fit_sticky_qlearning/compute_qvalues_sticky
-(identical call to Supp Fig 3, same data) -- this module only renders
-already-computed quantities; see src/behavior_metrics/fig4_choice_kernel.py
-for the Fig4-specific derived analyses (action-outcome history, log-odds
-binning, sigmoid/Gaussian-bump fits) and its module docstring for the
-Log_Odds_Left sign-convention finding used throughout these panels.
+Panel b (model-equations box) is drawn by hand in Illustrator: not rendered here.
+
+Only the drawing changed. Every computed value, returned dict and Source Data table is
+as before (fits come from src/behavior_metrics/fig4_choice_kernel.py; see its module
+docstring for the Log_Odds_Left sign convention used throughout).
+
+Content changes kept from the revision (reviewer-driven, drawn in the submitted style):
+* every log-odds axis reads "log-odds (left choice)" (R1-n, R2-14), was "log-odds prediction";
+* a: a representative left/right session (select_representative_lr_session) replaces the
+  submitted top/bottom session, whose 'left' log-odds referred to the bottom target;
+* c: kappa is labelled the choice-kernel weight (R1-M2), each parameter named under its letter;
+* d: the 16 most frequent histories (LLL and RRR included, R1-k), bars = across-animal mean
+  +/- SEM with each animal's mean as a dot (ED-7) instead of all codes with SEM over trials;
+* e: bias and sensitivity bars carry the individual animals (R1-o).
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
-from matplotlib.patches import Patch
+from matplotlib.lines import Line2D
+from scipy.signal import savgol_filter
 
-from .style import clean_axes
+from .style import clean_axes, fixed_axes
+from ..io.source_data import record
 from ..features.history_encoding import sort_animals
 from ..behavior_metrics.fig4_choice_kernel import (
-    select_example_session, high_prob_shading_spans, sigmoid, gaussian_bump,
+    select_representative_lr_session, high_prob_shading_spans, sigmoid, gaussian_bump,
 )
 
+LOGODDS_LABEL = "log-odds (left choice)"
 
-def _tick_params(ax, config):
-    p = config["plotting"]
-    ax.tick_params(axis="both", labelsize=p["fontsize"], length=p["tick_length"])
+
+def _fonts(config, panel):
+    return config["fig4"]["panel_fonts"][panel]
+
+
+def _ticks(ax, config, size):
+    ax.tick_params(axis="both", labelsize=size, length=config["plotting"]["tick_length"])
+
+
+def _bars_with_dots(ax, x_pos, means, sems, dots, config, rng, s, bar_kw, err_capsize=3, jitter=0.15,
+                    dot_alpha=0.8):
+    """Submitted bar style (06, cells 36/45): bar, black SEM error bar, animal dots
+    jittered over the bar. `dots`: list (one per bar) of [(value, colour), ...]."""
+    lw = config["plotting"]["line_width"]
+    ax.bar(x_pos, means, linewidth=lw, zorder=2, **bar_kw)
+    ax.errorbar(x_pos, means, yerr=sems, fmt="none", color="black", linewidth=lw,
+                capsize=err_capsize, capthick=lw, zorder=10)
+    for xi, pts in zip(x_pos, dots):
+        for value, color in pts:
+            ax.scatter(xi + rng.uniform(-jitter, jitter), value, s=s, color=color, alpha=dot_alpha,
+                       edgecolor="black", linewidth=0.5, zorder=5)
 
 
 def plot_example_session(df_q, config, out_path):
-    """Panel a: example session choice-outcome trace with the model's
-    log-odds prediction overlaid, shaded by which side is currently the
-    high-probability choice.
+    """Panel a: example session choice-outcome trace with the model's log-odds of a
+    LEFT choice overlaid, shaded where the left side is the current high-probability
+    choice. Drawn as the submitted panel (06, cell 42 + Illustrator): rewarded filled /
+    unrewarded open dots at +/-3, log-odds line, grey block shading, one-row legend
+    above the axes, the submitted trial window (config fig4.panel_a_trial_window).
 
-    Manuscript legend: "Example session depicting the choice-outcome
-    (Choice: Top/Bottom, Outcome: Rewarded = filled, unrewarded = unfilled)
-    across a subset of trials. Shaded regions indicate that the bottom is
-    the high probability choice. Overlaid is the updated q-values across
-    the session (magenta line)."
+    Revised (first-author decision, 2026-11-19): the Top/Bottom session made
+    "log-odds (left choice)" refer to the bottom target, so the trace ran opposite to
+    the choice rows. The panel now shows a representative LEFT/RIGHT session
+    (fig4_choice_kernel.select_representative_lr_session: closest to the median
+    per-session accuracy and model log-likelihood among left/right sessions with >=
+    max(example_session_min_trials, example_session_n_trials_shown) trials). Left
+    choices are the TOP row and Log_Odds_Left (= logit P(left)) is drawn, so a high
+    trace = top row; shaded = left is the high-probability side.
     """
-    fontsize = config["plotting"]["fontsize"]
-    lw = config["plotting"]["line_width"]
     cfg = config["fig4"]
+    f = _fonts(config, "a")
+    lw = config["plotting"]["line_width"]
 
-    session_id = select_example_session(df_q, min_trials=cfg["example_session_min_trials"])
+    min_trials = max(cfg["example_session_min_trials"], cfg["example_session_n_trials_shown"])
+    session_id, sel_info = select_representative_lr_session(df_q, min_trials=min_trials)
     sdf = df_q[df_q["Session_ID"] == session_id].sort_values("Trial").reset_index(drop=True)
-    sdf = sdf.head(cfg["example_session_n_trials_shown"])
+    sdf = sdf.head(cfg["example_session_n_trials_shown"]).copy()
+    sdf["Chose_Left"] = 1 - sdf["Choice_Binary"]
+    sdf["High_Prob_Is_Left"] = ~sdf["High_Prob_Is_Right"].astype(bool)
     animal = sdf["Animal_Name"].iloc[0]
 
-    fig, ax = plt.subplots(figsize=(6, 2))
+    t0, t1 = cfg["panel_a_trial_window"]
+    wdf = sdf[(sdf["Trial"] >= t0) & (sdf["Trial"] <= t1)].copy()
+
+    w, h = cfg["panel_axes_in"]["a"]
+    fig, ax = fixed_axes(w, h, left=0.6, bottom=0.45, right=0.3, top=0.35)
 
     for start, end in high_prob_shading_spans(sdf):
-        ax.axvspan(start - 0.5, end + 0.5, color="gray", alpha=0.25, linewidth=0, zorder=0)
+        lo, hi = max(start - 0.5, t0), min(end + 0.5, t1)
+        if hi > lo:
+            ax.axvspan(lo, hi, color=cfg["panel_a_shade_color"], linewidth=0, zorder=0)
 
-    y_bottom, y_top = -3.3, 3.3
-    top_choice = sdf[sdf["Choice_Binary"] == 1]
-    bottom_choice = sdf[sdf["Choice_Binary"] == 0]
-    for sub, y in [(top_choice, y_top), (bottom_choice, y_bottom)]:
-        rewarded = sub[sub["Outcome_Binary"] == 1]
-        unrewarded = sub[sub["Outcome_Binary"] == 0]
-        ax.scatter(rewarded["Trial"], [y] * len(rewarded), facecolor="black",
-                   edgecolor="black", s=14, zorder=4)
-        ax.scatter(unrewarded["Trial"], [y] * len(unrewarded), facecolor="none",
-                   edgecolor="black", s=14, zorder=4)
+    line_color = cfg["panel_a_line_color"]
+    ax.plot(wdf["Trial"], wdf["Log_Odds_Left"], "-", color=line_color, linewidth=cfg["panel_a_line_width"],
+            alpha=0.8, zorder=2)
 
-    ax.plot(sdf["Trial"], sdf["Log_Odds_Left"], color="#c2185b", linewidth=lw * 1.5, zorder=5)
+    y_row = cfg["panel_a_row_y"]
+    ms = cfg["panel_a_marker_s"]
+    for chose_left, y in [(1, y_row), (0, -y_row)]:
+        sub = wdf[wdf["Chose_Left"] == chose_left]
+        rew = sub[sub["Outcome_Binary"] == 1]
+        unr = sub[sub["Outcome_Binary"] == 0]
+        ax.scatter(rew["Trial"], [y] * len(rew), s=ms, color="black", edgecolor="black",
+                   linewidth=0.6, zorder=5, clip_on=False)
+        ax.scatter(unr["Trial"], [y] * len(unr), s=ms, color="white", edgecolor="black",
+                   linewidth=0.9, zorder=5, clip_on=False)
+
     ax.axhline(0, color="gray", linestyle="--", linewidth=lw, alpha=0.5, zorder=1)
-
+    ax.set_xlim(t0, t1)
+    ax.set_xticks(np.arange(t0, t1 + 1, 20))
     ax.set_ylim(-4, 4)
-    ax.set_xlabel("Trial Number", fontsize=fontsize + 1)
-    ax.set_ylabel("Log-Odds Prediction\n(Left vs. Right)", fontsize=fontsize + 1)
-    ax.set_title(f"Example Session ({animal}, choice: Top/Bottom)", fontsize=fontsize + 1)
-
-    legend_elements = [
-        plt.Line2D([0], [0], marker="o", color="none", markerfacecolor="black",
-                   markeredgecolor="black", label="Rewarded", markersize=6),
-        plt.Line2D([0], [0], marker="o", color="none", markerfacecolor="none",
-                   markeredgecolor="black", label="Unrewarded", markersize=6),
-        plt.Line2D([0], [0], color="#c2185b", linewidth=lw * 1.5, label="Log-Odds"),
-        Patch(facecolor="gray", alpha=0.25, label="Bottom High-Prob (Block Type)"),
-    ]
-    ax.legend(handles=legend_elements, fontsize=fontsize - 1, frameon=False,
-              loc="upper left", bbox_to_anchor=(1.01, 1.05))
+    ax.set_yticks([-4, -2, 0, 2, 4])
+    ax.set_xlabel("trial number", fontsize=f["label"], labelpad=1)
+    ax.set_ylabel(LOGODDS_LABEL, fontsize=f["label"], labelpad=2)
     clean_axes(ax)
-    _tick_params(ax, config)
-    plt.tight_layout()
+    ax.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
+    _ticks(ax, config, f["tick"])
+
+    handles = [
+        Line2D([0], [0], marker="o", color="w", markerfacecolor="black", markeredgecolor="black",
+               markersize=5, linewidth=0, label="Rewarded"),
+        Line2D([0], [0], marker="o", color="w", markerfacecolor="white", markeredgecolor="black",
+               markeredgewidth=0.9, markersize=5, linewidth=0, label="Unrewarded"),
+        Line2D([0], [0], color=line_color, alpha=0.8, linewidth=cfg["panel_a_line_width"] * 1.6, label="Log-Odds"),
+        Line2D([0], [0], color=cfg["panel_a_shade_color"], linewidth=3, label="Block Type"),
+    ]
+    ax.legend(handles=handles, fontsize=f["legend"], frameon=False, loc="lower right", ncol=4,
+              bbox_to_anchor=(1.04, 0.99), handlelength=1.0, handletextpad=0.35, columnspacing=0.8,
+              borderaxespad=0.0)
+
+    # Source Data (ED-6): the drawn trials of the example session.
+    record(out_path, wdf, suffix="trials",
+           note=f"one row per drawn trial (Trial {t0}-{t1}) of the left/right example session: Chose_Left "
+                "(1 = left, top row; 0 = right, bottom row), Choice_Binary (1 = right, 0 = left), Outcome_Binary "
+                "(1 = rewarded filled, 0 = unrewarded open), Log_Odds_Left (model logit P(left), magenta line), "
+                "High_Prob_Is_Left (True = shaded span)",
+           columns=["Session_ID", "Animal_Name", "Trial", "PhysicalChoice", "Chose_Left", "Choice_Binary",
+                    "Outcome_Binary", "Log_Odds_Left", "High_Prob_Is_Left"])
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
-    return {"session_id": session_id, "animal": animal, "n_trials_shown": int(len(sdf))}
+    return {"session_id": session_id, "animal": animal, "n_trials_shown": int(len(sdf)),
+            "trials_drawn": f"Trial {t0}-{t1} ({len(wdf)} trials; the submitted panel's window) of the "
+                            f"first {len(sdf)} trials",
+            "choice_sides": "Left/Right (top row = left choices; trace = model log-odds of a left choice)",
+            "selection_rule": (
+                "among left/right sessions (every trial's PhysicalChoice is Left* for Choice_Binary 0 and "
+                f"Right* for 1; the 3 Top/Bottom sessions excluded) with >= {min_trials} trials: percentile-"
+                "rank per-session accuracy (fraction of choices of the current high-probability side) and "
+                "per-session mean log-likelihood of the observed choices under the animal's fitted sticky "
+                "Q-learning model; choose the session closest (Euclidean) to the joint median (50th, 50th "
+                "percentile); ties by Session_ID"),
+            "selection": {k: v for k, v in sel_info.items() if k not in ("session_id", "animal")},
+            "replaces": "2022-05-18_20220518_Fiona_Reversal3.1 (Top/Bottom session; 'left' log-odds "
+                        "referred to the bottom target, so the trace ran opposite to the choice rows)"}
 
 
 def plot_params_bar(sticky_params_df, config, out_path):
-    """Panel c: average model parameters (alpha, beta, kappa) with
-    individual animal means overlaid.
-
-    Manuscript legend: "Average of model parameters (grays bars) overlaid
-    with individual animal means (dots) across alpha (learning rate), beta
-    (inverse temperature) and kappa (sticky term)."
-    """
-    fontsize = config["plotting"]["fontsize"]
+    """Panel c: average model parameters (alpha, beta, kappa) as the submitted panel
+    (06, cell 45): light-grey bars (mean) +/- SEM across animals with the individual
+    animal values as dots; y label "weight". Each Greek letter carries its name
+    underneath, kappa as the choice-kernel weight (R1-M2)."""
+    cfg = config["fig4"]
+    f = _fonts(config, "c")
     lw = config["plotting"]["line_width"]
     animal_colors = config["plotting"]["animal_colors"]
-    animal_order = config["plotting"]["animal_order"]
+    animals = sort_animals(sticky_params_df["animal"].unique().tolist(), config["plotting"]["animal_order"])
 
     params = ["alpha", "beta", "kappa"]
-    labels = ["α", "β", "κ"]
+    letters = ["α", "β", "κ"]
+    names = cfg["panel_c_param_names"]
     means = [sticky_params_df[p].mean() for p in params]
     sems = [sticky_params_df[p].sem() for p in params]
-    animals = sort_animals(sticky_params_df["animal"].unique().tolist(), animal_order)
-
-    rng = np.random.default_rng(config["random_seed"])
     x_pos = np.arange(len(params))
 
-    fig, ax = plt.subplots(figsize=(2, 2))
-    ax.bar(x_pos, means, 0.6, color="lightgray", alpha=0.7, edgecolor="black", linewidth=lw)
-    ax.errorbar(x_pos, means, yerr=sems, fmt="none", color="black", linewidth=lw,
-                capsize=3, capthick=lw, zorder=10)
-
-    for i, param in enumerate(params):
-        for animal in animals:
-            value = sticky_params_df.loc[sticky_params_df["animal"] == animal, param].iloc[0]
-            x_jitter = i + rng.uniform(-0.15, 0.15)
-            ax.scatter(x_jitter, value, s=18, color=animal_colors.get(animal, "gray"),
-                       alpha=0.9, edgecolor="black", linewidth=0.5, zorder=5)
-
-    ax.set_xticks(x_pos)
-    ax.set_xticklabels(labels, fontsize=fontsize + 2)
-    ax.set_ylabel("weight", fontsize=fontsize + 1)
-    clean_axes(ax)
-    ax.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
-    _tick_params(ax, config)
-    plt.tight_layout()
-    plt.savefig(out_path, dpi=300, bbox_inches="tight")
-    plt.close(fig)
-
-
-def plot_history_logodds(history_summary, config, out_path):
-    """Panel d: bar plot of the model's log-odds predictions binned by the
-    3-trial action-outcome history (e.g. 'RlR'), sorted ascending.
-
-    Manuscript legend: "Bar plot depicting the log-odds predictions binned
-    by the action-outcome histories"
-    """
-    fontsize = config["plotting"]["fontsize"]
-    lw = config["plotting"]["line_width"]
-
-    x_pos = np.arange(len(history_summary))
-    fig, ax = plt.subplots(figsize=(6, 2))
-    ax.bar(x_pos, history_summary["mean_logodds"], color="black", alpha=0.75,
-           edgecolor="white", linewidth=lw)
-    ax.errorbar(x_pos, history_summary["mean_logodds"], yerr=history_summary["sem"],
-                fmt="none", color="black", linewidth=lw, capsize=2, capthick=lw, zorder=10)
+    rng = np.random.default_rng(config["random_seed"])
+    w, h = cfg["panel_axes_in"]["c"]
+    fig, ax = fixed_axes(w, h, left=0.55, bottom=0.6, right=0.1, top=0.1)
+    dots = [[(sticky_params_df.loc[sticky_params_df["animal"] == a, p].iloc[0], animal_colors.get(a, "gray"))
+             for a in animals] for p in params]
+    _bars_with_dots(ax, x_pos, means, sems, dots, config, rng, s=cfg["dot_s"]["c"],
+                    bar_kw=dict(width=0.6, color="lightgray", alpha=0.5, edgecolor="black"))
     ax.axhline(0, color="gray", linestyle="--", linewidth=lw, alpha=0.5)
 
-    max_labels = 20
-    step = max(1, int(np.ceil(len(x_pos) / max_labels)))
-    tick_idx = x_pos[::step]
-    ax.set_xticks(tick_idx)
-    ax.set_xticklabels(history_summary["Action_Outcome_History"].iloc[::step],
-                       rotation=45, ha="right", fontsize=fontsize - 2)
-    ax.set_ylabel("log-odds prediction", fontsize=fontsize + 1)
+    ax.set_xticks(x_pos)
+    ax.set_xticklabels(letters, fontsize=f["tick"])
+    for xi, name in zip(x_pos, names):
+        ax.annotate(name, xy=(xi, 0), xycoords=("data", "axes fraction"), xytext=(0, -f["tick"] - 6),
+                    textcoords="offset points", ha="center", va="top", fontsize=f["name"], linespacing=1.0)
+    ax.set_ylabel("weight", fontsize=f["label"])
+    ax.set_ylim(0, None)
+    ax.set_yticks([0, 0.5, 1.0, 1.5])
     clean_axes(ax)
     ax.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
-    _tick_params(ax, config)
-    plt.tight_layout()
+    _ticks(ax, config, f["tick"])
+
+    # Source Data (ED-6)
+    record(out_path, sticky_params_df, suffix="animal_params",
+           note="one row per animal (dots): fitted alpha, beta, kappa of the sticky Q-learning model",
+           columns=["animal", "alpha", "beta", "kappa"])
+    record(out_path, pd.DataFrame({"parameter": params, "mean": means, "sem": sems,
+                                   "n_animals": [int(sticky_params_df[p].notna().sum()) for p in params]}),
+           suffix="group_means",
+           note="one row per parameter: across-animal mean (bar) and SEM (error bar)")
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
+
+
+def select_plotted_histories(history_summary, n_plot):
+    """The `n_plot` most frequent history codes: largest pooled trial count
+    `n` (all animals' trials together), ties broken by code name. Returns
+    the codes as a set and a {code: frequency rank (1 = most frequent)}
+    map over ALL codes in `history_summary`."""
+    ranked = history_summary.sort_values(["n", "Action_Outcome_History"],
+                                         ascending=[False, True]).reset_index(drop=True)
+    rank = {c: i + 1 for i, c in enumerate(ranked["Action_Outcome_History"])}
+    return set(ranked["Action_Outcome_History"].head(n_plot)), rank
+
+
+def plot_history_logodds(history_summary, config, out_path, per_animal=None, n_plot=None):
+    """Panel d: the model's log-odds of a left choice for each 3-trial
+    action-outcome history code (e.g. 'RlR'), in the order of
+    `history_summary` (ascending pooled mean), drawn as the submitted panel
+    (06, cell 40): dark bars with black SEM caps, codes as rotated tick labels.
+
+    With `per_animal` (one row per animal x code: Animal_Name,
+    Action_Outcome_History, mean_logodds, n -- computed in the Fig4
+    notebook from the same trials), the bar is the across-animal mean +/- SEM
+    and each animal's mean is drawn as a dot (ED-7; the submitted bar was the
+    mean +/- SEM over trials). Without it, the submitted bars (mean +/- SEM
+    over trials, every code) are drawn.
+
+    `n_plot` (first-author decision, 2026-11-19; per_animal mode only): draw
+    only the `n_plot` most frequent codes (largest pooled trial count across
+    animals, `select_plotted_histories`), still in ascending order of pooled
+    mean log-odds; all codes of `history_summary` stay in the Source Data
+    (flag column `plotted`) and in the returned summary.
+    """
+    cfg = config["fig4"]
+    f = _fonts(config, "d")
+    lw = config["plotting"]["line_width"]
+    all_codes = history_summary["Action_Outcome_History"].tolist()
+    w, h = cfg["panel_axes_in"]["d"]
+    fig, ax = fixed_axes(w, h, left=0.55, bottom=0.45, right=0.1, top=0.1)
+    bar_kw = dict(color="black", alpha=0.7, edgecolor="white", linewidth=lw, zorder=2)
+
+    if per_animal is None:
+        codes = all_codes
+        x_pos = np.arange(len(codes))
+        ax.bar(x_pos, history_summary["mean_logodds"], **bar_kw)
+        ax.errorbar(x_pos, history_summary["mean_logodds"], yerr=history_summary["sem"],
+                    fmt="none", color="black", linewidth=lw, capsize=3, capthick=lw, zorder=10)
+        step = max(1, int(np.ceil(len(x_pos) / 12)))
+        ax.set_xticks(x_pos[::step])
+        ax.set_xticklabels(history_summary["Action_Outcome_History"].iloc[::step],
+                           rotation=45, ha="right", fontsize=f["xtick"])
+        animal_summary = None
+    else:
+        animal_colors = config["plotting"]["animal_colors"]
+        animal_order = config["plotting"]["animal_order"]
+        pa_all = per_animal[per_animal["Action_Outcome_History"].isin(all_codes)]
+        animal_summary = (pa_all.groupby("Action_Outcome_History")["mean_logodds"]
+                          .agg(["mean", "sem", "count"]).reindex(all_codes).reset_index())
+        animal_summary.columns = ["Action_Outcome_History", "animal_mean", "animal_sem", "n_animals"]
+
+        if n_plot is None:
+            n_plot = len(all_codes)
+        plotted, freq_rank = select_plotted_histories(history_summary, n_plot)
+        codes = [c for c in all_codes if c in plotted]          # keeps ascending-mean order
+        x_pos = np.arange(len(codes))
+        code_x = {c: i for i, c in enumerate(codes)}
+        pa = pa_all[pa_all["Action_Outcome_History"].isin(plotted)]
+        summ = animal_summary.set_index("Action_Outcome_History").loc[codes].reset_index()
+
+        ax.bar(x_pos, summ["animal_mean"], **bar_kw)
+        ax.errorbar(x_pos, summ["animal_mean"], yerr=summ["animal_sem"], fmt="none", color="black",
+                    linewidth=lw, capsize=2.5, capthick=lw, zorder=10)
+        rng = np.random.default_rng(config["random_seed"])
+        animals = sort_animals(pa["Animal_Name"].unique().tolist(), animal_order)
+        for animal in animals:
+            ad = pa[pa["Animal_Name"] == animal]
+            x = ad["Action_Outcome_History"].map(code_x).values + rng.uniform(-0.2, 0.2, size=len(ad))
+            ax.scatter(x, ad["mean_logodds"], s=cfg["dot_s"]["d"], color=animal_colors.get(animal, "gray"),
+                       alpha=0.8, edgecolor="black", linewidth=0.3, zorder=5)
+        ax.set_xticks(x_pos)
+        ax.set_xticklabels(codes, rotation=45, ha="right", fontsize=f["xtick"])
+        ax.set_xlim(-0.7, len(codes) - 0.3)
+
+    ax.axhline(0, color="gray", linestyle="--", linewidth=lw, alpha=0.5)
+    ax.set_ylabel(LOGODDS_LABEL, fontsize=f["label"])
+    ax.set_yticks([-2, -1, 0, 1, 2])
+    clean_axes(ax)
+    ax.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
+    ax.tick_params(axis="y", labelsize=f["tick"], length=config["plotting"]["tick_length"])
+    ax.tick_params(axis="x", labelsize=f["xtick"], length=config["plotting"]["tick_length"], pad=1)
+
+    # Source Data (ED-6)
+    if per_animal is None:
+        record(out_path, history_summary.assign(x_position=x_pos),
+               note="one row per 3-trial action-outcome history code (bar, in plotted order): mean log-odds "
+                    "of a left choice (bar height), SEM over trials (error bar), n trials",
+               columns=["x_position", "Action_Outcome_History", "mean_logodds", "sem", "n"])
+    else:
+        sd = history_summary.merge(animal_summary, on="Action_Outcome_History")
+        sd["frequency_rank"] = sd["Action_Outcome_History"].map(freq_rank)
+        sd["plotted"] = sd["Action_Outcome_History"].isin(plotted)
+        sd["x_position"] = sd["Action_Outcome_History"].map(code_x)   # NaN = not plotted
+        record(out_path, sd,
+               note=f"one row per 3-trial action-outcome history code with >= the minimum pooled trial count "
+                    f"(all {len(sd)}), in ascending order of pooled mean log-odds; plotted = True for the "
+                    f"{len(codes)} most frequent codes (largest pooled trial count n across animals; "
+                    f"frequency_rank 1 = most frequent), drawn at x_position. animal_mean / animal_sem / "
+                    f"n_animals = across-animal mean (bar), SEM (error bar) and number of animal means; "
+                    f"mean_logodds / sem / n = pooled-trial mean, SEM and trial count (the manifest values)",
+               columns=["x_position", "plotted", "frequency_rank", "Action_Outcome_History", "animal_mean",
+                        "animal_sem", "n_animals", "mean_logodds", "sem", "n"])
+        order = {c: i for i, c in enumerate(all_codes)}
+        pa_sd = pa_all.assign(plotted=pa_all["Action_Outcome_History"].isin(plotted),
+                              x_position=pa_all["Action_Outcome_History"].map(code_x),
+                              _o=pa_all["Action_Outcome_History"].map(order))
+        record(out_path, pa_sd.sort_values(["_o", "Animal_Name"]), suffix="animals",
+               note="one row per animal x history code (dots; all codes, plotted = True for the codes drawn, at "
+                    "x_position): that animal's mean model log-odds of a left choice over its trials with that "
+                    "history, n trials",
+               columns=["Animal_Name", "Action_Outcome_History", "plotted", "x_position", "mean_logodds", "n"])
+
+    plt.savefig(out_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+    return animal_summary
+
+
+def _curve_axes_style(ax, config, f, ylabel, clip):
+    lw = config["plotting"]["line_width"]
+    ax.axvline(0, color="gray", linestyle="--", linewidth=lw, alpha=0.5)
+    ax.axhline(0.5, color="gray", linestyle="--", linewidth=lw, alpha=0.5)
+    ax.set_xlim(-clip, clip)
+    ax.set_ylim(0, 1)
+    ax.set_yticks(np.arange(0, 1.01, 0.2))
+    ax.set_xlabel(LOGODDS_LABEL, fontsize=f["label"])
+    ax.set_ylabel(ylabel, fontsize=f["label"])
+    ax.legend(fontsize=f["legend"], frameon=False, loc="upper left")
+    clean_axes(ax)
+    ax.grid(axis="both", alpha=0.3, linestyle=":", linewidth=lw)
+    _ticks(ax, config, f["tick"])
 
 
 def plot_psychometric(binned_e, fits_e, config, out_path):
     """Panel e: p(choose left) binned across the log-odds prediction for
-    individual marmosets (dots), sigmoid fits (solid lines), plus a bar plot
-    of the fitted |bias| and sensitivity parameters.
+    individual marmosets (dots), sigmoid fits (solid lines), plus the fitted
+    |bias| and sensitivity parameters as bars (mean +/- SEM across animals)
+    with per-animal dots -- drawn as the submitted panel (06, cell 36).
 
     Manuscript legend: "Probability of choosing the left choice binned
     across the log-odds prediction for individual marmosets (dots) and the
@@ -182,41 +371,33 @@ def plot_psychometric(binned_e, fits_e, config, out_path):
     the average (bars) and individual (dots) values of the bias and
     sensitivity derived from the sigmoid fit parameters."
     """
-    fontsize = config["plotting"]["fontsize"]
+    cfg = config["fig4"]
+    f = _fonts(config, "e")
     lw = config["plotting"]["line_width"]
     animal_colors = config["plotting"]["animal_colors"]
-    animal_order = config["plotting"]["animal_order"]
-    clip = config["fig4"]["logodds_clip"]
+    clip = cfg["logodds_clip"]
 
-    fig = plt.figure(figsize=(4.5, 2), layout="constrained")
-    gs = fig.add_gridspec(1, 2, width_ratios=[2.5, 1], wspace=0.5)
-    ax1 = fig.add_subplot(gs[0])
+    (w1, h), (w2, _) = cfg["panel_axes_in"]["e"], cfg["panel_axes_in"]["e_params"]
+    gap, left, bottom, right, top = cfg["panel_e_gap_in"], 0.55, 0.85, 0.1, 0.1
+    W, H = left + w1 + gap + w2 + right, bottom + h + top
+    fig = plt.figure(figsize=(W, H))
+    ax1 = fig.add_axes([left / W, bottom / H, w1 / W, h / H])
+    ax2 = fig.add_axes([(left + w1 + gap) / W, bottom / H, w2 / W, h / H])
 
-    animals = sort_animals(binned_e["Animal_Name"].unique().tolist(), animal_order)
+    animals = sort_animals(binned_e["Animal_Name"].unique().tolist(), config["plotting"]["animal_order"])
     x_smooth = np.linspace(-clip, clip, 100)
     for animal in animals:
         adata = binned_e[binned_e["Animal_Name"] == animal]
         color = animal_colors.get(animal, "gray")
-        ax1.scatter(adata["bin_center"], adata["mean"], color=color, s=14, alpha=0.7,
-                    edgecolor="black", linewidth=0.4, zorder=4)
+        ax1.scatter(adata["bin_center"], adata["mean"], color=color, s=cfg["dot_s"]["curves"], alpha=0.6,
+                    edgecolor="black", linewidth=0.5, zorder=5, clip_on=False)
         fit_row = fits_e[fits_e["Animal_Name"] == animal]
         if len(fit_row) > 0:
             x0, k = fit_row["bias"].iloc[0], fit_row["sensitivity"].iloc[0]
-            ax1.plot(x_smooth, sigmoid(x_smooth, x0, k), color=color, linewidth=1.5,
-                     alpha=0.85, label=animal, zorder=3)
+            ax1.plot(x_smooth, sigmoid(x_smooth, x0, k), color=color, linewidth=cfg["curve_line_width"],
+                     alpha=0.8, label=animal, zorder=3)
+    _curve_axes_style(ax1, config, f, "p(Choose Left)", clip)
 
-    ax1.axhline(0.5, color="gray", linestyle="--", linewidth=lw, alpha=0.5)
-    ax1.axvline(0, color="gray", linestyle="--", linewidth=lw, alpha=0.5)
-    ax1.set_xlim(-clip, clip)
-    ax1.set_ylim(0, 1)
-    ax1.set_xlabel("log-odds prediction", fontsize=fontsize + 1)
-    ax1.set_ylabel("p(Choose Left)", fontsize=fontsize + 1)
-    ax1.legend(fontsize=fontsize - 2, frameon=False, loc="upper left")
-    clean_axes(ax1)
-    ax1.grid(axis="both", alpha=0.3, linestyle=":", linewidth=lw)
-    _tick_params(ax1, config)
-
-    ax2 = fig.add_subplot(gs[1])
     abs_fits = fits_e.copy()
     abs_fits["bias"] = abs_fits["bias"].abs()
     param_cols = ["bias", "sensitivity"]
@@ -226,65 +407,107 @@ def plot_psychometric(binned_e, fits_e, config, out_path):
     x_pos = np.arange(len(param_cols))
 
     rng = np.random.default_rng(config["random_seed"])
-    ax2.bar(x_pos, means, 0.6, color="lightgray", alpha=0.7, edgecolor="black", linewidth=lw)
-    ax2.errorbar(x_pos, means, yerr=sems, fmt="none", color="black", linewidth=lw,
-                 capsize=3, capthick=lw, zorder=10)
-    for i, param in enumerate(param_cols):
-        for _, row in abs_fits.iterrows():
-            x_jitter = i + rng.uniform(-0.15, 0.15)
-            ax2.scatter(x_jitter, row[param], s=16, color=animal_colors.get(row["Animal_Name"], "gray"),
-                       alpha=0.9, edgecolor="black", linewidth=0.4, zorder=5)
+    dots = [[(row[p], animal_colors.get(row["Animal_Name"], "gray")) for _, row in abs_fits.iterrows()]
+            for p in param_cols]
+    _bars_with_dots(ax2, x_pos, means, sems, dots, config, rng, s=cfg["dot_s"]["curves"],
+                    bar_kw=dict(width=0.6, color="lightgray", alpha=0.5, edgecolor="black"))
+    ax2.axhline(0, color="gray", linestyle="--", linewidth=lw, alpha=0.5)
     ax2.set_xticks(x_pos)
-    ax2.set_xticklabels(param_labels, rotation=45, ha="right", fontsize=fontsize - 1)
-    ax2.set_ylabel("parameter value", fontsize=fontsize)
+    ax2.set_xticklabels(["|bias|", r"sensitivity ($\it{k}$)"], rotation=45, fontsize=f["tick"])
+    for lbl in ax2.get_xticklabels():   # italic k in Arial (resolved at savefig, rc_context below)
+        lbl.get_fontproperties().set_math_fontfamily("custom")
+    ax2.set_xlim(-0.5, 1.5)
+    ax2.set_ylim(0, None)
+    ax2.set_ylabel("parameter value", fontsize=f["label"], labelpad=2)
     clean_axes(ax2)
     ax2.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
-    _tick_params(ax2, config)
+    _ticks(ax2, config, f["tick"])
 
-    plt.savefig(out_path, dpi=300, bbox_inches="tight")
+    # Source Data (ED-6)
+    record(out_path, binned_e, suffix="binned",
+           note="left panel, one row per animal x log-odds bin (dots): bin_center, mean = p(choose left), "
+                "sem, n trials",
+           columns=["Animal_Name", "bin_center", "mean", "sem", "n"])
+    record(out_path, fits_e.assign(abs_bias=fits_e["bias"].abs()), suffix="fit_params",
+           note="one row per animal: sigmoid fit parameters (bias = x0, sensitivity = k) drawn as the "
+                "solid curves (left) and as dots of |bias| and sensitivity (right); n_bins fitted",
+           columns=["Animal_Name", "bias", "abs_bias", "sensitivity", "n_bins"])
+    record(out_path, pd.DataFrame({"parameter": param_labels, "mean": means, "sem": sems,
+                                   "n_animals": [int(abs_fits[p].notna().sum()) for p in param_cols]}),
+           suffix="param_means",
+           note="right panel, one row per parameter: across-animal mean (bar) and SEM (error bar)")
+
+    with plt.rc_context({"mathtext.fontset": "custom", "mathtext.it": "Arial:italic", "mathtext.rm": "Arial"}):
+        plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
+def _savgol_curve(y, window, polyorder):
+    """The submitted panel's line (06, cell 38): Savitzky-Golay smoothing of the
+    binned points, window min(window, n) made odd, as that cell computed it."""
+    n = len(y)
+    wl = min(window, n - 1 if n % 2 == 0 else n)
+    return savgol_filter(np.asarray(y, dtype=float), window_length=wl, polyorder=polyorder)
+
+
 def plot_switch_curve(binned_f, fits_f, config, out_path):
-    """Panel f: p(switch) binned across the log-odds prediction for
-    individual marmosets (dots) and curve fits across values (solid lines).
+    """Panel f: p(switch) binned across the log-odds prediction for individual
+    marmosets (dots) with one line per animal, drawn as the submitted panel.
 
-    Manuscript legend: "Probability of switching binned across the log-odds
-    prediction for individual marmosets (dots) and the sigmoid function fits
-    across values (solid lines)" -- see fig4_choice_kernel.gaussian_bump's
-    docstring for why a symmetric Gaussian bump (not a literal monotonic
-    logistic) is fit here, given the empirically inverted-U shape.
+    The submitted lines were NOT curve fits: the source cell (06, cell 38) drew a
+    Savitzky-Golay smoothing (window 5, order 2) of each animal's binned points.
+    config fig4.panel_f_line selects the line: "savgol" (submitted, default) or
+    "gaussian_bump" (the Gaussian-bump fit of fig4_choice_kernel, which is fitted
+    and reported in the values manifest either way; see gaussian_bump's docstring).
     """
-    fontsize = config["plotting"]["fontsize"]
-    lw = config["plotting"]["line_width"]
+    cfg = config["fig4"]
+    f = _fonts(config, "f")
     animal_colors = config["plotting"]["animal_colors"]
-    animal_order = config["plotting"]["animal_order"]
-    clip = config["fig4"]["logodds_clip"]
+    clip = cfg["logodds_clip"]
+    mode = cfg["panel_f_line"]
+    window, polyorder = cfg["panel_f_savgol"]
 
-    fig, ax = plt.subplots(figsize=(3, 2))
-    animals = sort_animals(binned_f["Animal_Name"].unique().tolist(), animal_order)
+    w, h = cfg["panel_axes_in"]["f"]
+    fig, ax = fixed_axes(w, h, left=0.55, bottom=0.5, right=0.1, top=0.1)
+    animals = sort_animals(binned_f["Animal_Name"].unique().tolist(), config["plotting"]["animal_order"])
     x_smooth = np.linspace(-clip, clip, 100)
+    smoothed_rows = []
     for animal in animals:
-        adata = binned_f[binned_f["Animal_Name"] == animal]
+        adata = binned_f[binned_f["Animal_Name"] == animal].sort_values("bin_center")
         color = animal_colors.get(animal, "gray")
-        ax.scatter(adata["bin_center"], adata["mean"], color=color, s=14, alpha=0.7,
-                   edgecolor="black", linewidth=0.4, zorder=4)
-        fit_row = fits_f[fits_f["Animal_Name"] == animal]
-        if len(fit_row) > 0:
-            x0, sigma, amp, base = (fit_row["peak_center"].iloc[0], fit_row["width"].iloc[0],
-                                     fit_row["amplitude"].iloc[0], fit_row["baseline"].iloc[0])
-            ax.plot(x_smooth, gaussian_bump(x_smooth, x0, sigma, amp, base), color=color,
-                    linewidth=1.5, alpha=0.85, label=animal, zorder=3)
+        ax.scatter(adata["bin_center"], adata["mean"], color=color, s=cfg["dot_s"]["curves"], alpha=0.6,
+                   edgecolor="black", linewidth=0.5, zorder=5, clip_on=False)
+        if mode == "savgol":
+            if len(adata) >= window:
+                ys = _savgol_curve(adata["mean"], window, polyorder)
+                ax.plot(adata["bin_center"], ys, color=color, linewidth=cfg["curve_line_width"], alpha=0.8,
+                        label=animal, zorder=3)
+                smoothed_rows.append(pd.DataFrame({"Animal_Name": animal, "bin_center": adata["bin_center"].values,
+                                                   "mean": adata["mean"].values, "smoothed": ys}))
+        else:
+            fit_row = fits_f[fits_f["Animal_Name"] == animal]
+            if len(fit_row) > 0:
+                x0, sigma, amp, base = (fit_row["peak_center"].iloc[0], fit_row["width"].iloc[0],
+                                        fit_row["amplitude"].iloc[0], fit_row["baseline"].iloc[0])
+                ax.plot(x_smooth, gaussian_bump(x_smooth, x0, sigma, amp, base), color=color,
+                        linewidth=cfg["curve_line_width"], alpha=0.8, label=animal, zorder=3)
+    _curve_axes_style(ax, config, f, "p(switch)", clip)
 
-    ax.axvline(0, color="gray", linestyle="--", linewidth=lw, alpha=0.5)
-    ax.set_xlim(-clip, clip)
-    ax.set_ylim(0, 1)
-    ax.set_xlabel("log-odds prediction", fontsize=fontsize + 1)
-    ax.set_ylabel("p(switch)", fontsize=fontsize + 1)
-    ax.legend(fontsize=fontsize - 2, frameon=False, loc="upper right")
-    clean_axes(ax)
-    ax.grid(axis="both", alpha=0.3, linestyle=":", linewidth=lw)
-    _tick_params(ax, config)
-    plt.tight_layout()
+    # Source Data (ED-6)
+    record(out_path, binned_f, suffix="binned",
+           note="one row per animal x log-odds bin (dots): bin_center, mean = p(switch), sem, n trials",
+           columns=["Animal_Name", "bin_center", "mean", "sem", "n"])
+    drawn = "drawn as the solid curves" if mode != "savgol" else "fitted, not drawn (values manifest)"
+    record(out_path, fits_f, suffix="fit_params",
+           note="one row per animal: Gaussian-bump fit parameters (peak_center, width, amplitude, "
+                f"baseline), {drawn}; n_bins fitted",
+           columns=["Animal_Name", "peak_center", "width", "amplitude", "baseline", "n_bins"])
+    if smoothed_rows:
+        record(out_path, pd.concat(smoothed_rows, ignore_index=True), suffix="lines",
+               note=f"one row per animal x log-odds bin: the solid line = Savitzky-Golay smoothing (window "
+                    f"{window}, polynomial order {polyorder}) of that animal's binned p(switch), as in the "
+                    f"submitted panel's source code",
+               columns=["Animal_Name", "bin_center", "mean", "smoothed"])
+
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

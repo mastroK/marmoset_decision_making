@@ -27,11 +27,15 @@ MODEL_LABELS = {
 }
 # Matches the source's own model_colors dict (SYSTEMATIC MODEL COMPARISON
 # cell) and the manuscript's own panel a-e coloring (blue/red/green/orange).
+# Okabe-Ito colours, distinguishable under the common colour-vision
+# deficiencies (editorial request ED-4); the submission used blue / red /
+# green / orange, which put the choice-kernel (red) and forgetting (green)
+# models in a red-green pair.
 MODEL_COLORS = {
-    "pure": "#3498db",
-    "sticky": "#e74c3c",
-    "forgetting": "#2ecc71",
-    "adaptive_forgetting": "#f39c12",
+    "pure": "#0072B2",
+    "sticky": "#D55E00",
+    "forgetting": "#009E73",
+    "adaptive_forgetting": "#E69F00",
 }
 
 

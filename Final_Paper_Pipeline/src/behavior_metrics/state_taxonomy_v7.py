@@ -291,6 +291,66 @@ def violation_vs_qdiff_by_state(df_valid, states, n_bins=10):
     return out
 
 
+def violation_slope_by_animal(df_valid, states, animal_col="Animal_Name"):
+    """Fig 7g with the ANIMAL as the unit of analysis.
+
+    For each animal and state, the slope of trial-level violation (1 -
+    Chose_Higher_Q) on |Q_right - Q_left| is estimated by least squares
+    within that animal. Across animals: mean +/- SEM slope per state, a
+    one-sample t-test and exact Wilcoxon test against zero, and a paired
+    t-test and Wilcoxon test between the two states. A linear mixed model
+    on all trials (violation ~ |dQ| * state, random intercept and |dQ| slope
+    per animal) is reported as a sensitivity check. Replaces the pooled-trial
+    regression p values, which treated ~10,000 trials from five animals as
+    independent.
+    """
+    from scipy import stats as st
+    d = df_valid[df_valid["Behavioral_State"].isin(states)].copy()
+    d["Violation"] = 1.0 - d["Chose_Higher_Q"]
+    d["Abs_Q_Diff"] = d["Q_diff"].abs()
+    rows = []
+    for (animal, state), g in d.groupby([animal_col, "Behavioral_State"]):
+        if len(g) < 10 or g["Abs_Q_Diff"].nunique() < 3:
+            continue
+        lr = st.linregress(g["Abs_Q_Diff"], g["Violation"])
+        rows.append({"animal": animal, "state": state, "slope": float(lr.slope), "intercept": float(lr.intercept),
+                     "se": float(lr.stderr), "n_trials": int(len(g))})
+    per = pd.DataFrame(rows)
+    out = {"per_animal": per.to_dict("records"), "by_state": {}}
+    for state in states:
+        v = per.loc[per.state == state, "slope"]
+        if len(v) < 2:
+            continue
+        t = st.ttest_1samp(v, 0.0)
+        w = st.wilcoxon(v, alternative="two-sided", method="exact")
+        out["by_state"][state] = {"n_animals": int(len(v)), "mean_slope": float(v.mean()), "sem_slope": float(v.sem()),
+                                  "n_negative": int((v < 0).sum()), "t_vs_0": float(t.statistic), "p_t_vs_0": float(t.pvalue),
+                                  "df": int(len(v) - 1), "wilcoxon_p_vs_0": float(w.pvalue)}
+    if len(states) == 2:
+        wide = per.pivot(index="animal", columns="state", values="slope").dropna()
+        a, b = states
+        t = st.ttest_rel(wide[a], wide[b]); w = st.wilcoxon(wide[a], wide[b], alternative="two-sided", method="exact")
+        out["difference"] = {"states": list(states), "n_animals": int(len(wide)),
+                             "mean_difference": float((wide[a] - wide[b]).mean()), "sem_difference": float((wide[a] - wide[b]).sem()),
+                             "n_animals_first_steeper": int((wide[a] < wide[b]).sum()),
+                             "paired_t": float(t.statistic), "paired_t_p": float(t.pvalue), "df": int(len(wide) - 1),
+                             "wilcoxon_p": float(w.pvalue)}
+        try:
+            import statsmodels.formula.api as smf
+            dd = d[[animal_col, "Behavioral_State", "Violation", "Abs_Q_Diff"]].dropna().copy()
+            dd["is_b"] = (dd["Behavioral_State"] == b).astype(float)
+            m = smf.mixedlm("Violation ~ Abs_Q_Diff * is_b", dd, groups=dd[animal_col], re_formula="~Abs_Q_Diff").fit(reml=True)
+            out["mixed_model"] = {"slope_first_state": float(m.params["Abs_Q_Diff"]), "slope_first_state_p": float(m.pvalues["Abs_Q_Diff"]),
+                                  "slope_difference_second_minus_first": float(m.params["Abs_Q_Diff:is_b"]),
+                                  "slope_difference_p": float(m.pvalues["Abs_Q_Diff:is_b"]),
+                                  "slope_second_state": float(m.params["Abs_Q_Diff"] + m.params["Abs_Q_Diff:is_b"]),
+                                  "n_trials": int(len(dd)), "converged": bool(m.converged),
+                                  "spec": f"Violation ~ |dQ| * state + (1 + |dQ| | animal), first state = {a}, REML"}
+        except Exception as e:
+            out["mixed_model"] = {"error": repr(e)}
+    return out
+
+
 def pooled_transition_matrix(df, states):
     """Fig 7 panel d / Fig 8's transition-probability inputs. Trial-to-trial
     state transition probability matrix, computed from ALL consecutive

@@ -1,0 +1,11 @@
+# One row per (mouse data set, marmoset-model label, mouse-model label): trials and row fraction; ARI and % same label over all labelled trials
+mouse_data_set,marmoset_model_label,mouse_model_label,n_trials,row_fraction,ari,pct_same_label
+Mouse (Beron),Exploitation,Exploitation,82093,0.9540816326530612,0.8414852809046356,92.63348601900596
+Mouse (Beron),Exploitation,Exploration,3951,0.04591836734693878,0.8414852809046356,92.63348601900596
+Mouse (Beron),Exploitation,Bias,0,0.0,0.8414852809046356,92.63348601900596
+Mouse (Beron),Exploration,Exploitation,0,0.0,0.8414852809046356,92.63348601900596
+Mouse (Beron),Exploration,Exploration,11024,1.0,0.8414852809046356,92.63348601900596
+Mouse (Beron),Exploration,Bias,0,0.0,0.8414852809046356,92.63348601900596
+Mouse (Beron),Bias,Exploitation,371,0.0185983557248847,0.8414852809046356,92.63348601900596
+Mouse (Beron),Bias,Exploration,4298,0.2154601965109284,0.8414852809046356,92.63348601900596
+Mouse (Beron),Bias,Bias,15279,0.7659414477641869,0.8414852809046356,92.63348601900596

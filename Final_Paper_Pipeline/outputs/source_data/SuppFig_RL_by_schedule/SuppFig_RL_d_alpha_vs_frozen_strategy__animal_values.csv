@@ -1,0 +1,71 @@
+# One row per (panel, phase/schedule, animal): the animal's fitted learning rate (as in panel a) and the mean over 30 simulations of the learning rate refitted to its frozen choice strategy (fitted at 80/20 for marmosets, at baseline 80/20 for mice) simulated on its own sessions at that schedule (RA16)
+panel,phase,Animal_Name,alpha_animal,alpha_frozen_strategy_refit,at_fit_bound
+marmoset,100-0,Fiona,0.9999,0.9686287132898437,True
+marmoset,90-10,Fiona,0.7223170951797012,0.8009022772697051,False
+marmoset,80-20,Fiona,0.7267796667357922,0.736745851481103,False
+marmoset,100-0,Knuckles,0.9999,0.9205171447567486,True
+marmoset,90-10,Knuckles,0.8212240913645319,0.756335547727564,False
+marmoset,80-20,Knuckles,0.6635018366382348,0.6944028286657528,False
+marmoset,100-0,Sonic,0.9999,0.9520149919611025,True
+marmoset,90-10,Sonic,0.9540795445682231,0.8304507434484407,False
+marmoset,80-20,Sonic,0.8174694151983547,0.757481903927246,False
+marmoset,100-0,Sunflower,0.9999,0.9999,True
+marmoset,90-10,Sunflower,0.9999,0.9388211303509549,True
+marmoset,80-20,Sunflower,0.9230782345385584,0.8842659422785133,False
+marmoset,100-0,Zazu,0.9999,0.9744896673014911,True
+marmoset,90-10,Zazu,0.8704055380496659,0.8191010602811377,False
+marmoset,80-20,Zazu,0.8004218918495115,0.7561049918322873,False
+"mouse (this study), 90/10 group",baseline,PT10N,0.7490282002162891,0.789771313294333,False
+"mouse (this study), 90/10 group",switch,PT10N,0.8618732688288412,0.8148632280994831,False
+"mouse (this study), 90/10 group",return,PT10N,0.8921609528395066,0.7866613754574171,False
+"mouse (this study), 90/10 group",baseline,PT10R,0.8613719199630309,0.7663201742532251,False
+"mouse (this study), 90/10 group",switch,PT10R,0.9302258289976277,0.8274249997663521,False
+"mouse (this study), 90/10 group",return,PT10R,0.9550350264455199,0.7661290558129603,False
+"mouse (this study), 90/10 group",baseline,PT11L,0.6395453176073977,0.8078847741025672,False
+"mouse (this study), 90/10 group",switch,PT11L,0.8389253665702138,0.8986922480255493,False
+"mouse (this study), 90/10 group",return,PT11L,0.8430136399814561,0.7957555366883856,False
+"mouse (this study), 90/10 group",baseline,PT1L,0.7472168634912982,0.7253004634959124,False
+"mouse (this study), 90/10 group",switch,PT1L,0.8126640726611334,0.7714263727185221,False
+"mouse (this study), 90/10 group",return,PT1L,0.9670366109933526,0.7213165858237549,False
+"mouse (this study), 90/10 group",baseline,PT1N,0.9999,0.7516922510496696,True
+"mouse (this study), 90/10 group",switch,PT1N,0.9061367526732638,0.8218562124081104,False
+"mouse (this study), 90/10 group",return,PT1N,0.7460002065688873,0.7566465371002826,False
+"mouse (this study), 90/10 group",baseline,PT7N,0.9521365796924538,0.8546872807661725,False
+"mouse (this study), 90/10 group",switch,PT7N,0.8785278441908623,0.9342002347887466,False
+"mouse (this study), 90/10 group",return,PT7N,0.7881932413645214,0.8781406119864862,False
+"mouse (this study), 90/10 group",baseline,PT7R,0.7251458328644357,0.7422108293975033,False
+"mouse (this study), 90/10 group",switch,PT7R,0.7444205630228425,0.7828999132428114,False
+"mouse (this study), 90/10 group",return,PT7R,0.6800787629365665,0.7369955942345315,False
+"mouse (this study), 90/10 group",baseline,PT8L,0.8953005749642083,0.8453056740304367,False
+"mouse (this study), 90/10 group",switch,PT8L,0.8911629028296009,0.8863165027516874,False
+"mouse (this study), 90/10 group",return,PT8L,0.9487813852181604,0.8525526943716607,False
+"mouse (this study), 90/10 group",baseline,PT9N,0.8544963871087213,0.8284104567705619,False
+"mouse (this study), 90/10 group",switch,PT9N,0.9292961756804122,0.8632337899175601,False
+"mouse (this study), 90/10 group",return,PT9N,0.7670067450495986,0.8296837242696626,False
+"mouse (this study), 70/30 group",baseline,PT10L,0.9497556626348536,0.9297118436216603,False
+"mouse (this study), 70/30 group",switch,PT10L,0.8820982665541879,0.8924680964538663,False
+"mouse (this study), 70/30 group",return,PT10L,0.8378957528608669,0.9156902862363261,False
+"mouse (this study), 70/30 group",baseline,PT11N,0.8962408116795842,0.8264689323024041,False
+"mouse (this study), 70/30 group",switch,PT11N,0.7949507733258574,0.784754383965666,False
+"mouse (this study), 70/30 group",return,PT11N,0.7959773942721294,0.810961826067032,False
+"mouse (this study), 70/30 group",baseline,PT11R,0.9862577861907588,0.8860838925645779,False
+"mouse (this study), 70/30 group",switch,PT11R,0.6661161422561156,0.8744211858385732,False
+"mouse (this study), 70/30 group",return,PT11R,0.8309767121337308,0.8746855164047616,False
+"mouse (this study), 70/30 group",baseline,PT1R,0.9999,0.7471014944175697,True
+"mouse (this study), 70/30 group",switch,PT1R,0.9371971587032142,0.6617926685604503,False
+"mouse (this study), 70/30 group",return,PT1R,0.8925932037358589,0.7243304971573197,False
+"mouse (this study), 70/30 group",baseline,PT7L,0.8678225686589275,0.7906064860372359,False
+"mouse (this study), 70/30 group",switch,PT7L,0.7362099404432048,0.7521997353438441,False
+"mouse (this study), 70/30 group",return,PT7L,0.807027511131819,0.8019539915610803,False
+"mouse (this study), 70/30 group",baseline,PT8N,0.8646997745735573,0.8061776180551462,False
+"mouse (this study), 70/30 group",switch,PT8N,0.80691551294171,0.7774944763833349,False
+"mouse (this study), 70/30 group",return,PT8N,0.9473770251606006,0.8176570131749882,False
+"mouse (this study), 70/30 group",baseline,PT8R,0.8780513480547217,0.851435414213893,False
+"mouse (this study), 70/30 group",switch,PT8R,0.7536641174267689,0.8364935812325207,False
+"mouse (this study), 70/30 group",return,PT8R,0.8015029450241069,0.8781458820393392,False
+"mouse (this study), 70/30 group",baseline,PT9L,0.8277431999256643,0.7978628693718479,False
+"mouse (this study), 70/30 group",switch,PT9L,0.7733979719006049,0.7571005370461753,False
+"mouse (this study), 70/30 group",return,PT9L,0.8107228282144537,0.7930950351894169,False
+"mouse (this study), 70/30 group",baseline,PT9R,0.9907495228224805,0.9513131410750066,False
+"mouse (this study), 70/30 group",switch,PT9R,0.93539294433832,0.9164495181901795,False
+"mouse (this study), 70/30 group",return,PT9R,0.9999,0.9476918831530566,True

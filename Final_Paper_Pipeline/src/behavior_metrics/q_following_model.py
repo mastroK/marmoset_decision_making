@@ -9,6 +9,7 @@ model variant (line 544, commented "DO NOT USE ... NO LONGER USING THIS
 BECAUSE IT LEADS TO AN UNINTERPRETABLE TAU") -- not ported.
 """
 
+import math
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
@@ -75,58 +76,111 @@ def prepare_2abt_dataframe(df, task_type, prob_condition):
     return df_filtered
 
 
-def _qlearn_sticky_nll(params, choices, rewards):
+def _session_starts(session_ids):
+    """Boolean list, True on the first trial of each session in an already
+    ordered sequence of Session_ID values (consecutive equal IDs = one
+    session; a session repeated by bootstrap resampling must be passed as
+    distinct consecutive blocks, see `_block_starts`)."""
+    out, prev = [], object()
+    for sid in session_ids:
+        out.append(sid != prev)
+        prev = sid
+    return out
+
+
+def _block_starts(lengths):
+    """Session-start flags for a concatenation of blocks of the given lengths."""
+    out = []
+    for n in lengths:
+        out.extend([True] + [False] * (int(n) - 1))
+    return out
+
+
+def _qlearn_sticky_nll(params, choices, rewards, new_session=None):
+    """Negative log-likelihood of the Q-learning + choice-kernel model.
+
+    `new_session` (optional, same length as `choices`): True on the first
+    trial of each session, where Q-values are reset to 0.5 and the choice
+    kernel to 0 -- the convention of `compute_qvalues_sticky` and the
+    Methods. Since 2026-10-17 every fit passes it (RA8 showed the reset fits
+    better in all five animals and moves parameters only in the third
+    decimal). Without it the sequence is treated as one continuous session.
+    Plain-float loop (about 10x faster than the previous numpy-scalar loop;
+    identical likelihood).
+    """
     alpha, beta, kappa = params
     if not (0 < alpha < 1) or beta <= 0:
         return np.inf
-
-    Q = np.array([0.5, 0.5], dtype=float)
+    q0 = q1 = 0.5
     nll = 0.0
-    prev_choice = None
-    for c, r in zip(choices, rewards):
-        stick = 0.0 if prev_choice is None else (1.0 if prev_choice == 1 else -1.0)
-        z = beta * (Q[1] - Q[0]) + kappa * stick
-        p1 = 1.0 / (1.0 + np.exp(-np.clip(z, -50, 50)))
+    prev = -1
+    if new_session is None:
+        new_session = [False] * len(choices)
+    for c, r, ns in zip(choices, rewards, new_session):
+        if ns:
+            q0 = q1 = 0.5
+            prev = -1
+        z = beta * (q1 - q0)
+        if prev >= 0:
+            z += kappa if prev == 1 else -kappa
+        z = 50.0 if z > 50.0 else (-50.0 if z < -50.0 else z)
+        p1 = 1.0 / (1.0 + math.exp(-z))
         p = p1 if c == 1 else (1.0 - p1)
-        nll -= np.log(p + 1e-12)
-        Q[c] += alpha * (r - Q[c])
-        prev_choice = c
+        nll -= math.log(p + 1e-12)
+        if c == 1:
+            q1 += alpha * (r - q1)
+        else:
+            q0 += alpha * (r - q0)
+        prev = c
     return nll
 
 
-def fit_sticky_qlearning(df, x0, bounds):
-    """Fit the per-animal Q-learning + sticky choice-kernel model
-    (alpha=learning rate, beta=inverse temperature, kappa=stickiness).
-    (lines 391-453)
+def fit_sticky_qlearning(df, x0, bounds, n_starts=50, seed=42, reset_per_session=True):
+    """Fit the per-animal Q-learning + choice-kernel model (alpha = learning
+    rate, beta = inverse temperature, kappa = choice-kernel weight), pooling
+    each animal's sessions.
+
+    Since 2026-10-17 (reviewer response, RA8): Q-values and the choice kernel
+    are reset at the start of every session (`reset_per_session`, matching
+    `compute_qvalues_sticky` and the Methods), and the fit is run from
+    `n_starts` starting points -- `x0` plus random draws within the bounds
+    (`kernel_models.random_starts`, seeded) -- keeping the lowest NLL. The
+    previous single-start, carried-over fit is `n_starts=1,
+    reset_per_session=False`; RA8 showed its optimum is the same global
+    optimum under that convention.
+    Returns animal, alpha, beta, kappa, nll, n_trials, n_starts,
+    n_starts_at_best (starts within 0.01 NLL of the best).
     """
+    from .kernel_models import random_starts
     scipy_bounds = [
         tuple(bounds["alpha"]), tuple(bounds["beta"]), tuple(bounds["kappa"]),
     ]
+    starts = random_starts("single", n_starts, seed, include=list(x0))
     rows = []
     for animal in df["Animal_Name"].unique():
         animal_data = df[df["Animal_Name"] == animal].sort_values(["Session_ID", "Trial"])
-        choices = animal_data["Choice_Binary"].values.astype(int)
-        rewards = animal_data["Outcome_Binary"].values.astype(int)
+        choices = animal_data["Choice_Binary"].astype(int).tolist()
+        rewards = animal_data["Outcome_Binary"].astype(int).tolist()
+        new_session = _session_starts(animal_data["Session_ID"].tolist()) if reset_per_session else None
 
-        res = minimize(
-            _qlearn_sticky_nll, x0=np.array(x0), args=(choices, rewards),
-            method="L-BFGS-B", bounds=scipy_bounds,
-        )
+        fits = [minimize(_qlearn_sticky_nll, x0=np.array(st, float), args=(choices, rewards, new_session),
+                         method="L-BFGS-B", bounds=scipy_bounds) for st in starts]
+        best = min(fits, key=lambda r: r.fun)
         rows.append({
-            "animal": animal, "alpha": res.x[0], "beta": res.x[1],
-            "kappa": res.x[2], "nll": res.fun,
+            "animal": animal, "alpha": best.x[0], "beta": best.x[1],
+            "kappa": best.x[2], "nll": best.fun, "n_trials": len(choices),
+            "n_starts": len(starts), "n_starts_at_best": int(sum(r.fun <= best.fun + 0.01 for r in fits)),
         })
     return pd.DataFrame(rows)
 
 
 # ---------------------------------------------------------------------------
-# RA6 addition (age-effects analysis): session-level bootstrap CI for the
+# Session-level bootstrap CI for the
 # plain (non-lapse) sticky model's 3 parameters -- same session-resampling-
 # with-replacement + warm-started multi-restart pattern as
 # `bootstrap_sticky_qlearning_lapse_ci` below, just for `fit_sticky_qlearning`'s
-# 3 params instead of that function's 4. Did not exist before RA6 needed a
-# CI for beta refit on age-binned subsets (RA1/Supp Fig 2/Fig 4 only ever
-# needed the single full-history point estimate, no CI).
+# 3 params instead of that function's 4 (RA1/Supp Fig 2/Fig 4 use only the
+# single full-history point estimate, no CI).
 # ---------------------------------------------------------------------------
 
 def bootstrap_sticky_qlearning_ci(df, x0, bounds, point_estimate_df, n_bootstrap=30, n_restarts_per_boot=2,
@@ -152,7 +206,7 @@ def bootstrap_sticky_qlearning_ci(df, x0, bounds, point_estimate_df, n_bootstrap
         for b in range(n_bootstrap):
             rng_b = np.random.default_rng(seed + b)
             boot_sessions = rng_b.choice(sessions, size=len(sessions), replace=True)
-            # BUG FIX (found during RA6): a session drawn more than once must
+            # BUG FIX: a session drawn more than once must
             # appear as 2 separate sequential passes through its own trials,
             # not interleaved trial-by-trial. Sorting the concatenated result
             # by (Session_ID, Trial) -- the original approach -- collapses a
@@ -172,8 +226,9 @@ def bootstrap_sticky_qlearning_ci(df, x0, bounds, point_estimate_df, n_bootstrap
                 [animal_df[animal_df["Session_ID"] == s].sort_values("Trial") for s in boot_sessions],
                 ignore_index=True,
             )
-            choices = boot_df["Choice_Binary"].values.astype(int)
-            rewards = boot_df["Outcome_Binary"].values.astype(int)
+            choices = boot_df["Choice_Binary"].astype(int).tolist()
+            rewards = boot_df["Outcome_Binary"].astype(int).tolist()
+            new_session = _block_starts([int((animal_df["Session_ID"] == s).sum()) for s in boot_sessions])
 
             starts = [warm_start] + [
                 [rng_b.uniform(lo, hi) for (lo, hi) in scipy_bounds] for _ in range(n_restarts_per_boot - 1)
@@ -181,7 +236,7 @@ def bootstrap_sticky_qlearning_ci(df, x0, bounds, point_estimate_df, n_bootstrap
             best_res = None
             for start in starts:
                 res = minimize(
-                    _qlearn_sticky_nll, x0=np.array(start), args=(choices, rewards),
+                    _qlearn_sticky_nll, x0=np.array(start), args=(choices, rewards, new_session),
                     method="L-BFGS-B", bounds=scipy_bounds,
                 )
                 if best_res is None or res.fun < best_res.fun:
@@ -214,23 +269,33 @@ def bootstrap_sticky_qlearning_ci(df, x0, bounds, point_estimate_df, n_bootstrap
 # existing single-x0 fits.
 # ---------------------------------------------------------------------------
 
-def _qlearn_sticky_lapse_nll(params, choices, rewards):
+def _qlearn_sticky_lapse_nll(params, choices, rewards, new_session=None):
+    """Choice-kernel model with a lapse mixture; `new_session` as in
+    `_qlearn_sticky_nll` (reset at each session since 2026-10-17)."""
     alpha, beta, kappa, lam = params
     if not (0 < alpha < 1) or beta <= 0 or not (0 <= lam <= 0.5):
         return np.inf
-
-    Q = np.array([0.5, 0.5], dtype=float)
+    q0 = q1 = 0.5
     nll = 0.0
-    prev_choice = None
-    for c, r in zip(choices, rewards):
-        stick = 0.0 if prev_choice is None else (1.0 if prev_choice == 1 else -1.0)
-        z = beta * (Q[1] - Q[0]) + kappa * stick
-        p1_softmax = 1.0 / (1.0 + np.exp(-np.clip(z, -50, 50)))
-        p1 = (1 - lam) * p1_softmax + lam * 0.5
+    prev = -1
+    if new_session is None:
+        new_session = [False] * len(choices)
+    for c, r, ns in zip(choices, rewards, new_session):
+        if ns:
+            q0 = q1 = 0.5
+            prev = -1
+        z = beta * (q1 - q0)
+        if prev >= 0:
+            z += kappa if prev == 1 else -kappa
+        z = 50.0 if z > 50.0 else (-50.0 if z < -50.0 else z)
+        p1 = (1 - lam) / (1.0 + math.exp(-z)) + lam * 0.5
         p = p1 if c == 1 else (1.0 - p1)
-        nll -= np.log(p + 1e-12)
-        Q[c] += alpha * (r - Q[c])
-        prev_choice = c
+        nll -= math.log(p + 1e-12)
+        if c == 1:
+            q1 += alpha * (r - q1)
+        else:
+            q0 += alpha * (r - q0)
+        prev = c
     return nll
 
 
@@ -250,8 +315,9 @@ def fit_sticky_qlearning_lapse(df, x0, bounds, n_restarts=5, seed=42):
     rows = []
     for animal in df["Animal_Name"].unique():
         animal_data = df[df["Animal_Name"] == animal].sort_values(["Session_ID", "Trial"])
-        choices = animal_data["Choice_Binary"].values.astype(int)
-        rewards = animal_data["Outcome_Binary"].values.astype(int)
+        choices = animal_data["Choice_Binary"].astype(int).tolist()
+        rewards = animal_data["Outcome_Binary"].astype(int).tolist()
+        new_session = _session_starts(animal_data["Session_ID"].tolist())
 
         starts = [list(x0)] + [
             [rng.uniform(lo, hi) for (lo, hi) in scipy_bounds] for _ in range(n_restarts - 1)
@@ -259,7 +325,7 @@ def fit_sticky_qlearning_lapse(df, x0, bounds, n_restarts=5, seed=42):
         best_res = None
         for start in starts:
             res = minimize(
-                _qlearn_sticky_lapse_nll, x0=np.array(start), args=(choices, rewards),
+                _qlearn_sticky_lapse_nll, x0=np.array(start), args=(choices, rewards, new_session),
                 method="L-BFGS-B", bounds=scipy_bounds,
             )
             if best_res is None or res.fun < best_res.fun:
@@ -297,7 +363,7 @@ def bootstrap_sticky_qlearning_lapse_ci(df, x0, bounds, point_estimate_df, n_boo
         for b in range(n_bootstrap):
             rng_b = np.random.default_rng(seed + b)
             boot_sessions = rng_b.choice(sessions, size=len(sessions), replace=True)
-            # BUG FIX (found during RA6, same defect confirmed here): see the
+            # BUG FIX (same defect as above): see the
             # matching fix note in `bootstrap_sticky_qlearning_ci` above -- a
             # session drawn more than once must appear as 2 sequential
             # passes through its own trials, not interleaved trial-by-trial.
@@ -312,8 +378,9 @@ def bootstrap_sticky_qlearning_lapse_ci(df, x0, bounds, point_estimate_df, n_boo
                 [animal_df[animal_df["Session_ID"] == s].sort_values("Trial") for s in boot_sessions],
                 ignore_index=True,
             )
-            choices = boot_df["Choice_Binary"].values.astype(int)
-            rewards = boot_df["Outcome_Binary"].values.astype(int)
+            choices = boot_df["Choice_Binary"].astype(int).tolist()
+            rewards = boot_df["Outcome_Binary"].astype(int).tolist()
+            new_session = _block_starts([int((animal_df["Session_ID"] == s).sum()) for s in boot_sessions])
 
             starts = [warm_start] + [
                 [rng_b.uniform(lo, hi) for (lo, hi) in scipy_bounds] for _ in range(n_restarts_per_boot - 1)
@@ -321,7 +388,7 @@ def bootstrap_sticky_qlearning_lapse_ci(df, x0, bounds, point_estimate_df, n_boo
             best_res = None
             for start in starts:
                 res = minimize(
-                    _qlearn_sticky_lapse_nll, x0=np.array(start), args=(choices, rewards),
+                    _qlearn_sticky_lapse_nll, x0=np.array(start), args=(choices, rewards, new_session),
                     method="L-BFGS-B", bounds=scipy_bounds,
                 )
                 if best_res is None or res.fun < best_res.fun:

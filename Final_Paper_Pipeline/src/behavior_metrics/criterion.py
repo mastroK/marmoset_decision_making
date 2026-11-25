@@ -94,3 +94,44 @@ def aggregate_to_session(block_df, value_col, extra_group_cols=()):
     """
     group_cols = ["session_id", "animal", *extra_group_cols]
     return block_df.groupby(group_cols, as_index=False)[value_col].mean()
+
+
+def paired_by_animal(session_df, value_col, group_col="transition_type", levels=("CUED", "UNCUED")):
+    """Two-condition comparison with the ANIMAL as the unit of analysis.
+
+    Session values (one row per session x condition, from aggregate_to_session)
+    are averaged within animal per condition; animals with both conditions are
+    compared with a two-sided paired Wilcoxon signed-rank test (exact) and a
+    paired t-test. A linear mixed model on the session values (fixed effect of
+    condition, random intercept per animal, variance component per session) is
+    reported as a sensitivity check that uses every session without treating
+    sessions as independent. Replaces the one-sided Mann-Whitney test on
+    pooled session values used at submission, which treated sessions from the
+    same animal -- and both conditions from the same session -- as independent.
+    """
+    import numpy as np
+    from scipy import stats
+    a, b = levels
+    per_animal = (session_df.groupby(["animal", group_col])[value_col].mean().unstack(group_col))
+    both = per_animal.dropna(subset=[a, b])
+    out = {"levels": list(levels), "n_animals": int(len(both)),
+           "per_animal": {an: {a: float(r[a]), b: float(r[b])} for an, r in both.iterrows()},
+           f"{a.lower()}_animal_mean": float(both[a].mean()), f"{a.lower()}_animal_sem": float(both[a].sem()),
+           f"{b.lower()}_animal_mean": float(both[b].mean()), f"{b.lower()}_animal_sem": float(both[b].sem()),
+           "n_animals_b_greater": int((both[b] > both[a]).sum())}
+    w = stats.wilcoxon(both[a], both[b], alternative="two-sided", method="exact")
+    t = stats.ttest_rel(both[a], both[b])
+    out.update({"wilcoxon_W": float(w.statistic), "wilcoxon_p_two_sided": float(w.pvalue),
+                "paired_t": float(t.statistic), "paired_t_p": float(t.pvalue), "paired_t_df": int(len(both) - 1)})
+    try:
+        import statsmodels.formula.api as smf
+        d = session_df[[value_col, group_col, "animal", "session_id"]].dropna().copy()
+        d["cond_b"] = (d[group_col] == b).astype(float)
+        m = smf.mixedlm(f"{value_col} ~ cond_b", d, groups=d["animal"],
+                        vc_formula={"session": "0 + C(session_id)"}).fit(reml=True)
+        out["mixed_model"] = {"effect_b_minus_a": float(m.params["cond_b"]), "se": float(m.bse["cond_b"]),
+                              "p": float(m.pvalues["cond_b"]), "n_sessions_rows": int(len(d)),
+                              "spec": f"{value_col} ~ condition + (1|animal) + (1|session within animal), REML"}
+    except Exception as e:  # report rather than fail the figure
+        out["mixed_model"] = {"error": repr(e)}
+    return out

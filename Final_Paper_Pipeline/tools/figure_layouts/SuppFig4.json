@@ -1,0 +1,59 @@
+{
+ "title": "Supplementary Figure S4",
+ "out": "SuppFig4/SuppFigS4_layout.pdf",
+ "note": "State model (24 Nov 2026): b moved from Figure 6 with P(right) added; e from RA17. g: window sensitivity (RA15, restyled 25 Nov; moved from the controls figure).",
+ "pages": [
+  {
+   "row_gap": 0.3,
+   "rows": [
+    [
+     [
+      "a",
+      "SuppFig4/panel_a_model_selection.svg"
+     ]
+    ],
+    [
+     [
+      "b",
+      "Fig6/panel_b_feature_profiles.svg"
+     ]
+    ],
+    [
+     [
+      "c",
+      "SuppFig4/panel_b_previous_kmeans_contingency.svg"
+     ]
+    ],
+    [
+     [
+      "d",
+      "SuppFig4/panel_c_hmm_emissions.svg"
+     ]
+    ]
+   ]
+  },
+  {
+   "row_gap": 0.3,
+   "rows": [
+    [
+     [
+      "e",
+      "RA17/RA17_S4_kmeans_transitions_per_animal.svg"
+     ]
+    ],
+    [
+     [
+      "f",
+      "SuppFig4/panel_d_rf_confusion_importance.svg"
+     ]
+    ],
+    [
+     [
+      "g",
+      "RA15/S4_window_sensitivity.svg"
+     ]
+    ]
+   ]
+  }
+ ]
+}

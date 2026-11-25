@@ -158,41 +158,60 @@
     "per_animal_wilcoxon_p": 0.001953125
   },
   "bouts_per_session": {
-    "mean": 27.90909090909091,
-    "std": 13.62135956738858,
-    "n_sessions": 363
+    "mean": 8.773291925465838,
+    "std": 5.036455977961173,
+    "n_sessions": 322,
+    "definition": "bouts of >= min_bout_trials trials per session, sessions with at least one",
+    "n_bouts_before_length_filter": 9811
   },
-  "representative_session_id": "2021-08-25_20210825_Griffin_100%Con_WhereBlocks(1)",
+  "representative_session_id": "2021-08-26_20210826_Raven_100%Con_WhereBlocks",
+  "representative_session_trials": {
+    "plotted": 168,
+    "in_session": 245,
+    "bouts": 9
+  },
   "bout_start_vs_end": [
     {
       "bout_rank": 1,
-      "n_bouts": 363,
+      "n_bouts": 70,
+      "n_bouts_with_end": 70,
       "n_animals": 10,
-      "start_mean": 0.566838265304854,
-      "start_sem": 0.026810449785255028,
-      "end_mean": 0.5710237437231401,
-      "end_sem": 0.02739754605007352,
-      "wilcoxon_p": 0.25
+      "start_mean": 0.6904761904761905,
+      "start_sem": 0.04307131517079455,
+      "end_mean": 0.789367605344496,
+      "end_sem": 0.032953967303111384,
+      "wilcoxon_p_sessions": 0.030854538697971782,
+      "animal_start_mean": 0.7013492063492064,
+      "animal_end_mean": 0.7864374780097819,
+      "wilcoxon_p_animals": 0.1953125
     },
     {
       "bout_rank": 2,
-      "n_bouts": 363,
+      "n_bouts": 70,
+      "n_bouts_with_end": 70,
       "n_animals": 10,
-      "start_mean": 0.6278913285613642,
-      "start_sem": 0.025056518727848764,
-      "end_mean": 0.6775666263458956,
-      "end_sem": 0.03344383802214263,
-      "wilcoxon_p": 0.109375
+      "start_mean": 0.7571428571428571,
+      "start_sem": 0.039505471063032,
+      "end_mean": 0.8548831839998913,
+      "end_sem": 0.025050852062637255,
+      "wilcoxon_p_sessions": 0.03527315656827573,
+      "animal_start_mean": 0.7889285714285714,
+      "animal_end_mean": 0.8483318420015126,
+      "wilcoxon_p_animals": 0.25
     },
     {
       "bout_rank": 3,
-      "n_bouts": 358,
+      "n_bouts": 70,
+      "n_bouts_with_end": 70,
       "n_animals": 10,
-      "start_mean": 0.66160465536513,
-      "start_sem": 0.02683080487053654,
-      "end_mean": 0.6875840523338961,
-      "end_sem": 0.037955426152128866,
-      "wilcoxon_p": 0.375
+      "start_mean": 0.819047619047619,
+      "start_sem": 0.0330113603116516,
+      "end_mean": 0.844873838013596,
+      "end_sem": 0.027501935245344274,
+      "wilcoxon_p_sessions": 0.5805035550820213,
+      "animal_start_mean": 0.7506481481481482,
+      "animal_end_mean": 0.8375412141739679,
+      "wilcoxon_p_animals": 0.193359375
     }
   ],
   "bout_length_kruskal": {
@@ -202,28 +221,114 @@
       3
     ],
     "means": [
-      2.0358126721763083,
-      12.275482093663912,
-      10.150837988826815
+      20.857142857142858,
+      18.357142857142858,
+      16.0
+    ],
+    "medians": [
+      17.0,
+      15.5,
+      14.0
     ],
     "sems": [
-      0.17900329032361978,
-      0.7362705769204723,
-      0.5745098910014375
+      2.5834547394929483,
+      1.0871041011910416,
+      0.8449092469672503
     ],
     "n_per_rank": [
-      363,
-      363,
-      358
+      70,
+      70,
+      70
     ],
-    "h_stat": 238.4058273723024,
-    "p_value": 1.7015015901891942e-52
+    "h_stat": 4.591658175701125,
+    "p_value": 0.10067788784278944
+  },
+  "bout_definition": {
+    "bout_iti_threshold": 15,
+    "bout_max_iti": 1000,
+    "bout_min_trials": 10,
+    "bout_min_per_session_hi": 3,
+    "bout_start_end_window": 3,
+    "bout_end_from_trial": 7
   },
   "reengagement": {
-    "n_bouts_total": 2460,
+    "n_bouts_total": 693,
     "n_animals": 10,
-    "frac_reached_criterion": 0.6386178861788618,
-    "mean_trials_to_criterion": 5.315722469764482,
-    "sem_trials_to_criterion": 0.05967514085540024
+    "frac_reached_criterion": 0.9682539682539683,
+    "mean_trials_to_criterion": 5.412816691505216,
+    "sem_trials_to_criterion": 0.10227574620282859
+  },
+  "reengagement_start_vs_end": [
+    {
+      "bout_rank": 1,
+      "n_bouts": 231,
+      "n_bouts_with_end": 231,
+      "n_animals": 10,
+      "start_mean": 0.5930735930735931,
+      "start_sem": 0.026260006253541465,
+      "end_mean": 0.8486090867142104,
+      "end_sem": 0.012696816936664716,
+      "wilcoxon_p_sessions": 7.694286196971798e-16,
+      "animal_start_mean": 0.6145899019833376,
+      "animal_end_mean": 0.8513407200055113,
+      "wilcoxon_p_animals": 0.001953125
+    },
+    {
+      "bout_rank": 2,
+      "n_bouts": 231,
+      "n_bouts_with_end": 231,
+      "n_animals": 10,
+      "start_mean": 0.6103896103896104,
+      "start_sem": 0.0255608435575523,
+      "end_mean": 0.8371583189610261,
+      "end_sem": 0.013781082251058266,
+      "wilcoxon_p_sessions": 2.1862148512515235e-13,
+      "animal_start_mean": 0.6368365550729148,
+      "animal_end_mean": 0.816705641470681,
+      "wilcoxon_p_animals": 0.00390625
+    },
+    {
+      "bout_rank": 3,
+      "n_bouts": 231,
+      "n_bouts_with_end": 231,
+      "n_animals": 10,
+      "start_mean": 0.6089466089466089,
+      "start_sem": 0.025750690221306525,
+      "end_mean": 0.8503532474111096,
+      "end_sem": 0.01353375469160615,
+      "wilcoxon_p_sessions": 2.5191529026123984e-16,
+      "animal_start_mean": 0.6059375690694957,
+      "animal_end_mean": 0.7930873404004103,
+      "wilcoxon_p_animals": 0.005859375
+    }
+  ],
+  "reengagement_bout_length_kruskal": {
+    "bout_ranks": [
+      1,
+      2,
+      3
+    ],
+    "means": [
+      25.216450216450216,
+      23.12121212121212,
+      22.658008658008658
+    ],
+    "medians": [
+      20.0,
+      20.0,
+      20.0
+    ],
+    "sems": [
+      0.8546016700646405,
+      0.7498366226545172,
+      0.687578788449215
+    ],
+    "n_per_rank": [
+      231,
+      231,
+      231
+    ],
+    "h_stat": 6.333363750448294,
+    "p_value": 0.042143202567083864
   }
 }

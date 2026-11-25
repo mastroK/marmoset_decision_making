@@ -1,0 +1,11 @@
+# One row per heatmap cell (panel d): HMM transition probability from_state -> to_state
+from_state,to_state,probability
+Bias,Bias,0.8068
+Bias,Engaged,0.0009
+Bias,Exploration,0.1924
+Engaged,Bias,0.0646
+Engaged,Engaged,0.8556
+Engaged,Exploration,0.0798
+Exploration,Bias,0.0616
+Exploration,Engaged,0.1079
+Exploration,Exploration,0.8304

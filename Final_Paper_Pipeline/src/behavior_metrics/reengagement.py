@@ -1,22 +1,36 @@
-"""Within-block bout accuracy (start vs. end) and post-block-transition
-re-engagement speed (Fig 1 panels h-i).
+"""Engagement bouts: Fig 1 panels g (representative session), h (re-engagement
+within block) and i (re-engagement across block transitions), plus the text's
+bout statistics.
 
-Ported from _source_archive/by_figure/Fig1/04_LocationBasedShifting.ipynb's
-"STATS EXTRACTION: Results Section 1" section (STAT 5, 6, 7 -- lines
-5406-5544), NOT from the earlier exploratory bout-analysis cells (CELL 12-16,
-lines 2350-3800ish) that precede it in the notebook. Those earlier cells are
-iterative exploration -- e.g. "CELL 13 REVISED", two differently-coded
-"CELL 16" cells, and a same-named output file (`Prior_Losses_by_ITI.svg`)
-overwritten by three different cells in turn -- and the STATS EXTRACTION
-section is the one place in the notebook that is explicitly labeled as
-generating the manuscript's reported Results-section numbers, so it is
-treated as the authoritative spec here rather than the earlier drafts.
+Ported 2026-11-20 from the cells of
+_source_archive/by_figure/Fig1/04_LocationBasedShifting.ipynb that drew the
+SUBMITTED panels (Kevin: keep the submitted figures): CELL 11 (ITI), CELL 13
+REVISED (bouts), the bout-type cell, CELL 16 (panel g), 'Bout_Length_
+Distribution.svg' (panel h) and 'Block_Transition_First3_Bouts.svg' (panel i).
+Until then this module ported the notebook's later "STATS EXTRACTION" cell,
+which used a different bout definition (no minimum bout length, ITI >= 15 s,
+end window = last 3 trials). Its numbers did not match the submitted panels
+(about 28 bouts per session instead of the legend's 8.8), and the text's
+STAT 5-7 came from it while the figure came from these cells. Both the figure
+and the text statistics now come from the one definition below.
 
-Bout definition here (a THIRD distinct "engagement" boundary rule in this
-figure, alongside stage 2's long_break_threshold and Fig1's other criterion
-rules): a new bout starts whenever ITI >= bout_iti_threshold OR the block
-changes. A "within-block bout" is one where the block never changes inside
-it; a "block-transition bout" is one that starts exactly at a block change.
+Bout definition (reproduces the submitted panels exactly on the pipeline data):
+  - ITI = start-time difference to the previous trial of the session (s). The
+    first trial of each session (no ITI) and trials with ITI > max_iti
+    (1000 s) are dropped before bouts are built.
+  - A new bout starts when ITI > bout_iti_threshold (15 s, strictly greater)
+    or the block differs from the previous kept trial's block.
+  - Bouts shorter than min_bout_trials (10) are dropped.
+  - Bout type: 'first' for the first kept bout of a session; otherwise
+    'block_transition' if its block differs from the previous kept trial's
+    block (that is, the last trial of the previous KEPT bout), else
+    'iti_break'.
+Panel h uses 'iti_break' bouts and panel i 'block_transition' bouts, each in
+sessions with at least min_bouts_per_session of that type (3 for both; the
+submitted panel h used 70 sessions with >= 3, which is what reproduces it, not
+the >= 2 left in the archived notebook's last run), ranked 1, 2, 3 within the
+session. Start accuracy = trials 1-3 of a bout, end accuracy = trial 8 onward
+(trial_in_bout >= end_from_trial = 7), each averaged within the session's bout.
 """
 
 import numpy as np
@@ -24,226 +38,146 @@ import pandas as pd
 from scipy import stats as scipy_stats
 
 
-def _add_bout_ids(session_data, bout_iti_threshold):
-    """One session's trials (sorted by Trial), with ITI, block_change, and
-    a bout_num that increments at every ITI break or block change.
+def kept_bouts(df, bout_iti_threshold, max_iti, min_bout_trials):
+    """Trials of the bouts kept for Fig 1 g-i (see module docstring), with
+    columns ITI, Bout_ID (per session), Trial_in_Bout (0-indexed), Bout_Type,
+    sorted by session and trial. Also returns the number of bouts before the
+    length filter."""
+    t = df.sort_values(["Session_ID", "Trial"]).reset_index(drop=True).copy()
+    prev = t.groupby("Session_ID")["AbsoluteTrialStartTime"].shift(1)
+    t["ITI"] = (t["AbsoluteTrialStartTime"] - prev) / 1000
+    t = t.dropna(subset=["ITI"])
+    t = t[t["ITI"] <= max_iti].reset_index(drop=True)
+    prev_block = t.groupby("Session_ID")["Block"].shift(1)
+    t["Is_Break"] = (t["ITI"] > bout_iti_threshold) | (t["Block"] != prev_block)
+    t["Bout_ID"] = t.groupby("Session_ID")["Is_Break"].cumsum()
+    t["Trial_in_Bout"] = t.groupby(["Session_ID", "Bout_ID"]).cumcount()
+    lengths = t.groupby(["Session_ID", "Bout_ID"])["Trial"].transform("size")
+    n_bouts_all = int(t.groupby(["Session_ID", "Bout_ID"]).ngroups)
+    k = t[lengths >= min_bout_trials].reset_index(drop=True)
 
-    The session's first trial always starts bout_num=1 (there's nothing
-    before it to compare ITI/block against), but its `block_change` is
-    explicitly forced to False: comparing `Block` to a shifted-NaN
-    previous value otherwise evaluates to True (pandas' `!=` treats NaN as
-    unequal to everything), which would spuriously mark the first trial of
-    every session as if it were a genuine block transition -- creating a
-    fake 1-trial "block-transition bout" at the start of every session and
-    simultaneously truncating the session's real first within-block bout
-    by one trial. Fixed here since it's a real bug in bout-type
-    classification (found while building Fig 1 panels h/i's per-rank
-    breakdown), not something safe to leave as a pre-existing artifact.
-    """
-    d = session_data.sort_values("Trial").copy()
-    d["ITI"] = (d["AbsoluteTrialStartTime"] - d["AbsoluteTrialStartTime"].shift(1)) / 1000
+    starts = k[k["Trial_in_Bout"] == 0].copy()
+    prev_kept_block = k.groupby("Session_ID")["Block"].shift(1).loc[starts.index]
+    first_of_session = ~starts["Session_ID"].duplicated()
+    starts["Bout_Type"] = np.where(first_of_session, "first",
+                                   np.where(starts["Block"].values != prev_kept_block.values,
+                                            "block_transition", "iti_break"))
+    k = k.merge(starts[["Session_ID", "Bout_ID", "Bout_Type"]], on=["Session_ID", "Bout_ID"], how="left")
+    return k, n_bouts_all
+
+
+def bouts_per_session(kept):
+    """Mean +/- SD number of kept bouts per session, over sessions with at least
+    one kept bout -- the legend's "8.8+/-5.0 bouts per session"."""
+    counts = kept.groupby("Session_ID")["Bout_ID"].nunique()
+    return {"mean": float(counts.mean()), "std": float(counts.std(ddof=1)), "n_sessions": int(len(counts)),
+            "definition": "bouts of >= min_bout_trials trials per session, sessions with at least one"}
+
+
+def representative_session_trace(kept, min_bouts_session, min_bouts_example, example_index, rolling_window):
+    """Panel g as submitted (CELL 16): among sessions with >= min_bouts_session
+    kept bouts, those with >= min_bouts_example bouts; take the one at
+    example_index in Session_ID order. The trace holds that session's KEPT
+    trials only, placed end to end (trials in bouts shorter than the minimum are
+    not shown). block_change marks a block change from the previous plotted
+    trial. Returns (trace, session_id, n_trials_in_session)."""
+    n = kept.groupby("Session_ID")["Bout_ID"].nunique()
+    multi = n[n >= min_bouts_session]
+    good = multi[multi >= min_bouts_example]
+    session_id = good.index[example_index] if len(good) > example_index else good.index[0]
+    d = kept[kept["Session_ID"] == session_id].sort_values("Trial").reset_index(drop=True).copy()
+    d["bout_num"] = d["Bout_ID"]
     d["block_change"] = d["Block"] != d["Block"].shift(1)
-    d.iloc[0, d.columns.get_loc("block_change")] = False
-    d["new_bout"] = (d["ITI"] >= bout_iti_threshold) | d["block_change"]
-    d["bout_num"] = d["new_bout"].cumsum()
-    return d
-
-
-def within_block_bouts(df, bout_iti_threshold, start_end_window):
-    """One row per within-block bout (bouts that never cross a block
-    change): start/end accuracy over the first/last `start_end_window`
-    trials, ranked by order of occurrence within the session. Ported from
-    lines 5410-5437."""
-    records = []
-    for session_id in df["Session_ID"].unique():
-        d = _add_bout_ids(df[df["Session_ID"] == session_id], bout_iti_threshold)
-        for bout_num in d["bout_num"].unique():
-            bout = d[d["bout_num"] == bout_num]
-            if len(bout) == 0 or bout["block_change"].any():
-                continue
-            records.append({
-                "session_id": session_id,
-                "bout_num": bout_num,
-                "animal": bout["Animal_Name"].iloc[0],
-                "n_trials": len(bout),
-                "start_acc": bout.iloc[:start_end_window]["Outcome"].mean(),
-                "end_acc": bout.iloc[-start_end_window:]["Outcome"].mean(),
-            })
-    wb_df = pd.DataFrame(records)
-    wb_df["bout_rank"] = wb_df.groupby("session_id").cumcount() + 1
-    return wb_df
-
-
-def start_vs_end_accuracy_by_rank(wb_df, bout_ranks):
-    """For each bout rank (1st, 2nd, 3rd... bout in the session), a paired
-    per-animal Wilcoxon test of start accuracy vs. end accuracy. Ported from
-    lines 5439-5466 (Fig 1H / STAT 5)."""
-    records = []
-    for rank in bout_ranks:
-        bout_data = wb_df[wb_df["bout_rank"] == rank]
-        start_per_animal = bout_data.groupby("animal")["start_acc"].mean()
-        end_per_animal = bout_data.groupby("animal")["end_acc"].mean()
-        common = start_per_animal.index.intersection(end_per_animal.index)
-
-        if len(common) >= 3:
-            _, p_val = scipy_stats.wilcoxon(start_per_animal[common], end_per_animal[common])
-        else:
-            p_val = np.nan
-
-        records.append({
-            "bout_rank": rank,
-            "n_bouts": int(len(bout_data)),
-            "n_animals": int(len(common)),
-            "start_mean": float(start_per_animal.mean()),
-            "start_sem": float(scipy_stats.sem(start_per_animal)),
-            "end_mean": float(end_per_animal.mean()),
-            "end_sem": float(scipy_stats.sem(end_per_animal)),
-            "wilcoxon_p": float(p_val) if not np.isnan(p_val) else None,
-        })
-    return pd.DataFrame(records)
-
-
-def bout_length_kruskal(wb_df, bout_ranks):
-    """Kruskal-Wallis test of bout length (n_trials) across bout ranks.
-    Ported from lines 5472-5489 (Fig 1H / STAT 6)."""
-    groups = [wb_df[wb_df["bout_rank"] == r]["n_trials"].values for r in bout_ranks]
-    h_stat, p_val = scipy_stats.kruskal(*groups)
-    return {
-        "bout_ranks": list(bout_ranks),
-        "means": [float(np.mean(g)) for g in groups],
-        "sems": [float(scipy_stats.sem(g)) for g in groups],
-        "n_per_rank": [int(len(g)) for g in groups],
-        "h_stat": float(h_stat),
-        "p_value": float(p_val),
-    }
-
-
-def block_transition_bouts(df, bout_iti_threshold, criterion_accuracy, criterion_window):
-    """One row per bout that starts at a block transition: whether/when it
-    reaches `criterion_accuracy` over a rolling `criterion_window`-trial
-    window. Ported from lines 5496-5523 (Fig 1I / STAT 7). Also carries a
-    `bout_rank` (1st, 2nd, 3rd... block-transition bout in the session) for
-    panel i's start/end and bout-length sub-panels, which STAT 7 itself
-    doesn't need (it pools across all ranks) but the figure does.
-    """
-    records = []
-    for session_id in df["Session_ID"].unique():
-        d = _add_bout_ids(df[df["Session_ID"] == session_id], bout_iti_threshold)
-        rank = 0
-        for bout_num in sorted(d["bout_num"].unique()):
-            bout = d[d["bout_num"] == bout_num]
-            if len(bout) == 0 or not bout.iloc[0]["block_change"]:
-                continue
-            rank += 1
-            outcomes = bout["Outcome"].values
-            crit_trial = None
-            for i in range(len(outcomes) - criterion_window + 1):
-                if np.mean(outcomes[i:i + criterion_window]) >= criterion_accuracy:
-                    crit_trial = i + criterion_window
-                    break
-            records.append({
-                "session_id": session_id,
-                "animal": bout["Animal_Name"].iloc[0],
-                "bout_rank": rank,
-                "n_trials": len(bout),
-                "trials_to_criterion": crit_trial,
-                "reached_criterion": crit_trial is not None,
-                "acc_first5": np.mean(outcomes[:5]) if len(outcomes) >= 5 else np.nan,
-            })
-    return pd.DataFrame(records)
-
-
-def reengagement_summary(bt_df):
-    """Fraction reaching criterion and mean/SEM trials-to-criterion among
-    those that did. Ported from lines 5527-5530 (Fig 1I / STAT 7)."""
-    frac_criterion = bt_df["reached_criterion"].mean()
-    reached = bt_df[bt_df["reached_criterion"]]["trials_to_criterion"]
-    return {
-        "n_bouts_total": int(len(bt_df)),
-        "n_animals": int(bt_df["animal"].nunique()),
-        "frac_reached_criterion": float(frac_criterion),
-        "mean_trials_to_criterion": float(reached.mean()),
-        "sem_trials_to_criterion": float(scipy_stats.sem(reached)),
-    }
-
-
-def _bouts_with_positions(df, bout_iti_threshold, bout_type):
-    """All trials belonging to bouts of the given type ('within_block' or
-    'block_transition'), with `trial_in_bout` (0-indexed position within
-    the bout) and `bout_rank` (1st, 2nd, 3rd... bout of that type in the
-    session) columns added. Feeds panels h/i's line-plot sub-panel
-    ("performance across the first 15 trials").
-    """
-    records = []
-    for session_id in df["Session_ID"].unique():
-        d = _add_bout_ids(df[df["Session_ID"] == session_id], bout_iti_threshold)
-        rank = 0
-        for bout_num in sorted(d["bout_num"].unique()):
-            bout = d[d["bout_num"] == bout_num]
-            starts_at_transition = bool(bout["block_change"].iloc[0])
-            crosses_block = bool(bout["block_change"].iloc[1:].any())
-            if bout_type == "within_block" and (starts_at_transition or crosses_block):
-                continue
-            if bout_type == "block_transition" and not starts_at_transition:
-                continue
-            rank += 1
-            bout = bout.copy()
-            bout["bout_rank"] = rank
-            bout["trial_in_bout"] = range(len(bout))
-            records.append(bout)
-    return pd.concat(records, ignore_index=True) if records else pd.DataFrame()
-
-
-def bout_position_accuracy(df, bout_iti_threshold, bout_type, bout_ranks, max_trials):
-    """Mean accuracy at each within-bout trial position (0..max_trials-1),
-    for each of `bout_ranks`, averaged per-animal-then-across-animals.
-    Ported from Fig 1H/I's line-plot sub-panel.
-    """
-    d = _bouts_with_positions(df, bout_iti_threshold, bout_type)
-    d = d[d["bout_rank"].isin(bout_ranks) & (d["trial_in_bout"] < max_trials)]
-    per_animal = d.groupby(["bout_rank", "trial_in_bout", "Animal_Name"])["Outcome"].mean().reset_index()
-    return per_animal.groupby(["bout_rank", "trial_in_bout"])["Outcome"].agg(
-        mean="mean", sem="sem", n="count"
-    ).reset_index()
-
-
-def representative_session_trace(df, bout_iti_threshold, rolling_window):
-    """Full per-trial trace (block, bout, ITI, rolling accuracy) for one
-    representative session -- Fig 1 panel g. Session selection and the
-    rolling-accuracy window match the manuscript's own "CELL 16: Single
-    Session Schematic" code exactly (provided directly by the user): among
-    sessions with >=7 bouts (by whatever bout-numbering the session happens
-    to have), take the SECOND one (index 1) in Session_ID's natural
-    groupby order -- not "the session with the most bouts/blocks", which
-    was this function's own earlier guess before that source code was
-    available. Rolling accuracy uses a CENTERED window, matching the
-    source's `.rolling(window, min_periods=1, center=True)`.
-    """
-    all_bout_ids = []
-    for session_id in df["Session_ID"].unique():
-        d = _add_bout_ids(df[df["Session_ID"] == session_id], bout_iti_threshold)
-        all_bout_ids.append(d)
-    df_multi_bout = pd.concat(all_bout_ids, ignore_index=True)
-
-    session_bout_counts = df_multi_bout.groupby("Session_ID")["bout_num"].max()
-    good_sessions = session_bout_counts[session_bout_counts >= 7]
-    session_id = good_sessions.index[1] if len(good_sessions) > 1 else good_sessions.index[0]
-
-    d = df_multi_bout[df_multi_bout["Session_ID"] == session_id].sort_values("Trial").reset_index(drop=True)
+    d.loc[0, "block_change"] = False
     d["rolling_accuracy"] = d["Outcome"].rolling(rolling_window, min_periods=1, center=True).mean()
     return d, session_id
 
 
-def bouts_per_session(df, bout_iti_threshold):
-    """Mean +/- SD number of bouts (of any type) per session, across all
-    sessions -- the "8.8+/-5.0 bouts per session" statistic quoted in Fig 1
-    panel g's legend, recomputed from scratch rather than assumed."""
-    counts = []
-    for session_id in df["Session_ID"].unique():
-        d = _add_bout_ids(df[df["Session_ID"] == session_id], bout_iti_threshold)
-        counts.append(d["bout_num"].nunique())
-    counts = np.array(counts)
-    return {"mean": float(counts.mean()), "std": float(counts.std(ddof=1)), "n_sessions": int(len(counts))}
+def ranked_bouts(kept, bout_type, min_bouts_per_session, bout_ranks):
+    """Trials of bouts of `bout_type` in sessions with >= min_bouts_per_session
+    such bouts, with bout_rank (1, 2, 3 ... within the session), restricted to
+    `bout_ranks`."""
+    b = kept[kept["Bout_Type"] == bout_type]
+    n = b.groupby("Session_ID")["Bout_ID"].nunique()
+    b = b[b["Session_ID"].isin(n[n >= min_bouts_per_session].index)].copy()
+    b["bout_rank"] = b.groupby("Session_ID")["Bout_ID"].rank(method="dense").astype(int)
+    return b[b["bout_rank"].isin(bout_ranks)].reset_index(drop=True)
+
+
+def bout_table(ranked, start_window, end_from_trial, criterion_accuracy=None, criterion_window=None):
+    """One row per bout: session, animal, rank, length, start accuracy (first
+    `start_window` trials), end accuracy (trial_in_bout >= end_from_trial), and
+    optionally trials to a rolling-accuracy criterion."""
+    rows = []
+    for (sid, bid), g in ranked.groupby(["Session_ID", "Bout_ID"], sort=False):
+        o = g["Outcome"].values
+        row = {"session_id": sid, "animal": g["Animal_Name"].iloc[0], "bout_rank": int(g["bout_rank"].iloc[0]),
+               "n_trials": len(g), "start_acc": float(o[:start_window].mean()),
+               "end_acc": float(o[end_from_trial:].mean()) if len(o) > end_from_trial else np.nan}
+        if criterion_accuracy is not None:
+            crit = None
+            for i in range(len(o) - criterion_window + 1):
+                if o[i:i + criterion_window].mean() >= criterion_accuracy:
+                    crit = i + criterion_window
+                    break
+            row["trials_to_criterion"] = crit
+            row["reached_criterion"] = crit is not None
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def position_curves(ranked, bin_size, max_trial):
+    """Panel h/i line: accuracy pooled over all bouts at each trial-in-bout bin
+    (bins of `bin_size` trials, labelled by their first trial), mean and SEM
+    over trials, bins up to `max_trial`."""
+    d = ranked.copy()
+    d["trial_in_bout"] = (d["Trial_in_Bout"] // bin_size) * bin_size
+    out = d.groupby(["bout_rank", "trial_in_bout"])["Outcome"].agg(mean="mean", sem="sem", n="count").reset_index()
+    return out[out["trial_in_bout"] <= max_trial].reset_index(drop=True)
+
+
+def start_vs_end(bouts, bout_ranks):
+    """Per rank: bar values as submitted (mean +/- SEM over sessions' bouts),
+    the paired session-level Wilcoxon, and the paired per-animal Wilcoxon
+    (animal means of the session values; the test the submitted text used)."""
+    rows = []
+    for r in bout_ranks:
+        b = bouts[bouts["bout_rank"] == r]
+        bb = b.dropna(subset=["start_acc", "end_acc"])
+        a = bb.groupby("animal")[["start_acc", "end_acc"]].mean()
+        p_s = scipy_stats.wilcoxon(bb["start_acc"], bb["end_acc"]).pvalue if len(bb) >= 3 else np.nan
+        p_a = scipy_stats.wilcoxon(a["start_acc"], a["end_acc"]).pvalue if len(a) >= 3 else np.nan
+        rows.append({
+            "bout_rank": r, "n_bouts": int(len(b)), "n_bouts_with_end": int(len(bb)),
+            "n_animals": int(b["animal"].nunique()),
+            "start_mean": float(b["start_acc"].mean()), "start_sem": float(scipy_stats.sem(b["start_acc"])),
+            "end_mean": float(b["end_acc"].mean()),
+            "end_sem": float(scipy_stats.sem(b["end_acc"].dropna())),
+            "wilcoxon_p_sessions": float(p_s),
+            "animal_start_mean": float(a["start_acc"].mean()), "animal_end_mean": float(a["end_acc"].mean()),
+            "wilcoxon_p_animals": float(p_a),
+        })
+    return pd.DataFrame(rows)
+
+
+def bout_length_kruskal(bouts, bout_ranks):
+    """Kruskal-Wallis test of bout length across ranks (text STAT 6)."""
+    groups = [bouts[bouts["bout_rank"] == r]["n_trials"].values for r in bout_ranks]
+    h_stat, p_val = scipy_stats.kruskal(*groups)
+    return {"bout_ranks": list(bout_ranks), "means": [float(np.mean(g)) for g in groups],
+            "medians": [float(np.median(g)) for g in groups],
+            "sems": [float(scipy_stats.sem(g)) for g in groups], "n_per_rank": [int(len(g)) for g in groups],
+            "h_stat": float(h_stat), "p_value": float(p_val)}
+
+
+def reengagement_summary(bt_bouts):
+    """Fraction of panel i's bouts reaching the rolling criterion, and mean/SEM
+    trials to criterion among those that did (text STAT 7)."""
+    reached = bt_bouts[bt_bouts["reached_criterion"]]["trials_to_criterion"].astype(float)
+    return {"n_bouts_total": int(len(bt_bouts)), "n_animals": int(bt_bouts["animal"].nunique()),
+            "frac_reached_criterion": float(bt_bouts["reached_criterion"].mean()),
+            "mean_trials_to_criterion": float(reached.mean()),
+            "sem_trials_to_criterion": float(scipy_stats.sem(reached))}
 
 
 def disengagement_accuracy(df, disengagement_iti_threshold):

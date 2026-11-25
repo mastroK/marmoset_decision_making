@@ -412,6 +412,43 @@ def plot_pca_scree(explained_variance_ratio, out_path, title=None):
     plt.close(fig)
 
 
+LIFE_STAGE_COLORS = {"Adolescent": "#e67e22", "Adult": "#34495e"}
+
+
+def plot_metric_cdf_by_life_stage(session_df, animals, metrics, out_path, bin_col="Life_Stage",
+                                   life_stage_colors=None):
+    """Grid: one row per animal, one column per metric -- CDF (not a
+    mean+/-SEM point) of that animal's own Adolescent vs. Adult session
+    values, since several of these metrics (e.g. Median_ITI_sec) are
+    skewed enough that a single point misrepresents the comparison (same
+    reasoning as RA7's ITI-by-state CDF)."""
+    colors = life_stage_colors or LIFE_STAGE_COLORS
+    fig, axes = plt.subplots(len(animals), len(metrics), figsize=(2.0 * len(metrics), 2.0 * len(animals)),
+                             squeeze=False)
+    for i, animal in enumerate(animals):
+        d_animal = session_df[session_df["Animal_Name"] == animal]
+        for j, (metric, label) in enumerate(metrics):
+            ax = axes[i, j]
+            for stage in ["Adolescent", "Adult"]:
+                values = d_animal.loc[d_animal[bin_col] == stage, metric].dropna().values
+                if len(values) == 0:
+                    continue
+                x = np.sort(values)
+                y = np.arange(1, len(x) + 1) / len(x)
+                ax.step(x, y, where="post", color=colors[stage], linewidth=1.2, label=stage)
+            if i == 0:
+                ax.set_title(label, fontsize=GRID_FONT)
+            if j == 0:
+                ax.set_ylabel(f"{animal}\ncum. fraction", fontsize=GRID_FONT)
+            ax.set_ylim(0, 1.02)
+            ax.tick_params(labelsize=GRID_FONT - 1)
+            clean_axes(ax)
+    axes[0, -1].legend(fontsize=GRID_FONT, frameon=False, loc="center left", bbox_to_anchor=(1.05, 0.5))
+    plt.tight_layout()
+    plt.savefig(out_path, bbox_inches="tight", dpi=300)
+    plt.close(fig)
+
+
 def plot_pca_loadings(loadings, pc, out_path, top_n=None):
     """Horizontal bar chart of one PC's loadings, ranked by |loading| --
     "which features are driving this axis." `top_n` restricts to the

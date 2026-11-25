@@ -1,0 +1,209 @@
+# One row per (row, parameter, phase/schedule, animal): fitted sticky Q-learning parameter (dots/lines); at_fit_bound = open point (the fitted value is the bound, i.e. a lower bound on the parameter); mouse (this study) return rows give the mouse's frozen-baseline-refit 95% range (thin grey bars)
+row,parameter,schedule,phase,Animal_Name,value,at_fit_bound,frozen_baseline_refit_ci95_low,frozen_baseline_refit_ci95_high
+marmoset,alpha,100-0,100-0,Fiona,0.9999,True,,
+marmoset,alpha,90-10,90-10,Fiona,0.7223170951797012,False,,
+marmoset,alpha,80-20,80-20,Fiona,0.7267796667357922,False,,
+marmoset,alpha,100-0,100-0,Knuckles,0.9999,True,,
+marmoset,alpha,90-10,90-10,Knuckles,0.8212240913645319,False,,
+marmoset,alpha,80-20,80-20,Knuckles,0.6635018366382348,False,,
+marmoset,alpha,100-0,100-0,Sonic,0.9999,True,,
+marmoset,alpha,90-10,90-10,Sonic,0.9540795445682231,False,,
+marmoset,alpha,80-20,80-20,Sonic,0.8174694151983547,False,,
+marmoset,alpha,100-0,100-0,Zazu,0.9999,True,,
+marmoset,alpha,90-10,90-10,Zazu,0.8704055380496659,False,,
+marmoset,alpha,80-20,80-20,Zazu,0.8004218918495115,False,,
+marmoset,alpha,100-0,100-0,Sunflower,0.9999,True,,
+marmoset,alpha,90-10,90-10,Sunflower,0.9999,True,,
+marmoset,alpha,80-20,80-20,Sunflower,0.9230782345385584,False,,
+marmoset,beta,100-0,100-0,Fiona,0.9179740331782268,False,,
+marmoset,beta,90-10,90-10,Fiona,1.1254183590446953,False,,
+marmoset,beta,80-20,80-20,Fiona,1.0361413598193858,False,,
+marmoset,beta,100-0,100-0,Knuckles,1.138032609039623,False,,
+marmoset,beta,90-10,90-10,Knuckles,1.0167625600787764,False,,
+marmoset,beta,80-20,80-20,Knuckles,1.0363308230766575,False,,
+marmoset,beta,100-0,100-0,Sonic,1.0817552052845802,False,,
+marmoset,beta,90-10,90-10,Sonic,1.0317732228566443,False,,
+marmoset,beta,80-20,80-20,Sonic,0.8937969904771981,False,,
+marmoset,beta,100-0,100-0,Zazu,1.186775306813797,False,,
+marmoset,beta,90-10,90-10,Zazu,0.9415208278515248,False,,
+marmoset,beta,80-20,80-20,Zazu,1.289360996684315,False,,
+marmoset,beta,100-0,100-0,Sunflower,1.2536292200703307,False,,
+marmoset,beta,90-10,90-10,Sunflower,1.7432135591758617,False,,
+marmoset,beta,80-20,80-20,Sunflower,1.4330033527682267,False,,
+marmoset,kappa,100-0,100-0,Fiona,1.4722240481042115,False,,
+marmoset,kappa,90-10,90-10,Fiona,1.5687955422639548,False,,
+marmoset,kappa,80-20,80-20,Fiona,1.4772976510644513,False,,
+marmoset,kappa,100-0,100-0,Knuckles,1.1925768404996933,False,,
+marmoset,kappa,90-10,90-10,Knuckles,1.102517012656457,False,,
+marmoset,kappa,80-20,80-20,Knuckles,0.9636446190254906,False,,
+marmoset,kappa,100-0,100-0,Sonic,1.401254038419771,False,,
+marmoset,kappa,90-10,90-10,Sonic,1.3914598083265102,False,,
+marmoset,kappa,80-20,80-20,Sonic,1.520281181231744,False,,
+marmoset,kappa,100-0,100-0,Zazu,1.576650512744125,False,,
+marmoset,kappa,90-10,90-10,Zazu,1.6238764451042278,False,,
+marmoset,kappa,80-20,80-20,Zazu,1.3997284821028466,False,,
+marmoset,kappa,100-0,100-0,Sunflower,1.288167240032508,False,,
+marmoset,kappa,90-10,90-10,Sunflower,0.9154687965231371,False,,
+marmoset,kappa,80-20,80-20,Sunflower,0.8832520554000598,False,,
+"mouse (this study), 90-10 group",alpha,80-20,baseline,PT10N,0.7490282002162891,False,,
+"mouse (this study), 90-10 group",alpha,90-10,switch,PT10N,0.8618732688288412,False,,
+"mouse (this study), 90-10 group",alpha,80-20,return,PT10N,0.8921609528395066,False,0.6641352724540505,0.8542746355657962
+"mouse (this study), 90-10 group",alpha,80-20,baseline,PT10R,0.8613719199630309,False,,
+"mouse (this study), 90-10 group",alpha,90-10,switch,PT10R,0.9302258289976277,False,,
+"mouse (this study), 90-10 group",alpha,80-20,return,PT10R,0.9550350264455199,False,0.7436152919490255,0.9872265110535426
+"mouse (this study), 90-10 group",alpha,80-20,baseline,PT11L,0.6395453176073977,False,,
+"mouse (this study), 90-10 group",alpha,90-10,switch,PT11L,0.8389253665702138,False,,
+"mouse (this study), 90-10 group",alpha,80-20,return,PT11L,0.8430136399814561,False,0.48270895768802247,0.8556870285264652
+"mouse (this study), 90-10 group",alpha,80-20,baseline,PT1L,0.7472168634912982,False,,
+"mouse (this study), 90-10 group",alpha,90-10,switch,PT1L,0.8126640726611334,False,,
+"mouse (this study), 90-10 group",alpha,80-20,return,PT1L,0.9670366109933526,False,0.6597310185516577,0.8200104484807061
+"mouse (this study), 90-10 group",alpha,80-20,baseline,PT1N,0.9999,True,,
+"mouse (this study), 90-10 group",alpha,90-10,switch,PT1N,0.9061367526732638,False,,
+"mouse (this study), 90-10 group",alpha,80-20,return,PT1N,0.7460002065688873,False,0.8576298019276529,0.9999
+"mouse (this study), 90-10 group",alpha,80-20,baseline,PT7N,0.9521365796924538,False,,
+"mouse (this study), 90-10 group",alpha,90-10,switch,PT7N,0.8785278441908623,False,,
+"mouse (this study), 90-10 group",alpha,80-20,return,PT7N,0.7881932413645214,False,0.751185668814047,0.9999
+"mouse (this study), 90-10 group",alpha,80-20,baseline,PT7R,0.7251458328644357,False,,
+"mouse (this study), 90-10 group",alpha,90-10,switch,PT7R,0.7444205630228425,False,,
+"mouse (this study), 90-10 group",alpha,80-20,return,PT7R,0.6800787629365665,False,0.6381270962490859,0.8146585151170006
+"mouse (this study), 90-10 group",alpha,80-20,baseline,PT8L,0.8953005749642083,False,,
+"mouse (this study), 90-10 group",alpha,90-10,switch,PT8L,0.8911629028296009,False,,
+"mouse (this study), 90-10 group",alpha,80-20,return,PT8L,0.9487813852181604,False,0.8264366716498915,0.9574112566332552
+"mouse (this study), 90-10 group",alpha,80-20,baseline,PT9N,0.8544963871087213,False,,
+"mouse (this study), 90-10 group",alpha,90-10,switch,PT9N,0.9292961756804122,False,,
+"mouse (this study), 90-10 group",alpha,80-20,return,PT9N,0.7670067450495986,False,0.7741690355923782,0.9244611093308168
+"mouse (this study), 90-10 group",beta,80-20,baseline,PT10N,1.6010235346209576,False,,
+"mouse (this study), 90-10 group",beta,90-10,switch,PT10N,1.44602848278831,False,,
+"mouse (this study), 90-10 group",beta,80-20,return,PT10N,1.4503192425010096,False,1.4474972415715035,1.7755888695773836
+"mouse (this study), 90-10 group",beta,80-20,baseline,PT10R,1.0324036719991279,False,,
+"mouse (this study), 90-10 group",beta,90-10,switch,PT10R,1.7581945265671892,False,,
+"mouse (this study), 90-10 group",beta,80-20,return,PT10R,1.8700590702616824,False,0.9032728432511827,1.160685205623934
+"mouse (this study), 90-10 group",beta,80-20,baseline,PT11L,0.7065140973582792,False,,
+"mouse (this study), 90-10 group",beta,90-10,switch,PT11L,1.5703738973305796,False,,
+"mouse (this study), 90-10 group",beta,80-20,return,PT11L,2.12657042759647,False,0.5305471391561769,0.8687180147017154
+"mouse (this study), 90-10 group",beta,80-20,baseline,PT1L,1.6908175180191511,False,,
+"mouse (this study), 90-10 group",beta,90-10,switch,PT1L,1.8479603160186284,False,,
+"mouse (this study), 90-10 group",beta,80-20,return,PT1L,2.390769127092753,False,1.5301149880384952,1.8776871636830381
+"mouse (this study), 90-10 group",beta,80-20,baseline,PT1N,0.6956777696759073,False,,
+"mouse (this study), 90-10 group",beta,90-10,switch,PT1N,1.2648027179133963,False,,
+"mouse (this study), 90-10 group",beta,80-20,return,PT1N,1.3438067904281203,False,0.602679355341893,0.8219909922977247
+"mouse (this study), 90-10 group",beta,80-20,baseline,PT7N,0.6306383079943676,False,,
+"mouse (this study), 90-10 group",beta,90-10,switch,PT7N,1.4001484275675424,False,,
+"mouse (this study), 90-10 group",beta,80-20,return,PT7N,1.6551407746666593,False,0.5270227161473069,0.782825490493625
+"mouse (this study), 90-10 group",beta,80-20,baseline,PT7R,1.5185856515973932,False,,
+"mouse (this study), 90-10 group",beta,90-10,switch,PT7R,2.0267634603111664,False,,
+"mouse (this study), 90-10 group",beta,80-20,return,PT7R,1.8778599250840162,False,1.3756606976798411,1.6886879259005094
+"mouse (this study), 90-10 group",beta,80-20,baseline,PT8L,1.8140485257932624,False,,
+"mouse (this study), 90-10 group",beta,90-10,switch,PT8L,1.6275194719636354,False,,
+"mouse (this study), 90-10 group",beta,80-20,return,PT8L,2.1095256749169176,False,1.6573129982642785,1.9844268583858582
+"mouse (this study), 90-10 group",beta,80-20,baseline,PT9N,1.8442810530275848,False,,
+"mouse (this study), 90-10 group",beta,90-10,switch,PT9N,2.337508714454023,False,,
+"mouse (this study), 90-10 group",beta,80-20,return,PT9N,3.4698794849999883,False,1.6889158327639153,2.038751821998957
+"mouse (this study), 90-10 group",kappa,80-20,baseline,PT10N,1.4783678263200053,False,,
+"mouse (this study), 90-10 group",kappa,90-10,switch,PT10N,1.3393142399927886,False,,
+"mouse (this study), 90-10 group",kappa,80-20,return,PT10N,1.5469139672765306,False,1.4057209623063789,1.5486482886074122
+"mouse (this study), 90-10 group",kappa,80-20,baseline,PT10R,1.6289459281564345,False,,
+"mouse (this study), 90-10 group",kappa,90-10,switch,PT10R,1.2685751846335196,False,,
+"mouse (this study), 90-10 group",kappa,80-20,return,PT10R,1.2959367251024374,False,1.5575894642359023,1.7065589617363581
+"mouse (this study), 90-10 group",kappa,80-20,baseline,PT11L,1.775279934764582,False,,
+"mouse (this study), 90-10 group",kappa,90-10,switch,PT11L,1.2999142153192447,False,,
+"mouse (this study), 90-10 group",kappa,80-20,return,PT11L,1.1451588739403735,False,1.6863722276683923,1.8573126571160294
+"mouse (this study), 90-10 group",kappa,80-20,baseline,PT1L,1.6442020651172011,False,,
+"mouse (this study), 90-10 group",kappa,90-10,switch,PT1L,1.5116003427987772,False,,
+"mouse (this study), 90-10 group",kappa,80-20,return,PT1L,0.9701538820332516,False,1.5728981292133526,1.7249338546551196
+"mouse (this study), 90-10 group",kappa,80-20,baseline,PT1N,1.5804237905689895,False,,
+"mouse (this study), 90-10 group",kappa,90-10,switch,PT1N,1.6279549575156795,False,,
+"mouse (this study), 90-10 group",kappa,80-20,return,PT1N,1.959309771663208,False,1.5120185427087158,1.6690120447691348
+"mouse (this study), 90-10 group",kappa,80-20,baseline,PT7N,1.717723989380823,False,,
+"mouse (this study), 90-10 group",kappa,90-10,switch,PT7N,1.4213186113403748,False,,
+"mouse (this study), 90-10 group",kappa,80-20,return,PT7N,1.3209717968679593,False,1.6516247949396752,1.7965278670745237
+"mouse (this study), 90-10 group",kappa,80-20,baseline,PT7R,1.4217372011336191,False,,
+"mouse (this study), 90-10 group",kappa,90-10,switch,PT7R,1.4924422206216554,False,,
+"mouse (this study), 90-10 group",kappa,80-20,return,PT7R,1.5231698164384118,False,1.3546590495951993,1.4870976591401184
+"mouse (this study), 90-10 group",kappa,80-20,baseline,PT8L,1.563319368360355,False,,
+"mouse (this study), 90-10 group",kappa,90-10,switch,PT8L,1.4461530943683483,False,,
+"mouse (this study), 90-10 group",kappa,80-20,return,PT8L,0.9806616951274094,False,1.501033081101317,1.6402371487624992
+"mouse (this study), 90-10 group",kappa,80-20,baseline,PT9N,1.501498484318179,False,,
+"mouse (this study), 90-10 group",kappa,90-10,switch,PT9N,1.1439213434911075,False,,
+"mouse (this study), 90-10 group",kappa,80-20,return,PT9N,0.9002614717951618,False,1.4125413409103114,1.5690386053520067
+"mouse (this study), 70-30 group",alpha,80-20,baseline,PT10L,0.9497556626348536,False,,
+"mouse (this study), 70-30 group",alpha,70-30,switch,PT10L,0.8820982665541879,False,,
+"mouse (this study), 70-30 group",alpha,80-20,return,PT10L,0.8378957528608669,False,0.8330335988869043,0.9999
+"mouse (this study), 70-30 group",alpha,80-20,baseline,PT11N,0.8962408116795842,False,,
+"mouse (this study), 70-30 group",alpha,70-30,switch,PT11N,0.7949507733258574,False,,
+"mouse (this study), 70-30 group",alpha,80-20,return,PT11N,0.7959773942721294,False,0.8084060028835691,0.9970060266775201
+"mouse (this study), 70-30 group",alpha,80-20,baseline,PT11R,0.9862577861907588,False,,
+"mouse (this study), 70-30 group",alpha,70-30,switch,PT11R,0.6661161422561156,False,,
+"mouse (this study), 70-30 group",alpha,80-20,return,PT11R,0.8309767121337308,False,0.8993887324537866,0.9999
+"mouse (this study), 70-30 group",alpha,80-20,baseline,PT1R,0.9999,True,,
+"mouse (this study), 70-30 group",alpha,70-30,switch,PT1R,0.9371971587032142,False,,
+"mouse (this study), 70-30 group",alpha,80-20,return,PT1R,0.8925932037358589,False,0.8205978719073916,0.9999
+"mouse (this study), 70-30 group",alpha,80-20,baseline,PT7L,0.8678225686589275,False,,
+"mouse (this study), 70-30 group",alpha,70-30,switch,PT7L,0.7362099404432048,False,,
+"mouse (this study), 70-30 group",alpha,80-20,return,PT7L,0.807027511131819,False,0.7749356042900332,0.9798160061456087
+"mouse (this study), 70-30 group",alpha,80-20,baseline,PT8N,0.8646997745735573,False,,
+"mouse (this study), 70-30 group",alpha,70-30,switch,PT8N,0.80691551294171,False,,
+"mouse (this study), 70-30 group",alpha,80-20,return,PT8N,0.9473770251606006,False,0.7943130707962915,0.9325641665930436
+"mouse (this study), 70-30 group",alpha,80-20,baseline,PT8R,0.8780513480547217,False,,
+"mouse (this study), 70-30 group",alpha,70-30,switch,PT8R,0.7536641174267689,False,,
+"mouse (this study), 70-30 group",alpha,80-20,return,PT8R,0.8015029450241069,False,0.8175212582306576,0.9318811549690718
+"mouse (this study), 70-30 group",alpha,80-20,baseline,PT9L,0.8277431999256643,False,,
+"mouse (this study), 70-30 group",alpha,70-30,switch,PT9L,0.7733979719006049,False,,
+"mouse (this study), 70-30 group",alpha,80-20,return,PT9L,0.8107228282144537,False,0.7176514975394642,0.915821732896222
+"mouse (this study), 70-30 group",alpha,80-20,baseline,PT9R,0.9907495228224805,False,,
+"mouse (this study), 70-30 group",alpha,70-30,switch,PT9R,0.93539294433832,False,,
+"mouse (this study), 70-30 group",alpha,80-20,return,PT9R,0.9999,True,0.8906287203241489,0.9999
+"mouse (this study), 70-30 group",beta,80-20,baseline,PT10L,1.058747980728616,False,,
+"mouse (this study), 70-30 group",beta,70-30,switch,PT10L,0.9880187714761609,False,,
+"mouse (this study), 70-30 group",beta,80-20,return,PT10L,1.419500783002023,False,0.964162396923727,1.186946583422855
+"mouse (this study), 70-30 group",beta,80-20,baseline,PT11N,0.9053920188444549,False,,
+"mouse (this study), 70-30 group",beta,70-30,switch,PT11N,1.8895604054241033,False,,
+"mouse (this study), 70-30 group",beta,80-20,return,PT11N,2.3851967063419104,False,0.7851802206950644,1.0356717600135537
+"mouse (this study), 70-30 group",beta,80-20,baseline,PT11R,0.9326380769571498,False,,
+"mouse (this study), 70-30 group",beta,70-30,switch,PT11R,1.4665202791880108,False,,
+"mouse (this study), 70-30 group",beta,80-20,return,PT11R,1.55770623670279,False,0.8359127845229373,1.047118745537801
+"mouse (this study), 70-30 group",beta,80-20,baseline,PT1R,0.7164129371470742,False,,
+"mouse (this study), 70-30 group",beta,70-30,switch,PT1R,1.0797379245411316,False,,
+"mouse (this study), 70-30 group",beta,80-20,return,PT1R,1.1296510308002792,False,0.628811186768412,0.8864466291608085
+"mouse (this study), 70-30 group",beta,80-20,baseline,PT7L,1.0855282971591722,False,,
+"mouse (this study), 70-30 group",beta,70-30,switch,PT7L,1.6775814539033607,False,,
+"mouse (this study), 70-30 group",beta,80-20,return,PT7L,1.8707915289221912,False,0.9669045980385902,1.2077143314335774
+"mouse (this study), 70-30 group",beta,80-20,baseline,PT8N,1.8186432436935156,False,,
+"mouse (this study), 70-30 group",beta,70-30,switch,PT8N,2.7528818678874782,False,,
+"mouse (this study), 70-30 group",beta,80-20,return,PT8N,3.1703173522983326,False,1.7004383033826294,1.9681781388494706
+"mouse (this study), 70-30 group",beta,80-20,baseline,PT8R,1.6254251487354952,False,,
+"mouse (this study), 70-30 group",beta,70-30,switch,PT8R,2.6631616704523156,False,,
+"mouse (this study), 70-30 group",beta,80-20,return,PT8R,2.678935987867195,False,1.5306288777200259,1.744432389541808
+"mouse (this study), 70-30 group",beta,80-20,baseline,PT9L,1.4435499570225774,False,,
+"mouse (this study), 70-30 group",beta,70-30,switch,PT9L,1.9455299950853286,False,,
+"mouse (this study), 70-30 group",beta,80-20,return,PT9L,1.9639951336960797,False,1.2901524586406923,1.5910345722082702
+"mouse (this study), 70-30 group",beta,80-20,baseline,PT9R,1.0008583228972319,False,,
+"mouse (this study), 70-30 group",beta,70-30,switch,PT9R,1.6897580732889335,False,,
+"mouse (this study), 70-30 group",beta,80-20,return,PT9R,1.8169144710356624,False,0.9035163089014445,1.16198412719913
+"mouse (this study), 70-30 group",kappa,80-20,baseline,PT10L,1.4643023724670263,False,,
+"mouse (this study), 70-30 group",kappa,70-30,switch,PT10L,2.0992703687768492,False,,
+"mouse (this study), 70-30 group",kappa,80-20,return,PT10L,1.7809776497925407,False,1.4030636911909056,1.5297680055946976
+"mouse (this study), 70-30 group",kappa,80-20,baseline,PT11N,1.2948659812520888,False,,
+"mouse (this study), 70-30 group",kappa,70-30,switch,PT11N,1.3682065613007386,False,,
+"mouse (this study), 70-30 group",kappa,80-20,return,PT11N,1.1028111663316587,False,1.2201048767523521,1.3442808455772361
+"mouse (this study), 70-30 group",kappa,80-20,baseline,PT11R,1.2080590890545024,False,,
+"mouse (this study), 70-30 group",kappa,70-30,switch,PT11R,1.6015660106111522,False,,
+"mouse (this study), 70-30 group",kappa,80-20,return,PT11R,1.2155663933822634,False,1.1427402178490118,1.2734182959347482
+"mouse (this study), 70-30 group",kappa,80-20,baseline,PT1R,1.8011523219725665,False,,
+"mouse (this study), 70-30 group",kappa,70-30,switch,PT1R,1.6238665541053972,False,,
+"mouse (this study), 70-30 group",kappa,80-20,return,PT1R,1.6905544932384833,False,1.7405179990939663,1.9111058316504237
+"mouse (this study), 70-30 group",kappa,80-20,baseline,PT7L,1.2573346652897044,False,,
+"mouse (this study), 70-30 group",kappa,70-30,switch,PT7L,1.5263002681429874,False,,
+"mouse (this study), 70-30 group",kappa,80-20,return,PT7L,1.1999366149127997,False,1.1907520463920493,1.3186189519007252
+"mouse (this study), 70-30 group",kappa,80-20,baseline,PT8N,1.1997383508482031,False,,
+"mouse (this study), 70-30 group",kappa,70-30,switch,PT8N,1.1724419910893733,False,,
+"mouse (this study), 70-30 group",kappa,80-20,return,PT8N,0.7992781549949571,False,1.1323256321535506,1.2655670000637647
+"mouse (this study), 70-30 group",kappa,80-20,baseline,PT8R,1.101777665493108,False,,
+"mouse (this study), 70-30 group",kappa,70-30,switch,PT8R,1.5227647159280109,False,,
+"mouse (this study), 70-30 group",kappa,80-20,return,PT8R,0.8818039334660049,False,1.0172046878140353,1.1645587642253992
+"mouse (this study), 70-30 group",kappa,80-20,baseline,PT9L,1.7337787155848314,False,,
+"mouse (this study), 70-30 group",kappa,70-30,switch,PT9L,1.8054812500231117,False,,
+"mouse (this study), 70-30 group",kappa,80-20,return,PT9L,1.4718309788129311,False,1.6458538468200943,1.8258845287470513
+"mouse (this study), 70-30 group",kappa,80-20,baseline,PT9R,1.6013843822634448,False,,
+"mouse (this study), 70-30 group",kappa,70-30,switch,PT9R,1.3586931449584054,False,,
+"mouse (this study), 70-30 group",kappa,80-20,return,PT9R,1.4786701472703256,False,1.515896228480632,1.691124356857222

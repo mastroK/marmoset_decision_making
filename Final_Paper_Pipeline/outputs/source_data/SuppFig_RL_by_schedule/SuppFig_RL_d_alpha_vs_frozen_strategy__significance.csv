@@ -1,0 +1,8 @@
+# One row per (panel, comparison): p value already computed in RA16 (animal's change between two schedules vs its frozen-strategy refit's change, paired) and its stars (ns p >= 0.05, * < 0.05, ** < 0.01, *** < 0.001), drawn as a line with stars
+panel,comparison,from_phase,to_phase,test,p,stars,drawn
+marmoset,"100/0 to 90/10, animals vs frozen strategy",100-0,90-10,paired t-test across animals: animal's change vs its frozen-strategy refit's change,0.8288562255703839,ns,True
+marmoset,"90/10 to 80/20, animals vs frozen strategy",90-10,80-20,paired t-test across animals: animal's change vs its frozen-strategy refit's change,0.438317064263469,ns,True
+"mouse (this study), 90/10 group","baseline to switch, animals vs frozen strategy",baseline,switch,paired t-test across animals: animal's change vs its frozen-strategy refit's change,0.6852899466406005,ns,True
+"mouse (this study), 90/10 group","baseline to return, animals vs frozen strategy",baseline,return,paired t-test across animals: animal's change vs its frozen-strategy refit's change,0.7780241904531477,ns,True
+"mouse (this study), 70/30 group","baseline to switch, animals vs frozen strategy",baseline,switch,paired t-test across animals: animal's change vs its frozen-strategy refit's change,0.060181887176282964,ns,True
+"mouse (this study), 70/30 group","baseline to return, animals vs frozen strategy",baseline,return,paired t-test across animals: animal's change vs its frozen-strategy refit's change,0.03455990702277068,*,True

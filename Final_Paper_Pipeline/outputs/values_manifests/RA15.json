@@ -1,0 +1,3961 @@
+{
+ "_stage": "RA15: sensitivity of the K-means behavioural states to the rolling-window length (Reviewer 2, minor comment 1)",
+ "definitions": {
+  "features": [
+   "Choice_Deviation",
+   "Rolling_Accuracy",
+   "Rolling_Switch_Rate"
+  ],
+  "kmeans": {
+   "k": 3,
+   "seed": 42,
+   "n_init": 20,
+   "k_range": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "stability_n_boot": 30,
+   "signed_col": "Signed_Deviation"
+  },
+  "windows": [
+   3,
+   5,
+   7,
+   10
+  ],
+  "reference_window": 5,
+  "labelling": "rolling features use min_periods = 3: at every window trials 1-2 of a session are unlabelled and trials 3..window-1 use a partial window; all windows label the same trials",
+  "agreement": "trials labelled at both windows; frac_same = fraction with the same state name (4state: Left/Right Bias split; 3state: merged); chance = sum over states of the product of the two marginals; ARI = adjusted Rand index",
+  "agreement_full_window_only": "same, restricted to trials at position >= 10 in the session (window complete at every window)",
+  "boundary_distance": "distance (trials) from a trial to the nearest change of the reference window's 4-state label within the session (both trials around a change are at 0)",
+  "dwell_mean": "mean run length of consecutive trials with the same 4-state label within a session",
+  "win_stay_lose_switch": "fig6_kmeans.wsls_by_state_animal: own-window labels (win_stay, lose_switch) and previous-window control labels as Fig 6g (win_stay_prev, lose_switch_prev)",
+  "tests": "paired t-test across animals (n = 5), window vs reference; p_holm_within_metric = Holm over the 4 states x 3 windows of each metric"
+ },
+ "config": {
+  "windows": [
+   3,
+   5,
+   7,
+   10
+  ],
+  "reference_window": 5,
+  "boundary_max_distance": 5,
+  "s4_block_in": [
+   7.4,
+   3.8
+  ]
+ },
+ "check_window5_vs_Fig6_json": {
+  "n_trials_fit_equal": true,
+  "scaler_max_abs_diff": 0.0,
+  "centroids_standardised_max_abs_diff": 2.220446049250313e-16,
+  "profiles_raw_max_abs_diff": 0.0,
+  "cluster_names_fig6": {
+   "0": "Exploration",
+   "1": "Bias",
+   "2": "Exploitation"
+  },
+  "cluster_names_equal": true,
+  "centroid_vs_named_profile_max_abs_diff_fig6": 3.1086244689504383e-15,
+  "occupancy_by_animal_percent_max_abs_diff": 0.0,
+  "model_selection_max_abs_diff": 0.0,
+  "wsls_max_abs_diff": 0.0
+ },
+ "data": {
+  "n_trials": 36673,
+  "n_trials_labelled": 36473,
+  "n_sessions": 100,
+  "animals": [
+   "Fiona",
+   "Knuckles",
+   "Sonic",
+   "Zazu",
+   "Sunflower"
+  ]
+ },
+ "k_selection": {
+  "3": {
+   "silhouette_by_k": {
+    "2": 0.45389117674516005,
+    "3": 0.4976914226003061,
+    "4": 0.5098079750519655,
+    "5": 0.5989716307944684,
+    "6": 0.5718674742743401
+   },
+   "stability_by_k": {
+    "2": {
+     "mean_ari": 0.9165147479920835,
+     "ci95_low": 0.8171914730362471,
+     "ci95_high": 1.0
+    },
+    "3": {
+     "mean_ari": 1.0,
+     "ci95_low": 1.0,
+     "ci95_high": 1.0
+    },
+    "4": {
+     "mean_ari": 0.9199672324580781,
+     "ci95_low": 0.6084208450249065,
+     "ci95_high": 1.0
+    },
+    "5": {
+     "mean_ari": 0.7393733976220718,
+     "ci95_low": 0.4653115992977262,
+     "ci95_high": 1.0
+    },
+    "6": {
+     "mean_ari": 0.8748636805814817,
+     "ci95_low": 0.7784379376315542,
+     "ci95_high": 1.0
+    }
+   },
+   "silhouette": 5,
+   "stability": 3,
+   "k3_chosen_by_both": false
+  },
+  "5": {
+   "silhouette_by_k": {
+    "2": 0.38376877821239735,
+    "3": 0.4239337351508235,
+    "4": 0.38349743677674936,
+    "5": 0.3761935311544037,
+    "6": 0.38423212234325915
+   },
+   "stability_by_k": {
+    "2": {
+     "mean_ari": 0.9151061194177148,
+     "ci95_low": 0.7426503536473827,
+     "ci95_high": 1.0
+    },
+    "3": {
+     "mean_ari": 0.9695081585365349,
+     "ci95_low": 0.7384677864770629,
+     "ci95_high": 1.0
+    },
+    "4": {
+     "mean_ari": 0.8205840045152227,
+     "ci95_low": 0.6590019357248798,
+     "ci95_high": 1.0
+    },
+    "5": {
+     "mean_ari": 0.6961496972358239,
+     "ci95_low": 0.4741131133124424,
+     "ci95_high": 0.9627932693944456
+    },
+    "6": {
+     "mean_ari": 0.6464923970072446,
+     "ci95_low": 0.4611763480644452,
+     "ci95_high": 0.9033442637433332
+    }
+   },
+   "silhouette": 3,
+   "stability": 3,
+   "k3_chosen_by_both": true
+  },
+  "7": {
+   "silhouette_by_k": {
+    "2": 0.3586162751127511,
+    "3": 0.3926418081787415,
+    "4": 0.35865029761010353,
+    "5": 0.349661867111244,
+    "6": 0.35020612585116584
+   },
+   "stability_by_k": {
+    "2": {
+     "mean_ari": 0.9214673385680653,
+     "ci95_low": 0.7431850839440448,
+     "ci95_high": 1.0
+    },
+    "3": {
+     "mean_ari": 0.9720832589119299,
+     "ci95_low": 0.8700522680572274,
+     "ci95_high": 1.0
+    },
+    "4": {
+     "mean_ari": 0.8523850721890318,
+     "ci95_low": 0.6511108024936015,
+     "ci95_high": 0.9994226731830946
+    },
+    "5": {
+     "mean_ari": 0.8174512138713255,
+     "ci95_low": 0.6405138900754584,
+     "ci95_high": 0.9902663456215506
+    },
+    "6": {
+     "mean_ari": 0.659601455096632,
+     "ci95_low": 0.4174231227030313,
+     "ci95_high": 0.9422158920762863
+    }
+   },
+   "silhouette": 3,
+   "stability": 3,
+   "k3_chosen_by_both": true
+  },
+  "10": {
+   "silhouette_by_k": {
+    "2": 0.32289978168763783,
+    "3": 0.3667916492515235,
+    "4": 0.3195889270031961,
+    "5": 0.3196685935199994,
+    "6": 0.31724578357942346
+   },
+   "stability_by_k": {
+    "2": {
+     "mean_ari": 0.6982658714500295,
+     "ci95_low": 0.38733990294674253,
+     "ci95_high": 1.0
+    },
+    "3": {
+     "mean_ari": 0.9593864432897664,
+     "ci95_low": 0.8970199017659375,
+     "ci95_high": 0.9989956162218202
+    },
+    "4": {
+     "mean_ari": 0.925097127607873,
+     "ci95_low": 0.842307369229074,
+     "ci95_high": 0.9990373462167015
+    },
+    "5": {
+     "mean_ari": 0.8917935299372883,
+     "ci95_low": 0.7421726891955212,
+     "ci95_high": 0.9817445852318677
+    },
+    "6": {
+     "mean_ari": 0.740277657850337,
+     "ci95_low": 0.5089658806944962,
+     "ci95_high": 0.9619823561307264
+    }
+   },
+   "silhouette": 3,
+   "stability": 3,
+   "k3_chosen_by_both": true
+  }
+ },
+ "models": {
+  "3": {
+   "cluster_names": {
+    "0": "Bias",
+    "2": "Exploitation",
+    "1": "Exploration"
+   },
+   "profiles_raw": {
+    "Bias": {
+     "Choice_Deviation": 0.8,
+     "Rolling_Accuracy": 0.32211797692224736,
+     "Rolling_Switch_Rate": 0.07295373665480427
+    },
+    "Exploration": {
+     "Choice_Deviation": 0.28135745253401107,
+     "Rolling_Accuracy": 0.4379578412318732,
+     "Rolling_Switch_Rate": 0.4453331340010963
+    },
+    "Exploitation": {
+     "Choice_Deviation": 0.20001970870533511,
+     "Rolling_Accuracy": 0.8308795995191075,
+     "Rolling_Switch_Rate": 0.038057510002167956
+    }
+   },
+   "centroids_standardised": [
+    [
+     1.9833722893291743,
+     -0.8810313295253025,
+     -0.5040774548449709
+    ],
+    [
+     -0.2124988799818225,
+     -0.5144528245452975,
+     1.0549089907416827
+    ],
+    [
+     -0.5568732617652744,
+     0.7289591181867441,
+     -0.6501723911955501
+    ]
+   ],
+   "scaler_mean": [
+    0.33154753744779253,
+    0.6005264168014696,
+    0.19335764355367896
+   ],
+   "scaler_scale": [
+    0.23618987976818603,
+    0.3160028827002412,
+    0.23885993261869912
+   ],
+   "n_trials_fit": 36473,
+   "centroid_ordering_as_reference": true
+  },
+  "5": {
+   "cluster_names": {
+    "1": "Bias",
+    "2": "Exploitation",
+    "0": "Exploration"
+   },
+   "profiles_raw": {
+    "Exploration": {
+     "Choice_Deviation": 0.19666929185535212,
+     "Rolling_Accuracy": 0.4568451794972764,
+     "Rolling_Switch_Rate": 0.42403524315810204
+    },
+    "Bias": {
+     "Choice_Deviation": 0.6408228534258457,
+     "Rolling_Accuracy": 0.4136762792714657,
+     "Rolling_Switch_Rate": 0.15549111014744146
+    },
+    "Exploitation": {
+     "Choice_Deviation": 0.17330661361730343,
+     "Rolling_Accuracy": 0.787335439705108,
+     "Rolling_Switch_Rate": 0.0759688334991126
+    }
+   },
+   "centroids_standardised": [
+    [
+     -0.42798849315729237,
+     -0.5651490050760102,
+     1.200886506011469
+    ],
+    [
+     1.4470882252043742,
+     -0.734632734138336,
+     -0.19508060314929357
+    ],
+    [
+     -0.5266183766773983,
+     0.7323758664358019,
+     -0.6084595193151836
+    ]
+   ],
+   "scaler_mean": [
+    0.2980478710278837,
+    0.6007932808744368,
+    0.1930190369131504
+   ],
+   "scaler_scale": [
+    0.23687220753216273,
+    0.25470822753691114,
+    0.1923713898761572
+   ],
+   "n_trials_fit": 36473,
+   "centroid_ordering_as_reference": true
+  },
+  "7": {
+   "cluster_names": {
+    "2": "Bias",
+    "1": "Exploitation",
+    "0": "Exploration"
+   },
+   "profiles_raw": {
+    "Exploration": {
+     "Choice_Deviation": 0.22337373837940092,
+     "Rolling_Accuracy": 0.45854417383296203,
+     "Rolling_Switch_Rate": 0.3705024496077724
+    },
+    "Exploitation": {
+     "Choice_Deviation": 0.1666205657202759,
+     "Rolling_Accuracy": 0.7717164821160628,
+     "Rolling_Switch_Rate": 0.09470411707878564
+    },
+    "Bias": {
+     "Choice_Deviation": 0.6298005609900335,
+     "Rolling_Accuracy": 0.47146410803127214,
+     "Rolling_Switch_Rate": 0.1416833498809117
+    }
+   },
+   "centroids_standardised": [
+    [
+     -0.3234235038091257,
+     -0.6489295028838373,
+     1.0594932766120826
+    ],
+    [
+     -0.5763563251182204,
+     0.7786758725026492,
+     -0.584959972890872
+    ],
+    [
+     1.487905767878214,
+     -0.5900335947102647,
+     -0.3048453277724437
+    ]
+   ],
+   "scaler_mean": [
+    0.2959436399789538,
+    0.6008991648094546,
+    0.1928102719167342
+   ],
+   "scaler_scale": [
+    0.22438041992885358,
+    0.21936896125676023,
+    0.1677143041994948
+   ],
+   "n_trials_fit": 36473,
+   "centroid_ordering_as_reference": true
+  },
+  "10": {
+   "cluster_names": {
+    "0": "Bias",
+    "1": "Exploitation",
+    "2": "Exploration"
+   },
+   "profiles_raw": {
+    "Bias": {
+     "Choice_Deviation": 0.6255696210969789,
+     "Rolling_Accuracy": 0.5521834919873077,
+     "Rolling_Switch_Rate": 0.1253976824711166
+    },
+    "Exploitation": {
+     "Choice_Deviation": 0.1472059503771495,
+     "Rolling_Accuracy": 0.7297037703361849,
+     "Rolling_Switch_Rate": 0.11581828549797157
+    },
+    "Exploration": {
+     "Choice_Deviation": 0.2630188707397732,
+     "Rolling_Accuracy": 0.45516456283419193,
+     "Rolling_Switch_Rate": 0.34836505359279246
+    }
+   },
+   "centroids_standardised": [
+    [
+     1.4624239732488118,
+     -0.26313529582211737,
+     -0.4599312271647051
+    ],
+    [
+     -0.6453433262418583,
+     0.692623362116403,
+     -0.5254753681886687
+    ],
+    [
+     -0.13504812336508087,
+     -0.7854794605815956,
+     1.065655911306411
+    ]
+   ],
+   "scaler_mean": [
+    0.29366841921334286,
+    0.6010575990328135,
+    0.1926174787263812
+   ],
+   "scaler_scale": [
+    0.2269527906782797,
+    0.18573755714834062,
+    0.14615184246055263
+   ],
+   "n_trials_fit": 36473,
+   "centroid_ordering_as_reference": true
+  }
+ },
+ "agreement_with_reference": {
+  "3": {
+   "pooled": {
+    "n_trials": 36473,
+    "frac_same_4state": 0.8091190743837907,
+    "frac_same_chance_4state": 0.3408826918988555,
+    "ari_4state": 0.5757017500821264,
+    "frac_same_3state": 0.8091190743837907,
+    "frac_same_chance_3state": 0.36231219982755974,
+    "ari_3state": 0.5603102326258448
+   },
+   "pooled_full_window_only": {
+    "n_trials": 35773,
+    "frac_same_4state": 0.8083191233611942,
+    "frac_same_chance_4state": 0.3398595891202262,
+    "ari_4state": 0.5761136502490326,
+    "frac_same_3state": 0.8083191233611942,
+    "frac_same_chance_3state": 0.3617620530542335,
+    "ari_3state": 0.5604233543397845
+   },
+   "per_animal": [
+    {
+     "animal": "Fiona",
+     "ari_4state": 0.677043392976171,
+     "frac_same_4state": 0.8294842186297152,
+     "frac_same_chance_4state": 0.3591717380753004,
+     "n_trials": 5196,
+     "ari_3state": 0.6559428853485968,
+     "frac_same_3state": 0.8294842186297152,
+     "frac_same_chance_3state": 0.38458522900010134
+    },
+    {
+     "animal": "Knuckles",
+     "ari_4state": 0.5697672353805318,
+     "frac_same_4state": 0.8084332969829153,
+     "frac_same_chance_4state": 0.3496476728134682,
+     "n_trials": 11004,
+     "ari_3state": 0.5565119375495623,
+     "frac_same_3state": 0.8084332969829153,
+     "frac_same_chance_3state": 0.36704448109877363
+    },
+    {
+     "animal": "Sonic",
+     "ari_4state": 0.6216731857863742,
+     "frac_same_4state": 0.8198236035279295,
+     "frac_same_chance_4state": 0.33947952988301283,
+     "n_trials": 7143,
+     "ari_3state": 0.6058797897011905,
+     "frac_same_3state": 0.8198236035279295,
+     "frac_same_chance_3state": 0.3592754436385443
+    },
+    {
+     "animal": "Sunflower",
+     "ari_4state": 0.4937260454220217,
+     "frac_same_4state": 0.7911508017048914,
+     "frac_same_chance_4state": 0.35758460781314233,
+     "n_trials": 9854,
+     "ari_3state": 0.4845664960328236,
+     "frac_same_3state": 0.7911508017048914,
+     "frac_same_chance_3state": 0.37039865659493226
+    },
+    {
+     "animal": "Zazu",
+     "ari_4state": 0.5857366144240016,
+     "frac_same_4state": 0.8098290598290598,
+     "frac_same_chance_4state": 0.3226348505652535,
+     "n_trials": 3276,
+     "ari_3state": 0.5686404198791436,
+     "frac_same_3state": 0.8098290598290598,
+     "frac_same_chance_3state": 0.3504148646090038
+    }
+   ],
+   "across_animals": {
+    "frac_same_4state": {
+     "mean": 0.8117441961349023,
+     "sem": 0.006398057972359892,
+     "min": 0.7911508017048914,
+     "max": 0.8294842186297152
+    },
+    "frac_same_chance_4state": {
+     "mean": 0.34570367983003547,
+     "sem": 0.006741702490846323,
+     "min": 0.3226348505652535,
+     "max": 0.3591717380753004
+    },
+    "ari_4state": {
+     "mean": 0.5895892947978201,
+     "sem": 0.03022839320543344,
+     "min": 0.4937260454220217,
+     "max": 0.677043392976171
+    },
+    "frac_same_3state": {
+     "mean": 0.8117441961349023,
+     "sem": 0.006398057972359892,
+     "min": 0.7911508017048914,
+     "max": 0.8294842186297152
+    },
+    "ari_3state": {
+     "mean": 0.5743083057022634,
+     "sem": 0.028340246336089264,
+     "min": 0.4845664960328236,
+     "max": 0.6559428853485968
+    }
+   },
+   "contingency_4state_rows_reference": {
+    "Exploitation": {
+     "Exploitation": 15353,
+     "Exploration": 1687,
+     "Left Bias": 27,
+     "Right Bias": 24
+    },
+    "Exploration": {
+     "Exploitation": 1477,
+     "Exploration": 8354,
+     "Left Bias": 161,
+     "Right Bias": 166
+    },
+    "Left Bias": {
+     "Exploitation": 44,
+     "Exploration": 1684,
+     "Left Bias": 2940,
+     "Right Bias": 0
+    },
+    "Right Bias": {
+     "Exploitation": 39,
+     "Exploration": 1653,
+     "Left Bias": 0,
+     "Right Bias": 2864
+    }
+   },
+   "by_distance_to_reference_state_change": [
+    {
+     "distance": "0",
+     "n_trials": 12829,
+     "frac_same": 0.6744095408839348,
+     "share_of_all_disagreements": 0.5999712726228096
+    },
+    {
+     "distance": "1",
+     "n_trials": 8833,
+     "frac_same": 0.7678025585871165,
+     "share_of_all_disagreements": 0.29459925308819307
+    },
+    {
+     "distance": "2",
+     "n_trials": 5524,
+     "frac_same": 0.945691527878349,
+     "share_of_all_disagreements": 0.043091065785693765
+    },
+    {
+     "distance": "3",
+     "n_trials": 3306,
+     "frac_same": 0.9612825166364186,
+     "share_of_all_disagreements": 0.018385521401896008
+    },
+    {
+     "distance": "4",
+     "n_trials": 2184,
+     "frac_same": 0.9537545787545788,
+     "share_of_all_disagreements": 0.014507325481183568
+    },
+    {
+     "distance": ">=5",
+     "n_trials": 3797,
+     "frac_same": 0.9460100079009744,
+     "share_of_all_disagreements": 0.029445561620224072
+    }
+   ]
+  },
+  "7": {
+   "pooled": {
+    "n_trials": 36473,
+    "frac_same_4state": 0.830449921860006,
+    "frac_same_chance_4state": 0.3264369737682442,
+    "ari_4state": 0.594371054891229,
+    "frac_same_3state": 0.830449921860006,
+    "frac_same_chance_3state": 0.35686289631494494,
+    "ari_3state": 0.5748113203413018
+   },
+   "pooled_full_window_only": {
+    "n_trials": 35773,
+    "frac_same_4state": 0.8293964721997037,
+    "frac_same_chance_4state": 0.3254532739410022,
+    "ari_4state": 0.5934402751378274,
+    "frac_same_3state": 0.8293964721997037,
+    "frac_same_chance_3state": 0.3566444962284816,
+    "ari_3state": 0.5734886282883489
+   },
+   "per_animal": [
+    {
+     "animal": "Fiona",
+     "ari_4state": 0.6737125892856333,
+     "frac_same_4state": 0.851039260969977,
+     "frac_same_chance_4state": 0.3465319965437973,
+     "n_trials": 5196,
+     "ari_3state": 0.6472891960797631,
+     "frac_same_3state": 0.851039260969977,
+     "frac_same_chance_3state": 0.38483435472658845
+    },
+    {
+     "animal": "Knuckles",
+     "ari_4state": 0.5960596656417829,
+     "frac_same_4state": 0.8322428207924392,
+     "frac_same_chance_4state": 0.3338351749028574,
+     "n_trials": 11004,
+     "ari_3state": 0.577460513089908,
+     "frac_same_3state": 0.8322428207924392,
+     "frac_same_chance_3state": 0.3590576296171208
+    },
+    {
+     "animal": "Sonic",
+     "ari_4state": 0.6324973868909232,
+     "frac_same_4state": 0.8412431751364973,
+     "frac_same_chance_4state": 0.331118131942275,
+     "n_trials": 7143,
+     "ari_3state": 0.6138003170836548,
+     "frac_same_3state": 0.8412431751364973,
+     "frac_same_chance_3state": 0.35892618560900513
+    },
+    {
+     "animal": "Sunflower",
+     "ari_4state": 0.5253780064940252,
+     "frac_same_4state": 0.8133752790744875,
+     "frac_same_chance_4state": 0.34295481638992414,
+     "n_trials": 9854,
+     "ari_3state": 0.5124988693074369,
+     "frac_same_3state": 0.8133752790744875,
+     "frac_same_chance_3state": 0.36106025586718105
+    },
+    {
+     "animal": "Zazu",
+     "ari_4state": 0.5857723919654126,
+     "frac_same_4state": 0.8195970695970696,
+     "frac_same_chance_4state": 0.31753094619394984,
+     "n_trials": 3276,
+     "ari_3state": 0.563326644938212,
+     "frac_same_3state": 0.8195970695970696,
+     "frac_same_chance_3state": 0.35483428523721566
+    }
+   ],
+   "across_animals": {
+    "frac_same_4state": {
+     "mean": 0.8314995211140941,
+     "sem": 0.006882765517512062,
+     "min": 0.8133752790744875,
+     "max": 0.851039260969977
+    },
+    "frac_same_chance_4state": {
+     "mean": 0.33439421319456075,
+     "sem": 0.005079491696117494,
+     "min": 0.31753094619394984,
+     "max": 0.3465319965437973
+    },
+    "ari_4state": {
+     "mean": 0.6026840080555554,
+     "sem": 0.024738633205742707,
+     "min": 0.5253780064940252,
+     "max": 0.6737125892856333
+    },
+    "frac_same_3state": {
+     "mean": 0.8314995211140941,
+     "sem": 0.006882765517512062,
+     "min": 0.8133752790744875,
+     "max": 0.851039260969977
+    },
+    "ari_3state": {
+     "mean": 0.582875108099795,
+     "sem": 0.02287992408056278,
+     "min": 0.5124988693074369,
+     "max": 0.6472891960797631
+    }
+   },
+   "contingency_4state_rows_reference": {
+    "Exploitation": {
+     "Exploitation": 14707,
+     "Exploration": 1879,
+     "Left Bias": 257,
+     "Right Bias": 248
+    },
+    "Exploration": {
+     "Exploitation": 1212,
+     "Exploration": 8128,
+     "Left Bias": 408,
+     "Right Bias": 410
+    },
+    "Left Bias": {
+     "Exploitation": 165,
+     "Exploration": 739,
+     "Left Bias": 3764,
+     "Right Bias": 0
+    },
+    "Right Bias": {
+     "Exploitation": 133,
+     "Exploration": 733,
+     "Left Bias": 0,
+     "Right Bias": 3690
+    }
+   },
+   "by_distance_to_reference_state_change": [
+    {
+     "distance": "0",
+     "n_trials": 12829,
+     "frac_same": 0.6413594200639177,
+     "share_of_all_disagreements": 0.7440168175937905
+    },
+    {
+     "distance": "1",
+     "n_trials": 8833,
+     "frac_same": 0.8452394429978489,
+     "share_of_all_disagreements": 0.2210543337645537
+    },
+    {
+     "distance": "2",
+     "n_trials": 5524,
+     "frac_same": 0.972664735698769,
+     "share_of_all_disagreements": 0.024417852522639068
+    },
+    {
+     "distance": "3",
+     "n_trials": 3306,
+     "frac_same": 0.9906231094978827,
+     "share_of_all_disagreements": 0.005012936610608021
+    },
+    {
+     "distance": "4",
+     "n_trials": 2184,
+     "frac_same": 0.9945054945054945,
+     "share_of_all_disagreements": 0.0019404915912031048
+    },
+    {
+     "distance": ">=5",
+     "n_trials": 3797,
+     "frac_same": 0.9942059520674217,
+     "share_of_all_disagreements": 0.0035575679172056922
+    }
+   ]
+  },
+  "10": {
+   "pooled": {
+    "n_trials": 36473,
+    "frac_same_4state": 0.7293888629945439,
+    "frac_same_chance_4state": 0.32942357118335075,
+    "ari_4state": 0.4088893765386264,
+    "frac_same_3state": 0.7293888629945439,
+    "frac_same_chance_3state": 0.3583205010259914,
+    "ari_3state": 0.3811759184317301
+   },
+   "pooled_full_window_only": {
+    "n_trials": 35773,
+    "frac_same_4state": 0.7273083051463394,
+    "frac_same_chance_4state": 0.3282550485017894,
+    "ari_4state": 0.40665544110592405,
+    "frac_same_3state": 0.7273083051463394,
+    "frac_same_chance_3state": 0.35794042984019986,
+    "ari_3state": 0.37837194816241515
+   },
+   "per_animal": [
+    {
+     "animal": "Fiona",
+     "ari_4state": 0.4967052858092312,
+     "frac_same_4state": 0.7557736720554272,
+     "frac_same_chance_4state": 0.3460529684408152,
+     "n_trials": 5196,
+     "ari_3state": 0.4557586572083805,
+     "frac_same_3state": 0.7557736720554272,
+     "frac_same_chance_3state": 0.3839278571009499
+    },
+    {
+     "animal": "Knuckles",
+     "ari_4state": 0.4014915458940194,
+     "frac_same_4state": 0.7284623773173392,
+     "frac_same_chance_4state": 0.33798502405060465,
+     "n_trials": 11004,
+     "ari_3state": 0.3774208250953871,
+     "frac_same_3state": 0.7284623773173392,
+     "frac_same_chance_3state": 0.36132556668531096
+    },
+    {
+     "animal": "Sonic",
+     "ari_4state": 0.4379002783400615,
+     "frac_same_4state": 0.7375052498950021,
+     "frac_same_chance_4state": 0.33222446848837067,
+     "n_trials": 7143,
+     "ari_3state": 0.41188810875680426,
+     "frac_same_3state": 0.7375052498950021,
+     "frac_same_chance_3state": 0.3575424417593126
+    },
+    {
+     "animal": "Sunflower",
+     "ari_4state": 0.33623363592433636,
+     "frac_same_4state": 0.7091536431905825,
+     "frac_same_chance_4state": 0.34533883145311856,
+     "n_trials": 9854,
+     "ari_3state": 0.31805110843558726,
+     "frac_same_3state": 0.7091536431905825,
+     "frac_same_chance_3state": 0.3627213044156889
+    },
+    {
+     "animal": "Zazu",
+     "ari_4state": 0.4446035968043605,
+     "frac_same_4state": 0.7338217338217338,
+     "frac_same_chance_4state": 0.32259627497722737,
+     "n_trials": 3276,
+     "ari_3state": 0.4056234987303185,
+     "frac_same_3state": 0.7338217338217338,
+     "frac_same_chance_3state": 0.3576251451709327
+    }
+   ],
+   "across_animals": {
+    "frac_same_4state": {
+     "mean": 0.732943335256017,
+     "sem": 0.007512773656262186,
+     "min": 0.7091536431905825,
+     "max": 0.7557736720554272
+    },
+    "frac_same_chance_4state": {
+     "mean": 0.3368395134820273,
+     "sem": 0.004373824619895844,
+     "min": 0.32259627497722737,
+     "max": 0.3460529684408152
+    },
+    "ari_4state": {
+     "mean": 0.42338686855440183,
+     "sem": 0.026562633568854667,
+     "min": 0.33623363592433636,
+     "max": 0.4967052858092312
+    },
+    "frac_same_3state": {
+     "mean": 0.732943335256017,
+     "sem": 0.007512773656262186,
+     "min": 0.7091536431905825,
+     "max": 0.7557736720554272
+    },
+    "ari_3state": {
+     "mean": 0.3937484396452955,
+     "sem": 0.022706836696391237,
+     "min": 0.31805110843558726,
+     "max": 0.4557586572083805
+    }
+   },
+   "contingency_4state_rows_reference": {
+    "Exploitation": {
+     "Exploitation": 13597,
+     "Exploration": 2390,
+     "Left Bias": 581,
+     "Right Bias": 523
+    },
+    "Exploration": {
+     "Exploitation": 2148,
+     "Exploration": 6893,
+     "Left Bias": 527,
+     "Right Bias": 590
+    },
+    "Left Bias": {
+     "Exploitation": 401,
+     "Exploration": 1249,
+     "Left Bias": 3018,
+     "Right Bias": 0
+    },
+    "Right Bias": {
+     "Exploitation": 291,
+     "Exploration": 1170,
+     "Left Bias": 0,
+     "Right Bias": 3095
+    }
+   },
+   "by_distance_to_reference_state_change": [
+    {
+     "distance": "0",
+     "n_trials": 12829,
+     "frac_same": 0.5507054330033517,
+     "share_of_all_disagreements": 0.5839918946301925
+    },
+    {
+     "distance": "1",
+     "n_trials": 8833,
+     "frac_same": 0.6736103249179214,
+     "share_of_all_disagreements": 0.29209726443768996
+    },
+    {
+     "distance": "2",
+     "n_trials": 5524,
+     "frac_same": 0.8394279507603186,
+     "share_of_all_disagreements": 0.08986828774062816
+    },
+    {
+     "distance": "3",
+     "n_trials": 3306,
+     "frac_same": 0.9349667271627344,
+     "share_of_all_disagreements": 0.021783181357649443
+    },
+    {
+     "distance": "4",
+     "n_trials": 2184,
+     "frac_same": 0.9716117216117216,
+     "share_of_all_disagreements": 0.006281661600810537
+    },
+    {
+     "distance": ">=5",
+     "n_trials": 3797,
+     "frac_same": 0.9844614169080853,
+     "share_of_all_disagreements": 0.005977710233029382
+    }
+   ]
+  }
+ },
+ "per_state_by_window": {
+  "summary_mean_sem_across_animals": {
+   "fraction": {
+    "Exploitation": {
+     "3": {
+      "mean": 0.4672436346718481,
+      "sem": 0.015212553203977247,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.47396017704035176,
+      "sem": 0.016186070463161673,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.44884612018159603,
+      "sem": 0.01296156784407245,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.45501052918226115,
+      "sem": 0.010844823033074965,
+      "n_animals": 5
+     }
+    },
+    "Exploration": {
+     "3": {
+      "mean": 0.3515952738147497,
+      "sem": 0.02502409148917592,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.25979507418299164,
+      "sem": 0.03044160006013793,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.2954504484890729,
+      "sem": 0.030221812172948316,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.30049636939493013,
+      "sem": 0.02956376268812363,
+      "n_animals": 5
+     }
+    },
+    "Left Bias": {
+     "3": {
+      "mean": 0.08940732601785428,
+      "sem": 0.02205241293629667,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.1325880429064889,
+      "sem": 0.029503332916098152,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.12619568712039445,
+      "sem": 0.030330493392521026,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.11775060919797957,
+      "sem": 0.029350807562332704,
+      "n_animals": 5
+     }
+    },
+    "Right Bias": {
+     "3": {
+      "mean": 0.09175376549554799,
+      "sem": 0.021037362829192947,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.1336567058701677,
+      "sem": 0.025836428694126147,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.12950774420893657,
+      "sem": 0.026889020712243365,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.12674249222482917,
+      "sem": 0.02849698529825683,
+      "n_animals": 5
+     }
+    }
+   },
+   "dwell_mean": {
+    "Exploitation": {
+     "3": {
+      "mean": 6.518130457907877,
+      "sem": 0.4869503006330535,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 6.969562029358981,
+      "sem": 0.4908046682025983,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 7.594409177286603,
+      "sem": 0.4341854993537258,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 8.523605102169553,
+      "sem": 0.4113124382386998,
+      "n_animals": 5
+     }
+    },
+    "Exploration": {
+     "3": {
+      "mean": 3.3086933684902613,
+      "sem": 0.13773857523758262,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 3.8071916043922434,
+      "sem": 0.23985883880266617,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 4.870892467448719,
+      "sem": 0.2992752128303735,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 6.251552282798488,
+      "sem": 0.39314068512027484,
+      "n_animals": 5
+     }
+    },
+    "Left Bias": {
+     "3": {
+      "mean": 2.688135059454374,
+      "sem": 0.2575720846970795,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 4.109458111729798,
+      "sem": 0.3653400590799879,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 4.567447392731781,
+      "sem": 0.4414227440256249,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 4.945447354570699,
+      "sem": 0.5814542427728162,
+      "n_animals": 5
+     }
+    },
+    "Right Bias": {
+     "3": {
+      "mean": 2.9097650648443993,
+      "sem": 0.275515013024441,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 4.470609618460396,
+      "sem": 0.36789822904500796,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 4.9209763948923735,
+      "sem": 0.5121374508986546,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 5.120826899183209,
+      "sem": 0.6619821249544875,
+      "n_animals": 5
+     }
+    }
+   },
+   "win_stay": {
+    "Exploitation": {
+     "3": {
+      "mean": 0.9839520079642103,
+      "sem": 0.002111125867670443,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.9556269461643515,
+      "sem": 0.004358350340871091,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.9533004912996784,
+      "sem": 0.0038572487015660186,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.9485991595152434,
+      "sem": 0.004811129760873491,
+      "n_animals": 5
+     }
+    },
+    "Exploration": {
+     "3": {
+      "mean": 0.6728878883110179,
+      "sem": 0.015523349567568118,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.7435924966175204,
+      "sem": 0.017091351125939437,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.7862439932480549,
+      "sem": 0.014219304131495605,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.8077932779356752,
+      "sem": 0.01023115059249599,
+      "n_animals": 5
+     }
+    },
+    "Left Bias": {
+     "3": {
+      "mean": 1.0,
+      "sem": 0.0,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.9194730450637296,
+      "sem": 0.007274293098229252,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.9173514183768491,
+      "sem": 0.0023338646685554586,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.9191825749860565,
+      "sem": 0.004885706260508054,
+      "n_animals": 5
+     }
+    },
+    "Right Bias": {
+     "3": {
+      "mean": 1.0,
+      "sem": 0.0,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.9147624379094281,
+      "sem": 0.015362967145213357,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.9168119682865232,
+      "sem": 0.01270925586293838,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.9122985483275293,
+      "sem": 0.012102332035188958,
+      "n_animals": 5
+     }
+    }
+   },
+   "lose_switch": {
+    "Exploitation": {
+     "3": {
+      "mean": 0.0,
+      "sem": 0.0,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.10061596504145129,
+      "sem": 0.02393399301561084,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.1710391940686964,
+      "sem": 0.03324605821720573,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.21211028579504956,
+      "sem": 0.03531217323216551,
+      "n_animals": 5
+     }
+    },
+    "Exploration": {
+     "3": {
+      "mean": 0.6365392364749562,
+      "sem": 0.019194696473705225,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.5425556626233468,
+      "sem": 0.026340023074793793,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.4935426588180888,
+      "sem": 0.026404546274753308,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.4633279088164787,
+      "sem": 0.024884422954757263,
+      "n_animals": 5
+     }
+    },
+    "Left Bias": {
+     "3": {
+      "mean": 0.0,
+      "sem": 0.0,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.2760841467729123,
+      "sem": 0.029124987626577198,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.2631643254171604,
+      "sem": 0.031136762361498368,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.2799796383296858,
+      "sem": 0.041162674495467934,
+      "n_animals": 5
+     }
+    },
+    "Right Bias": {
+     "3": {
+      "mean": 0.0,
+      "sem": 0.0,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.2731002268211321,
+      "sem": 0.021455912800249076,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.2483545929364542,
+      "sem": 0.01882751677959068,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.25310938527549875,
+      "sem": 0.023086459411658187,
+      "n_animals": 5
+     }
+    }
+   },
+   "win_stay_prev": {
+    "Exploitation": {
+     "3": {
+      "mean": 0.9234114091207873,
+      "sem": 0.009381845334741321,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.9243936283057659,
+      "sem": 0.00950311960863357,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.9241372257712452,
+      "sem": 0.008395985142742028,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.925033152384537,
+      "sem": 0.007990873405236788,
+      "n_animals": 5
+     }
+    },
+    "Exploration": {
+     "3": {
+      "mean": 0.8849552514042929,
+      "sem": 0.008794610865330914,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.8706158380594126,
+      "sem": 0.008747394400135064,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.8787664806069053,
+      "sem": 0.007695231202633382,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.8742593466187735,
+      "sem": 0.005346411546778528,
+      "n_animals": 5
+     }
+    },
+    "Left Bias": {
+     "3": {
+      "mean": 0.8473840029822792,
+      "sem": 0.023601461288190753,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.8986771050212399,
+      "sem": 0.0034097164448635532,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.911142496603494,
+      "sem": 0.0047250230098629525,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.9134158675863222,
+      "sem": 0.00444825443694822,
+      "n_animals": 5
+     }
+    },
+    "Right Bias": {
+     "3": {
+      "mean": 0.890054381053071,
+      "sem": 0.01791049187955434,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.8964046384727347,
+      "sem": 0.01289041642385954,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.8977335098396543,
+      "sem": 0.01276289200270636,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.9065169942328941,
+      "sem": 0.015822198479608588,
+      "n_animals": 5
+     }
+    }
+   },
+   "lose_switch_prev": {
+    "Exploitation": {
+     "3": {
+      "mean": 0.22902840888868364,
+      "sem": 0.040433628260297116,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.2511032377335131,
+      "sem": 0.043797476086778656,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.25757895116584223,
+      "sem": 0.045494589672067036,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.2767842474919009,
+      "sem": 0.04454691964246115,
+      "n_animals": 5
+     }
+    },
+    "Exploration": {
+     "3": {
+      "mean": 0.3373147597316025,
+      "sem": 0.03320701794566444,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.3464935377357817,
+      "sem": 0.03205040377302253,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.349862509799612,
+      "sem": 0.02942093493739851,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.34902256570976736,
+      "sem": 0.02922079993684393,
+      "n_animals": 5
+     }
+    },
+    "Left Bias": {
+     "3": {
+      "mean": 0.39159421268305,
+      "sem": 0.05266259295651451,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.3756519790784113,
+      "sem": 0.04714654458104231,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.3680836739963671,
+      "sem": 0.04940516542413503,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.36024151891268896,
+      "sem": 0.04638193148512386,
+      "n_animals": 5
+     }
+    },
+    "Right Bias": {
+     "3": {
+      "mean": 0.3682629582753772,
+      "sem": 0.03539781879080527,
+      "n_animals": 5
+     },
+     "5": {
+      "mean": 0.34942348596239675,
+      "sem": 0.030991440323241314,
+      "n_animals": 5
+     },
+     "7": {
+      "mean": 0.34368833465528814,
+      "sem": 0.031076183731423738,
+      "n_animals": 5
+     },
+     "10": {
+      "mean": 0.34015649826153704,
+      "sem": 0.031222577951621693,
+      "n_animals": 5
+     }
+    }
+   }
+  },
+  "tests_vs_reference": {
+   "fraction": {
+    "Exploitation|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -2.8079668171808945,
+     "p": 0.04841702648704589,
+     "mean_a": 0.4672436346718481,
+     "sem_a": 0.015212553203977245,
+     "mean_b": 0.4739601770403518,
+     "sem_b": 0.01618607046316167,
+     "mean_diff": -0.0067165423685037196,
+     "sem_diff": 0.0023919593092794826,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.1452510794611377
+    },
+    "Exploitation|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -7.53170205382573,
+     "p": 0.001664133243937311,
+     "mean_a": 0.44884612018159603,
+     "sem_a": 0.012961567844072437,
+     "mean_b": 0.4739601770403518,
+     "sem_b": 0.01618607046316167,
+     "mean_diff": -0.02511405685875572,
+     "sem_diff": 0.0033344464079004595,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.0149771991954358
+    },
+    "Exploitation|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -3.122862154175698,
+     "p": 0.03542852360179533,
+     "mean_a": 0.45501052918226115,
+     "sem_a": 0.010844823033074961,
+     "mean_b": 0.4739601770403518,
+     "sem_b": 0.01618607046316167,
+     "mean_diff": -0.018949647858090633,
+     "sem_diff": 0.006068038524451788,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.14171409440718133
+    },
+    "Exploration|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 16.864461621445972,
+     "p": 7.246850414475768e-05,
+     "mean_a": 0.35159527381474964,
+     "sem_a": 0.025024091489175917,
+     "mean_b": 0.25979507418299164,
+     "sem_b": 0.030441600060137925,
+     "mean_diff": 0.09180019963175808,
+     "sem_diff": 0.005443411221323474,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.0007971535455923344
+    },
+    "Exploration|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 20.24142996706247,
+     "p": 3.5168410101404156e-05,
+     "mean_a": 0.2954504484890729,
+     "sem_a": 0.030221812172948313,
+     "mean_b": 0.25979507418299164,
+     "sem_b": 0.030441600060137925,
+     "mean_diff": 0.03565537430608133,
+     "sem_diff": 0.0017615047140494002,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.0004220209212168499
+    },
+    "Exploration|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 5.936080951098677,
+     "p": 0.004037837625758064,
+     "mean_a": 0.30049636939493013,
+     "sem_a": 0.029563762688123628,
+     "mean_b": 0.25979507418299164,
+     "sem_b": 0.030441600060137925,
+     "mean_diff": 0.0407012952119385,
+     "sem_diff": 0.0068565936932523325,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.03230270100606451
+    },
+    "Left Bias|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -5.715174030385805,
+     "p": 0.004636729935797141,
+     "mean_a": 0.08940732601785428,
+     "sem_a": 0.02205241293629667,
+     "mean_b": 0.1325880429064889,
+     "sem_b": 0.029503332916098152,
+     "mean_diff": -0.04318071688863463,
+     "sem_diff": 0.0075554509204892395,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.03245710955057999
+    },
+    "Left Bias|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -5.372328981036148,
+     "p": 0.005798280465694681,
+     "mean_a": 0.12619568712039442,
+     "sem_a": 0.03033049339252103,
+     "mean_b": 0.1325880429064889,
+     "sem_b": 0.029503332916098152,
+     "mean_diff": -0.006392355786094461,
+     "sem_diff": 0.0011898667800611092,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.03478968279416809
+    },
+    "Left Bias|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -4.068325820766993,
+     "p": 0.015243916863670694,
+     "mean_a": 0.11775060919797957,
+     "sem_a": 0.029350807562332704,
+     "mean_b": 0.1325880429064889,
+     "sem_b": 0.029503332916098152,
+     "mean_diff": -0.014837433708509332,
+     "sem_diff": 0.0036470613127323375,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.07621958431835346
+    },
+    "Right Bias|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -8.124728834516503,
+     "p": 0.0012481887940089553,
+     "mean_a": 0.091753765495548,
+     "sem_a": 0.021037362829192947,
+     "mean_b": 0.1336567058701677,
+     "sem_b": 0.025836428694126144,
+     "mean_diff": -0.04190294037461971,
+     "sem_diff": 0.0051574570952574224,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.012481887940089552
+    },
+    "Right Bias|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -1.8724140284215693,
+     "p": 0.1344551894748903,
+     "mean_a": 0.12950774420893657,
+     "sem_a": 0.026889020712243368,
+     "mean_b": 0.1336567058701677,
+     "sem_b": 0.025836428694126144,
+     "mean_diff": -0.004148961661231132,
+     "sem_diff": 0.0022158355995274587,
+     "n_animals_a_gt_b": 2,
+     "p_holm_within_metric": 0.2607919843592521
+    },
+    "Right Bias|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -1.8989546743446994,
+     "p": 0.13039599217962605,
+     "mean_a": 0.12674249222482917,
+     "sem_a": 0.028496985298256828,
+     "mean_b": 0.1336567058701677,
+     "sem_b": 0.025836428694126144,
+     "mean_diff": -0.0069142136453385255,
+     "sem_diff": 0.003641063022067399,
+     "n_animals_a_gt_b": 1,
+     "p_holm_within_metric": 0.2607919843592521
+    }
+   },
+   "dwell_mean": {
+    "Exploitation|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -11.80682914166332,
+     "p": 0.0002945295896398204,
+     "mean_a": 6.518130457907877,
+     "sem_a": 0.48695030063305356,
+     "mean_b": 6.969562029358981,
+     "sem_b": 0.49080466820259844,
+     "mean_diff": -0.4514315714511037,
+     "sem_diff": 0.038234784804170294,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.0026507663067583836
+    },
+    "Exploitation|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 5.689117592430587,
+     "p": 0.004714349764686118,
+     "mean_a": 7.594409177286605,
+     "sem_a": 0.43418549935372547,
+     "mean_b": 6.969562029358981,
+     "sem_b": 0.49080466820259844,
+     "mean_diff": 0.6248471479276226,
+     "sem_diff": 0.109831997278275,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.028286098588116707
+    },
+    "Exploitation|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 11.610868581098437,
+     "p": 0.0003144238242870176,
+     "mean_a": 8.523605102169553,
+     "sem_a": 0.4113124382386996,
+     "mean_b": 6.969562029358981,
+     "sem_b": 0.49080466820259844,
+     "mean_diff": 1.5540430728105723,
+     "sem_diff": 0.13384382589089241,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.0026507663067583836
+    },
+    "Exploration|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -4.774118465973691,
+     "p": 0.008813424550698966,
+     "mean_a": 3.3086933684902613,
+     "sem_a": 0.13773857523758262,
+     "mean_b": 3.8071916043922434,
+     "sem_b": 0.23985883880266617,
+     "mean_diff": -0.49849823590198267,
+     "sem_diff": 0.10441681316768768,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.03525369820279586
+    },
+    "Exploration|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 14.744592074874884,
+     "p": 0.00012314550728542606,
+     "mean_a": 4.87089246744872,
+     "sem_a": 0.2992752128303735,
+     "mean_b": 3.8071916043922434,
+     "sem_b": 0.23985883880266617,
+     "mean_diff": 1.0637008630564757,
+     "sem_diff": 0.07214176273272734,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.001441841816840911
+    },
+    "Exploration|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 9.888025865280097,
+     "p": 0.0005870375459657998,
+     "mean_a": 6.251552282798487,
+     "sem_a": 0.3931406851202749,
+     "mean_b": 3.8071916043922434,
+     "sem_b": 0.23985883880266617,
+     "mean_diff": 2.4443606784062446,
+     "sem_diff": 0.24720411452291474,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.004109262821760599
+    },
+    "Left Bias|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -12.808981779391145,
+     "p": 0.00021411595250384706,
+     "mean_a": 2.6881350594543734,
+     "sem_a": 0.2575720846970795,
+     "mean_b": 4.109458111729798,
+     "sem_b": 0.36534005907998796,
+     "mean_diff": -1.421323052275424,
+     "sem_diff": 0.11096300055342763,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.0021411595250384707
+    },
+    "Left Bias|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 5.16715128810293,
+     "p": 0.006665055759588286,
+     "mean_a": 4.567447392731781,
+     "sem_a": 0.4414227440256249,
+     "mean_b": 4.109458111729798,
+     "sem_b": 0.36534005907998796,
+     "mean_diff": 0.4579892810019833,
+     "sem_diff": 0.08863477290794203,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.03332527879794143
+    },
+    "Left Bias|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 2.777724122951771,
+     "p": 0.0499346129479886,
+     "mean_a": 4.945447354570699,
+     "sem_a": 0.5814542427728162,
+     "mean_b": 4.109458111729798,
+     "sem_b": 0.36534005907998796,
+     "mean_diff": 0.8359892428409014,
+     "sem_diff": 0.3009619407245276,
+     "n_animals_a_gt_b": 4,
+     "p_holm_within_metric": 0.135539824725732
+    },
+    "Right Bias|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -14.83692534002777,
+     "p": 0.0001201534847367426,
+     "mean_a": 2.9097650648443993,
+     "sem_a": 0.275515013024441,
+     "mean_b": 4.470609618460396,
+     "sem_b": 0.36789822904500796,
+     "mean_diff": -1.5608445536159965,
+     "sem_diff": 0.1052000005287534,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.001441841816840911
+    },
+    "Right Bias|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 2.876323763372346,
+     "p": 0.045179941575244,
+     "mean_a": 4.9209763948923735,
+     "sem_a": 0.5121374508986545,
+     "mean_b": 4.470609618460396,
+     "sem_b": 0.36789822904500796,
+     "mean_diff": 0.4503667764319775,
+     "sem_diff": 0.15657721921538656,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.135539824725732
+    },
+    "Right Bias|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 2.000701009798416,
+     "p": 0.11602362257890095,
+     "mean_a": 5.120826899183209,
+     "sem_a": 0.6619821249544876,
+     "mean_b": 4.470609618460396,
+     "sem_b": 0.36789822904500796,
+     "mean_diff": 0.6502172807228119,
+     "sem_diff": 0.32499472811698416,
+     "n_animals_a_gt_b": 4,
+     "p_holm_within_metric": 0.135539824725732
+    }
+   },
+   "win_stay": {
+    "Exploitation|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 11.60983902558401,
+     "p": 0.0003145326884360269,
+     "mean_a": 0.9839520079642103,
+     "sem_a": 0.0021111258676704495,
+     "mean_b": 0.9556269461643515,
+     "sem_b": 0.004358350340871094,
+     "mean_diff": 0.028325061799858785,
+     "sem_diff": 0.0024397462994482774,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.0034598595727962957
+    },
+    "Exploitation|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -1.9536207497585685,
+     "p": 0.12244733149608508,
+     "mean_a": 0.9533004912996785,
+     "sem_a": 0.0038572487015660043,
+     "mean_b": 0.9556269461643515,
+     "sem_b": 0.004358350340871094,
+     "mean_diff": -0.002326454864673,
+     "sem_diff": 0.0011908426264209708,
+     "n_animals_a_gt_b": 1,
+     "p_holm_within_metric": 0.6122366574804254
+    },
+    "Exploitation|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -2.993674507610514,
+     "p": 0.04019202187938686,
+     "mean_a": 0.9485991595152434,
+     "sem_a": 0.0048111297608734865,
+     "mean_b": 0.9556269461643515,
+     "sem_b": 0.004358350340871094,
+     "mean_diff": -0.0070277866491081035,
+     "sem_diff": 0.0023475453431032922,
+     "n_animals_a_gt_b": 1,
+     "p_holm_within_metric": 0.24115213127632118
+    },
+    "Exploration|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -13.43117639243155,
+     "p": 0.00017775159326675373,
+     "mean_a": 0.6728878883110179,
+     "sem_a": 0.015523349567568115,
+     "mean_b": 0.7435924966175204,
+     "sem_b": 0.017091351125939437,
+     "mean_diff": -0.07070460830650253,
+     "sem_diff": 0.005264215601125191,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.0021330191192010448
+    },
+    "Exploration|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 5.147834411677313,
+     "p": 0.006754563311454131,
+     "mean_a": 0.7862439932480549,
+     "sem_a": 0.014219304131495598,
+     "mean_b": 0.7435924966175204,
+     "sem_b": 0.017091351125939437,
+     "mean_diff": 0.04265149663053456,
+     "sem_diff": 0.008285328007789874,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.04728194318017891
+    },
+    "Exploration|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 6.513535731747463,
+     "p": 0.002867781642667747,
+     "mean_a": 0.8077932779356752,
+     "sem_a": 0.010231150592496002,
+     "mean_b": 0.7435924966175204,
+     "sem_b": 0.017091351125939437,
+     "mean_diff": 0.0642007813181549,
+     "sem_diff": 0.009856517867129442,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.02581003478400972
+    },
+    "Left Bias|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 11.070072905898254,
+     "p": 0.00037869104888143374,
+     "mean_a": 1.0,
+     "sem_a": 0.0,
+     "mean_b": 0.9194730450637296,
+     "sem_b": 0.007274293098229255,
+     "mean_diff": 0.08052695493627035,
+     "sem_diff": 0.007274293098229255,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.003786910488814337
+    },
+    "Left Bias|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -0.24400362795190406,
+     "p": 0.8192322714900006,
+     "mean_a": 0.9173514183768491,
+     "sem_a": 0.002333864668555484,
+     "mean_b": 0.9194730450637296,
+     "sem_b": 0.007274293098229255,
+     "mean_diff": -0.00212162668688054,
+     "sem_diff": 0.008695062055793438,
+     "n_animals_a_gt_b": 2,
+     "p_holm_within_metric": 1.0
+    },
+    "Left Bias|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -0.02903560967712684,
+     "p": 0.9782271167323875,
+     "mean_a": 0.9191825749860565,
+     "sem_a": 0.004885706260508058,
+     "mean_b": 0.9194730450637296,
+     "sem_b": 0.007274293098229255,
+     "mean_diff": -0.00029047007767319944,
+     "sem_diff": 0.010003925555660738,
+     "n_animals_a_gt_b": 1,
+     "p_holm_within_metric": 1.0
+    },
+    "Right Bias|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 5.548248673898208,
+     "p": 0.005162673873259755,
+     "mean_a": 1.0,
+     "sem_a": 0.0,
+     "mean_b": 0.9147624379094281,
+     "sem_b": 0.015362967145213352,
+     "mean_diff": 0.08523756209057173,
+     "sem_diff": 0.015362967145213352,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.04130139098607804
+    },
+    "Right Bias|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 0.6080845479530143,
+     "p": 0.5759665590744483,
+     "mean_a": 0.9168119682865232,
+     "sem_a": 0.012709255862938373,
+     "mean_b": 0.9147624379094281,
+     "sem_b": 0.015362967145213352,
+     "mean_diff": 0.0020495303770949437,
+     "sem_diff": 0.0033704694256649773,
+     "n_animals_a_gt_b": 2,
+     "p_holm_within_metric": 1.0
+    },
+    "Right Bias|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -0.15656164324218685,
+     "p": 0.8831745546499905,
+     "mean_a": 0.9122985483275293,
+     "sem_a": 0.012102332035188951,
+     "mean_b": 0.9147624379094281,
+     "sem_b": 0.015362967145213352,
+     "mean_diff": -0.002463889581898937,
+     "sem_diff": 0.015737504607610177,
+     "n_animals_a_gt_b": 2,
+     "p_holm_within_metric": 1.0
+    }
+   },
+   "lose_switch": {
+    "Exploitation|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -4.203893808100678,
+     "p": 0.013652992683506228,
+     "mean_a": 0.0,
+     "sem_a": 0.0,
+     "mean_b": 0.10061596504145127,
+     "sem_b": 0.023933993015610836,
+     "mean_diff": -0.10061596504145127,
+     "sem_diff": 0.023933993015610836,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.05461197073402491
+    },
+    "Exploitation|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 6.029550564252892,
+     "p": 0.003813221670315535,
+     "mean_a": 0.1710391940686964,
+     "sem_a": 0.033246058217205735,
+     "mean_b": 0.10061596504145127,
+     "sem_b": 0.023933993015610836,
+     "mean_diff": 0.0704232290272451,
+     "sem_diff": 0.011679681309044811,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.019066108351577675
+    },
+    "Exploitation|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 8.060782578415674,
+     "p": 0.0012863136558209584,
+     "mean_a": 0.21211028579504956,
+     "sem_a": 0.035312173232165504,
+     "mean_b": 0.10061596504145127,
+     "sem_b": 0.023933993015610836,
+     "mean_diff": 0.11149432075359826,
+     "sem_diff": 0.013831699300778336,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.010290509246567667
+    },
+    "Exploration|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 7.823468786308547,
+     "p": 0.0014410236628151103,
+     "mean_a": 0.6365392364749562,
+     "sem_a": 0.01919469647370522,
+     "mean_b": 0.5425556626233468,
+     "sem_b": 0.02634002307479379,
+     "mean_diff": 0.09398357385160952,
+     "sem_diff": 0.01201303110150901,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.010290509246567667
+    },
+    "Exploration|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -19.857666277783093,
+     "p": 3.794298518842741e-05,
+     "mean_a": 0.4935426588180888,
+     "sem_a": 0.026404546274753308,
+     "mean_b": 0.5425556626233468,
+     "sem_b": 0.02634002307479379,
+     "mean_diff": -0.049013003805257895,
+     "sem_diff": 0.0024682157067013465,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.00045531582226112895
+    },
+    "Exploration|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -12.165771539053933,
+     "p": 0.00026198687739525305,
+     "mean_a": 0.46332790881647873,
+     "sem_a": 0.024884422954757263,
+     "mean_b": 0.5425556626233468,
+     "sem_b": 0.02634002307479379,
+     "mean_diff": -0.07922775380686797,
+     "sem_diff": 0.006512349303333136,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.0026198687739525306
+    },
+    "Left Bias|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -9.479288036537376,
+     "p": 0.0006910271156630463,
+     "mean_a": 0.0,
+     "sem_a": 0.0,
+     "mean_b": 0.2760841467729123,
+     "sem_b": 0.029124987626577194,
+     "mean_diff": -0.2760841467729123,
+     "sem_diff": 0.029124987626577194,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.006219244040967417
+    },
+    "Left Bias|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -3.613697355227154,
+     "p": 0.022482632492025444,
+     "mean_a": 0.2631643254171604,
+     "sem_a": 0.031136762361498368,
+     "mean_b": 0.2760841467729123,
+     "sem_b": 0.029124987626577194,
+     "mean_diff": -0.012919821355751893,
+     "sem_diff": 0.0035752361323406296,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.06744789747607632
+    },
+    "Left Bias|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 0.2711277696274802,
+     "p": 0.7997094087801118,
+     "mean_a": 0.27997963832968575,
+     "sem_a": 0.041162674495467934,
+     "mean_b": 0.2760841467729123,
+     "sem_b": 0.029124987626577194,
+     "mean_diff": 0.0038954915567735006,
+     "sem_diff": 0.014367733567556603,
+     "n_animals_a_gt_b": 3,
+     "p_holm_within_metric": 0.7997094087801118
+    },
+    "Right Bias|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -12.728436648845893,
+     "p": 0.00021947663697724832,
+     "mean_a": 0.0,
+     "sem_a": 0.0,
+     "mean_b": 0.2731002268211321,
+     "sem_b": 0.02145591280024908,
+     "mean_diff": -0.2731002268211321,
+     "sem_diff": 0.02145591280024908,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.0024142430067497314
+    },
+    "Right Bias|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -6.78070899689141,
+     "p": 0.002469245085111421,
+     "mean_a": 0.24835459293645426,
+     "sem_a": 0.018827516779590676,
+     "mean_b": 0.2731002268211321,
+     "sem_b": 0.02145591280024908,
+     "mean_diff": -0.024745633884677924,
+     "sem_diff": 0.0036494168819252468,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.014815470510668526
+    },
+    "Right Bias|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -2.181567833733487,
+     "p": 0.0945786346001862,
+     "mean_a": 0.25310938527549875,
+     "sem_a": 0.023086459411658187,
+     "mean_b": 0.2731002268211321,
+     "sem_b": 0.02145591280024908,
+     "mean_diff": -0.01999084154563342,
+     "sem_diff": 0.009163520490408741,
+     "n_animals_a_gt_b": 1,
+     "p_holm_within_metric": 0.1891572692003724
+    }
+   },
+   "win_stay_prev": {
+    "Exploitation|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -0.9487372185821887,
+     "p": 0.396477109693443,
+     "mean_a": 0.9234114091207873,
+     "sem_a": 0.00938184533474131,
+     "mean_b": 0.9243936283057659,
+     "sem_b": 0.009503119608633573,
+     "mean_diff": -0.000982219184978672,
+     "sem_diff": 0.0010352910856037875,
+     "n_animals_a_gt_b": 2,
+     "p_holm_within_metric": 1.0
+    },
+    "Exploitation|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -0.15852934459622733,
+     "p": 0.8817214261195281,
+     "mean_a": 0.924137225771245,
+     "sem_a": 0.008395985142742014,
+     "mean_b": 0.9243936283057659,
+     "sem_b": 0.009503119608633573,
+     "mean_diff": -0.0002564025345207499,
+     "sem_diff": 0.0016173821646320722,
+     "n_animals_a_gt_b": 3,
+     "p_holm_within_metric": 1.0
+    },
+    "Exploitation|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 0.2373138551925766,
+     "p": 0.8240724781938253,
+     "mean_a": 0.925033152384537,
+     "sem_a": 0.007990873405236786,
+     "mean_b": 0.9243936283057659,
+     "sem_b": 0.009503119608633573,
+     "mean_diff": 0.0006395240787710587,
+     "sem_diff": 0.002694845095546969,
+     "n_animals_a_gt_b": 3,
+     "p_holm_within_metric": 1.0
+    },
+    "Exploration|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 6.411241823242808,
+     "p": 0.0030411216762607097,
+     "mean_a": 0.8849552514042929,
+     "sem_a": 0.008794610865330914,
+     "mean_b": 0.8706158380594126,
+     "sem_b": 0.00874739440013507,
+     "mean_diff": 0.01433941334488038,
+     "sem_diff": 0.0022366046610339052,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.036493460115128516
+    },
+    "Exploration|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 1.8543203353383229,
+     "p": 0.13730053681231777,
+     "mean_a": 0.8787664806069053,
+     "sem_a": 0.007695231202633382,
+     "mean_b": 0.8706158380594126,
+     "sem_b": 0.00874739440013507,
+     "mean_diff": 0.008150642547492737,
+     "sem_diff": 0.004395487873461541,
+     "n_animals_a_gt_b": 4,
+     "p_holm_within_metric": 1.0
+    },
+    "Exploration|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 0.7699654335803733,
+     "p": 0.48427132868631273,
+     "mean_a": 0.8742593466187735,
+     "sem_a": 0.005346411546778519,
+     "mean_b": 0.8706158380594126,
+     "sem_b": 0.00874739440013507,
+     "mean_diff": 0.0036435085593610416,
+     "sem_diff": 0.004732041726105243,
+     "n_animals_a_gt_b": 2,
+     "p_holm_within_metric": 1.0
+    },
+    "Left Bias|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -2.507599746322144,
+     "p": 0.06622679790898486,
+     "mean_a": 0.8473840029822792,
+     "sem_a": 0.023601461288190753,
+     "mean_b": 0.8986771050212399,
+     "sem_b": 0.0034097164448635485,
+     "mean_diff": -0.05129310203896072,
+     "sem_diff": 0.02045505951027132,
+     "n_animals_a_gt_b": 1,
+     "p_holm_within_metric": 0.7284947769988335
+    },
+    "Left Bias|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 1.6357030661441738,
+     "p": 0.1772419955633535,
+     "mean_a": 0.911142496603494,
+     "sem_a": 0.004725023009862946,
+     "mean_b": 0.8986771050212399,
+     "sem_b": 0.0034097164448635485,
+     "mean_diff": 0.012465391582254149,
+     "sem_diff": 0.007620815684865523,
+     "n_animals_a_gt_b": 4,
+     "p_holm_within_metric": 1.0
+    },
+    "Left Bias|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 2.1328219923550673,
+     "p": 0.09989040456923383,
+     "mean_a": 0.9134158675863222,
+     "sem_a": 0.004448254436948205,
+     "mean_b": 0.8986771050212399,
+     "sem_b": 0.0034097164448635485,
+     "mean_diff": 0.014738762565082419,
+     "sem_diff": 0.006910451325948604,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.9989040456923383
+    },
+    "Right Bias|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -0.881672849502523,
+     "p": 0.4277484106491002,
+     "mean_a": 0.8900543810530712,
+     "sem_a": 0.01791049187955435,
+     "mean_b": 0.8964046384727347,
+     "sem_b": 0.012890416423859538,
+     "mean_diff": -0.006350257419663663,
+     "sem_diff": 0.007202509891562099,
+     "n_animals_a_gt_b": 2,
+     "p_holm_within_metric": 1.0
+    },
+    "Right Bias|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 0.17376570208586595,
+     "p": 0.8704890858175989,
+     "mean_a": 0.8977335098396543,
+     "sem_a": 0.012762892002706373,
+     "mean_b": 0.8964046384727347,
+     "sem_b": 0.012890416423859538,
+     "mean_diff": 0.0013288713669195706,
+     "sem_diff": 0.007647489412282935,
+     "n_animals_a_gt_b": 3,
+     "p_holm_within_metric": 1.0
+    },
+    "Right Bias|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 0.7225025381236876,
+     "p": 0.5099689872660143,
+     "mean_a": 0.9065169942328939,
+     "sem_a": 0.01582219847960861,
+     "mean_b": 0.8964046384727347,
+     "sem_b": 0.012890416423859538,
+     "mean_diff": 0.010112355760159342,
+     "sem_diff": 0.013996290983863884,
+     "n_animals_a_gt_b": 4,
+     "p_holm_within_metric": 1.0
+    }
+   },
+   "lose_switch_prev": {
+    "Exploitation|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -4.294222681720378,
+     "p": 0.012703583702927726,
+     "mean_a": 0.22902840888868364,
+     "sem_a": 0.040433628260297116,
+     "mean_b": 0.25110323773351306,
+     "sem_b": 0.043797476086778656,
+     "mean_diff": -0.022074828844829454,
+     "sem_diff": 0.005140587827174742,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.11433225332634953
+    },
+    "Exploitation|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 2.352167868817664,
+     "p": 0.07832965703527649,
+     "mean_a": 0.2575789511658422,
+     "sem_a": 0.04549458967206703,
+     "mean_b": 0.25110323773351306,
+     "sem_b": 0.043797476086778656,
+     "mean_diff": 0.0064757134323290945,
+     "sem_diff": 0.0027530830253132245,
+     "n_animals_a_gt_b": 4,
+     "p_holm_within_metric": 0.4699779422116589
+    },
+    "Exploitation|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 7.326813647244271,
+     "p": 0.001846687263746979,
+     "mean_a": 0.2767842474919009,
+     "sem_a": 0.04454691964246115,
+     "mean_b": 0.25110323773351306,
+     "sem_b": 0.043797476086778656,
+     "mean_diff": 0.025681009758387767,
+     "sem_diff": 0.003505072053804288,
+     "n_animals_a_gt_b": 5,
+     "p_holm_within_metric": 0.02031355990121677
+    },
+    "Exploration|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -6.213384989239162,
+     "p": 0.0034145332628717925,
+     "mean_a": 0.3373147597316025,
+     "sem_a": 0.03320701794566444,
+     "mean_b": 0.3464935377357817,
+     "sem_b": 0.03205040377302253,
+     "mean_diff": -0.0091787780041791,
+     "sem_diff": 0.001477258856497005,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.034145332628717925
+    },
+    "Exploration|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 0.7894066643333635,
+     "p": 0.4740342891663583,
+     "mean_a": 0.349862509799612,
+     "sem_a": 0.029420934937398502,
+     "mean_b": 0.3464935377357817,
+     "sem_b": 0.03205040377302253,
+     "mean_diff": 0.0033689720638303113,
+     "sem_diff": 0.004267726909393822,
+     "n_animals_a_gt_b": 2,
+     "p_holm_within_metric": 0.9480685783327166
+    },
+    "Exploration|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 0.3907348563266248,
+     "p": 0.7159110608585046,
+     "mean_a": 0.34902256570976736,
+     "sem_a": 0.02922079993684393,
+     "mean_b": 0.3464935377357817,
+     "sem_b": 0.03205040377302253,
+     "mean_diff": 0.0025290279739857203,
+     "sem_diff": 0.006472491340449146,
+     "n_animals_a_gt_b": 2,
+     "p_holm_within_metric": 0.9480685783327166
+    },
+    "Left Bias|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 1.977591329511358,
+     "p": 0.11912952242432324,
+     "mean_a": 0.39159421268305,
+     "sem_a": 0.05266259295651451,
+     "mean_b": 0.3756519790784113,
+     "sem_b": 0.04714654458104231,
+     "mean_diff": 0.015942233604638735,
+     "sem_diff": 0.008061439877256082,
+     "n_animals_a_gt_b": 3,
+     "p_holm_within_metric": 0.476518089697293
+    },
+    "Left Bias|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -2.200390120155301,
+     "p": 0.09261238237896227,
+     "mean_a": 0.3680836739963671,
+     "sem_a": 0.04940516542413503,
+     "mean_b": 0.3756519790784113,
+     "sem_b": 0.04714654458104231,
+     "mean_diff": -0.00756830508204418,
+     "sem_diff": 0.0034395287511607337,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.4699779422116589
+    },
+    "Left Bias|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -1.7055198213860427,
+     "p": 0.16329541897848293,
+     "mean_a": 0.36024151891268896,
+     "sem_a": 0.046381931485123845,
+     "mean_b": 0.3756519790784113,
+     "sem_b": 0.04714654458104231,
+     "mean_diff": -0.015410460165722329,
+     "sem_diff": 0.009035638268453864,
+     "n_animals_a_gt_b": 1,
+     "p_holm_within_metric": 0.4898862569354488
+    },
+    "Right Bias|3_vs_5": {
+     "contrast": "3 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": 3.049544178371537,
+     "p": 0.03804518745268043,
+     "mean_a": 0.36826295827537714,
+     "sem_a": 0.03539781879080526,
+     "mean_b": 0.3494234859623968,
+     "sem_b": 0.03099144032324131,
+     "mean_diff": 0.018839472312980405,
+     "sem_diff": 0.006177799438551083,
+     "n_animals_a_gt_b": 4,
+     "p_holm_within_metric": 0.30436149962144343
+    },
+    "Right Bias|7_vs_5": {
+     "contrast": "7 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -7.601948359504647,
+     "p": 0.0016067231059375456,
+     "mean_a": 0.34368833465528814,
+     "sem_a": 0.03107618373142374,
+     "mean_b": 0.3494234859623968,
+     "sem_b": 0.03099144032324131,
+     "mean_diff": -0.005735151307108599,
+     "sem_diff": 0.0007544317635278317,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.019280677271250546
+    },
+    "Right Bias|10_vs_5": {
+     "contrast": "10 vs 5",
+     "test": "paired t-test across animals",
+     "n_animals": 5,
+     "df": 4,
+     "t": -2.526607667028231,
+     "p": 0.06489850193485663,
+     "mean_a": 0.34015649826153704,
+     "sem_a": 0.03122257795162169,
+     "mean_b": 0.3494234859623968,
+     "sem_b": 0.03099144032324131,
+     "mean_diff": -0.00926698770085973,
+     "sem_diff": 0.0036677588775622856,
+     "n_animals_a_gt_b": 0,
+     "p_holm_within_metric": 0.45428951354399644
+    }
+   }
+  },
+  "per_animal": [
+   {
+    "animal": "Fiona",
+    "state": "Exploitation",
+    "fraction": 0.5217474980754426,
+    "n_trials_state": 2711,
+    "dwell_mean": 8.092537313432835,
+    "n_runs": 335,
+    "win_stay": 0.9887842081650965,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.9476490547746,
+    "lose_switch_prev": 0.13414634146341464,
+    "window": 3
+   },
+   {
+    "animal": "Fiona",
+    "state": "Exploration",
+    "fraction": 0.2911855273287144,
+    "n_trials_state": 1513,
+    "dwell_mean": 3.094069529652352,
+    "n_runs": 489,
+    "win_stay": 0.6865443425076453,
+    "lose_switch": 0.6228172293364377,
+    "win_stay_prev": 0.9002403846153846,
+    "lose_switch_prev": 0.28924418604651164,
+    "window": 3
+   },
+   {
+    "animal": "Fiona",
+    "state": "Left Bias",
+    "fraction": 0.11162432640492687,
+    "n_trials_state": 580,
+    "dwell_mean": 3.152173913043478,
+    "n_runs": 184,
+    "win_stay": 1.0,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.8502994011976048,
+    "lose_switch_prev": 0.30284552845528456,
+    "window": 3
+   },
+   {
+    "animal": "Fiona",
+    "state": "Right Bias",
+    "fraction": 0.07544264819091609,
+    "n_trials_state": 392,
+    "dwell_mean": 2.925373134328358,
+    "n_runs": 134,
+    "win_stay": 1.0,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.907563025210084,
+    "lose_switch_prev": 0.3525835866261398,
+    "window": 3
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Exploitation",
+    "fraction": 0.4636495819701927,
+    "n_trials_state": 5102,
+    "dwell_mean": 6.3378881987577635,
+    "n_runs": 805,
+    "win_stay": 0.9863945578231292,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.9306803594351734,
+    "lose_switch_prev": 0.26524064171122996,
+    "window": 3
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Exploration",
+    "fraction": 0.3848600508905852,
+    "n_trials_state": 4235,
+    "dwell_mean": 3.5981308411214954,
+    "n_runs": 1177,
+    "win_stay": 0.6653867251782776,
+    "lose_switch": 0.6662520729684909,
+    "win_stay_prev": 0.8520017993702205,
+    "lose_switch_prev": 0.38446313706086094,
+    "window": 3
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Left Bias",
+    "fraction": 0.06552162849872774,
+    "n_trials_state": 721,
+    "dwell_mean": 2.363934426229508,
+    "n_runs": 305,
+    "win_stay": 1.0,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.8565022421524664,
+    "lose_switch_prev": 0.44499178981937604,
+    "window": 3
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Right Bias",
+    "fraction": 0.08596873864049437,
+    "n_trials_state": 946,
+    "dwell_mean": 2.679886685552408,
+    "n_runs": 353,
+    "win_stay": 1.0,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.8710801393728222,
+    "lose_switch_prev": 0.3895939086294416,
+    "window": 3
+   },
+   {
+    "animal": "Sonic",
+    "state": "Exploitation",
+    "fraction": 0.4719305613887722,
+    "n_trials_state": 3371,
+    "dwell_mean": 6.964876033057851,
+    "n_runs": 484,
+    "win_stay": 0.9866425992779784,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.9346049046321526,
+    "lose_switch_prev": 0.20187793427230047,
+    "window": 3
+   },
+   {
+    "animal": "Sonic",
+    "state": "Exploration",
+    "fraction": 0.3226935461290774,
+    "n_trials_state": 2305,
+    "dwell_mean": 3.1969486823855755,
+    "n_runs": 721,
+    "win_stay": 0.672182006204757,
+    "lose_switch": 0.6240657698056801,
+    "win_stay_prev": 0.8831932773109243,
+    "lose_switch_prev": 0.29772329246935203,
+    "window": 3
+   },
+   {
+    "animal": "Sonic",
+    "state": "Left Bias",
+    "fraction": 0.16561668766624668,
+    "n_trials_state": 1183,
+    "dwell_mean": 3.3230337078651684,
+    "n_runs": 356,
+    "win_stay": 1.0,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.9161073825503355,
+    "lose_switch_prev": 0.28451882845188287,
+    "window": 3
+   },
+   {
+    "animal": "Sonic",
+    "state": "Right Bias",
+    "fraction": 0.039759204815903684,
+    "n_trials_state": 284,
+    "dwell_mean": 2.4695652173913043,
+    "n_runs": 115,
+    "win_stay": 1.0,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.8290598290598291,
+    "lose_switch_prev": 0.43119266055045874,
+    "window": 3
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Exploitation",
+    "fraction": 0.43322508625938705,
+    "n_trials_state": 4269,
+    "dwell_mean": 5.187120291616039,
+    "n_runs": 823,
+    "win_stay": 0.9801792017377138,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.9085086916742909,
+    "lose_switch_prev": 0.36671177266576455,
+    "window": 3
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Exploration",
+    "fraction": 0.4313984168865435,
+    "n_trials_state": 4251,
+    "dwell_mean": 3.6709844559585494,
+    "n_runs": 1158,
+    "win_stay": 0.71791972866026,
+    "lose_switch": 0.6901692183722804,
+    "win_stay_prev": 0.8988814317673378,
+    "lose_switch_prev": 0.4445549477871706,
+    "window": 3
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Left Bias",
+    "fraction": 0.045971179216561804,
+    "n_trials_state": 453,
+    "dwell_mean": 1.9113924050632911,
+    "n_runs": 237,
+    "win_stay": 1.0,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.8461538461538461,
+    "lose_switch_prev": 0.5703517587939698,
+    "window": 3
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Right Bias",
+    "fraction": 0.08940531763750761,
+    "n_trials_state": 881,
+    "dwell_mean": 2.50997150997151,
+    "n_runs": 351,
+    "win_stay": 1.0,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.927536231884058,
+    "lose_switch_prev": 0.4289655172413793,
+    "window": 3
+   },
+   {
+    "animal": "Zazu",
+    "state": "Exploitation",
+    "fraction": 0.4456654456654457,
+    "n_trials_state": 1460,
+    "dwell_mean": 6.008230452674897,
+    "n_runs": 243,
+    "win_stay": 0.9777594728171335,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.8956140350877193,
+    "lose_switch_prev": 0.17716535433070865,
+    "window": 3
+   },
+   {
+    "animal": "Zazu",
+    "state": "Exploration",
+    "fraction": 0.32783882783882784,
+    "n_trials_state": 1074,
+    "dwell_mean": 2.9833333333333334,
+    "n_runs": 360,
+    "win_stay": 0.6224066390041494,
+    "lose_switch": 0.5793918918918919,
+    "win_stay_prev": 0.8904593639575972,
+    "lose_switch_prev": 0.27058823529411763,
+    "window": 3
+   },
+   {
+    "animal": "Zazu",
+    "state": "Left Bias",
+    "fraction": 0.058302808302808304,
+    "n_trials_state": 191,
+    "dwell_mean": 2.6901408450704225,
+    "n_runs": 71,
+    "win_stay": 1.0,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.7678571428571429,
+    "lose_switch_prev": 0.35526315789473684,
+    "window": 3
+   },
+   {
+    "animal": "Zazu",
+    "state": "Right Bias",
+    "fraction": 0.1681929181929182,
+    "n_trials_state": 551,
+    "dwell_mean": 3.964028776978417,
+    "n_runs": 139,
+    "win_stay": 1.0,
+    "lose_switch": 0.0,
+    "win_stay_prev": 0.9150326797385621,
+    "lose_switch_prev": 0.23897911832946636,
+    "window": 3
+   },
+   {
+    "animal": "Fiona",
+    "state": "Exploitation",
+    "fraction": 0.5323325635103926,
+    "n_trials_state": 2766,
+    "dwell_mean": 8.537037037037036,
+    "n_runs": 324,
+    "win_stay": 0.9619346171070309,
+    "lose_switch": 0.0600375234521576,
+    "win_stay_prev": 0.9464636542239686,
+    "lose_switch_prev": 0.15808170515097691,
+    "window": 5
+   },
+   {
+    "animal": "Fiona",
+    "state": "Exploration",
+    "fraction": 0.1859122401847575,
+    "n_trials_state": 966,
+    "dwell_mean": 3.4014084507042255,
+    "n_runs": 284,
+    "win_stay": 0.7573696145124716,
+    "lose_switch": 0.49333333333333335,
+    "win_stay_prev": 0.8775933609958506,
+    "lose_switch_prev": 0.29713114754098363,
+    "window": 5
+   },
+   {
+    "animal": "Fiona",
+    "state": "Left Bias",
+    "fraction": 0.16685912240184758,
+    "n_trials_state": 867,
+    "dwell_mean": 4.661290322580645,
+    "n_runs": 186,
+    "win_stay": 0.9094076655052264,
+    "lose_switch": 0.24310344827586206,
+    "win_stay_prev": 0.9018567639257294,
+    "lose_switch_prev": 0.3045774647887324,
+    "window": 5
+   },
+   {
+    "animal": "Fiona",
+    "state": "Right Bias",
+    "fraction": 0.11489607390300231,
+    "n_trials_state": 597,
+    "dwell_mean": 4.557251908396947,
+    "n_runs": 131,
+    "win_stay": 0.9466666666666667,
+    "lose_switch": 0.2768817204301075,
+    "win_stay_prev": 0.9230769230769231,
+    "lose_switch_prev": 0.3219895287958115,
+    "window": 5
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Exploitation",
+    "fraction": 0.46564885496183206,
+    "n_trials_state": 5124,
+    "dwell_mean": 6.933694181326117,
+    "n_runs": 739,
+    "win_stay": 0.9602505420380631,
+    "lose_switch": 0.11819116135662898,
+    "win_stay_prev": 0.9309787004583445,
+    "lose_switch_prev": 0.2894736842105263,
+    "window": 5
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Exploration",
+    "fraction": 0.3007997091966558,
+    "n_trials_state": 3310,
+    "dwell_mean": 4.2709677419354835,
+    "n_runs": 775,
+    "win_stay": 0.7291799109980928,
+    "lose_switch": 0.5791594703511802,
+    "win_stay_prev": 0.8380566801619433,
+    "lose_switch_prev": 0.3938223938223938,
+    "window": 5
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Left Bias",
+    "fraction": 0.10241730279898219,
+    "n_trials_state": 1127,
+    "dwell_mean": 3.6710097719869705,
+    "n_runs": 307,
+    "win_stay": 0.9249394673123487,
+    "lose_switch": 0.29831932773109243,
+    "win_stay_prev": 0.895910780669145,
+    "lose_switch_prev": 0.43191196698762035,
+    "window": 5
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Right Bias",
+    "fraction": 0.13113413304253,
+    "n_trials_state": 1443,
+    "dwell_mean": 4.333333333333333,
+    "n_runs": 333,
+    "win_stay": 0.9087301587301587,
+    "lose_switch": 0.29073482428115016,
+    "win_stay_prev": 0.8834355828220859,
+    "lose_switch_prev": 0.3723175965665236,
+    "window": 5
+   },
+   {
+    "animal": "Sonic",
+    "state": "Exploitation",
+    "fraction": 0.47767044659106817,
+    "n_trials_state": 3412,
+    "dwell_mean": 7.3852813852813854,
+    "n_runs": 462,
+    "win_stay": 0.9655677655677656,
+    "lose_switch": 0.08797653958944282,
+    "win_stay_prev": 0.9390145395799677,
+    "lose_switch_prev": 0.20707732634338138,
+    "window": 5
+   },
+   {
+    "animal": "Sonic",
+    "state": "Exploration",
+    "fraction": 0.22651546969060618,
+    "n_trials_state": 1618,
+    "dwell_mean": 3.5482456140350878,
+    "n_runs": 456,
+    "win_stay": 0.7272727272727273,
+    "lose_switch": 0.5119182746878547,
+    "win_stay_prev": 0.8692403486924035,
+    "lose_switch_prev": 0.3097560975609756,
+    "window": 5
+   },
+   {
+    "animal": "Sonic",
+    "state": "Left Bias",
+    "fraction": 0.23197536049279013,
+    "n_trials_state": 1657,
+    "dwell_mean": 5.098461538461539,
+    "n_runs": 325,
+    "win_stay": 0.9388145315487572,
+    "lose_switch": 0.21516754850088182,
+    "win_stay_prev": 0.9075500770416025,
+    "lose_switch_prev": 0.2853236098450319,
+    "window": 5
+   },
+   {
+    "animal": "Sonic",
+    "state": "Right Bias",
+    "fraction": 0.06383872322553549,
+    "n_trials_state": 456,
+    "dwell_mean": 3.707317073170732,
+    "n_runs": 123,
+    "win_stay": 0.8608247422680413,
+    "lose_switch": 0.3053435114503817,
+    "win_stay_prev": 0.8536585365853658,
+    "lose_switch_prev": 0.4,
+    "window": 5
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Exploitation",
+    "fraction": 0.43474731073675665,
+    "n_trials_state": 4284,
+    "dwell_mean": 5.614678899082569,
+    "n_runs": 763,
+    "win_stay": 0.9462151394422311,
+    "lose_switch": 0.18441558441558442,
+    "win_stay_prev": 0.9106789716545814,
+    "lose_switch_prev": 0.403960396039604,
+    "window": 5
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Exploration",
+    "fraction": 0.3565049725999594,
+    "n_trials_state": 3513,
+    "dwell_mean": 4.4923273657289,
+    "n_runs": 782,
+    "win_stay": 0.8022432113341205,
+    "lose_switch": 0.6283672347443651,
+    "win_stay_prev": 0.8894009216589862,
+    "lose_switch_prev": 0.44884488448844884,
+    "window": 5
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Left Bias",
+    "fraction": 0.07408159123198702,
+    "n_trials_state": 730,
+    "dwell_mean": 3.0165289256198347,
+    "n_runs": 242,
+    "win_stay": 0.927007299270073,
+    "lose_switch": 0.3793859649122807,
+    "win_stay_prev": 0.9008498583569405,
+    "lose_switch_prev": 0.5344129554655871,
+    "window": 5
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Right Bias",
+    "fraction": 0.13466612543129694,
+    "n_trials_state": 1327,
+    "dwell_mean": 3.9376854599406528,
+    "n_runs": 337,
+    "win_stay": 0.9422680412371134,
+    "lose_switch": 0.3028503562945368,
+    "win_stay_prev": 0.9207920792079208,
+    "lose_switch_prev": 0.41100702576112413,
+    "window": 5
+   },
+   {
+    "animal": "Zazu",
+    "state": "Exploitation",
+    "fraction": 0.4594017094017094,
+    "n_trials_state": 1505,
+    "dwell_mean": 6.377118644067797,
+    "n_runs": 236,
+    "win_stay": 0.9441666666666667,
+    "lose_switch": 0.05245901639344262,
+    "win_stay_prev": 0.8948322756119673,
+    "lose_switch_prev": 0.19692307692307692,
+    "window": 5
+   },
+   {
+    "animal": "Zazu",
+    "state": "Exploration",
+    "fraction": 0.22924297924297923,
+    "n_trials_state": 751,
+    "dwell_mean": 3.3230088495575223,
+    "n_runs": 226,
+    "win_stay": 0.7018970189701897,
+    "lose_switch": 0.5,
+    "win_stay_prev": 0.8787878787878788,
+    "lose_switch_prev": 0.28291316526610644,
+    "window": 5
+   },
+   {
+    "animal": "Zazu",
+    "state": "Left Bias",
+    "fraction": 0.0876068376068376,
+    "n_trials_state": 287,
+    "dwell_mean": 4.1,
+    "n_runs": 70,
+    "win_stay": 0.897196261682243,
+    "lose_switch": 0.24444444444444444,
+    "win_stay_prev": 0.8872180451127819,
+    "lose_switch_prev": 0.3220338983050847,
+    "window": 5
+   },
+   {
+    "animal": "Zazu",
+    "state": "Right Bias",
+    "fraction": 0.22374847374847376,
+    "n_trials_state": 733,
+    "dwell_mean": 5.817460317460317,
+    "n_runs": 126,
+    "win_stay": 0.9153225806451613,
+    "lose_switch": 0.18969072164948453,
+    "win_stay_prev": 0.901060070671378,
+    "lose_switch_prev": 0.24180327868852458,
+    "window": 5
+   },
+   {
+    "animal": "Fiona",
+    "state": "Exploitation",
+    "fraction": 0.49653579676674364,
+    "n_trials_state": 2580,
+    "dwell_mean": 8.805460750853243,
+    "n_runs": 293,
+    "win_stay": 0.9598825831702544,
+    "lose_switch": 0.11567164179104478,
+    "win_stay_prev": 0.9418729817007535,
+    "lose_switch_prev": 0.16425992779783394,
+    "window": 7
+   },
+   {
+    "animal": "Fiona",
+    "state": "Exploration",
+    "fraction": 0.22267128560431101,
+    "n_trials_state": 1157,
+    "dwell_mean": 4.2536764705882355,
+    "n_runs": 272,
+    "win_stay": 0.8118279569892473,
+    "lose_switch": 0.44908180300500833,
+    "win_stay_prev": 0.898876404494382,
+    "lose_switch_prev": 0.30812854442344045,
+    "window": 7
+   },
+   {
+    "animal": "Fiona",
+    "state": "Left Bias",
+    "fraction": 0.16454965357967669,
+    "n_trials_state": 855,
+    "dwell_mean": 5.245398773006135,
+    "n_runs": 163,
+    "win_stay": 0.9134328358208955,
+    "lose_switch": 0.225,
+    "win_stay_prev": 0.9075,
+    "lose_switch_prev": 0.29074074074074074,
+    "window": 7
+   },
+   {
+    "animal": "Fiona",
+    "state": "Right Bias",
+    "fraction": 0.11624326404926867,
+    "n_trials_state": 604,
+    "dwell_mean": 5.033333333333333,
+    "n_runs": 120,
+    "win_stay": 0.9437751004016064,
+    "lose_switch": 0.24507042253521127,
+    "win_stay_prev": 0.9366666666666666,
+    "lose_switch_prev": 0.3148148148148148,
+    "window": 7
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Exploitation",
+    "fraction": 0.4429298436932025,
+    "n_trials_state": 4874,
+    "dwell_mean": 7.441221374045801,
+    "n_runs": 655,
+    "win_stay": 0.9550999221385933,
+    "lose_switch": 0.19196865817825662,
+    "win_stay_prev": 0.927461139896373,
+    "lose_switch_prev": 0.2943800178412132,
+    "window": 7
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Exploration",
+    "fraction": 0.3376045074518357,
+    "n_trials_state": 3715,
+    "dwell_mean": 5.345323741007194,
+    "n_runs": 695,
+    "win_stay": 0.7716666666666666,
+    "lose_switch": 0.5321148825065274,
+    "win_stay_prev": 0.8518518518518519,
+    "lose_switch_prev": 0.39242788461538464,
+    "window": 7
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Left Bias",
+    "fraction": 0.09560159941839332,
+    "n_trials_state": 1052,
+    "dwell_mean": 4.030651340996169,
+    "n_runs": 261,
+    "win_stay": 0.9129464285714286,
+    "lose_switch": 0.2913907284768212,
+    "win_stay_prev": 0.9021113243761996,
+    "lose_switch_prev": 0.4294117647058823,
+    "window": 7
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Right Bias",
+    "fraction": 0.12386404943656852,
+    "n_trials_state": 1363,
+    "dwell_mean": 4.528239202657807,
+    "n_runs": 301,
+    "win_stay": 0.9166666666666666,
+    "lose_switch": 0.2624544349939247,
+    "win_stay_prev": 0.8913385826771654,
+    "lose_switch_prev": 0.36936936936936937,
+    "window": 7
+   },
+   {
+    "animal": "Sonic",
+    "state": "Exploitation",
+    "fraction": 0.4488310233795324,
+    "n_trials_state": 3206,
+    "dwell_mean": 8.22051282051282,
+    "n_runs": 390,
+    "win_stay": 0.9621363092865683,
+    "lose_switch": 0.12625538020086083,
+    "win_stay_prev": 0.94,
+    "lose_switch_prev": 0.21703296703296704,
+    "window": 7
+   },
+   {
+    "animal": "Sonic",
+    "state": "Exploration",
+    "fraction": 0.26711465770684584,
+    "n_trials_state": 1908,
+    "dwell_mean": 4.665036674816626,
+    "n_runs": 409,
+    "win_stay": 0.7910112359550562,
+    "lose_switch": 0.46660117878192536,
+    "win_stay_prev": 0.8763102725366876,
+    "lose_switch_prev": 0.3044838373305527,
+    "window": 7
+   },
+   {
+    "animal": "Sonic",
+    "state": "Left Bias",
+    "fraction": 0.22651546969060618,
+    "n_trials_state": 1618,
+    "dwell_mean": 5.84115523465704,
+    "n_runs": 277,
+    "win_stay": 0.9177852348993288,
+    "lose_switch": 0.20645792563600782,
+    "win_stay_prev": 0.9044862518089725,
+    "lose_switch_prev": 0.28180039138943247,
+    "window": 7
+   },
+   {
+    "animal": "Sonic",
+    "state": "Right Bias",
+    "fraction": 0.05753884922301554,
+    "n_trials_state": 411,
+    "dwell_mean": 3.8055555555555554,
+    "n_runs": 108,
+    "win_stay": 0.873015873015873,
+    "lose_switch": 0.2747747747747748,
+    "win_stay_prev": 0.868995633187773,
+    "lose_switch_prev": 0.3943089430894309,
+    "window": 7
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Exploitation",
+    "fraction": 0.4185102496448143,
+    "n_trials_state": 4124,
+    "dwell_mean": 6.267477203647417,
+    "n_runs": 658,
+    "win_stay": 0.9482071713147411,
+    "lose_switch": 0.2926829268292683,
+    "win_stay_prev": 0.914364640883978,
+    "lose_switch_prev": 0.41786447638603696,
+    "window": 7
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Exploration",
+    "fraction": 0.390704282524863,
+    "n_trials_state": 3850,
+    "dwell_mean": 5.7807807807807805,
+    "n_runs": 666,
+    "win_stay": 0.8172774869109948,
+    "lose_switch": 0.5778350515463917,
+    "win_stay_prev": 0.8852149267831837,
+    "lose_switch_prev": 0.44530321046373367,
+    "window": 7
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Left Bias",
+    "fraction": 0.06555713415871728,
+    "n_trials_state": 646,
+    "dwell_mean": 3.3471502590673574,
+    "n_runs": 193,
+    "win_stay": 0.9166666666666666,
+    "lose_switch": 0.372972972972973,
+    "win_stay_prev": 0.9130434782608695,
+    "lose_switch_prev": 0.5341176470588235,
+    "window": 7
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Right Bias",
+    "fraction": 0.12522833367160544,
+    "n_trials_state": 1234,
+    "dwell_mean": 4.422939068100359,
+    "n_runs": 279,
+    "win_stay": 0.9401544401544402,
+    "lose_switch": 0.28212290502793297,
+    "win_stay_prev": 0.9166666666666666,
+    "lose_switch_prev": 0.40404040404040403,
+    "window": 7
+   },
+   {
+    "animal": "Zazu",
+    "state": "Exploitation",
+    "fraction": 0.4374236874236874,
+    "n_trials_state": 1433,
+    "dwell_mean": 7.237373737373737,
+    "n_runs": 198,
+    "win_stay": 0.9411764705882353,
+    "lose_switch": 0.12861736334405144,
+    "win_stay_prev": 0.8969873663751214,
+    "lose_switch_prev": 0.19435736677115986,
+    "window": 7
+   },
+   {
+    "animal": "Zazu",
+    "state": "Exploration",
+    "fraction": 0.2591575091575092,
+    "n_trials_state": 849,
+    "dwell_mean": 4.309644670050761,
+    "n_runs": 197,
+    "win_stay": 0.7394366197183099,
+    "lose_switch": 0.44208037825059104,
+    "win_stay_prev": 0.881578947368421,
+    "lose_switch_prev": 0.29896907216494845,
+    "window": 7
+   },
+   {
+    "animal": "Zazu",
+    "state": "Left Bias",
+    "fraction": 0.07875457875457875,
+    "n_trials_state": 258,
+    "dwell_mean": 4.372881355932203,
+    "n_runs": 59,
+    "win_stay": 0.9259259259259259,
+    "lose_switch": 0.22,
+    "win_stay_prev": 0.9285714285714286,
+    "lose_switch_prev": 0.30434782608695654,
+    "window": 7
+   },
+   {
+    "animal": "Zazu",
+    "state": "Right Bias",
+    "fraction": 0.22466422466422467,
+    "n_trials_state": 736,
+    "dwell_mean": 6.814814814814815,
+    "n_runs": 108,
+    "win_stay": 0.9104477611940298,
+    "lose_switch": 0.17735042735042736,
+    "win_stay_prev": 0.875,
+    "lose_switch_prev": 0.2359081419624217,
+    "window": 7
+   },
+   {
+    "animal": "Fiona",
+    "state": "Exploitation",
+    "fraction": 0.49461123941493457,
+    "n_trials_state": 2570,
+    "dwell_mean": 9.661654135338345,
+    "n_runs": 266,
+    "win_stay": 0.9566547679755227,
+    "lose_switch": 0.13628899835796388,
+    "win_stay_prev": 0.9427609427609428,
+    "lose_switch_prev": 0.18677685950413223,
+    "window": 10
+   },
+   {
+    "animal": "Fiona",
+    "state": "Exploration",
+    "fraction": 0.2270977675134719,
+    "n_trials_state": 1180,
+    "dwell_mean": 6.082474226804123,
+    "n_runs": 194,
+    "win_stay": 0.8324607329842932,
+    "lose_switch": 0.4382207578253707,
+    "win_stay_prev": 0.8849840255591054,
+    "lose_switch_prev": 0.3241252302025783,
+    "window": 10
+   },
+   {
+    "animal": "Fiona",
+    "state": "Left Bias",
+    "fraction": 0.16474210931485758,
+    "n_trials_state": 856,
+    "dwell_mean": 6.340740740740741,
+    "n_runs": 135,
+    "win_stay": 0.9083769633507853,
+    "lose_switch": 0.229957805907173,
+    "win_stay_prev": 0.9144736842105263,
+    "lose_switch_prev": 0.2600806451612903,
+    "window": 10
+   },
+   {
+    "animal": "Fiona",
+    "state": "Right Bias",
+    "fraction": 0.11354888375673595,
+    "n_trials_state": 590,
+    "dwell_mean": 4.682539682539683,
+    "n_runs": 126,
+    "win_stay": 0.9481481481481482,
+    "lose_switch": 0.240625,
+    "win_stay_prev": 0.9558359621451105,
+    "lose_switch_prev": 0.3137254901960784,
+    "window": 10
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Exploitation",
+    "fraction": 0.4501999272991639,
+    "n_trials_state": 4954,
+    "dwell_mean": 8.34006734006734,
+    "n_runs": 594,
+    "win_stay": 0.9475524475524476,
+    "lose_switch": 0.255663430420712,
+    "win_stay_prev": 0.9236482471776589,
+    "lose_switch_prev": 0.32702915681639083,
+    "window": 10
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Exploration",
+    "fraction": 0.3462377317339149,
+    "n_trials_state": 3810,
+    "dwell_mean": 7.029520295202952,
+    "n_runs": 542,
+    "win_stay": 0.8010471204188482,
+    "lose_switch": 0.4884210526315789,
+    "win_stay_prev": 0.8585413607440039,
+    "lose_switch_prev": 0.3822505800464037,
+    "window": 10
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Left Bias",
+    "fraction": 0.08678662304616504,
+    "n_trials_state": 955,
+    "dwell_mean": 4.360730593607306,
+    "n_runs": 219,
+    "win_stay": 0.9095022624434389,
+    "lose_switch": 0.32748538011695905,
+    "win_stay_prev": 0.9023941068139963,
+    "lose_switch_prev": 0.4165202108963093,
+    "window": 10
+   },
+   {
+    "animal": "Knuckles",
+    "state": "Right Bias",
+    "fraction": 0.11677571792075608,
+    "n_trials_state": 1285,
+    "dwell_mean": 4.867424242424242,
+    "n_runs": 264,
+    "win_stay": 0.9071803852889667,
+    "lose_switch": 0.27310924369747897,
+    "win_stay_prev": 0.8979289940828402,
+    "lose_switch_prev": 0.3691529709228824,
+    "window": 10
+   },
+   {
+    "animal": "Sonic",
+    "state": "Exploitation",
+    "fraction": 0.4498110037799244,
+    "n_trials_state": 3213,
+    "dwell_mean": 9.101983002832862,
+    "n_runs": 353,
+    "win_stay": 0.9600333055786844,
+    "lose_switch": 0.17139334155363747,
+    "win_stay_prev": 0.9428185502026114,
+    "lose_switch_prev": 0.22443890274314215,
+    "window": 10
+   },
+   {
+    "animal": "Sonic",
+    "state": "Exploration",
+    "fraction": 0.2896542069158617,
+    "n_trials_state": 2069,
+    "dwell_mean": 6.425465838509317,
+    "n_runs": 322,
+    "win_stay": 0.8028455284552846,
+    "lose_switch": 0.42119815668202765,
+    "win_stay_prev": 0.8650190114068441,
+    "lose_switch_prev": 0.3092682926829268,
+    "window": 10
+   },
+   {
+    "animal": "Sonic",
+    "state": "Left Bias",
+    "fraction": 0.20887582248355033,
+    "n_trials_state": 1492,
+    "dwell_mean": 6.348936170212766,
+    "n_runs": 235,
+    "win_stay": 0.9220563847429519,
+    "lose_switch": 0.2170978627671541,
+    "win_stay_prev": 0.9127218934911243,
+    "lose_switch_prev": 0.2824675324675325,
+    "window": 10
+   },
+   {
+    "animal": "Sonic",
+    "state": "Right Bias",
+    "fraction": 0.051658966820663586,
+    "n_trials_state": 369,
+    "dwell_mean": 3.69,
+    "n_runs": 100,
+    "win_stay": 0.9128205128205128,
+    "lose_switch": 0.26436781609195403,
+    "win_stay_prev": 0.8933333333333333,
+    "lose_switch_prev": 0.37745098039215685,
+    "window": 10
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Exploitation",
+    "fraction": 0.4280495230363304,
+    "n_trials_state": 4218,
+    "dwell_mean": 7.234991423670669,
+    "n_runs": 583,
+    "win_stay": 0.9463108320251178,
+    "lose_switch": 0.3291384317521781,
+    "win_stay_prev": 0.9135456772838642,
+    "lose_switch_prev": 0.42791127541589646,
+    "window": 10
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Exploration",
+    "fraction": 0.3873553886746499,
+    "n_trials_state": 3817,
+    "dwell_mean": 6.889891696750903,
+    "n_runs": 554,
+    "win_stay": 0.8271028037383178,
+    "lose_switch": 0.5494447382337387,
+    "win_stay_prev": 0.8847619047619047,
+    "lose_switch_prev": 0.4462174940898345,
+    "window": 10
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Left Bias",
+    "fraction": 0.06119342399025776,
+    "n_trials_state": 603,
+    "dwell_mean": 3.676829268292683,
+    "n_runs": 164,
+    "win_stay": 0.9207920792079208,
+    "lose_switch": 0.42,
+    "win_stay_prev": 0.9083557951482479,
+    "lose_switch_prev": 0.5115606936416185,
+    "window": 10
+   },
+   {
+    "animal": "Sunflower",
+    "state": "Right Bias",
+    "fraction": 0.12340166429876193,
+    "n_trials_state": 1216,
+    "dwell_mean": 4.7315175097276265,
+    "n_runs": 257,
+    "win_stay": 0.9204339963833634,
+    "lose_switch": 0.3137254901960784,
+    "win_stay_prev": 0.9239482200647249,
+    "lose_switch_prev": 0.40903054448871184,
+    "window": 10
+   },
+   {
+    "animal": "Zazu",
+    "state": "Exploitation",
+    "fraction": 0.4523809523809524,
+    "n_trials_state": 1482,
+    "dwell_mean": 8.279329608938548,
+    "n_runs": 179,
+    "win_stay": 0.9324444444444444,
+    "lose_switch": 0.16806722689075632,
+    "win_stay_prev": 0.9023923444976076,
+    "lose_switch_prev": 0.2177650429799427,
+    "window": 10
+   },
+   {
+    "animal": "Zazu",
+    "state": "Exploration",
+    "fraction": 0.25213675213675213,
+    "n_trials_state": 826,
+    "dwell_mean": 4.830409356725146,
+    "n_runs": 171,
+    "win_stay": 0.7755102040816326,
+    "lose_switch": 0.41935483870967744,
+    "win_stay_prev": 0.8779904306220095,
+    "lose_switch_prev": 0.2832512315270936,
+    "window": 10
+   },
+   {
+    "animal": "Zazu",
+    "state": "Left Bias",
+    "fraction": 0.06715506715506715,
+    "n_trials_state": 220,
+    "dwell_mean": 4.0,
+    "n_runs": 55,
+    "win_stay": 0.9351851851851852,
+    "lose_switch": 0.20535714285714285,
+    "win_stay_prev": 0.9291338582677166,
+    "lose_switch_prev": 0.3305785123966942,
+    "window": 10
+   },
+   {
+    "animal": "Zazu",
+    "state": "Right Bias",
+    "fraction": 0.22832722832722832,
+    "n_trials_state": 748,
+    "dwell_mean": 7.63265306122449,
+    "n_runs": 98,
+    "win_stay": 0.8729096989966555,
+    "lose_switch": 0.17371937639198218,
+    "win_stay_prev": 0.8615384615384616,
+    "lose_switch_prev": 0.23142250530785563,
+    "window": 10
+   }
+  ]
+ },
+ "wsls_exploitation_vs_exploration_by_window": {
+  "3": {
+   "win_stay": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": 20.66502977475488,
+    "p": 3.2393471272792336e-05,
+    "mean_a": 0.9839520079642103,
+    "sem_a": 0.0021111258676704495,
+    "mean_b": 0.6728878883110179,
+    "sem_b": 0.015523349567568115,
+    "mean_diff": 0.3110641196531924,
+    "sem_diff": 0.015052681899989281,
+    "n_animals_a_gt_b": 5
+   },
+   "lose_switch": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": -33.16224548520213,
+    "p": 4.931140596729192e-06,
+    "mean_a": 0.0,
+    "sem_a": 0.0,
+    "mean_b": 0.6365392364749562,
+    "sem_b": 0.01919469647370522,
+    "mean_diff": -0.6365392364749562,
+    "sem_diff": 0.01919469647370522,
+    "n_animals_a_gt_b": 0
+   },
+   "win_stay_prev": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": 2.7877294450028165,
+    "p": 0.04942651796957545,
+    "mean_a": 0.9234114091207873,
+    "sem_a": 0.00938184533474131,
+    "mean_b": 0.8849552514042929,
+    "sem_b": 0.008794610865330914,
+    "mean_diff": 0.038456157716494375,
+    "sem_diff": 0.013794795540661054,
+    "n_animals_a_gt_b": 5
+   },
+   "lose_switch_prev": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": -8.056204926574303,
+    "p": 0.0012890977674319163,
+    "mean_a": 0.22902840888868364,
+    "sem_a": 0.040433628260297116,
+    "mean_b": 0.3373147597316025,
+    "sem_b": 0.03320701794566444,
+    "mean_diff": -0.1082863508429189,
+    "sem_diff": 0.013441360023715895,
+    "n_animals_a_gt_b": 0
+   }
+  },
+  "5": {
+   "win_stay": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": 11.6242507570706,
+    "p": 0.0003130130613640916,
+    "mean_a": 0.9556269461643515,
+    "sem_a": 0.004358350340871094,
+    "mean_b": 0.7435924966175204,
+    "sem_b": 0.017091351125939437,
+    "mean_diff": 0.2120344495468311,
+    "sem_diff": 0.01824069817298619,
+    "n_animals_a_gt_b": 5
+   },
+   "lose_switch": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": -70.04538224655658,
+    "p": 2.4891056512414804e-07,
+    "mean_a": 0.10061596504145127,
+    "sem_a": 0.023933993015610836,
+    "mean_b": 0.5425556626233468,
+    "sem_b": 0.02634002307479379,
+    "mean_diff": -0.44193969758189533,
+    "sem_diff": 0.006309333797712568,
+    "n_animals_a_gt_b": 0
+   },
+   "win_stay_prev": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": 3.586787946119618,
+    "p": 0.023027706835865375,
+    "mean_a": 0.9243936283057659,
+    "sem_a": 0.009503119608633573,
+    "mean_b": 0.8706158380594126,
+    "sem_b": 0.00874739440013507,
+    "mean_diff": 0.05377779024635343,
+    "sem_diff": 0.014993300706425414,
+    "n_animals_a_gt_b": 5
+   },
+   "lose_switch_prev": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": -6.236727520597877,
+    "p": 0.003367652853203831,
+    "mean_a": 0.25110323773351306,
+    "sem_a": 0.043797476086778656,
+    "mean_b": 0.3464935377357817,
+    "sem_b": 0.03205040377302253,
+    "mean_diff": -0.09539030000226856,
+    "sem_diff": 0.015294928259608185,
+    "n_animals_a_gt_b": 0
+   }
+  },
+  "7": {
+   "win_stay": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": 13.30313869194619,
+    "p": 0.00018456499064358793,
+    "mean_a": 0.9533004912996785,
+    "sem_a": 0.0038572487015660043,
+    "mean_b": 0.7862439932480549,
+    "sem_b": 0.014219304131495598,
+    "mean_diff": 0.16705649805162354,
+    "sem_diff": 0.012557675441868518,
+    "n_animals_a_gt_b": 5
+   },
+   "lose_switch": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": -30.573346533664107,
+    "p": 6.818489856206146e-06,
+    "mean_a": 0.1710391940686964,
+    "sem_a": 0.033246058217205735,
+    "mean_b": 0.4935426588180888,
+    "sem_b": 0.026404546274753308,
+    "mean_diff": -0.3225034647493924,
+    "sem_diff": 0.010548516970305686,
+    "n_animals_a_gt_b": 0
+   },
+   "win_stay_prev": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": 4.12763831289118,
+    "p": 0.01452179266471821,
+    "mean_a": 0.924137225771245,
+    "sem_a": 0.008395985142742014,
+    "mean_b": 0.8787664806069053,
+    "sem_b": 0.007695231202633382,
+    "mean_diff": 0.04537074516433994,
+    "sem_diff": 0.010991938179912928,
+    "n_animals_a_gt_b": 5
+   },
+   "lose_switch_prev": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": -4.906744641275832,
+    "p": 0.00800512253115437,
+    "mean_a": 0.2575789511658422,
+    "sem_a": 0.04549458967206703,
+    "mean_b": 0.349862509799612,
+    "sem_b": 0.029420934937398502,
+    "mean_diff": -0.09228355863376977,
+    "sem_diff": 0.018807491601962517,
+    "n_animals_a_gt_b": 0
+   }
+  },
+  "10": {
+   "win_stay": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": 17.442060684616543,
+    "p": 6.34311495795021e-05,
+    "mean_a": 0.9485991595152434,
+    "sem_a": 0.0048111297608734865,
+    "mean_b": 0.8077932779356752,
+    "sem_b": 0.010231150592496002,
+    "mean_diff": 0.1408058815795681,
+    "sem_diff": 0.008072777874448935,
+    "n_animals_a_gt_b": 5
+   },
+   "lose_switch": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": -18.059182086319947,
+    "p": 5.527555019031977e-05,
+    "mean_a": 0.21211028579504956,
+    "sem_a": 0.035312173232165504,
+    "mean_b": 0.46332790881647873,
+    "sem_b": 0.024884422954757263,
+    "mean_diff": -0.25121762302142914,
+    "sem_diff": 0.013910797389419402,
+    "n_animals_a_gt_b": 0
+   },
+   "win_stay_prev": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": 4.881296544294483,
+    "p": 0.008152987963841894,
+    "mean_a": 0.925033152384537,
+    "sem_a": 0.007990873405236786,
+    "mean_b": 0.8742593466187735,
+    "sem_b": 0.005346411546778519,
+    "mean_diff": 0.050773805765763444,
+    "sem_diff": 0.010401704814494532,
+    "n_animals_a_gt_b": 5
+   },
+   "lose_switch_prev": {
+    "contrast": "Exploitation vs Exploration",
+    "test": "paired t-test across animals",
+    "n_animals": 5,
+    "df": 4,
+    "t": -3.6956248451614977,
+    "p": 0.020915390677899416,
+    "mean_a": 0.2767842474919009,
+    "sem_a": 0.04454691964246115,
+    "mean_b": 0.34902256570976736,
+    "sem_b": 0.02922079993684393,
+    "mean_diff": -0.0722383182178665,
+    "sem_diff": 0.019546983593977246,
+    "n_animals_a_gt_b": 0
+   }
+  }
+ },
+ "runtime_total_s": 185.6
+}

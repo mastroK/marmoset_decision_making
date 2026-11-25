@@ -1,0 +1,7 @@
+# (i) One row per session fold: ARI between held-out sessions labelled by the model fitted on the other folds and K-means fitted to the held-out sessions alone
+fold,n_test_sessions,ari
+0,20,0.9996048127400429
+1,20,0.8509870180254373
+2,20,1.0
+3,20,0.9379545020555652
+4,20,0.9361980978628393

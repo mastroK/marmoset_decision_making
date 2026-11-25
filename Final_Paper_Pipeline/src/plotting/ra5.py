@@ -112,11 +112,16 @@ def plot_physical_side_pooled_test(pooled_result, out_path, animal_colors):
 
 def plot_ablation_ari_comparison(ari_by_arm, out_path):
     """PAPER candidate. K-Means/HMM ARI across three feature-set arms:
-    full, without Signed_Deviation, without Choice_Deviation.
+    full, without Signed_Deviation, without Choice_Deviation. The HMM's
+    full set (`state_taxonomy.hmm.features`, the categorical HMM on the
+    three direction-free features) has no signed feature, so it has no
+    "no Signed_Dev." arm: pass `None` for that arm's "hmm" value and the
+    bar is left out with an "n/a" mark (the x-tick says why). Its "no
+    Choice_Dev." arm is the categorical HMM on accuracy + switch rate only.
     `ari_by_arm` = {"full": {"kmeans": v, "hmm": v}, "no_signed": {...}, "no_choice": {...}}.
     """
     arms = ["full", "no_signed", "no_choice"]
-    labels = ["Full", "No\nSigned_Dev.", "No\nChoice_Dev."]
+    labels = ["Full", "No Signed_Dev.\n(HMM: n/a, has\nno signed feat.)", "No\nChoice_Dev."]
 
     fig, ax = plt.subplots(figsize=(3.6, 2.6))
     x = np.arange(len(arms))
@@ -124,7 +129,11 @@ def plot_ablation_ari_comparison(ari_by_arm, out_path):
     kmeans_vals = [ari_by_arm[a]["kmeans"] for a in arms]
     hmm_vals = [ari_by_arm[a]["hmm"] for a in arms]
     ax.bar(x - width / 2, kmeans_vals, width, color=COL_KMEANS, edgecolor="black", linewidth=0.6, label="K-Means")
-    ax.bar(x + width / 2, hmm_vals, width, color=COL_HMM, edgecolor="black", linewidth=0.6, label="HMM")
+    hmm_x = [xi + width / 2 for xi, v in zip(x, hmm_vals) if v is not None]
+    ax.bar(hmm_x, [v for v in hmm_vals if v is not None], width, color=COL_HMM, edgecolor="black", linewidth=0.6, label="HMM")
+    for xi, v in zip(x, hmm_vals):
+        if v is None:
+            ax.text(xi + width / 2, 0.02, "n/a", ha="center", va="bottom", fontsize=FONTSIZE - 1, color=COL_HMM)
     ax.set_xticks(x)
     ax.set_xticklabels(labels, fontsize=FONTSIZE)
     ax.set_ylabel("held-out ARI", fontsize=FONTSIZE)

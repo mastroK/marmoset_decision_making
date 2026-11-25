@@ -6,10 +6,10 @@ position relative to a block reversal) and panel a's representative-session
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-import matplotlib.patches as mpatches
 from matplotlib.lines import Line2D
 
-from .style import clean_axes
+from .style import clean_axes, REWARDED_COLOR, UNREWARDED_COLOR
+from ..io.source_data import record
 
 BLOCK_COLORS = ["#e91e63", "#9b59b6"]  # alternate by block % 2 -- matches the manuscript's own exemplar-session code
 
@@ -44,6 +44,11 @@ def plot_reversal_alignment(summary_df, config, out_path, split_by_type=True):
     ax.set_ylim(0, 1.05)
     clean_axes(ax)
     ax.tick_params(axis="both", labelsize=fontsize, length=config["plotting"]["tick_length"])
+    sort_cols = ["transition_type", "position"] if split_by_type and "transition_type" in summary_df.columns else ["position"]
+    record(out_path, summary_df.sort_values(sort_cols),
+           note="One row per trial position relative to the reversal"
+                + (" x transition type (cued/uncued)" if split_by_type else "")
+                + "; mean/sem/n are the mean, SEM and count of p(high-prob choice) at that position (line and shading)")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -60,7 +65,7 @@ def plot_exemplar_session(session_data, accuracy_col, config, out_path, outcome_
     4 stacked rows: (1) block structure -- alternating 2-color bar by
     Block % 2 with the block number labeled in white on each contiguous
     segment; (2) choice location (raw `PhysicalChoice` value) scatter,
-    colored green=rewarded / red=unrewarded, with a black dashed vertical
+    colored filled blue=rewarded / open vermilion=unrewarded (ED-4), with a black dashed vertical
     line at each block transition; (3) ITI, plotted as a separate
     per-block-colored line (matching row 1's 2-color alternation), same
     transition lines; (4) rolling accuracy over a CENTERED 5-trial window
@@ -118,11 +123,16 @@ def plot_exemplar_session(session_data, accuracy_col, config, out_path, outcome_
     ax2 = fig.add_subplot(gs[1], sharex=ax1)
     unique_locs = sorted(d["PhysicalChoice"].dropna().unique())
     loc_to_y = {loc: i for i, loc in enumerate(unique_locs)}
+    # ED-4: rewarded = filled Okabe-Ito blue, unrewarded = open vermilion
+    # circle, so the distinction is carried by fill as well as colour.
     for _, trial in d.iterrows():
         if pd.notna(trial["PhysicalChoice"]):
-            color = "#2ecc71" if trial[outcome_col] == 1 else "#e74c3c"
-            ax2.scatter(trial["continuous_trial"], loc_to_y[trial["PhysicalChoice"]], s=40, color=color,
-                        alpha=0.7, edgecolor="black", linewidth=0.3)
+            if trial[outcome_col] == 1:
+                ax2.scatter(trial["continuous_trial"], loc_to_y[trial["PhysicalChoice"]], s=40,
+                            color=REWARDED_COLOR, alpha=0.7, edgecolor="black", linewidth=0.3)
+            else:
+                ax2.scatter(trial["continuous_trial"], loc_to_y[trial["PhysicalChoice"]], s=40,
+                            facecolors="none", edgecolors=UNREWARDED_COLOR, alpha=0.9, linewidth=0.8)
     ax2.set_yticks(range(len(unique_locs)))
     ax2.set_yticklabels(unique_locs, fontsize=6)
     ax2.set_ylabel("Choice", fontsize=7)
@@ -170,12 +180,19 @@ def plot_exemplar_session(session_data, accuracy_col, config, out_path, outcome_
     ax4.grid(axis="y", alpha=0.3, linestyle=":", linewidth=0.5)
 
     legend_elements = [
-        mpatches.Patch(facecolor="#2ecc71", label="Rewarded", alpha=0.7, edgecolor="black"),
-        mpatches.Patch(facecolor="#e74c3c", label="Unrewarded", alpha=0.7, edgecolor="black"),
+        Line2D([0], [0], marker="o", linestyle="none", markersize=6, markerfacecolor=REWARDED_COLOR,
+               markeredgecolor="black", markeredgewidth=0.3, alpha=0.7, label="Rewarded"),
+        Line2D([0], [0], marker="o", linestyle="none", markersize=6, markerfacecolor="none",
+               markeredgecolor=UNREWARDED_COLOR, markeredgewidth=0.8, label="Unrewarded"),
         Line2D([0], [0], color="black", linewidth=2, linestyle="--", label="Block Transition"),
     ]
     ax4.legend(handles=legend_elements, fontsize=7, frameon=False, loc="upper center",
                bbox_to_anchor=(0.5, -0.3), ncol=3)
 
+    trial_cols = [c for c in ("Session_ID", "Animal_Name", "Trial", "continuous_trial", "Block", "PhysicalChoice",
+                              outcome_col, accuracy_col, "ITI_calc", "rolling_accuracy") if c in d.columns]
+    trial_cols = list(dict.fromkeys(trial_cols))
+    record(out_path, d[trial_cols],
+           note=f"One row per trial of the exemplar session (first 100 shown); PhysicalChoice is the chosen location, {outcome_col} the reward outcome (marker fill), ITI_calc the inter-trial interval (s), rolling_accuracy the centred 5-trial mean of {accuracy_col}")
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

@@ -1,0 +1,12 @@
+# One row per stacked segment (adaptation speed x post-adaptation state): proportion of block transitions, with the counts n / n_total
+adaptation_speed,post_adaptation_state,proportion,n,n_total
+fast,Exploit,0.6761687571265679,593,877
+slow,Exploit,0.006818181818181818,6,880
+fast,Directed Exploration,0.27708095781071834,243,877
+slow,Directed Exploration,0.5113636363636364,450,880
+fast,Random Exploration,0.0,0,877
+slow,Random Exploration,0.12954545454545455,114,880
+fast,Left Bias,0.026225769669327253,23,877
+slow,Left Bias,0.15681818181818183,138,880
+fast,Right Bias,0.020524515393386546,18,877
+slow,Right Bias,0.19545454545454546,172,880

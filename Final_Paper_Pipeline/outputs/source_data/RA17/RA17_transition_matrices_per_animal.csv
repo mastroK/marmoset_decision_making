@@ -1,0 +1,218 @@
+# One row per heat-map cell: transition probability (rows = from state) per sequence and animal / pooled
+sequence,matrix,from_state,to_state,probability
+"HMM, model
+(per-animal refit)",Pooled fit (Fig 6e),Exploitation,Exploitation,0.8532420048668209
+"HMM, model
+(per-animal refit)",Pooled fit (Fig 6e),Exploitation,Exploration,0.08090497600474277
+"HMM, model
+(per-animal refit)",Pooled fit (Fig 6e),Exploitation,Bias,0.06585301912843629
+"HMM, model
+(per-animal refit)",Pooled fit (Fig 6e),Exploration,Exploitation,0.1048920089963209
+"HMM, model
+(per-animal refit)",Pooled fit (Fig 6e),Exploration,Exploration,0.8328446105488998
+"HMM, model
+(per-animal refit)",Pooled fit (Fig 6e),Exploration,Bias,0.0622633804547793
+"HMM, model
+(per-animal refit)",Pooled fit (Fig 6e),Bias,Exploitation,0.000702245141276078
+"HMM, model
+(per-animal refit)",Pooled fit (Fig 6e),Bias,Exploration,0.19529782858816208
+"HMM, model
+(per-animal refit)",Pooled fit (Fig 6e),Bias,Bias,0.8039999262705618
+"HMM, model
+(per-animal refit)",Fiona,Exploitation,Exploitation,0.8672040218559683
+"HMM, model
+(per-animal refit)",Fiona,Exploitation,Exploration,0.05819783894256857
+"HMM, model
+(per-animal refit)",Fiona,Exploitation,Bias,0.07459813920146319
+"HMM, model
+(per-animal refit)",Fiona,Exploration,Exploitation,0.13367674504299126
+"HMM, model
+(per-animal refit)",Fiona,Exploration,Exploration,0.8109382911201385
+"HMM, model
+(per-animal refit)",Fiona,Exploration,Bias,0.0553849638368703
+"HMM, model
+(per-animal refit)",Fiona,Bias,Exploitation,3.435546022208074e-19
+"HMM, model
+(per-animal refit)",Fiona,Bias,Exploration,0.18233153103551453
+"HMM, model
+(per-animal refit)",Fiona,Bias,Bias,0.8176684689644855
+"HMM, model
+(per-animal refit)",Knuckles,Exploitation,Exploitation,0.864860382276157
+"HMM, model
+(per-animal refit)",Knuckles,Exploitation,Exploration,0.07789182300569203
+"HMM, model
+(per-animal refit)",Knuckles,Exploitation,Bias,0.05724779471815094
+"HMM, model
+(per-animal refit)",Knuckles,Exploration,Exploitation,0.11348289675333097
+"HMM, model
+(per-animal refit)",Knuckles,Exploration,Exploration,0.8277724476209275
+"HMM, model
+(per-animal refit)",Knuckles,Exploration,Bias,0.05874465562574146
+"HMM, model
+(per-animal refit)",Knuckles,Bias,Exploitation,6.333663726268098e-12
+"HMM, model
+(per-animal refit)",Knuckles,Bias,Exploration,0.204843261002325
+"HMM, model
+(per-animal refit)",Knuckles,Bias,Bias,0.7951567389913414
+"HMM, model
+(per-animal refit)",Sonic,Exploitation,Exploitation,0.8758934791304106
+"HMM, model
+(per-animal refit)",Sonic,Exploitation,Exploration,0.0632285629933933
+"HMM, model
+(per-animal refit)",Sonic,Exploitation,Bias,0.060877957876195966
+"HMM, model
+(per-animal refit)",Sonic,Exploration,Exploitation,0.10556567805504523
+"HMM, model
+(per-animal refit)",Sonic,Exploration,Exploration,0.8177340185903498
+"HMM, model
+(per-animal refit)",Sonic,Exploration,Bias,0.07670030335460491
+"HMM, model
+(per-animal refit)",Sonic,Bias,Exploitation,0.002294837954571736
+"HMM, model
+(per-animal refit)",Sonic,Bias,Exploration,0.17435816565985274
+"HMM, model
+(per-animal refit)",Sonic,Bias,Bias,0.8233469963855755
+"HMM, model
+(per-animal refit)",Zazu,Exploitation,Exploitation,0.8596227311137861
+"HMM, model
+(per-animal refit)",Zazu,Exploitation,Exploration,0.07412008923710611
+"HMM, model
+(per-animal refit)",Zazu,Exploitation,Bias,0.0662571796491078
+"HMM, model
+(per-animal refit)",Zazu,Exploration,Exploitation,0.11013307070466848
+"HMM, model
+(per-animal refit)",Zazu,Exploration,Exploration,0.8313142933059139
+"HMM, model
+(per-animal refit)",Zazu,Exploration,Bias,0.05855263598941763
+"HMM, model
+(per-animal refit)",Zazu,Bias,Exploitation,7.38103265776312e-08
+"HMM, model
+(per-animal refit)",Zazu,Bias,Exploration,0.13575044700773076
+"HMM, model
+(per-animal refit)",Zazu,Bias,Bias,0.8642494791819426
+"HMM, model
+(per-animal refit)",Sunflower,Exploitation,Exploitation,0.8487004487663549
+"HMM, model
+(per-animal refit)",Sunflower,Exploitation,Exploration,0.0899635941478389
+"HMM, model
+(per-animal refit)",Sunflower,Exploitation,Bias,0.06133595708580619
+"HMM, model
+(per-animal refit)",Sunflower,Exploration,Exploitation,0.10606821230218864
+"HMM, model
+(per-animal refit)",Sunflower,Exploration,Exploration,0.8457235297432971
+"HMM, model
+(per-animal refit)",Sunflower,Exploration,Bias,0.04820825795451415
+"HMM, model
+(per-animal refit)",Sunflower,Bias,Exploitation,0.012873122416365703
+"HMM, model
+(per-animal refit)",Sunflower,Bias,Exploration,0.2000474528207037
+"HMM, model
+(per-animal refit)",Sunflower,Bias,Bias,0.7870794247629306
+"HMM, decoded",Pooled,Exploitation,Exploitation,0.855798259634168
+"HMM, decoded",Pooled,Exploitation,Exploration,0.07938199254128929
+"HMM, decoded",Pooled,Exploitation,Bias,0.06481974782454271
+"HMM, decoded",Pooled,Exploration,Exploitation,0.10254275283417665
+"HMM, decoded",Pooled,Exploration,Exploration,0.8378274514827387
+"HMM, decoded",Pooled,Exploration,Bias,0.05962979568308461
+"HMM, decoded",Pooled,Bias,Exploitation,0.0004445432318292954
+"HMM, decoded",Pooled,Bias,Exploration,0.18237386085796845
+"HMM, decoded",Pooled,Bias,Bias,0.8171815959102022
+"HMM, decoded",Fiona,Exploitation,Exploitation,0.8735457764289327
+"HMM, decoded",Fiona,Exploitation,Exploration,0.05513404147698533
+"HMM, decoded",Fiona,Exploitation,Bias,0.07132018209408195
+"HMM, decoded",Fiona,Exploration,Exploitation,0.14665878178592548
+"HMM, decoded",Fiona,Exploration,Exploration,0.7906564163217031
+"HMM, decoded",Fiona,Exploration,Bias,0.06268480189237138
+"HMM, decoded",Fiona,Bias,Exploitation,0.0
+"HMM, decoded",Fiona,Bias,Exploration,0.16966759002770082
+"HMM, decoded",Fiona,Bias,Bias,0.8303324099722992
+"HMM, decoded",Knuckles,Exploitation,Exploitation,0.8498973907944884
+"HMM, decoded",Knuckles,Exploitation,Exploration,0.0870712401055409
+"HMM, decoded",Knuckles,Exploitation,Bias,0.06303136909997069
+"HMM, decoded",Knuckles,Exploration,Exploitation,0.10042347247428918
+"HMM, decoded",Knuckles,Exploration,Exploration,0.8439201451905626
+"HMM, decoded",Knuckles,Exploration,Bias,0.05565638233514821
+"HMM, decoded",Knuckles,Bias,Exploitation,0.0
+"HMM, decoded",Knuckles,Bias,Exploration,0.19671474358974358
+"HMM, decoded",Knuckles,Bias,Bias,0.8032852564102564
+"HMM, decoded",Sonic,Exploitation,Exploitation,0.8805474906677727
+"HMM, decoded",Sonic,Exploitation,Exploration,0.059311489008710076
+"HMM, decoded",Sonic,Exploitation,Bias,0.06014102032351721
+"HMM, decoded",Sonic,Exploration,Exploitation,0.1100811123986095
+"HMM, decoded",Sonic,Exploration,Exploration,0.8111239860950173
+"HMM, decoded",Sonic,Exploration,Bias,0.07879490150637311
+"HMM, decoded",Sonic,Bias,Exploitation,0.0014570179698882952
+"HMM, decoded",Sonic,Bias,Exploration,0.16610004856726565
+"HMM, decoded",Sonic,Bias,Bias,0.832442933462846
+"HMM, decoded",Zazu,Exploitation,Exploitation,0.859375
+"HMM, decoded",Zazu,Exploitation,Exploration,0.07604166666666666
+"HMM, decoded",Zazu,Exploitation,Bias,0.06458333333333334
+"HMM, decoded",Zazu,Exploration,Exploitation,0.10804224207961008
+"HMM, decoded",Zazu,Exploration,Exploration,0.8212835093419983
+"HMM, decoded",Zazu,Exploration,Bias,0.07067424857839155
+"HMM, decoded",Zazu,Bias,Exploitation,0.0
+"HMM, decoded",Zazu,Bias,Exploration,0.14785214785214784
+"HMM, decoded",Zazu,Bias,Bias,0.8521478521478522
+"HMM, decoded",Sunflower,Exploitation,Exploitation,0.8246104674390731
+"HMM, decoded",Sunflower,Exploitation,Exploration,0.10866959648421894
+"HMM, decoded",Sunflower,Exploitation,Bias,0.06671993607670795
+"HMM, decoded",Sunflower,Exploration,Exploitation,0.08496986194827921
+"HMM, decoded",Sunflower,Exploration,Exploration,0.8648648648648649
+"HMM, decoded",Sunflower,Exploration,Bias,0.05016527318685592
+"HMM, decoded",Sunflower,Bias,Exploitation,0.0005005005005005005
+"HMM, decoded",Sunflower,Bias,Exploration,0.20770770770770772
+"HMM, decoded",Sunflower,Bias,Bias,0.7917917917917918
+K-means,Pooled,Exploitation,Exploitation,0.8535684987694832
+K-means,Pooled,Exploitation,Exploration,0.07435837337395992
+K-means,Pooled,Exploitation,Bias,0.0720731278565569
+K-means,Pooled,Exploration,Exploitation,0.15463713664227802
+K-means,Pooled,Exploration,Exploration,0.7548942060510184
+K-means,Pooled,Exploration,Bias,0.09046865730670357
+K-means,Pooled,Bias,Exploitation,0.09953225280104427
+K-means,Pooled,Bias,Exploration,0.1317306646361362
+K-means,Pooled,Bias,Bias,0.7687370825628196
+K-means,Fiona,Exploitation,Exploitation,0.8838219326818675
+K-means,Fiona,Exploitation,Exploration,0.04234527687296417
+K-means,Fiona,Exploitation,Bias,0.0738327904451683
+K-means,Fiona,Exploration,Exploitation,0.18295218295218296
+K-means,Fiona,Exploration,Exploration,0.7089397089397089
+K-means,Fiona,Exploration,Bias,0.10810810810810811
+K-means,Fiona,Bias,Exploitation,0.10089224433768017
+K-means,Fiona,Bias,Exploration,0.10775566231983527
+K-means,Fiona,Bias,Bias,0.7913520933424846
+K-means,Knuckles,Exploitation,Exploitation,0.8561108941819602
+K-means,Knuckles,Exploitation,Exploration,0.0771183131589223
+K-means,Knuckles,Exploitation,Bias,0.06677079265911753
+K-means,Knuckles,Exploration,Exploitation,0.1421628189550425
+K-means,Knuckles,Exploration,Exploration,0.770048602673147
+K-means,Knuckles,Exploration,Bias,0.08778857837181045
+K-means,Knuckles,Bias,Exploitation,0.10011686793922867
+K-means,Knuckles,Bias,Exploration,0.1456953642384106
+K-means,Knuckles,Bias,Bias,0.7541877678223607
+K-means,Sonic,Exploitation,Exploitation,0.8651026392961877
+K-means,Sonic,Exploitation,Exploration,0.06158357771260997
+K-means,Sonic,Exploitation,Bias,0.07331378299120235
+K-means,Sonic,Exploration,Exploitation,0.1605703657780533
+K-means,Sonic,Exploration,Exploration,0.7203967761934283
+K-means,Sonic,Exploration,Bias,0.11903285802851829
+K-means,Sonic,Bias,Exploitation,0.09211775878442545
+K-means,Sonic,Bias,Exploration,0.1144349477682811
+K-means,Sonic,Bias,Bias,0.7934472934472935
+K-means,Zazu,Exploitation,Exploitation,0.8454363757495004
+K-means,Zazu,Exploitation,Exploration,0.0759493670886076
+K-means,Zazu,Exploitation,Bias,0.07861425716189208
+K-means,Zazu,Exploration,Exploitation,0.19328859060402684
+K-means,Zazu,Exploration,Exploration,0.7046979865771812
+K-means,Zazu,Exploration,Bias,0.10201342281879194
+K-means,Zazu,Bias,Exploitation,0.08464566929133858
+K-means,Zazu,Bias,Exploration,0.10236220472440945
+K-means,Zazu,Bias,Bias,0.812992125984252
+K-means,Sunflower,Exploitation,Exploitation,0.8245901639344262
+K-means,Sunflower,Exploitation,Exploration,0.10140515222482435
+K-means,Sunflower,Exploitation,Bias,0.07400468384074942
+K-means,Sunflower,Exploration,Exploitation,0.14762992575671044
+K-means,Sunflower,Exploration,Exploration,0.7798400913763563
+K-means,Sunflower,Exploration,Bias,0.07252998286693318
+K-means,Sunflower,Bias,Exploitation,0.11284807034684904
+K-means,Sunflower,Bias,Exploration,0.16365412799218368
+K-means,Sunflower,Bias,Bias,0.7234978016609672

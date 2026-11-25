@@ -1,0 +1,35 @@
+# One row per (row, parameter, comparison): p value already computed by the notebook and its stars (ns p >= 0.05, * < 0.05, ** < 0.01, *** < 0.001); drawn = shown as a line with stars on the panel
+row,parameter,comparison,test,p,stars,drawn
+marmoset,alpha,100/0 vs 90/10,"paired t-test across marmosets, Holm-corrected across alpha, beta, kappa",0.18465408817878243,ns,True
+marmoset,alpha,90/10 vs 80/20,"paired t-test across marmosets, Holm-corrected across alpha, beta, kappa",0.11224234993147943,ns,True
+marmoset,alpha,100/0 vs 80/20,"paired t-test across marmosets, Holm-corrected across alpha, beta, kappa",0.02466888419153599,*,True
+"mouse (this study), 90-10 group",alpha,switch vs baseline,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.21435616763801474,ns,True
+"mouse (this study), 90-10 group",alpha,return vs baseline,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.7513015366624538,ns,True
+"mouse (this study), 90-10 group",alpha,return vs switch,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.649070608186255,ns,False
+"mouse (this study), 90-10 group",alpha,return vs frozen baseline strategy (group mean),two-sided empirical p of the observed return group mean against the frozen baseline refits' group means; 4/9 mice outside their own 95% range,0.31683168316831684,ns,True
+"mouse (this study), 70-30 group",alpha,switch vs baseline,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.010077284174369242,*,True
+"mouse (this study), 70-30 group",alpha,return vs baseline,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.08038650773476631,ns,True
+"mouse (this study), 70-30 group",alpha,return vs switch,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.07979640122703183,ns,False
+"mouse (this study), 70-30 group",alpha,return vs frozen baseline strategy (group mean),two-sided empirical p of the observed return group mean against the frozen baseline refits' group means; 4/9 mice outside their own 95% range,0.019801980198019802,*,True
+marmoset,beta,100/0 vs 90/10,"paired t-test across marmosets, Holm-corrected across alpha, beta, kappa",0.9429845361690995,ns,True
+marmoset,beta,90/10 vs 80/20,"paired t-test across marmosets, Holm-corrected across alpha, beta, kappa",0.7711669844684472,ns,True
+marmoset,beta,100/0 vs 80/20,"paired t-test across marmosets, Holm-corrected across alpha, beta, kappa",0.7701930503064984,ns,True
+"mouse (this study), 90-10 group",beta,switch vs baseline,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.0376771646873999,*,True
+"mouse (this study), 90-10 group",beta,return vs baseline,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.0111238680329228,*,True
+"mouse (this study), 90-10 group",beta,return vs switch,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.09803942027721256,ns,False
+"mouse (this study), 90-10 group",beta,return vs frozen baseline strategy (group mean),two-sided empirical p of the observed return group mean against the frozen baseline refits' group means; 8/9 mice outside their own 95% range,0.019801980198019802,*,True
+"mouse (this study), 70-30 group",beta,switch vs baseline,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.0021533115425881036,**,True
+"mouse (this study), 70-30 group",beta,return vs baseline,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.0007981956598221468,***,True
+"mouse (this study), 70-30 group",beta,return vs switch,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.025374295695466696,*,False
+"mouse (this study), 70-30 group",beta,return vs frozen baseline strategy (group mean),two-sided empirical p of the observed return group mean against the frozen baseline refits' group means; 9/9 mice outside their own 95% range,0.019801980198019802,*,True
+marmoset,kappa,100/0 vs 90/10,"paired t-test across marmosets, Holm-corrected across alpha, beta, kappa",0.9429845361690995,ns,True
+marmoset,kappa,90/10 vs 80/20,"paired t-test across marmosets, Holm-corrected across alpha, beta, kappa",0.5852858181850794,ns,True
+marmoset,kappa,100/0 vs 80/20,"paired t-test across marmosets, Holm-corrected across alpha, beta, kappa",0.4157992409781341,ns,True
+"mouse (this study), 90-10 group",kappa,switch vs baseline,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.0376771646873999,*,True
+"mouse (this study), 90-10 group",kappa,return vs baseline,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.09954816555611253,ns,True
+"mouse (this study), 90-10 group",kappa,return vs switch,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.649070608186255,ns,False
+"mouse (this study), 90-10 group",kappa,return vs frozen baseline strategy (group mean),two-sided empirical p of the observed return group mean against the frozen baseline refits' group means; 8/9 mice outside their own 95% range,0.019801980198019802,*,True
+"mouse (this study), 70-30 group",kappa,switch vs baseline,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.14570097877376695,ns,True
+"mouse (this study), 70-30 group",kappa,return vs baseline,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.12334852926778304,ns,True
+"mouse (this study), 70-30 group",kappa,return vs switch,"paired t-test across mice, Holm-corrected across alpha, beta, kappa",0.024031279462309124,*,False
+"mouse (this study), 70-30 group",kappa,return vs frozen baseline strategy (group mean),two-sided empirical p of the observed return group mean against the frozen baseline refits' group means; 7/9 mice outside their own 95% range,0.019801980198019802,*,True

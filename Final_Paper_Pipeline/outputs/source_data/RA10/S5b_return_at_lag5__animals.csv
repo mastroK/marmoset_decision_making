@@ -1,0 +1,17 @@
+# dots: per animal and state, P(K-means state at t+5 = state at t) minus the state's occupancy (excess_return); bar = mean, error bar = SEM across animals
+Animal_Name,state,p_return,occupancy,excess_return,n
+Fiona,Exploitation,0.561999,0.538041,0.023957,2742
+Fiona,Exploration,0.253461,0.178697,0.074764,939
+Fiona,Bias,0.289273,0.283262,0.006012,1445
+Knuckles,Exploitation,0.500686,0.46423,0.036456,5103
+Knuckles,Exploration,0.354909,0.300854,0.054055,3229
+Knuckles,Bias,0.240516,0.234916,0.0056,2557
+Sonic,Exploitation,0.546765,0.477874,0.068891,3400
+Sonic,Exploration,0.275819,0.223809,0.05201,1588
+Sonic,Bias,0.317986,0.298318,0.019668,2085
+Sunflower,Exploitation,0.447587,0.434136,0.013452,4207
+Sunflower,Exploration,0.378902,0.354479,0.024423,3460
+Sunflower,Bias,0.205268,0.211385,-0.006117,2012
+Zazu,Exploitation,0.512458,0.462258,0.0502,1485
+Zazu,Exploration,0.243094,0.223019,0.020075,724
+Zazu,Bias,0.40321,0.314722,0.088487,997

@@ -1,0 +1,3425 @@
+{
+ "_stage": "RA11 GLM-HMM: held-out model comparison (K = 1-4) vs frozen-agent null, both species; K = 3 interpretation",
+ "constants": {
+  "K_list": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n_folds": 5,
+  "n_restarts": 2,
+  "n_agent_sims": 5,
+  "seed": 11000,
+  "agent_seed": 11500,
+  "designs": [
+   "value",
+   "history"
+  ],
+  "K_interpret": 3,
+  "prior_sd": 2.0,
+  "dirichlet_alpha": 2.0,
+  "tol": 1e-05
+ },
+ "model_comparison": {
+  "unit": "held-out log-likelihood gain over K = 1, bits per trial, summed over 5 session folds; agent = mean over the animal's frozen-agent data sets; tests across animals",
+  "by_species_design": {
+   "marmoset|value": {
+    "K2": {
+     "real_mean_bits_per_trial": 0.007338321481875863,
+     "real_sem": 0.0032099034327678494,
+     "agent_mean_bits_per_trial": 0.004118326687469305,
+     "real_minus_agent_mean": 0.0032199947944065582,
+     "real_minus_agent_sem": 0.0011960996284196242,
+     "t": 2.6920790859713373,
+     "df": 4,
+     "p": 0.054540297526139814,
+     "n_animals_real_above_every_agent_sim": 4,
+     "n_animals": 5,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.004709793087857607,
+       "agent_mean": 0.001563614223196582,
+       "agent_max": 0.0027991872759665845
+      },
+      "Knuckles": {
+       "real": 0.007135156932969398,
+       "agent_mean": 0.005352882373128787,
+       "agent_max": 0.006288319153940135
+      },
+      "Sonic": {
+       "real": 0.006483796238368725,
+       "agent_mean": 0.002477343036912005,
+       "agent_max": 0.005936916235290514
+      },
+      "Sunflower": {
+       "real": 0.018969046422452746,
+       "agent_mean": 0.011804668779147612,
+       "agent_max": 0.014430508553184916
+      },
+      "Zazu": {
+       "real": -0.0006061852722691596,
+       "agent_mean": -0.0006068749750384588,
+       "agent_max": -0.0002646818874992604
+      }
+     }
+    },
+    "K3": {
+     "real_mean_bits_per_trial": 0.01269200561931549,
+     "real_sem": 0.003299565383194993,
+     "agent_mean_bits_per_trial": 0.005459455550015596,
+     "real_minus_agent_mean": 0.007232550069299894,
+     "real_minus_agent_sem": 0.001602767035495513,
+     "t": 4.512539819652499,
+     "df": 4,
+     "p": 0.010719226582078058,
+     "n_animals_real_above_every_agent_sim": 5,
+     "n_animals": 5,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.012599678624250597,
+       "agent_mean": 0.0027690869029947255,
+       "agent_max": 0.004034549242282884
+      },
+      "Knuckles": {
+       "real": 0.014911261891227365,
+       "agent_mean": 0.007316767290313703,
+       "agent_max": 0.008501118175112492
+      },
+      "Sonic": {
+       "real": 0.01329095991043363,
+       "agent_mean": 0.003299774711094122,
+       "agent_max": 0.005751879978010716
+      },
+      "Sunflower": {
+       "real": 0.021545106240032426,
+       "agent_mean": 0.013967569986790718,
+       "agent_max": 0.016483790286700085
+      },
+      "Zazu": {
+       "real": 0.0011130214306334313,
+       "agent_mean": -5.592114111528537e-05,
+       "agent_max": 0.0006269988654338922
+      }
+     }
+    },
+    "K4": {
+     "real_mean_bits_per_trial": 0.013037877972748002,
+     "real_sem": 0.003224957679719501,
+     "agent_mean_bits_per_trial": 0.006069583656584507,
+     "real_minus_agent_mean": 0.0069682943161634954,
+     "real_minus_agent_sem": 0.0014584693815441218,
+     "t": 4.77781323649453,
+     "df": 4,
+     "p": 0.00878959790059637,
+     "n_animals_real_above_every_agent_sim": 5,
+     "n_animals": 5,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.012397193904717267,
+       "agent_mean": 0.0036386051090107883,
+       "agent_max": 0.007453425896577825
+      },
+      "Knuckles": {
+       "real": 0.01751514826488985,
+       "agent_mean": 0.007929141625352715,
+       "agent_max": 0.009347790075788752
+      },
+      "Sonic": {
+       "real": 0.012068094880239561,
+       "agent_mean": 0.0032487936440593044,
+       "agent_max": 0.005489482880210746
+      },
+      "Sunflower": {
+       "real": 0.021156985397560404,
+       "agent_mean": 0.015142050705574112,
+       "agent_max": 0.01818141621215402
+      },
+      "Zazu": {
+       "real": 0.002051967416332923,
+       "agent_mean": 0.000389327198925614,
+       "agent_max": 0.0013646620189119501
+      }
+     }
+    },
+    "best_K_by_mean_real_gain": 4,
+    "best_K_by_excess_over_agent": 3
+   },
+   "marmoset|history": {
+    "K2": {
+     "real_mean_bits_per_trial": 0.005765207313533258,
+     "real_sem": 0.0031686276480312795,
+     "agent_mean_bits_per_trial": -0.0018958347222850218,
+     "real_minus_agent_mean": 0.0076610420358182805,
+     "real_minus_agent_sem": 0.003116021578077803,
+     "t": 2.458597234921649,
+     "df": 4,
+     "p": 0.0697966266125994,
+     "n_animals_real_above_every_agent_sim": 4,
+     "n_animals": 5,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.01503947751868288,
+       "agent_mean": -0.0024727553786834887,
+       "agent_max": -0.0006376068761837089
+      },
+      "Knuckles": {
+       "real": 0.0055648678015239265,
+       "agent_mean": -0.0014819910216902095,
+       "agent_max": -0.0007024139171312209
+      },
+      "Sonic": {
+       "real": 0.008024766477836101,
+       "agent_mean": -0.0014801064047747152,
+       "agent_max": -0.0005922338426598273
+      },
+      "Sunflower": {
+       "real": 0.004864078603507782,
+       "agent_mean": -0.0012550704139269954,
+       "agent_max": -0.0006342772079756888
+      },
+      "Zazu": {
+       "real": -0.004667153833884399,
+       "agent_mean": -0.0027892503923497,
+       "agent_max": 0.0011321682897088962
+      }
+     }
+    },
+    "K3": {
+     "real_mean_bits_per_trial": 0.007472636716949628,
+     "real_sem": 0.0035446347814573347,
+     "agent_mean_bits_per_trial": -0.0043643142988851625,
+     "real_minus_agent_mean": 0.01183695101583479,
+     "real_minus_agent_sem": 0.0030504326370167124,
+     "t": 3.8804171159836494,
+     "df": 4,
+     "p": 0.017834961489974054,
+     "n_animals_real_above_every_agent_sim": 4,
+     "n_animals": 5,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.016151072270959296,
+       "agent_mean": -0.005628081412304735,
+       "agent_max": -0.0033462110493878688
+      },
+      "Knuckles": {
+       "real": 0.007898883627886785,
+       "agent_mean": -0.0024965508871525447,
+       "agent_max": -0.0019663016816541708
+      },
+      "Sonic": {
+       "real": 0.010737903810545615,
+       "agent_mean": -0.003357627163320424,
+       "agent_max": -0.0009106882121057906
+      },
+      "Sunflower": {
+       "real": 0.007944312347275816,
+       "agent_mean": -0.001844321754517499,
+       "agent_max": -0.00047151622777371623
+      },
+      "Zazu": {
+       "real": -0.005368988471919372,
+       "agent_mean": -0.008494990277130608,
+       "agent_max": -0.0020538255617050184
+      }
+     }
+    },
+    "K4": {
+     "real_mean_bits_per_trial": 0.00705509758331276,
+     "real_sem": 0.001609427371314425,
+     "agent_mean_bits_per_trial": -0.005324092133804809,
+     "real_minus_agent_mean": 0.012379189717117569,
+     "real_minus_agent_sem": 0.0012771335650210282,
+     "t": 9.692948377653627,
+     "df": 4,
+     "p": 0.0006340492389460736,
+     "n_animals_real_above_every_agent_sim": 5,
+     "n_animals": 5,
+     "per_animal": {
+      "Fiona": {
+       "real": 0.010290143862774138,
+       "agent_mean": -0.0062814699660399985,
+       "agent_max": -0.0018368207104388357
+      },
+      "Knuckles": {
+       "real": 0.006996801158690138,
+       "agent_mean": -0.0031299896496456412,
+       "agent_max": -0.0019977367849657642
+      },
+      "Sonic": {
+       "real": 0.010107479326438434,
+       "agent_mean": -0.003777210754032291,
+       "agent_max": -0.0017499691504479645
+      },
+      "Sunflower": {
+       "real": 0.0064523171881015525,
+       "agent_mean": -0.0032635440853641916,
+       "agent_max": -0.002588069376628166
+      },
+      "Zazu": {
+       "real": 0.0014287463805595399,
+       "agent_mean": -0.010168246213941922,
+       "agent_max": -0.004639633228778398
+      }
+     }
+    },
+    "best_K_by_mean_real_gain": 3,
+    "best_K_by_excess_over_agent": 4
+   },
+   "mouse_beron|value": {
+    "K2": {
+     "real_mean_bits_per_trial": 0.011150356953907828,
+     "real_sem": 0.002017008489907596,
+     "agent_mean_bits_per_trial": 0.006026116032105373,
+     "real_minus_agent_mean": 0.005124240921802455,
+     "real_minus_agent_sem": 0.001653973289031306,
+     "t": 3.098140070208513,
+     "df": 5,
+     "p": 0.02690985169366674,
+     "n_animals_real_above_every_agent_sim": 5,
+     "n_animals": 6,
+     "per_animal": {
+      "m1": {
+       "real": 0.013681132024200382,
+       "agent_mean": 0.004866411736567454,
+       "agent_max": 0.005883497660640448
+      },
+      "m2": {
+       "real": 0.017638542192738305,
+       "agent_mean": 0.007184829380403965,
+       "agent_max": 0.009059803264603948
+      },
+      "m3": {
+       "real": 0.010288387791110718,
+       "agent_mean": 0.006213748882069781,
+       "agent_max": 0.007247775599293725
+      },
+      "m4": {
+       "real": 0.0049133955713768895,
+       "agent_mean": 0.005322990251345437,
+       "agent_max": 0.006107566036532976
+      },
+      "m5": {
+       "real": 0.00618644446909496,
+       "agent_mean": 0.003916403586544842,
+       "agent_max": 0.004550410473018173
+      },
+      "m6": {
+       "real": 0.014194239674925712,
+       "agent_mean": 0.008652312355700758,
+       "agent_max": 0.009193335563417835
+      }
+     }
+    },
+    "K3": {
+     "real_mean_bits_per_trial": 0.016108392175761942,
+     "real_sem": 0.0022582999134955436,
+     "agent_mean_bits_per_trial": 0.00863142987808522,
+     "real_minus_agent_mean": 0.007476962297676721,
+     "real_minus_agent_sem": 0.0018805714950540424,
+     "t": 3.9758989846125763,
+     "df": 5,
+     "p": 0.010573825957450014,
+     "n_animals_real_above_every_agent_sim": 6,
+     "n_animals": 6,
+     "per_animal": {
+      "m1": {
+       "real": 0.01956323568039103,
+       "agent_mean": 0.006958175510485928,
+       "agent_max": 0.007706878640894549
+      },
+      "m2": {
+       "real": 0.022140764005313562,
+       "agent_mean": 0.00952837049458291,
+       "agent_max": 0.01303105964145946
+      },
+      "m3": {
+       "real": 0.01799424547912944,
+       "agent_mean": 0.00977758217756194,
+       "agent_max": 0.01083934298840519
+      },
+      "m4": {
+       "real": 0.010540704038178899,
+       "agent_mean": 0.008005457151453451,
+       "agent_max": 0.009405464187370934
+      },
+      "m5": {
+       "real": 0.008045019500291397,
+       "agent_mean": 0.005844671174949583,
+       "agent_max": 0.00704043708797363
+      },
+      "m6": {
+       "real": 0.018366384351267324,
+       "agent_mean": 0.011674322759477504,
+       "agent_max": 0.0139721685210106
+      }
+     }
+    },
+    "K4": {
+     "real_mean_bits_per_trial": 0.016630293007240112,
+     "real_sem": 0.0022388503547185632,
+     "agent_mean_bits_per_trial": 0.00903700367664952,
+     "real_minus_agent_mean": 0.007593289330590592,
+     "real_minus_agent_sem": 0.0016533705743494284,
+     "t": 4.5926118732205055,
+     "df": 5,
+     "p": 0.005879640568722241,
+     "n_animals_real_above_every_agent_sim": 6,
+     "n_animals": 6,
+     "per_animal": {
+      "m1": {
+       "real": 0.01897703515249677,
+       "agent_mean": 0.00721543017508632,
+       "agent_max": 0.007892858684034287
+      },
+      "m2": {
+       "real": 0.021980509819983014,
+       "agent_mean": 0.010266180633669277,
+       "agent_max": 0.01362994664743785
+      },
+      "m3": {
+       "real": 0.018520285318691536,
+       "agent_mean": 0.0102464007757765,
+       "agent_max": 0.011164553040529374
+      },
+      "m4": {
+       "real": 0.010890025683670722,
+       "agent_mean": 0.008391030622797313,
+       "agent_max": 0.009492559645278339
+      },
+      "m5": {
+       "real": 0.008693620837482959,
+       "agent_mean": 0.005657873689981625,
+       "agent_max": 0.0064873806873723145
+      },
+      "m6": {
+       "real": 0.02072028123111567,
+       "agent_mean": 0.01244510616258609,
+       "agent_max": 0.014958159455990425
+      }
+     }
+    },
+    "best_K_by_mean_real_gain": 4,
+    "best_K_by_excess_over_agent": 4
+   },
+   "mouse_beron|history": {
+    "K2": {
+     "real_mean_bits_per_trial": 0.0031712820280260894,
+     "real_sem": 0.0006880683032709296,
+     "agent_mean_bits_per_trial": -0.0007324762286331707,
+     "real_minus_agent_mean": 0.0039037582566592596,
+     "real_minus_agent_sem": 0.000642733168367125,
+     "t": 6.073684148862004,
+     "df": 5,
+     "p": 0.00174788079498339,
+     "n_animals_real_above_every_agent_sim": 6,
+     "n_animals": 6,
+     "per_animal": {
+      "m1": {
+       "real": 0.0031138496033407707,
+       "agent_mean": -0.0006911483102534294,
+       "agent_max": -0.0004670473645205135
+      },
+      "m2": {
+       "real": 0.0046863503408358705,
+       "agent_mean": -0.0005900123834405996,
+       "agent_max": -0.0004777040527921798
+      },
+      "m3": {
+       "real": 0.002102198596176825,
+       "agent_mean": -0.0006166809752818284,
+       "agent_max": -0.0004378561205399047
+      },
+      "m4": {
+       "real": 0.0031242204703741637,
+       "agent_mean": -0.0007191813764074522,
+       "agent_max": -0.00042062672133839863
+      },
+      "m5": {
+       "real": 0.0006874275203566243,
+       "agent_mean": -0.001069962490277092,
+       "agent_max": -0.00041376536197809915
+      },
+      "m6": {
+       "real": 0.00531364563707228,
+       "agent_mean": -0.0007078718361386221,
+       "agent_max": -0.0001255041953325829
+      }
+     }
+    },
+    "K3": {
+     "real_mean_bits_per_trial": 0.0037807354442040155,
+     "real_sem": 0.001047414973906593,
+     "agent_mean_bits_per_trial": -0.0012829299514661209,
+     "real_minus_agent_mean": 0.005063665395670137,
+     "real_minus_agent_sem": 0.0010244205245008432,
+     "t": 4.942955821914488,
+     "df": 5,
+     "p": 0.004311063487423513,
+     "n_animals_real_above_every_agent_sim": 6,
+     "n_animals": 6,
+     "per_animal": {
+      "m1": {
+       "real": 0.003432838083210308,
+       "agent_mean": -0.0012181681480609111,
+       "agent_max": -0.0010339894187223035
+      },
+      "m2": {
+       "real": 0.004976113994141526,
+       "agent_mean": -0.0011890061831800695,
+       "agent_max": -0.0010790895413128566
+      },
+      "m3": {
+       "real": 0.003578163409326796,
+       "agent_mean": -0.0012249226205690014,
+       "agent_max": -0.0006789225820152646
+      },
+      "m4": {
+       "real": 0.0033528090100965,
+       "agent_mean": -0.001269418928174341,
+       "agent_max": -0.0008231666455483054
+      },
+      "m5": {
+       "real": -0.0002720355814922316,
+       "agent_mean": -0.0014798786633095549,
+       "agent_max": -0.0011273223277876267
+      },
+      "m6": {
+       "real": 0.007616523749941192,
+       "agent_mean": -0.0013161851655028479,
+       "agent_max": -0.0007347087497919707
+      }
+     }
+    },
+    "K4": {
+     "real_mean_bits_per_trial": 0.004202429493369826,
+     "real_sem": 0.001117303544233381,
+     "agent_mean_bits_per_trial": -0.0016409301864042712,
+     "real_minus_agent_mean": 0.0058433596797740975,
+     "real_minus_agent_sem": 0.0011681052123436665,
+     "t": 5.002425824339984,
+     "df": 5,
+     "p": 0.004096199838855929,
+     "n_animals_real_above_every_agent_sim": 6,
+     "n_animals": 6,
+     "per_animal": {
+      "m1": {
+       "real": 0.003864097424835507,
+       "agent_mean": -0.0013634553642813598,
+       "agent_max": -0.0006739685778445392
+      },
+      "m2": {
+       "real": 0.004361535590065043,
+       "agent_mean": -0.0016490413055294862,
+       "agent_max": -0.00123402181261535
+      },
+      "m3": {
+       "real": 0.004866364807822684,
+       "agent_mean": -0.001742820650240362,
+       "agent_max": -0.0012945859255703166
+      },
+      "m4": {
+       "real": 0.003246156765973601,
+       "agent_mean": -0.0017559250172614657,
+       "agent_max": -0.0013560701144590525
+      },
+      "m5": {
+       "real": 0.0002047268456331343,
+       "agent_mean": -0.0014793775367027528,
+       "agent_max": -0.001190923649572308
+      },
+      "m6": {
+       "real": 0.008671695525888987,
+       "agent_mean": -0.0018549612444102013,
+       "agent_max": -0.001195242703741128
+      }
+     }
+    },
+    "best_K_by_mean_real_gain": 4,
+    "best_K_by_excess_over_agent": 4
+   }
+  },
+  "species_contrast_excess_over_agent": {
+   "value|K2": {
+    "marmoset_excess": 0.0032199947944065582,
+    "mouse_excess": 0.005124240921802455,
+    "welch_t": -0.9329293406321709,
+    "p": 0.37618422471806734
+   },
+   "value|K3": {
+    "marmoset_excess": 0.007232550069299894,
+    "mouse_excess": 0.007476962297676721,
+    "welch_t": -0.09891575425049319,
+    "p": 0.9233781304529085
+   },
+   "value|K4": {
+    "marmoset_excess": 0.0069682943161634954,
+    "mouse_excess": 0.007593289330590592,
+    "welch_t": -0.28348112167451606,
+    "p": 0.7832222049315682
+   },
+   "history|K2": {
+    "marmoset_excess": 0.0076610420358182805,
+    "mouse_excess": 0.0039037582566592596,
+    "welch_t": 1.1809347213254848,
+    "p": 0.2982560745560939
+   },
+   "history|K3": {
+    "marmoset_excess": 0.01183695101583479,
+    "mouse_excess": 0.005063665395670137,
+    "welch_t": 2.104908467715607,
+    "p": 0.09029355726487287
+   },
+   "history|K4": {
+    "marmoset_excess": 0.012379189717117569,
+    "mouse_excess": 0.0058433596797740975,
+    "welch_t": 3.776271347946032,
+    "p": 0.004699553246329059
+   }
+  },
+  "per_fit": [
+   {
+    "Animal_Name": "Fiona",
+    "design": "value",
+    "n_trials": 5224,
+    "gain_K1": 0.0,
+    "gain_K2": 0.004709793087857607,
+    "gain_K3": 0.012599678624250597,
+    "gain_K4": 0.012397193904717267,
+    "ll_test_K1": -2022.90435827257,
+    "ll_test_K2": -2005.8501933980533,
+    "ll_test_K3": -1977.2809109967498,
+    "ll_test_K4": -1978.0141083425938,
+    "species": "marmoset",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "Fiona",
+    "design": "value",
+    "n_trials": 5224,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0003491742398030487,
+    "gain_K3": 0.0003128111252354801,
+    "gain_K4": 0.001178491015734587,
+    "ll_test_K1": -1914.6928138461258,
+    "ll_test_K2": -1913.4284536195826,
+    "ll_test_K3": -1913.560124489113,
+    "ll_test_K4": -1910.4254968513962,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Fiona",
+    "design": "value",
+    "n_trials": 5224,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0012025609768020183,
+    "gain_K3": 0.0037363733689988153,
+    "gain_K4": 0.0031743763399350177,
+    "ll_test_K1": -1919.1642528559473,
+    "ll_test_K2": -1914.8097785112218,
+    "ll_test_K3": -1905.6348416315054,
+    "ll_test_K4": -1907.6698333633826,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Fiona",
+    "design": "value",
+    "n_trials": 5224,
+    "gain_K1": 0.0,
+    "gain_K2": 0.00256134980991771,
+    "gain_K3": 0.004034549242282884,
+    "gain_K4": 0.007453425896577825,
+    "ll_test_K1": -1962.26843670429,
+    "ll_test_K2": -1952.9937868110144,
+    "ll_test_K3": -1947.6593303829022,
+    "ll_test_K4": -1935.2795750390205,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Fiona",
+    "design": "value",
+    "n_trials": 5224,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0009057988134935491,
+    "gain_K3": 0.0028746620674736803,
+    "gain_K4": 0.0032286598158576775,
+    "ll_test_K1": -1936.761893164627,
+    "ll_test_K2": -1933.481994871794,
+    "ll_test_K3": -1926.3527393137695,
+    "ll_test_K4": -1925.0709131584522,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Fiona",
+    "design": "value",
+    "n_trials": 5224,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0027991872759665845,
+    "gain_K3": 0.0028870387109827694,
+    "gain_K4": 0.003158072476948835,
+    "ll_test_K1": -1950.40807612531,
+    "ll_test_K2": -1940.2722165602565,
+    "ll_test_K3": -1939.9541064375228,
+    "ll_test_K4": -1938.9726929348228,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Fiona",
+    "design": "history",
+    "n_trials": 5224,
+    "gain_K1": 0.0,
+    "gain_K2": 0.01503947751868288,
+    "gain_K3": 0.016151072270959296,
+    "gain_K4": 0.010290143862774138,
+    "ll_test_K1": -1914.5386178258866,
+    "ll_test_K2": -1860.080656627664,
+    "ll_test_K3": -1856.0555710611995,
+    "ll_test_K4": -1877.2779979335435,
+    "species": "marmoset",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "Fiona",
+    "design": "history",
+    "n_trials": 5224,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0033560423996193594,
+    "gain_K3": -0.0033462110493878688,
+    "gain_K4": -0.003244231776739908,
+    "ll_test_K1": -1819.2404900492331,
+    "ll_test_K2": -1831.3927225021905,
+    "ll_test_K3": -1831.3571231744368,
+    "ll_test_K4": -1830.9878561393296,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Fiona",
+    "design": "history",
+    "n_trials": 5224,
+    "gain_K1": 0.0,
+    "gain_K2": -0.004119174670929318,
+    "gain_K3": -0.00672947156109751,
+    "gain_K4": -0.010687770157000826,
+    "ll_test_K1": -1794.8755901959205,
+    "ll_test_K2": -1809.7911252681665,
+    "ll_test_K3": -1819.243012581674,
+    "ll_test_K4": -1833.5760152460884,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Fiona",
+    "design": "history",
+    "n_trials": 5224,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0019856974080524788,
+    "gain_K3": -0.005620384739121491,
+    "gain_K4": -0.007928926548455843,
+    "ll_test_K1": -1834.4858510300078,
+    "ll_test_K2": -1841.676063074595,
+    "ll_test_K3": -1854.8372690670997,
+    "ll_test_K4": -1863.1965009700052,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Fiona",
+    "design": "history",
+    "n_trials": 5224,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0022652555386325794,
+    "gain_K3": -0.003940749819211819,
+    "gain_K4": -0.0018368207104388357,
+    "ll_test_K1": -1834.452139846396,
+    "ll_test_K2": -1842.6546321253775,
+    "ll_test_K3": -1848.7215983751212,
+    "ll_test_K4": -1841.1032692392162,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Fiona",
+    "design": "history",
+    "n_trials": 5224,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0006376068761837089,
+    "gain_K3": -0.008503589892704985,
+    "gain_K4": -0.00770960063756458,
+    "ll_test_K1": -1861.6388914318172,
+    "ll_test_K2": -1863.9476664859903,
+    "ll_test_K3": -1892.4303978420135,
+    "ll_test_K4": -1889.5553620573908,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Knuckles",
+    "design": "value",
+    "n_trials": 11050,
+    "gain_K1": 0.0,
+    "gain_K2": 0.007135156932969398,
+    "gain_K3": 0.014911261891227365,
+    "gain_K4": 0.01751514826488985,
+    "ll_test_K1": -5214.0322005892895,
+    "ll_test_K2": -5159.382061873397,
+    "ll_test_K3": -5099.822725108917,
+    "ll_test_K4": -5079.878839801569,
+    "species": "marmoset",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "Knuckles",
+    "design": "value",
+    "n_trials": 11050,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0056088658756054625,
+    "gain_K3": 0.007931565632902381,
+    "gain_K4": 0.007654716307679803,
+    "ll_test_K1": -5051.977893923735,
+    "ll_test_K2": -5009.018040199381,
+    "ll_test_K3": -4991.227840891344,
+    "ll_test_K4": -4993.348306379203,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Knuckles",
+    "design": "value",
+    "n_trials": 11050,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0031292948323743703,
+    "gain_K3": 0.004729110673146797,
+    "gain_K4": 0.005422061551247393,
+    "ll_test_K1": -5106.70301058865,
+    "ll_test_K2": -5082.7348767019275,
+    "ll_test_K3": -5070.481445076043,
+    "ll_test_K4": -5065.1739428070305,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Knuckles",
+    "design": "value",
+    "n_trials": 11050,
+    "gain_K1": 0.0,
+    "gain_K2": 0.005634801675990483,
+    "gain_K3": 0.0071406275410759055,
+    "gain_K4": 0.009347790075788752,
+    "ll_test_K1": -5179.938247619033,
+    "ll_test_K2": -5136.779744432297,
+    "ll_test_K3": -5125.246208003877,
+    "ll_test_K4": -5108.340940211767,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Knuckles",
+    "design": "value",
+    "n_trials": 11050,
+    "gain_K1": 0.0,
+    "gain_K2": 0.006288319153940135,
+    "gain_K3": 0.008501118175112492,
+    "gain_K4": 0.008915060531937254,
+    "ll_test_K1": -5155.680697023441,
+    "ll_test_K2": -5107.516722876679,
+    "ll_test_K3": -5090.568283677159,
+    "ll_test_K4": -5087.39778477526,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Knuckles",
+    "design": "value",
+    "n_trials": 11050,
+    "gain_K1": 0.0,
+    "gain_K2": 0.006103130327733485,
+    "gain_K3": 0.00828141442933094,
+    "gain_K4": 0.008306079660110374,
+    "ll_test_K1": -5172.84732316072,
+    "ll_test_K2": -5126.1017614099155,
+    "ll_test_K3": -5109.417681517452,
+    "ll_test_K4": -5109.228763698795,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Knuckles",
+    "design": "history",
+    "n_trials": 11050,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0055648678015239265,
+    "gain_K3": 0.007898883627886785,
+    "gain_K4": 0.006996801158690138,
+    "ll_test_K1": -4930.01257655301,
+    "ll_test_K2": -4887.389716236703,
+    "ll_test_K3": -4869.512844028549,
+    "ll_test_K4": -4876.422142946275,
+    "species": "marmoset",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "Knuckles",
+    "design": "history",
+    "n_trials": 11050,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0014324460365963724,
+    "gain_K3": -0.003207123552567162,
+    "gain_K4": -0.003828641991221013,
+    "ll_test_K1": -4861.828483569671,
+    "ll_test_K2": -4872.799983613531,
+    "ll_test_K3": -4886.392729131942,
+    "ll_test_K4": -4891.153110607222,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Knuckles",
+    "design": "history",
+    "n_trials": 11050,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0007024139171312209,
+    "gain_K3": -0.0024294029368995343,
+    "gain_K4": -0.003990615628359538,
+    "ll_test_K1": -4913.295613576554,
+    "ll_test_K2": -4918.675595876568,
+    "ll_test_K3": -4931.903082024078,
+    "ll_test_K4": -4943.860841461584,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Knuckles",
+    "design": "history",
+    "n_trials": 11050,
+    "gain_K1": 0.0,
+    "gain_K2": -0.002423148009943701,
+    "gain_K3": -0.0025751543347674534,
+    "gain_K4": -0.0026821659992009145,
+    "ll_test_K1": -4982.678676745888,
+    "ll_test_K2": -5001.238236979338,
+    "ll_test_K3": -5002.402495427379,
+    "ll_test_K4": -5003.222127337433,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Knuckles",
+    "design": "history",
+    "n_trials": 11050,
+    "gain_K1": 0.0,
+    "gain_K2": -0.001417366595033686,
+    "gain_K3": -0.0019663016816541708,
+    "gain_K4": -0.0019977367849657642,
+    "ll_test_K1": -4947.316204670653,
+    "ll_test_K2": -4958.172207104453,
+    "ll_test_K3": -4962.376652628449,
+    "ll_test_K4": -4962.617422771652,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Knuckles",
+    "design": "history",
+    "n_trials": 11050,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0014345805497460679,
+    "gain_K3": -0.002304771929874402,
+    "gain_K4": -0.0031507878444809747,
+    "ll_test_K1": -4930.466644400979,
+    "ll_test_K2": -4941.454493270915,
+    "ll_test_K3": -4948.119529524518,
+    "ll_test_K4": -4954.599399206916,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sonic",
+    "design": "value",
+    "n_trials": 7171,
+    "gain_K1": 0.0,
+    "gain_K2": 0.006483796238368725,
+    "gain_K3": 0.01329095991043363,
+    "gain_K4": 0.012068094880239561,
+    "ll_test_K1": -2960.741411986228,
+    "ll_test_K2": -2928.513323923561,
+    "ll_test_K3": -2894.6779191367677,
+    "ll_test_K4": -2900.7562412235466,
+    "species": "marmoset",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "Sonic",
+    "design": "value",
+    "n_trials": 7171,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0010238222516975829,
+    "gain_K3": 0.0019304031806305218,
+    "gain_K4": 0.0019815433235171893,
+    "ll_test_K1": -2821.922880533289,
+    "ll_test_K2": -2816.833912207454,
+    "ll_test_K3": -2812.3276987270415,
+    "ll_test_K4": -2812.073503658613,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sonic",
+    "design": "value",
+    "n_trials": 7171,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0006119764315126982,
+    "gain_K3": 0.0008435748641944554,
+    "gain_K4": 0.0008857243686083927,
+    "ll_test_K1": -2842.9560440232035,
+    "ll_test_K2": -2839.914179411488,
+    "ll_test_K3": -2838.763005869131,
+    "ll_test_K4": -2838.5534992945704,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sonic",
+    "design": "value",
+    "n_trials": 7171,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0016283001183572468,
+    "gain_K3": 0.0042252438698850885,
+    "gain_K4": 0.004227143322899508,
+    "ll_test_K1": -2785.0181088649297,
+    "ll_test_K2": -2776.9245479821357,
+    "ll_test_K3": -2764.0162873210807,
+    "ll_test_K4": -2764.006845978884,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sonic",
+    "design": "value",
+    "n_trials": 7171,
+    "gain_K1": 0.0,
+    "gain_K2": 0.005936916235290514,
+    "gain_K3": 0.005751879978010716,
+    "gain_K4": 0.005489482880210746,
+    "ll_test_K1": -2811.1974543736173,
+    "ll_test_K2": -2781.6876653214313,
+    "ll_test_K3": -2782.607398850241,
+    "ll_test_K4": -2783.9116589571895,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sonic",
+    "design": "value",
+    "n_trials": 7171,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0031857001477019827,
+    "gain_K3": 0.003747771662749828,
+    "gain_K4": 0.0036600743250606842,
+    "ll_test_K1": -2862.191924584727,
+    "ll_test_K2": -2846.3572158543952,
+    "ll_test_K3": -2843.563406546002,
+    "ll_test_K4": -2843.999311287299,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sonic",
+    "design": "history",
+    "n_trials": 7171,
+    "gain_K1": 0.0,
+    "gain_K2": 0.008024766477836101,
+    "gain_K3": 0.010737903810545615,
+    "gain_K4": 0.010107479326438434,
+    "ll_test_K1": -2789.1093806208173,
+    "ll_test_K2": -2749.2218099412203,
+    "ll_test_K3": -2735.736002295502,
+    "ll_test_K4": -2738.8695640305914,
+    "species": "marmoset",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "Sonic",
+    "design": "history",
+    "n_trials": 7171,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0020545094279851846,
+    "gain_K3": -0.003930486287626251,
+    "gain_K4": -0.003632830032807891,
+    "ll_test_K1": -2684.973817934489,
+    "ll_test_K2": -2695.185877094964,
+    "ll_test_K3": -2704.5105296925058,
+    "ll_test_K4": -2703.0310118853417,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sonic",
+    "design": "history",
+    "n_trials": 7171,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0017086510964952272,
+    "gain_K3": -0.005320363248602658,
+    "gain_K4": -0.0052767107621319006,
+    "ll_test_K1": -2732.7696303224225,
+    "ll_test_K2": -2741.262580437103,
+    "ll_test_K3": -2759.2148067279786,
+    "ll_test_K4": -2758.9978294932826,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sonic",
+    "design": "history",
+    "n_trials": 7171,
+    "gain_K1": 0.0,
+    "gain_K2": -0.001429240685848289,
+    "gain_K3": -0.0035358283108771777,
+    "gain_K4": -0.0032891363181055374,
+    "ll_test_K1": -2629.812424306161,
+    "ll_test_K2": -2636.9165486482693,
+    "ll_test_K3": -2647.3874655301724,
+    "ll_test_K4": -2646.161268565445,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sonic",
+    "design": "history",
+    "n_trials": 7171,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0005922338426598273,
+    "gain_K3": -0.0009106882121057906,
+    "gain_K4": -0.0017499691504479645,
+    "ll_test_K1": -2662.012226114993,
+    "ll_test_K2": -2664.9559590352205,
+    "ll_test_K3": -2666.5388550864122,
+    "ll_test_K4": -2670.710550031134,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sonic",
+    "design": "history",
+    "n_trials": 7171,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0016158969708850476,
+    "gain_K3": -0.0030907697573902457,
+    "gain_K4": -0.004937407506668161,
+    "ll_test_K1": -2710.681585709808,
+    "ll_test_K2": -2718.7134960233534,
+    "ll_test_K3": -2726.0444373881423,
+    "ll_test_K4": -2735.2232582232873,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sunflower",
+    "design": "value",
+    "n_trials": 9924,
+    "gain_K1": 0.0,
+    "gain_K2": 0.018969046422452746,
+    "gain_K3": 0.021545106240032426,
+    "gain_K4": 0.021156985397560404,
+    "ll_test_K1": -4735.183502119427,
+    "ll_test_K2": -4604.699365582557,
+    "ll_test_K3": -4586.979184321029,
+    "ll_test_K4": -4589.648987107846,
+    "species": "marmoset",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "Sunflower",
+    "design": "value",
+    "n_trials": 9924,
+    "gain_K1": 0.0,
+    "gain_K2": 0.01085723405562358,
+    "gain_K3": 0.016483790286700085,
+    "gain_K4": 0.01818141621215402,
+    "ll_test_K1": -4683.268211283333,
+    "ll_test_K2": -4608.583549789233,
+    "ll_test_K3": -4569.879636311582,
+    "ll_test_K4": -4558.202019624257,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sunflower",
+    "design": "value",
+    "n_trials": 9924,
+    "gain_K1": 0.0,
+    "gain_K2": 0.010015524946721345,
+    "gain_K3": 0.013662267352253944,
+    "gain_K4": 0.016153374031732108,
+    "ll_test_K1": -4757.242476011779,
+    "ll_test_K2": -4688.3477569240795,
+    "ll_test_K3": -4663.26257217831,
+    "ll_test_K4": -4646.126765936189,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sunflower",
+    "design": "value",
+    "n_trials": 9924,
+    "gain_K1": 0.0,
+    "gain_K2": 0.011703381386261652,
+    "gain_K3": 0.013230189404975437,
+    "gain_K4": 0.013205129183557188,
+    "ll_test_K1": -4710.320766080139,
+    "ll_test_K2": -4629.815632572718,
+    "ll_test_K3": -4619.3130368416205,
+    "ll_test_K4": -4619.485420907765,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sunflower",
+    "design": "value",
+    "n_trials": 9924,
+    "gain_K1": 0.0,
+    "gain_K2": 0.014430508553184916,
+    "gain_K3": 0.014343728432547685,
+    "gain_K4": 0.015187102545870527,
+    "ll_test_K1": -4693.199932725791,
+    "ll_test_K2": -4593.935456989072,
+    "ll_test_K3": -4594.532399442463,
+    "ll_test_K4": -4588.731003815943,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sunflower",
+    "design": "value",
+    "n_trials": 9924,
+    "gain_K1": 0.0,
+    "gain_K2": 0.012016694953946567,
+    "gain_K3": 0.012117874457476432,
+    "gain_K4": 0.01298323155455672,
+    "ll_test_K1": -4810.427883211012,
+    "ll_test_K2": -4727.767530646493,
+    "ll_test_K3": -4727.0715378243285,
+    "ll_test_K4": -4721.1189258113745,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sunflower",
+    "design": "history",
+    "n_trials": 9924,
+    "gain_K1": 0.0,
+    "gain_K2": 0.004864078603507782,
+    "gain_K3": 0.007944312347275816,
+    "gain_K4": 0.0064523171881015525,
+    "ll_test_K1": -4488.641041135229,
+    "ll_test_K2": -4455.1820531349185,
+    "ll_test_K3": -4433.993763990791,
+    "ll_test_K4": -4444.256889280611,
+    "species": "marmoset",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "Sunflower",
+    "design": "history",
+    "n_trials": 9924,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0019082172803888695,
+    "gain_K3": -0.003308083592479099,
+    "gain_K4": -0.0032168099917557215,
+    "ll_test_K1": -4355.139387758348,
+    "ll_test_K2": -4368.265618703808,
+    "ll_test_K3": -4377.895008760229,
+    "ll_test_K4": -4377.267156589183,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sunflower",
+    "design": "history",
+    "n_trials": 9924,
+    "gain_K1": 0.0,
+    "gain_K2": -0.000841943921938574,
+    "gain_K3": -0.00047151622777371623,
+    "gain_K4": -0.0027106071604879297,
+    "ll_test_K1": -4460.295265148707,
+    "ll_test_K2": -4466.086822785288,
+    "ll_test_K3": -4463.538727496469,
+    "ll_test_K4": -4478.9409696796565,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sunflower",
+    "design": "history",
+    "n_trials": 9924,
+    "gain_K1": 0.0,
+    "gain_K2": -0.000913571767332352,
+    "gain_K3": -0.0021391244264097895,
+    "gain_K4": -0.002588069376628166,
+    "ll_test_K1": -4447.951150223037,
+    "ll_test_K2": -4454.235420953891,
+    "ll_test_K3": -4462.665743540423,
+    "ll_test_K4": -4465.753942750716,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sunflower",
+    "design": "history",
+    "n_trials": 9924,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0019773418919994926,
+    "gain_K3": -0.0014328889981525062,
+    "gain_K4": -0.00452499754974647,
+    "ll_test_K1": -4433.13403431447,
+    "ll_test_K2": -4446.73575912813,
+    "ll_test_K3": -4442.9905805800645,
+    "ll_test_K4": -4464.260554064627,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Sunflower",
+    "design": "history",
+    "n_trials": 9924,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0006342772079756888,
+    "gain_K3": -0.0018699955277723843,
+    "gain_K4": -0.003277236348202671,
+    "ll_test_K1": -4515.26420981852,
+    "ll_test_K2": -4519.627271195699,
+    "ll_test_K3": -4528.127521254163,
+    "ll_test_K4": -4537.807639024129,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Zazu",
+    "design": "value",
+    "n_trials": 3304,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0006061852722691596,
+    "gain_K3": 0.0011130214306334313,
+    "gain_K4": 0.002051967416332923,
+    "ll_test_K1": -1424.3038830047913,
+    "ll_test_K2": -1425.6921432280628,
+    "ll_test_K3": -1421.754887754522,
+    "ll_test_K4": -1419.6045528266086,
+    "species": "marmoset",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "Zazu",
+    "design": "value",
+    "n_trials": 3304,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0012105371438902608,
+    "gain_K3": -0.0005837179925755161,
+    "gain_K4": -0.000223368935312738,
+    "ll_test_K1": -1424.5050755343061,
+    "ll_test_K2": -1427.2773972031662,
+    "ll_test_K3": -1425.8418821308555,
+    "ll_test_K4": -1425.0166257520282,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Zazu",
+    "design": "value",
+    "n_trials": 3304,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0005945322749390018,
+    "gain_K3": 0.0005077443067776686,
+    "gain_K4": 0.0005217833038635065,
+    "ll_test_K1": -1361.2153486832062,
+    "ll_test_K2": -1362.576921698102,
+    "ll_test_K3": -1360.052533852596,
+    "ll_test_K4": -1360.0203823271129,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Zazu",
+    "design": "value",
+    "n_trials": 3304,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0005242980083340861,
+    "gain_K3": -0.0008917246364450857,
+    "gain_K4": 0.00018884106509344263,
+    "ll_test_K1": -1357.9690561645948,
+    "ll_test_K2": -1359.1697815919647,
+    "ll_test_K3": -1360.0112467283047,
+    "ll_test_K4": -1357.536580234904,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Zazu",
+    "design": "value",
+    "n_trials": 3304,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0004403255605296848,
+    "gain_K3": 0.0006269988654338922,
+    "gain_K4": 0.0013646620189119501,
+    "ll_test_K1": -1422.5007924199438,
+    "ll_test_K2": -1423.5092076502988,
+    "ll_test_K3": -1421.0648657738543,
+    "ll_test_K4": -1419.3755003916945,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Zazu",
+    "design": "value",
+    "n_trials": 3304,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0002646818874992604,
+    "gain_K3": 6.109375123261422e-05,
+    "gain_K4": 9.471854207190866e-05,
+    "ll_test_K1": -1381.6926974134012,
+    "ll_test_K2": -1382.2988608308333,
+    "ll_test_K3": -1381.5527830528804,
+    "ll_test_K4": -1381.4757769595728,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Zazu",
+    "design": "history",
+    "n_trials": 3304,
+    "gain_K1": 0.0,
+    "gain_K2": -0.004667153833884399,
+    "gain_K3": -0.005368988471919372,
+    "gain_K4": 0.0014287463805595399,
+    "ll_test_K1": -1385.2839257854525,
+    "ll_test_K2": -1395.9724468034858,
+    "ll_test_K3": -1397.5797592141798,
+    "ll_test_K4": -1382.0118704254646,
+    "species": "marmoset",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "Zazu",
+    "design": "history",
+    "n_trials": 3304,
+    "gain_K1": 0.0,
+    "gain_K2": 0.00014091955507812773,
+    "gain_K3": -0.0020538255617050184,
+    "gain_K4": -0.004639633228778398,
+    "ll_test_K1": -1370.7852955608569,
+    "ll_test_K2": -1370.4625674743368,
+    "ll_test_K3": -1375.4888811860574,
+    "ll_test_K4": -1381.4107900371102,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Zazu",
+    "design": "history",
+    "n_trials": 3304,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0055534566999943195,
+    "gain_K3": -0.014085295952033412,
+    "gain_K4": -0.012085720005161261,
+    "ll_test_K1": -1320.3551323722772,
+    "ll_test_K2": -1333.0734272417703,
+    "ll_test_K3": -1352.6126895874477,
+    "ll_test_K4": -1348.0333441670914,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Zazu",
+    "design": "history",
+    "n_trials": 3304,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0011321682897088962,
+    "gain_K3": -0.006662020994966522,
+    "gain_K4": -0.00930824829812567,
+    "ll_test_K1": -1314.804301083218,
+    "ll_test_K2": -1312.2114564950136,
+    "ll_test_K3": -1330.0613836568202,
+    "ll_test_K4": -1336.1216630380056,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Zazu",
+    "design": "history",
+    "n_trials": 3304,
+    "gain_K1": 0.0,
+    "gain_K2": -0.004445004410442454,
+    "gain_K3": -0.008294328128354067,
+    "gain_K4": -0.01093563504080952,
+    "ll_test_K1": -1362.942856505632,
+    "ll_test_K2": -1373.1226201811573,
+    "ll_test_K3": -1381.9381807837246,
+    "ll_test_K4": -1387.9871916913767,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "Zazu",
+    "design": "history",
+    "n_trials": 3304,
+    "gain_K1": 0.0,
+    "gain_K2": -0.005220878696098749,
+    "gain_K3": -0.01137948074859402,
+    "gain_K4": -0.013871994496834756,
+    "ll_test_K1": -1340.9259581014187,
+    "ll_test_K2": -1352.8825967000246,
+    "ll_test_K3": -1366.9867702119168,
+    "ll_test_K4": -1372.695021221855,
+    "species": "marmoset",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m1",
+    "design": "value",
+    "n_trials": 22477,
+    "gain_K1": 0.0,
+    "gain_K2": 0.013681132024200382,
+    "gain_K3": 0.01956323568039103,
+    "gain_K4": 0.01897703515249677,
+    "ll_test_K1": -4118.812977538122,
+    "ll_test_K2": -3905.6627304017147,
+    "ll_test_K3": -3814.0203249500883,
+    "ll_test_K4": -3823.1532524864306,
+    "species": "mouse_beron",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "m1",
+    "design": "value",
+    "n_trials": 22477,
+    "gain_K1": 0.0,
+    "gain_K2": 0.004942414298783279,
+    "gain_K3": 0.007706878640894549,
+    "gain_K4": 0.0076877310137433465,
+    "ll_test_K1": -4073.3243527072054,
+    "ll_test_K2": -3996.322184511424,
+    "ll_test_K3": -3953.2521917156164,
+    "ll_test_K4": -3953.5505092416906,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m1",
+    "design": "value",
+    "n_trials": 22477,
+    "gain_K1": 0.0,
+    "gain_K2": 0.004052508819676939,
+    "gain_K3": 0.00627754740365468,
+    "gain_K4": 0.006954559966148766,
+    "ll_test_K1": -3900.199034799377,
+    "ll_test_K2": -3837.0614775483646,
+    "ll_test_K3": -3802.395667495222,
+    "ll_test_K4": -3791.8479003400766,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m1",
+    "design": "value",
+    "n_trials": 22477,
+    "gain_K1": 0.0,
+    "gain_K2": 0.00409616873899376,
+    "gain_K3": 0.006742566138493428,
+    "gain_K4": 0.006597340113854713,
+    "ll_test_K1": -4217.990336357297,
+    "ll_test_K2": -4154.17256327503,
+    "ll_test_K3": -4112.942037999293,
+    "ll_test_K4": -4115.204640464324,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m1",
+    "design": "value",
+    "n_trials": 22477,
+    "gain_K1": 0.0,
+    "gain_K2": 0.005883497660640448,
+    "gain_K3": 0.006948891377735562,
+    "gain_K4": 0.006944661097650487,
+    "ll_test_K1": -3942.486033061697,
+    "ll_test_K2": -3850.82190920311,
+    "ll_test_K3": -3834.2232144682953,
+    "ll_test_K4": -3834.2891216786047,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m1",
+    "design": "value",
+    "n_trials": 22477,
+    "gain_K1": 0.0,
+    "gain_K2": 0.005357469164742844,
+    "gain_K3": 0.007114993991651421,
+    "gain_K4": 0.007892858684034287,
+    "ll_test_K1": -4160.621001061309,
+    "ll_test_K2": -4077.1523323524148,
+    "ll_test_K3": -4049.770325473066,
+    "ll_test_K4": -4037.6512953279866,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m1",
+    "design": "history",
+    "n_trials": 22477,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0031138496033407707,
+    "gain_K3": 0.003432838083210308,
+    "gain_K4": 0.003864097424835507,
+    "ll_test_K1": -3727.0660127283236,
+    "ll_test_K2": -3678.5526432700326,
+    "ll_test_K3": -3673.582844484553,
+    "ll_test_K4": -3666.863880360481,
+    "species": "mouse_beron",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "m1",
+    "design": "history",
+    "n_trials": 22477,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0004992880007524929,
+    "gain_K3": -0.0015454141534248264,
+    "gain_K4": -0.0017499718935079474,
+    "ll_test_K1": -3764.144696102019,
+    "ll_test_K2": -3771.9235378356116,
+    "ll_test_K3": -3788.2220464373513,
+    "ll_test_K4": -3791.4090292670803,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m1",
+    "design": "history",
+    "n_trials": 22477,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0007791818661527618,
+    "gain_K3": -0.0010930336800623083,
+    "gain_K4": -0.0014866794626260396,
+    "ll_test_K1": -3626.901113758925,
+    "ll_test_K2": -3639.040665299023,
+    "ll_test_K3": -3643.930435500838,
+    "ll_test_K4": -3650.0633852954343,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m1",
+    "design": "history",
+    "n_trials": 22477,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0008689695873526741,
+    "gain_K3": -0.0010428318074437231,
+    "gain_K4": -0.0013266574209603213,
+    "ll_test_K1": -3953.8956096925385,
+    "ll_test_K2": -3967.4340421826723,
+    "ll_test_K3": -3970.142792826591,
+    "ll_test_K4": -3974.564758754388,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m1",
+    "design": "history",
+    "n_trials": 22477,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0004670473645205135,
+    "gain_K3": -0.0010339894187223035,
+    "gain_K4": -0.0006739685778445392,
+    "ll_test_K1": -3652.097063863682,
+    "ll_test_K2": -3659.3736007025823,
+    "ll_test_K3": -3668.2064837382386,
+    "ll_test_K4": -3662.597406136209,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m1",
+    "design": "history",
+    "n_trials": 22477,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0008412547324887052,
+    "gain_K3": -0.001375571680651394,
+    "gain_K4": -0.0015799994664679516,
+    "ll_test_K1": -3838.980742699686,
+    "ll_test_K2": -3852.087381376767,
+    "ll_test_K3": -3860.411969528434,
+    "ll_test_K4": -3863.596927687691,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m2",
+    "design": "value",
+    "n_trials": 19932,
+    "gain_K1": 0.0,
+    "gain_K2": 0.017638542192738305,
+    "gain_K3": 0.022140764005313562,
+    "gain_K4": 0.021980509819983014,
+    "ll_test_K1": -4495.7707588535895,
+    "ll_test_K2": -4252.080018245631,
+    "ll_test_K3": -4189.878178892975,
+    "ll_test_K4": -4192.092220205573,
+    "species": "mouse_beron",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "m2",
+    "design": "value",
+    "n_trials": 19932,
+    "gain_K1": 0.0,
+    "gain_K2": 0.006798544357127839,
+    "gain_K3": 0.007821407959527437,
+    "gain_K4": 0.00969534113407214,
+    "ll_test_K1": -4576.52558240186,
+    "ll_test_K2": -4482.59818798677,
+    "ll_test_K3": -4468.46649920626,
+    "ll_test_K4": -4442.576595258153,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m2",
+    "design": "value",
+    "n_trials": 19932,
+    "gain_K1": 0.0,
+    "gain_K2": 0.005553839278021352,
+    "gain_K3": 0.007670923204483608,
+    "gain_K4": 0.0083731672431601,
+    "ll_test_K1": -4613.911122759593,
+    "ll_test_K2": -4537.180336729227,
+    "ll_test_K3": -4507.93110828782,
+    "ll_test_K4": -4498.22903835468,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m2",
+    "design": "value",
+    "n_trials": 19932,
+    "gain_K1": 0.0,
+    "gain_K2": 0.009059803264603948,
+    "gain_K3": 0.01303105964145946,
+    "gain_K4": 0.01362994664743785,
+    "ll_test_K1": -4691.939309298172,
+    "ll_test_K2": -4566.770792354483,
+    "ll_test_K3": -4511.904670367462,
+    "ll_test_K4": -4503.630561519201,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m2",
+    "design": "value",
+    "n_trials": 19932,
+    "gain_K1": 0.0,
+    "gain_K2": 0.008056498031108741,
+    "gain_K3": 0.010280382407750692,
+    "gain_K4": 0.010328781839027072,
+    "ll_test_K1": -4465.054515010871,
+    "ll_test_K2": -4353.747472146766,
+    "ll_test_K3": -4323.022709020171,
+    "ll_test_K4": -4322.3540316927665,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m2",
+    "design": "value",
+    "n_trials": 19932,
+    "gain_K1": 0.0,
+    "gain_K2": 0.006455461971157942,
+    "gain_K3": 0.008838079259693354,
+    "gain_K4": 0.009303666304649221,
+    "ll_test_K1": -4664.626233544581,
+    "ll_test_K2": -4575.438800052167,
+    "ll_test_K3": -4542.521013237134,
+    "ll_test_K4": -4536.088551270437,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m2",
+    "design": "history",
+    "n_trials": 19932,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0046863503408358705,
+    "gain_K3": 0.004976113994141526,
+    "gain_K4": 0.004361535590065043,
+    "ll_test_K1": -4147.29775040999,
+    "ll_test_K2": -4082.5520263684184,
+    "ll_test_K3": -4078.5487069045007,
+    "ll_test_K4": -4087.0396051212883,
+    "species": "mouse_beron",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "m2",
+    "design": "history",
+    "n_trials": 19932,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0007192987765639481,
+    "gain_K3": -0.001091351752353974,
+    "gain_K4": -0.0013947095118128593,
+    "ll_test_K1": -4247.392807629712,
+    "ll_test_K2": -4257.330502574333,
+    "ll_test_K3": -4262.470715650048,
+    "ll_test_K4": -4266.661848696301,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m2",
+    "design": "history",
+    "n_trials": 19932,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0004777040527921798,
+    "gain_K3": -0.0013307535768088432,
+    "gain_K4": -0.0015125098509331332,
+    "ll_test_K1": -4300.517372737912,
+    "ll_test_K2": -4307.117240977833,
+    "ll_test_K3": -4318.902810783509,
+    "ll_test_K4": -4321.413920860947,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m2",
+    "design": "history",
+    "n_trials": 19932,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0007059988491553981,
+    "gain_K3": -0.0011691304455496905,
+    "gain_K4": -0.001861170251129132,
+    "ll_test_K1": -4310.512091034684,
+    "ll_test_K2": -4320.266036714496,
+    "ll_test_K3": -4326.664574671377,
+    "ll_test_K4": -4336.2256648629045,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m2",
+    "design": "history",
+    "n_trials": 19932,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0005239068144929657,
+    "gain_K3": -0.0010790895413128566,
+    "gain_K4": -0.00123402181261535,
+    "ll_test_K1": -4135.128896256068,
+    "ll_test_K2": -4142.367093054776,
+    "ll_test_K3": -4150.03739190335,
+    "ll_test_K4": -4152.177906665013,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m2",
+    "design": "history",
+    "n_trials": 19932,
+    "gain_K1": 0.0,
+    "gain_K2": -0.000523153424198506,
+    "gain_K3": -0.0012747055998749833,
+    "gain_K4": -0.002242795101156957,
+    "ll_test_K1": -4332.008081918101,
+    "ll_test_K2": -4339.235870019944,
+    "ll_test_K3": -4349.619171785751,
+    "ll_test_K4": -4362.994112014049,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m3",
+    "design": "value",
+    "n_trials": 23916,
+    "gain_K1": 0.0,
+    "gain_K2": 0.010288387791110718,
+    "gain_K3": 0.01799424547912944,
+    "gain_K4": 0.018520285318691536,
+    "ll_test_K1": -4756.656851373618,
+    "ll_test_K2": -4586.103078442793,
+    "ll_test_K3": -4458.360702373421,
+    "ll_test_K4": -4449.640377948368,
+    "species": "mouse_beron",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "m3",
+    "design": "value",
+    "n_trials": 23916,
+    "gain_K1": 0.0,
+    "gain_K2": 0.004909872269722938,
+    "gain_K3": 0.007729010073114642,
+    "gain_K4": 0.007972605153920537,
+    "ll_test_K1": -4575.275996759066,
+    "ll_test_K2": -4493.883532049173,
+    "ll_test_K3": -4447.149816471713,
+    "ll_test_K4": -4443.111665797151,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m3",
+    "design": "value",
+    "n_trials": 23916,
+    "gain_K1": 0.0,
+    "gain_K2": 0.007247775599293725,
+    "gain_K3": 0.009813090358697932,
+    "gain_K4": 0.010610695166435574,
+    "ll_test_K1": -4736.101398047944,
+    "ll_test_K2": -4615.9527898390315,
+    "ll_test_K3": -4573.426777031705,
+    "ll_test_K4": -4560.2046364952685,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m3",
+    "design": "value",
+    "n_trials": 23916,
+    "gain_K1": 0.0,
+    "gain_K2": 0.006426090358463407,
+    "gain_K3": 0.009896971823348505,
+    "gain_K4": 0.010335054968607826,
+    "ll_test_K1": -4756.362682080764,
+    "ll_test_K2": -4649.835403163723,
+    "ll_test_K3": -4592.297532192015,
+    "ll_test_K4": -4585.035292976466,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m3",
+    "design": "value",
+    "n_trials": 23916,
+    "gain_K1": 0.0,
+    "gain_K2": 0.006288281685108524,
+    "gain_K3": 0.010609495644243438,
+    "gain_K4": 0.011164553040529374,
+    "ll_test_K1": -4602.297365641532,
+    "ll_test_K2": -4498.05458354367,
+    "ll_test_K3": -4426.420488937653,
+    "ll_test_K4": -4417.219131538244,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m3",
+    "design": "value",
+    "n_trials": 23916,
+    "gain_K1": 0.0,
+    "gain_K2": 0.006196724497760309,
+    "gain_K3": 0.01083934298840519,
+    "gain_K4": 0.011149095549389188,
+    "ll_test_K1": -4766.900087754275,
+    "ll_test_K2": -4664.175077347975,
+    "ll_test_K3": -4587.212960840077,
+    "ll_test_K4": -4582.078097242065,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m3",
+    "design": "history",
+    "n_trials": 23916,
+    "gain_K1": 0.0,
+    "gain_K2": 0.002102198596176825,
+    "gain_K3": 0.003578163409326796,
+    "gain_K4": 0.004866364807822684,
+    "ll_test_K1": -4340.478279298652,
+    "ll_test_K2": -4305.629485755156,
+    "ll_test_K3": -4281.161962494284,
+    "ll_test_K4": -4259.807051183683,
+    "species": "mouse_beron",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "m3",
+    "design": "history",
+    "n_trials": 23916,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0006860192097567212,
+    "gain_K3": -0.0014629691287651322,
+    "gain_K4": -0.0022676763340068696,
+    "ll_test_K1": -4327.297177288468,
+    "ll_test_K2": -4338.669529002128,
+    "ll_test_K3": -4351.549267087008,
+    "ll_test_K4": -4364.889146254197,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m3",
+    "design": "history",
+    "n_trials": 23916,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0007526440569889434,
+    "gain_K3": -0.001848494096024702,
+    "gain_K4": -0.0020882862304778082,
+    "ll_test_K1": -4417.021019525356,
+    "ll_test_K2": -4429.497831850056,
+    "ll_test_K3": -4447.664075436386,
+    "ll_test_K4": -4451.639183498064,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m3",
+    "design": "history",
+    "n_trials": 23916,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0004801304776197478,
+    "gain_K3": -0.0006789225820152646,
+    "gain_K4": -0.0014197339283987657,
+    "ll_test_K1": -4440.685985144037,
+    "ll_test_K2": -4448.645255937453,
+    "ll_test_K3": -4451.940693874076,
+    "ll_test_K4": -4464.221351710947,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m3",
+    "design": "history",
+    "n_trials": 23916,
+    "gain_K1": 0.0,
+    "gain_K2": -0.000726755011503825,
+    "gain_K3": -0.0013389562699889226,
+    "gain_K4": -0.0016438208327480503,
+    "ll_test_K1": -4274.6874034932425,
+    "ll_test_K2": -4286.73504513788,
+    "ll_test_K3": -4296.883693939575,
+    "ll_test_K4": -4301.937527685655,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m3",
+    "design": "history",
+    "n_trials": 23916,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0004378561205399047,
+    "gain_K3": -0.0007952710260509851,
+    "gain_K4": -0.0012945859255703166,
+    "ll_test_K1": -4430.241756620102,
+    "ll_test_K2": -4437.50023237696,
+    "ll_test_K3": -4443.425209338783,
+    "ll_test_K4": -4451.70250620226,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m4",
+    "design": "value",
+    "n_trials": 19084,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0049133955713768895,
+    "gain_K3": 0.010540704038178899,
+    "gain_K4": 0.010890025683670722,
+    "ll_test_K1": -3076.367076316102,
+    "ll_test_K2": -3011.3725775297344,
+    "ll_test_K3": -2936.934424117717,
+    "ll_test_K4": -2932.3135901274245,
+    "species": "mouse_beron",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "m4",
+    "design": "value",
+    "n_trials": 19084,
+    "gain_K1": 0.0,
+    "gain_K2": 0.004016347012615955,
+    "gain_K3": 0.00748729457884071,
+    "gain_K4": 0.007749164302258508,
+    "ll_test_K1": -3063.8870742680656,
+    "ll_test_K2": -3010.758752470041,
+    "ll_test_K3": -2964.84498588981,
+    "ll_test_K4": -2961.380967743171,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m4",
+    "design": "value",
+    "n_trials": 19084,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0060192665507849555,
+    "gain_K3": 0.0079464063658343,
+    "gain_K4": 0.008902264772424482,
+    "ll_test_K1": -3040.001436651241,
+    "ll_test_K2": -2960.3784535539967,
+    "ll_test_K3": -2934.8862080079525,
+    "ll_test_K4": -2922.2420931296433,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m4",
+    "design": "value",
+    "n_trials": 19084,
+    "gain_K1": 0.0,
+    "gain_K2": 0.00450384716840473,
+    "gain_K3": 0.006936250000546088,
+    "gain_K4": 0.007492840450923695,
+    "ll_test_K1": -3146.3754774263525,
+    "ll_test_K2": -3086.7984934305705,
+    "ll_test_K3": -3054.622618188092,
+    "ll_test_K4": -3047.260028136863,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m4",
+    "design": "value",
+    "n_trials": 19084,
+    "gain_K1": 0.0,
+    "gain_K2": 0.006107566036532976,
+    "gain_K3": 0.009405464187370934,
+    "gain_K4": 0.009492559645278339,
+    "ll_test_K1": -3050.6075569804916,
+    "ll_test_K2": -2969.81654644969,
+    "ll_test_K3": -2926.1918811345513,
+    "ll_test_K4": -2925.039780606306,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m4",
+    "design": "value",
+    "n_trials": 19084,
+    "gain_K1": 0.0,
+    "gain_K2": 0.005967924488388568,
+    "gain_K3": 0.008251870624675217,
+    "gain_K4": 0.008318323943101544,
+    "ll_test_K1": -3221.585168166191,
+    "ll_test_K2": -3142.641338937923,
+    "ll_test_K3": -3112.4292519551905,
+    "ll_test_K4": -3111.5502060772296,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m4",
+    "design": "history",
+    "n_trials": 19084,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0031242204703741637,
+    "gain_K3": 0.0033528090100965,
+    "gain_K4": 0.003246156765973601,
+    "ll_test_K1": -2864.973723949845,
+    "ll_test_K2": -2823.646470603301,
+    "ll_test_K3": -2820.6226966466284,
+    "ll_test_K4": -2822.033494749592,
+    "species": "mouse_beron",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "m4",
+    "design": "history",
+    "n_trials": 19084,
+    "gain_K1": 0.0,
+    "gain_K2": -0.00042062672133839863,
+    "gain_K3": -0.0014909363872467982,
+    "gain_K4": -0.0018324066941192037,
+    "ll_test_K1": -2849.245341762604,
+    "ll_test_K2": -2854.8094007788986,
+    "ll_test_K3": -2868.9674792953465,
+    "ll_test_K4": -2873.484455615122,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m4",
+    "design": "history",
+    "n_trials": 19084,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0007519990696382432,
+    "gain_K3": -0.0014983109040388267,
+    "gain_K4": -0.0018857167793898905,
+    "ll_test_K1": -2787.546834419176,
+    "ll_test_K2": -2797.4942937492733,
+    "ll_test_K3": -2807.3665222133877,
+    "ll_test_K4": -2812.491135188174,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m4",
+    "design": "history",
+    "n_trials": 19084,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0007313954989316775,
+    "gain_K3": -0.0013155344088760115,
+    "gain_K4": -0.0019167698841191195,
+    "ll_test_K1": -2915.124372176446,
+    "ll_test_K2": -2924.79928704481,
+    "ll_test_K3": -2932.526288692025,
+    "ll_test_K4": -2940.4794440605147,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m4",
+    "design": "history",
+    "n_trials": 19084,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0011754745674292535,
+    "gain_K3": -0.001219146295161763,
+    "gain_K4": -0.0017886616142200628,
+    "ll_test_K1": -2772.2701323283763,
+    "ll_test_K2": -2787.8193343489206,
+    "ll_test_K3": -2788.3970248714677,
+    "ll_test_K4": -2795.930585354362,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m4",
+    "design": "history",
+    "n_trials": 19084,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0005164110246996886,
+    "gain_K3": -0.0008231666455483054,
+    "gain_K4": -0.0013560701144590525,
+    "ll_test_K1": -2968.2860499937883,
+    "ll_test_K2": -2975.1171457666665,
+    "ll_test_K3": -2979.174915497869,
+    "ll_test_K4": -2986.2241736657115,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m5",
+    "design": "value",
+    "n_trials": 14000,
+    "gain_K1": 0.0,
+    "gain_K2": 0.00618644446909496,
+    "gain_K3": 0.008045019500291397,
+    "gain_K4": 0.008693620837482959,
+    "ll_test_K1": -1716.4369523227729,
+    "ll_test_K2": -1656.4033207425591,
+    "ll_test_K3": -1638.3675961442982,
+    "ll_test_K4": -1632.0735295097538,
+    "species": "mouse_beron",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "m5",
+    "design": "value",
+    "n_trials": 14000,
+    "gain_K1": 0.0,
+    "gain_K2": 0.004550410473018173,
+    "gain_K3": 0.005909913309964289,
+    "gain_K4": 0.005767887105485424,
+    "ll_test_K1": -1726.1888556915208,
+    "ll_test_K2": -1682.0313970348388,
+    "ll_test_K3": -1668.8386992173446,
+    "ll_test_K4": -1670.2169301021468,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m5",
+    "design": "value",
+    "n_trials": 14000,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0032924949961052196,
+    "gain_K3": 0.0051961242261307555,
+    "gain_K4": 0.005443891985669476,
+    "ll_test_K1": -1613.7712014142935,
+    "ll_test_K2": -1581.8206306844806,
+    "ll_test_K3": -1563.3476974137488,
+    "ll_test_K4": -1560.943344078338,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m5",
+    "design": "value",
+    "n_trials": 14000,
+    "gain_K1": 0.0,
+    "gain_K2": 0.004107348022738706,
+    "gain_K3": 0.0056703674123086915,
+    "gain_K4": 0.005197983992149162,
+    "ll_test_K1": -1622.1163468540863,
+    "ll_test_K2": -1582.258393032529,
+    "ll_test_K3": -1567.0907582699556,
+    "ll_test_K4": -1571.6747955715314,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m5",
+    "design": "value",
+    "n_trials": 14000,
+    "gain_K1": 0.0,
+    "gain_K2": 0.004038921161364351,
+    "gain_K3": 0.00704043708797363,
+    "gain_K4": 0.0064873806873723145,
+    "ll_test_K1": -1720.3914126619206,
+    "ll_test_K2": -1681.1974772448702,
+    "ll_test_K3": -1652.0705850177803,
+    "ll_test_K4": -1657.4374778045244,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m5",
+    "design": "value",
+    "n_trials": 14000,
+    "gain_K1": 0.0,
+    "gain_K2": 0.003592843279497762,
+    "gain_K3": 0.005406513838370547,
+    "gain_K4": 0.005392224679231746,
+    "ll_test_K1": -1736.1921699162149,
+    "ll_test_K2": -1701.3270012649282,
+    "ll_test_K3": -1683.7270323840667,
+    "ll_test_K4": -1683.8656952492415,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m5",
+    "design": "history",
+    "n_trials": 14000,
+    "gain_K1": 0.0,
+    "gain_K2": 0.0006874275203566243,
+    "gain_K3": -0.0002720355814922316,
+    "gain_K4": 0.0002047268456331343,
+    "ll_test_K1": -1534.7506276422314,
+    "ll_test_K2": -1528.0797893761883,
+    "ll_test_K3": -1537.390477390758,
+    "ll_test_K4": -1532.7639459405339,
+    "species": "mouse_beron",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "m5",
+    "design": "history",
+    "n_trials": 14000,
+    "gain_K1": 0.0,
+    "gain_K2": -0.00041376536197809915,
+    "gain_K3": -0.0012525172135049146,
+    "gain_K4": -0.0016550726338149901,
+    "ll_test_K1": -1584.2461826802044,
+    "ll_test_K2": -1588.2613867971631,
+    "ll_test_K3": -1596.4006855322166,
+    "ll_test_K4": -1600.3071076967153,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m5",
+    "design": "history",
+    "n_trials": 14000,
+    "gain_K1": 0.0,
+    "gain_K2": -0.001744096554717242,
+    "gain_K3": -0.00206577393630413,
+    "gain_K4": -0.001631135025393766,
+    "ll_test_K1": -1438.4110068381601,
+    "ll_test_K2": -1455.335825371532,
+    "ll_test_K3": -1458.457402152888,
+    "ll_test_K4": -1454.2396398536598,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m5",
+    "design": "history",
+    "n_trials": 14000,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0006048698070634863,
+    "gain_K3": -0.0011273223277876267,
+    "gain_K4": -0.001190923649572308,
+    "ll_test_K1": -1490.8194502927793,
+    "ll_test_K2": -1496.6891435119858,
+    "ll_test_K3": -1501.759054396015,
+    "ll_test_K4": -1502.3762454722641,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m5",
+    "design": "history",
+    "n_trials": 14000,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0014852929397820706,
+    "gain_K3": -0.0016969040950156299,
+    "gain_K4": -0.0015015765446916643,
+    "ll_test_K1": -1551.9061786321174,
+    "ll_test_K2": -1566.319551221335,
+    "ll_test_K3": -1568.3730386800873,
+    "ll_test_K4": -1566.477568308989,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m5",
+    "design": "history",
+    "n_trials": 14000,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0011017877878445618,
+    "gain_K3": -0.0012568757439354724,
+    "gain_K4": -0.0014181798300410354,
+    "ll_test_K1": -1553.4959034380722,
+    "ll_test_K2": -1564.18771882015,
+    "ll_test_K3": -1565.692701733195,
+    "ll_test_K4": -1567.2580063481512,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m6",
+    "design": "value",
+    "n_trials": 17925,
+    "gain_K1": 0.0,
+    "gain_K2": 0.014194239674925712,
+    "gain_K3": 0.018366384351267324,
+    "gain_K4": 0.02072028123111567,
+    "ll_test_K1": -4367.117208886771,
+    "ll_test_K2": -4190.758561381982,
+    "ll_test_K3": -4138.92106890863,
+    "ll_test_K4": -4109.674692941827,
+    "species": "mouse_beron",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "m6",
+    "design": "value",
+    "n_trials": 17925,
+    "gain_K1": 0.0,
+    "gain_K2": 0.009193335563417835,
+    "gain_K3": 0.011493088429124982,
+    "gain_K4": 0.011879432278307601,
+    "ll_test_K1": -4605.861948714372,
+    "ll_test_K2": -4491.63785054826,
+    "ll_test_K3": -4463.064195722081,
+    "ll_test_K4": -4458.2640035121385,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m6",
+    "design": "value",
+    "n_trials": 17925,
+    "gain_K1": 0.0,
+    "gain_K2": 0.009176887041457285,
+    "gain_K3": 0.0139721685210106,
+    "gain_K4": 0.014958159455990425,
+    "ll_test_K1": -4606.870932524826,
+    "ll_test_K2": -4492.8512017044,
+    "ll_test_K3": -4433.27144431643,
+    "ll_test_K4": -4421.020839019677,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m6",
+    "design": "value",
+    "n_trials": 17925,
+    "gain_K1": 0.0,
+    "gain_K2": 0.009088631730918213,
+    "gain_K3": 0.012139389935402405,
+    "gain_K4": 0.01323994950708557,
+    "ll_test_K1": -4577.133797189894,
+    "ll_test_K2": -4464.210608879546,
+    "ll_test_K3": -4426.305965648997,
+    "ll_test_K4": -4412.6318836266,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m6",
+    "design": "value",
+    "n_trials": 17925,
+    "gain_K1": 0.0,
+    "gain_K2": 0.006909540738807908,
+    "gain_K3": 0.008713529565369856,
+    "gain_K4": 0.00998863571051491,
+    "ll_test_K1": -4522.554711719463,
+    "ll_test_K2": -4436.70599509338,
+    "ll_test_K3": -4414.292041485972,
+    "ll_test_K4": -4398.449277073583,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m6",
+    "design": "value",
+    "n_trials": 17925,
+    "gain_K1": 0.0,
+    "gain_K2": 0.008893166703902547,
+    "gain_K3": 0.012053437346479678,
+    "gain_K4": 0.01215935386103194,
+    "ll_test_K1": -4381.899279092821,
+    "ll_test_K2": -4271.4046779127775,
+    "ll_test_K3": -4232.139379521449,
+    "ll_test_K4": -4230.823402499597,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m6",
+    "design": "history",
+    "n_trials": 17925,
+    "gain_K1": 0.0,
+    "gain_K2": 0.00531364563707228,
+    "gain_K3": 0.007616523749941192,
+    "gain_K4": 0.008671695525888987,
+    "ll_test_K1": -4106.337077419123,
+    "ll_test_K2": -4040.3168199530464,
+    "ll_test_K3": -4011.7043349834303,
+    "ll_test_K4": -3998.5941810369595,
+    "species": "mouse_beron",
+    "source": "real"
+   },
+   {
+    "Animal_Name": "m6",
+    "design": "history",
+    "n_trials": 17925,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0008877430735953868,
+    "gain_K3": -0.0012888129437180283,
+    "gain_K4": -0.002697405642432816,
+    "ll_test_K1": -4277.499934857544,
+    "ll_test_K2": -4288.529843565341,
+    "ll_test_K3": -4293.51300162591,
+    "ll_test_K4": -4311.014291509671,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m6",
+    "design": "history",
+    "n_trials": 17925,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0006839664134462318,
+    "gain_K3": -0.0010940365612329757,
+    "gain_K4": -0.0012992864115586914,
+    "ll_test_K1": -4257.724420869884,
+    "ll_test_K2": -4266.222473204956,
+    "ll_test_K3": -4271.317456684312,
+    "ll_test_K4": -4273.867616948827,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m6",
+    "design": "history",
+    "n_trials": 17925,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0012472161414432952,
+    "gain_K3": -0.002172821514411602,
+    "gain_K4": -0.0021820821086007526,
+    "ll_test_K1": -4271.1466292702025,
+    "ll_test_K2": -4286.642869779628,
+    "ll_test_K3": -4298.1432048055485,
+    "ll_test_K4": -4298.258264569487,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m6",
+    "design": "history",
+    "n_trials": 17925,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0001255041953325829,
+    "gain_K3": -0.0007347087497919707,
+    "gain_K4": -0.001195242703741128,
+    "ll_test_K1": -4242.789615521319,
+    "ll_test_K2": -4244.348962879962,
+    "ll_test_K3": -4251.918124296054,
+    "ll_test_K4": -4257.64010357135,
+    "species": "mouse_beron",
+    "source": "agent"
+   },
+   {
+    "Animal_Name": "m6",
+    "design": "history",
+    "n_trials": 17925,
+    "gain_K1": 0.0,
+    "gain_K2": -0.0005949293568756138,
+    "gain_K3": -0.001290546058359662,
+    "gain_K4": -0.0019007893557176187,
+    "ll_test_K1": -4078.0097838454317,
+    "ll_test_K2": -4085.4015807392675,
+    "ll_test_K3": -4094.044383979527,
+    "ll_test_K4": -4101.6264514262975,
+    "species": "mouse_beron",
+    "source": "agent"
+   }
+  ]
+ },
+ "interpretation_K3_value_design": {
+  "per_animal": {
+   "Fiona": {
+    "species": "marmoset",
+    "weights_bias_value_stickiness": [
+     [
+      -1.9467222683331828,
+      2.9233102571223495,
+      1.5049455110206404
+     ],
+     [
+      1.451190293195284,
+      2.6979432568483133,
+      1.7748450403426084
+     ],
+     [
+      0.6325410357328529,
+      0.9064252005657345,
+      0.6378782136387846
+     ]
+    ],
+    "transition_matrix": [
+     [
+      0.8374665378385691,
+      0.1613878086686933,
+      0.0011456534927376438
+     ],
+     [
+      0.22753714039076656,
+      0.7712832287862574,
+      0.0011796308229760203
+     ],
+     [
+      0.007217291069217189,
+      0.007169766746021983,
+      0.9856129421847607
+     ]
+    ],
+    "dwell_trials": [
+     6.152579208623411,
+     4.372219818832046,
+     69.50691467582504
+    ],
+    "occupancy": [
+     0.557427258805513,
+     0.32714395099540583,
+     0.11542879019908116
+    ],
+    "kmeans_label_mix_by_glmhmm_state": {
+     "state1": {
+      "Exploitation": 0.5816993464052288,
+      "Exploration": 0.1503267973856209,
+      "Bias": 0.2679738562091503
+     },
+     "state2": {
+      "Exploitation": 0.5238938053097345,
+      "Exploration": 0.16283185840707964,
+      "Bias": 0.31327433628318585
+     },
+     "state3": {
+      "Exploitation": 0.3148148148148148,
+      "Exploration": 0.42592592592592593,
+      "Bias": 0.25925925925925924
+     }
+    },
+    "r_lowvalue_state_posterior_vs_kmeans_exploration": 0.24280965340367383,
+    "converged": true
+   },
+   "Knuckles": {
+    "species": "marmoset",
+    "weights_bias_value_stickiness": [
+     [
+      -0.182464545103843,
+      4.507701409310498,
+      0.3931614451480176
+     ],
+     [
+      3.4327466153796196,
+      2.650767658419073,
+      0.2097068462327701
+     ],
+     [
+      -1.550957765155203,
+      1.7429376199908573,
+      0.6955156503990805
+     ]
+    ],
+    "transition_matrix": [
+     [
+      0.9111544206285866,
+      0.07011083811699892,
+      0.01873474125441441
+     ],
+     [
+      0.080032984298478,
+      0.7932368656104968,
+      0.12673015009102523
+     ],
+     [
+      0.029780501980540334,
+      0.10804360274520859,
+      0.862175895274251
+     ]
+    ],
+    "dwell_trials": [
+     11.25548403280216,
+     4.836452121663944,
+     7.2556248559703125
+    ],
+    "occupancy": [
+     0.4302262443438914,
+     0.2853393665158371,
+     0.28443438914027147
+    ],
+    "kmeans_label_mix_by_glmhmm_state": {
+     "state1": {
+      "Exploitation": 0.5111625947767481,
+      "Exploration": 0.2571609098567818,
+      "Bias": 0.2316764953664701
+     },
+     "state2": {
+      "Exploitation": 0.46521320936197497,
+      "Exploration": 0.29592818210965055,
+      "Bias": 0.23885860852837448
+     },
+     "state3": {
+      "Exploitation": 0.39719477207523113,
+      "Exploration": 0.3716927000318776,
+      "Bias": 0.2311125278928913
+     }
+    },
+    "r_lowvalue_state_posterior_vs_kmeans_exploration": 0.09016700861424852,
+    "converged": true
+   },
+   "Sonic": {
+    "species": "marmoset",
+    "weights_bias_value_stickiness": [
+     [
+      -0.8266022249957938,
+      5.781271255430932,
+      0.400219551920479
+     ],
+     [
+      -0.8090380902600042,
+      0.7425690849622497,
+      1.4477494627894332
+     ],
+     [
+      0.39942530728629483,
+      -0.3518987175946699,
+      0.47322848891361663
+     ]
+    ],
+    "transition_matrix": [
+     [
+      0.9386738174801715,
+      0.046415272056477386,
+      0.014910910463350914
+     ],
+     [
+      0.028580350839318834,
+      0.9677957594185531,
+      0.003623889742128148
+     ],
+     [
+      0.04214791314062055,
+      0.0544462380595213,
+      0.9034058487998582
+     ]
+    ],
+    "dwell_trials": [
+     16.306248961064423,
+     31.051811250475748,
+     10.352593687872604
+    ],
+    "occupancy": [
+     0.33021893738669644,
+     0.613721935573839,
+     0.05605912703946451
+    ],
+    "kmeans_label_mix_by_glmhmm_state": {
+     "state1": {
+      "Exploitation": 0.5274957698815567,
+      "Exploration": 0.19373942470389172,
+      "Bias": 0.2787648054145516
+     },
+     "state2": {
+      "Exploitation": 0.47693705975914563,
+      "Exploration": 0.21040672574414906,
+      "Bias": 0.3126562144967053
+     },
+     "state3": {
+      "Exploitation": 0.1746031746031746,
+      "Exploration": 0.6190476190476191,
+      "Bias": 0.20634920634920634
+     }
+    },
+    "r_lowvalue_state_posterior_vs_kmeans_exploration": 0.30581100534096795,
+    "converged": true
+   },
+   "Sunflower": {
+    "species": "marmoset",
+    "weights_bias_value_stickiness": [
+     [
+      0.18409439737981276,
+      5.432532416451849,
+      -0.06628052964553643
+     ],
+     [
+      1.7087188511748916,
+      1.6153088759052558,
+      0.9533185815929219
+     ],
+     [
+      -0.019919163377299407,
+      0.5325828863210701,
+      0.803643540130475
+     ]
+    ],
+    "transition_matrix": [
+     [
+      0.9053660590719097,
+      0.012927937276660865,
+      0.08170600365142952
+     ],
+     [
+      0.09209651957777144,
+      0.8909793957265272,
+      0.01692408469570144
+     ],
+     [
+      0.08455537196470243,
+      0.02763934983774577,
+      0.8878052781975518
+     ]
+    ],
+    "dwell_trials": [
+     10.567033246135995,
+     9.172578033887513,
+     8.913075267130608
+    ],
+    "occupancy": [
+     0.5840386940749698,
+     0.0968359532446594,
+     0.31912535268037084
+    ],
+    "kmeans_label_mix_by_glmhmm_state": {
+     "state1": {
+      "Exploitation": 0.47203463203463203,
+      "Exploration": 0.31393939393939396,
+      "Bias": 0.21402597402597404
+     },
+     "state2": {
+      "Exploitation": 0.5480769230769231,
+      "Exploration": 0.1858974358974359,
+      "Bias": 0.266025641025641
+     },
+     "state3": {
+      "Exploitation": 0.3324848870505886,
+      "Exploration": 0.48552338530066813,
+      "Bias": 0.18199172764874325
+     }
+    },
+    "r_lowvalue_state_posterior_vs_kmeans_exploration": 0.19990254658384765,
+    "converged": true
+   },
+   "Zazu": {
+    "species": "marmoset",
+    "weights_bias_value_stickiness": [
+     [
+      1.5914160610916483,
+      2.338159191849254,
+      1.3494707875793541
+     ],
+     [
+      -1.3517462916069254,
+      1.3720229649625193,
+      1.7133941509714292
+     ],
+     [
+      2.0774497088730617,
+      0.11953549356556803,
+      2.252651615680261
+     ]
+    ],
+    "transition_matrix": [
+     [
+      0.6470905254150878,
+      0.21220966952310874,
+      0.14069980506180343
+     ],
+     [
+      0.15184453795527558,
+      0.5938019946919004,
+      0.2543534673528241
+     ],
+     [
+      0.24880749495672613,
+      0.1877414759885763,
+      0.5634510290546976
+     ]
+    ],
+    "dwell_trials": [
+     2.833587851888045,
+     2.4618535466256266,
+     2.2906937515729373
+    ],
+    "occupancy": [
+     0.5208837772397095,
+     0.35865617433414043,
+     0.12046004842615012
+    ],
+    "kmeans_label_mix_by_glmhmm_state": {
+     "state1": {
+      "Exploitation": 0.5332940483205657,
+      "Exploration": 0.1708898055391868,
+      "Bias": 0.2958161461402475
+     },
+     "state2": {
+      "Exploitation": 0.40304826418289585,
+      "Exploration": 0.28450465707027944,
+      "Bias": 0.3124470787468247
+     },
+     "state3": {
+      "Exploitation": 0.31155778894472363,
+      "Exploration": 0.314070351758794,
+      "Bias": 0.3743718592964824
+     }
+    },
+    "r_lowvalue_state_posterior_vs_kmeans_exploration": -0.06889198690656757,
+    "converged": false
+   },
+   "m1": {
+    "species": "mouse_beron",
+    "weights_bias_value_stickiness": [
+     [
+      -0.4215400975780514,
+      6.183532557593969,
+      0.8822720886158485
+     ],
+     [
+      -1.8329460773583104,
+      3.1289795954191293,
+      1.4166388417915623
+     ],
+     [
+      0.3157942462992402,
+      2.3330996887481072,
+      1.648660089806788
+     ]
+    ],
+    "transition_matrix": [
+     [
+      0.9840320801464834,
+      0.0013836883699598994,
+      0.01458423148355669
+     ],
+     [
+      0.006941495560818099,
+      0.9909870451487044,
+      0.0020714592904774436
+     ],
+     [
+      0.06308186016953138,
+      0.00553354984857422,
+      0.9313845899818944
+     ]
+    ],
+    "dwell_trials": [
+     62.62556483083601,
+     110.95140456142977,
+     14.57398563582335
+    ],
+    "occupancy": [
+     0.7726120033812341,
+     0.17506784713262447,
+     0.05232014948614139
+    ],
+    "kmeans_label_mix_by_glmhmm_state": {
+     "state1": {
+      "Exploitation": 0.7812536006452356,
+      "Exploration": 0.0779467680608365,
+      "Bias": 0.14079963129392786
+     },
+     "state2": {
+      "Exploitation": 0.6602907421576129,
+      "Exploration": 0.11298138230043356,
+      "Bias": 0.2267278755419536
+     },
+     "state3": {
+      "Exploitation": 0.49122807017543857,
+      "Exploration": 0.2236842105263158,
+      "Bias": 0.2850877192982456
+     }
+    },
+    "r_lowvalue_state_posterior_vs_kmeans_exploration": 0.07273032425846628,
+    "converged": true
+   },
+   "m2": {
+    "species": "mouse_beron",
+    "weights_bias_value_stickiness": [
+     [
+      -0.06994209497410753,
+      6.2645516324203205,
+      0.6582374294512205
+     ],
+     [
+      1.6545041497711346,
+      2.168734151098106,
+      1.158582960218643
+     ],
+     [
+      -0.1644998285086475,
+      1.681082928007858,
+      1.566480502486223
+     ]
+    ],
+    "transition_matrix": [
+     [
+      0.9794622841807283,
+      0.0011852944902689263,
+      0.019352421329002764
+     ],
+     [
+      0.005526278451354288,
+      0.9844313627149239,
+      0.010042358833721845
+     ],
+     [
+      0.054620254051569575,
+      0.004916080217906884,
+      0.9404636657305236
+     ]
+    ],
+    "dwell_trials": [
+     48.690906466903456,
+     64.23169746260254,
+     16.79646575944279
+    ],
+    "occupancy": [
+     0.7373068432671082,
+     0.12567730282962072,
+     0.13701585390327112
+    ],
+    "kmeans_label_mix_by_glmhmm_state": {
+     "state1": {
+      "Exploitation": 0.7643455176638758,
+      "Exploration": 0.10033353753999047,
+      "Bias": 0.13532094479613369
+     },
+     "state2": {
+      "Exploitation": 0.6464443551627159,
+      "Exploration": 0.12093210124548011,
+      "Bias": 0.23262354359180393
+     },
+     "state3": {
+      "Exploitation": 0.5553491827637445,
+      "Exploration": 0.23328380386329867,
+      "Bias": 0.2113670133729569
+     }
+    },
+    "r_lowvalue_state_posterior_vs_kmeans_exploration": 0.10868877740327579,
+    "converged": true
+   },
+   "m3": {
+    "species": "mouse_beron",
+    "weights_bias_value_stickiness": [
+     [
+      0.053187256575443154,
+      4.449036232934199,
+      1.3461302254304826
+     ],
+     [
+      1.9348273585881228,
+      3.392083945156153,
+      1.6701147256142204
+     ],
+     [
+      -1.3837220837610456,
+      1.2914972299647094,
+      1.7518451598852036
+     ]
+    ],
+    "transition_matrix": [
+     [
+      0.9856347398941665,
+      0.011224243753488836,
+      0.003141016352344592
+     ],
+     [
+      0.020501074108284816,
+      0.9778273869937045,
+      0.0016715388980106372
+     ],
+     [
+      0.019179852793529042,
+      0.0028031396700337026,
+      0.9780170075364373
+     ]
+    ],
+    "dwell_trials": [
+     69.6123838087635,
+     45.10068342942124,
+     45.48971217897296
+    ],
+    "occupancy": [
+     0.6422478675363773,
+     0.26475999330991806,
+     0.09299213915370463
+    ],
+    "kmeans_label_mix_by_glmhmm_state": {
+     "state1": {
+      "Exploitation": 0.7476025833387696,
+      "Exploration": 0.08637223563180899,
+      "Bias": 0.16602518102942135
+     },
+     "state2": {
+      "Exploitation": 0.7041317080892829,
+      "Exploration": 0.06949501345575432,
+      "Bias": 0.2263732784549628
+     },
+     "state3": {
+      "Exploitation": 0.667420814479638,
+      "Exploration": 0.09411764705882353,
+      "Bias": 0.23846153846153847
+     }
+    },
+    "r_lowvalue_state_posterior_vs_kmeans_exploration": 0.018422523075265627,
+    "converged": true
+   },
+   "m4": {
+    "species": "mouse_beron",
+    "weights_bias_value_stickiness": [
+     [
+      -0.3791084583063353,
+      6.4132523014973275,
+      1.234564957122494
+     ],
+     [
+      -1.9388094940292027,
+      3.3749030699090037,
+      1.1686359872547305
+     ],
+     [
+      1.2548611104624958,
+      3.1300062674190605,
+      1.4359256597792267
+     ]
+    ],
+    "transition_matrix": [
+     [
+      0.9886752470769697,
+      0.00688484708894804,
+      0.004439905834082182
+     ],
+     [
+      0.03934958862976667,
+      0.9453540510887951,
+      0.015296360281438208
+     ],
+     [
+      0.024915930350653412,
+      0.023456589298683547,
+      0.951627480350663
+     ]
+    ],
+    "dwell_trials": [
+     88.30214723416869,
+     18.299618177093357,
+     20.672894594890234
+    ],
+    "occupancy": [
+     0.842538251938797,
+     0.08756025990358415,
+     0.06990148815761894
+    ],
+    "kmeans_label_mix_by_glmhmm_state": {
+     "state1": {
+      "Exploitation": 0.8015552099533437,
+      "Exploration": 0.05754276827371695,
+      "Bias": 0.14090202177293934
+     },
+     "state2": {
+      "Exploitation": 0.5145631067961165,
+      "Exploration": 0.1887135922330097,
+      "Bias": 0.2967233009708738
+     },
+     "state3": {
+      "Exploitation": 0.5423987776928954,
+      "Exploration": 0.17723453017570664,
+      "Bias": 0.28036669213139803
+     }
+    },
+    "r_lowvalue_state_posterior_vs_kmeans_exploration": 0.0995928609645893,
+    "converged": true
+   },
+   "m5": {
+    "species": "mouse_beron",
+    "weights_bias_value_stickiness": [
+     [
+      0.3720815421149151,
+      6.771079257409928,
+      1.446905474536221
+     ],
+     [
+      -1.6798169090386201,
+      5.2838246553651285,
+      1.664259745571728
+     ],
+     [
+      0.25032077577520134,
+      1.62301191465467,
+      3.1902016915911426
+     ]
+    ],
+    "transition_matrix": [
+     [
+      0.9754661184149074,
+      0.023027466877348524,
+      0.0015064147077440647
+     ],
+     [
+      0.04840985504027794,
+      0.9468950272244055,
+      0.0046951177353165615
+     ],
+     [
+      0.008474860511019198,
+      0.004971445745233557,
+      0.9865536937437474
+     ]
+    ],
+    "dwell_trials": [
+     40.75995869351649,
+     18.830628239387252,
+     74.36986641108157
+    ],
+    "occupancy": [
+     0.7202857142857143,
+     0.1382857142857143,
+     0.14142857142857143
+    ],
+    "kmeans_label_mix_by_glmhmm_state": {
+     "state1": {
+      "Exploitation": 0.8000397140587768,
+      "Exploration": 0.040210484511517076,
+      "Bias": 0.15974980142970613
+     },
+     "state2": {
+      "Exploitation": 0.5644490644490644,
+      "Exploration": 0.10135135135135136,
+      "Bias": 0.3341995841995842
+     },
+     "state3": {
+      "Exploitation": 0.7833163784333672,
+      "Exploration": 0.0254323499491353,
+      "Bias": 0.19125127161749747
+     }
+    },
+    "r_lowvalue_state_posterior_vs_kmeans_exploration": -0.06395527054289568,
+    "converged": true
+   },
+   "m6": {
+    "species": "mouse_beron",
+    "weights_bias_value_stickiness": [
+     [
+      0.3642763137698945,
+      5.15106210644566,
+      0.8183744507689541
+     ],
+     [
+      1.890399622151745,
+      3.0152531182230646,
+      1.2975988566935148
+     ],
+     [
+      0.05528263695119984,
+      1.6832246013625474,
+      0.9464392087004428
+     ]
+    ],
+    "transition_matrix": [
+     [
+      0.9858267509035047,
+      0.005264216132645759,
+      0.008909032963849548
+     ],
+     [
+      0.010152724879004626,
+      0.9886927332259471,
+      0.0011545418950482404
+     ],
+     [
+      0.027569619739288422,
+      0.002831483715140345,
+      0.9695988965455712
+     ]
+    ],
+    "dwell_trials": [
+     70.55545226022133,
+     88.43870229494598,
+     32.89354287744844
+    ],
+    "occupancy": [
+     0.5904602510460251,
+     0.2908228730822873,
+     0.11871687587168758
+    ],
+    "kmeans_label_mix_by_glmhmm_state": {
+     "state1": {
+      "Exploitation": 0.7736563209689629,
+      "Exploration": 0.110333080999243,
+      "Bias": 0.1160105980317941
+     },
+     "state2": {
+      "Exploitation": 0.6361534014260937,
+      "Exploration": 0.10252457120832531,
+      "Bias": 0.261322027365581
+     },
+     "state3": {
+      "Exploitation": 0.47875354107648727,
+      "Exploration": 0.3696883852691218,
+      "Bias": 0.15155807365439095
+     }
+    },
+    "r_lowvalue_state_posterior_vs_kmeans_exploration": 0.2908945345637552,
+    "converged": true
+   }
+  },
+  "state_order": "states ordered by value weight, high to low; state 3 = lowest value weight",
+  "group_weights": [
+   {
+    "('species', '')": "marmoset",
+    "('state', '')": 1,
+    "('bias', 'mean')": -0.236056,
+    "('bias', 'sem')": 0.582845,
+    "('value', 'mean')": 4.196595,
+    "('value', 'sem')": 0.678622,
+    "('stickiness', 'mean')": 0.716303,
+    "('stickiness', 'sem')": 0.303284,
+    "('dwell', 'mean')": 9.422987,
+    "('dwell', 'sem')": 2.303931,
+    "('occupancy', 'mean')": 0.484559,
+    "('occupancy', 'sem')": 0.046529
+   },
+   {
+    "('species', '')": "marmoset",
+    "('state', '')": 2,
+    "('bias', 'mean')": 0.886374,
+    "('bias', 'sem')": 0.876438,
+    "('value', 'mean')": 1.815722,
+    "('value', 'sem')": 0.378438,
+    "('stickiness', 'mean')": 1.219803,
+    "('stickiness', 'sem')": 0.291116,
+    "('dwell', 'mean')": 10.378983,
+    "('dwell', 'sem')": 5.283479,
+    "('occupancy', 'mean')": 0.336339,
+    "('occupancy', 'sem')": 0.082912
+   },
+   {
+    "('species', '')": "marmoset",
+    "('state', '')": 3,
+    "('bias', 'mean')": 0.307708,
+    "('bias', 'sem')": 0.583433,
+    "('value', 'mean')": 0.589916,
+    "('value', 'sem')": 0.356455,
+    "('stickiness', 'mean')": 0.972584,
+    "('stickiness', 'sem')": 0.324443,
+    "('dwell', 'mean')": 19.66378,
+    "('dwell', 'sem')": 12.534752,
+    "('occupancy', 'mean')": 0.179102,
+    "('occupancy', 'sem')": 0.05164
+   },
+   {
+    "('species', '')": "mouse_beron",
+    "('state', '')": 1,
+    "('bias', 'mean')": -0.013508,
+    "('bias', 'sem')": 0.141326,
+    "('value', 'mean')": 5.872086,
+    "('value', 'sem')": 0.360418,
+    "('stickiness', 'mean')": 1.064414,
+    "('stickiness', 'sem')": 0.130806,
+    "('dwell', 'mean')": 63.424402,
+    "('dwell', 'sem')": 6.926847,
+    "('occupancy', 'mean')": 0.717575,
+    "('occupancy', 'sem')": 0.036912
+   },
+   {
+    "('species', '')": "mouse_beron",
+    "('state', '')": 2,
+    "('bias', 'mean')": 0.004693,
+    "('bias', 'sem')": 0.816392,
+    "('value', 'mean')": 3.393963,
+    "('value', 'sem')": 0.419792,
+    "('stickiness', 'mean')": 1.395972,
+    "('stickiness', 'sem')": 0.094034,
+    "('dwell', 'mean')": 57.642122,
+    "('dwell', 'sem')": 15.324473,
+    "('occupancy', 'mean')": 0.180362,
+    "('occupancy', 'sem')": 0.033028
+   },
+   {
+    "('species', '')": "mouse_beron",
+    "('state', '')": 3,
+    "('bias', 'mean')": 0.054673,
+    "('bias', 'sem')": 0.349473,
+    "('value', 'mean')": 1.956987,
+    "('value', 'sem')": 0.272208,
+    "('stickiness', 'mean')": 1.756592,
+    "('stickiness', 'sem')": 0.308881,
+    "('dwell', 'mean')": 34.132745,
+    "('dwell', 'sem')": 9.334169,
+    "('occupancy', 'mean')": 0.102063,
+    "('occupancy', 'sem')": 0.014877
+   }
+  ],
+  "kmeans_mix_group": [
+   {
+    "species": "marmoset",
+    "glmhmm_state": 1,
+    "Exploitation": 0.5251372782837462,
+    "Exploration": 0.21721126628497506,
+    "Bias": 0.2576514554312787
+   },
+   {
+    "species": "marmoset",
+    "glmhmm_state": 2,
+    "Exploitation": 0.4834338523381348,
+    "Exploration": 0.22791377184571893,
+    "Bias": 0.2886523758161463
+   },
+   {
+    "species": "marmoset",
+    "glmhmm_state": 3,
+    "Exploitation": 0.30613108749770657,
+    "Exploration": 0.4432519964129769,
+    "Bias": 0.2506169160893165
+   },
+   {
+    "species": "mouse_beron",
+    "glmhmm_state": 1,
+    "Exploitation": 0.7780754911048274,
+    "Exploration": 0.07878981250285216,
+    "Bias": 0.1431346963923204
+   },
+   {
+    "species": "mouse_beron",
+    "glmhmm_state": 2,
+    "Exploitation": 0.6210053963468144,
+    "Exploration": 0.1159996686323924,
+    "Bias": 0.26299493502079324
+   },
+   {
+    "species": "mouse_beron",
+    "glmhmm_state": 3,
+    "Exploitation": 0.5864111274369285,
+    "Exploration": 0.18724015447373363,
+    "Bias": 0.2263487180893379
+   }
+  ]
+ },
+ "runtime_total_s": 2464.9
+}

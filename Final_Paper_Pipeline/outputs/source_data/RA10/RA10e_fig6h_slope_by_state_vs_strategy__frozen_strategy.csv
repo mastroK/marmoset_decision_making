@@ -1,0 +1,6 @@
+# per state: animals' across-animal mean, the frozen strategy's mean (open diamond) and 2.5-97.5 percentiles (band) of the across-animal mean over 100 simulated data sets, p_empirical (stars) (RA10.json validation_q_split.slopes_vs_null.history)
+null,state,animals_mean,null_mean,null_lo95,null_hi95,n_sims_valid,p_empirical
+history,Exploitation,2.382269555056182,2.3065423886301706,2.2036896481787176,2.4116315940688478,100,0.21782178217821782
+history,Exploration,1.2769259908447825,1.720696083661215,1.6071762229990907,1.853101348790282,100,0.019801980198019802
+history,Left Bias,1.634828046029354,1.688360595631267,1.5115905733204773,1.8521073942077737,100,0.5346534653465347
+history,Right Bias,1.6775647929123825,1.7453748293087055,1.6060980012496433,1.9362071293774654,100,0.5544554455445545

@@ -5,37 +5,37 @@
   "sticky_qlearning_params": {
     "per_animal": {
       "Fiona": {
-        "alpha": 0.5887916440470615,
-        "beta": 1.4583941567186733,
-        "kappa": 1.4381419814838194
+        "alpha": 0.5881397861864555,
+        "beta": 1.463771569155111,
+        "kappa": 1.4462026680057363
       },
       "Knuckles": {
-        "alpha": 0.7000456805911974,
-        "beta": 1.201414626495217,
-        "kappa": 1.1019630213351626
+        "alpha": 0.6909649634846219,
+        "beta": 1.2286094732400694,
+        "kappa": 1.0982689048963743
       },
       "Sonic": {
-        "alpha": 0.836053593858941,
-        "beta": 0.826765180139414,
-        "kappa": 1.4626484976366674
+        "alpha": 0.8407230590164262,
+        "beta": 0.822833833927922,
+        "kappa": 1.4646831076442788
       },
       "Sunflower": {
-        "alpha": 0.8747374580559218,
-        "beta": 1.3470998700435606,
-        "kappa": 0.8304892691978306
+        "alpha": 0.8756646074957336,
+        "beta": 1.3707121442328238,
+        "kappa": 0.8253791647903342
       },
       "Zazu": {
-        "alpha": 0.7011987214184545,
-        "beta": 0.7643393102836361,
-        "kappa": 1.470407356326845
+        "alpha": 0.6984172135873298,
+        "beta": 0.7810443489642149,
+        "kappa": 1.4831027281680744
       }
     },
-    "mean_alpha": 0.7401654195943153,
-    "sem_alpha": 0.051646002966034374,
-    "mean_beta": 1.1196026287361,
-    "sem_beta": 0.1387792660938735,
-    "mean_kappa": 1.260730025196065,
-    "sem_kappa": 0.12777416103688982,
+    "mean_alpha": 0.7387819259541134,
+    "sem_alpha": 0.05279095059481942,
+    "mean_beta": 1.1333942739040281,
+    "sem_beta": 0.14055837212038685,
+    "mean_kappa": 1.2635273147009596,
+    "sem_kappa": 0.13063909124381168,
     "manuscript_reported": {
       "alpha": [
         0.746,
@@ -52,306 +52,1832 @@
     }
   },
   "panel_a_example_session": {
-    "session_id": "2022-05-18_20220518_Fiona_Reversal3.1",
-    "animal": "Fiona",
-    "n_trials_shown": 160
+    "session_id": "2023-10-30_20231030_Knuckles_Reversal3.1",
+    "animal": "Knuckles",
+    "n_trials_shown": 160,
+    "trials_drawn": "Trial 20-120 (101 trials; the submitted panel's window) of the first 160 trials",
+    "choice_sides": "Left/Right (top row = left choices; trace = model log-odds of a left choice)",
+    "selection_rule": "among left/right sessions (every trial's PhysicalChoice is Left* for Choice_Binary 0 and Right* for 1; the 3 Top/Bottom sessions excluded) with >= 160 trials: percentile-rank per-session accuracy (fraction of choices of the current high-probability side) and per-session mean log-likelihood of the observed choices under the animal's fitted sticky Q-learning model; choose the session closest (Euclidean) to the joint median (50th, 50th percentile); ties by Session_ID",
+    "selection": {
+      "n_trials_in_session": 488,
+      "session_accuracy": 0.6926229508196722,
+      "session_mean_loglik": -0.44046375594387505,
+      "session_accuracy_percentile": 0.4777777777777778,
+      "session_loglik_percentile": 0.5444444444444444,
+      "n_candidate_sessions": 90,
+      "candidate_median_accuracy": 0.695815759202454,
+      "candidate_median_loglik": -0.4491785656610704,
+      "runner_up_session_id": "2023-11-20_231120_Sunflower_VDT_NoInitiation_100_Conflict_Reversal3.1"
+    },
+    "replaces": "2022-05-18_20220518_Fiona_Reversal3.1 (Top/Bottom session; 'left' log-odds referred to the bottom target, so the trace ran opposite to the choice rows)"
   },
   "panel_d_history_logodds": {
-    "n_codes_shown": 56,
+    "n_codes_shown": 16,
+    "n_codes_passing_min_trials": 56,
     "n_codes_observed": 64,
+    "plot_selection_rule": "the 16 codes with the largest total trial count across animals (pooled n; ties by code name) among the 56 codes with >= 100 trials; drawn in ascending order of pooled mean log-odds. All 56 are kept below, flagged 'plotted'.",
+    "plotted_codes_in_order": [
+      "lRR",
+      "llR",
+      "RRR",
+      "rRR",
+      "RrR",
+      "RRr",
+      "Rrr",
+      "rrr",
+      "lll",
+      "Lll",
+      "LLl",
+      "LlL",
+      "lLL",
+      "LLL",
+      "rrL",
+      "rLL"
+    ],
     "by_code": {
       "lRR": {
-        "mean_logodds": -2.207838662603412,
-        "sem": 0.006184898430761684,
-        "n": 1024
+        "mean_logodds": -2.219879461691642,
+        "sem": 0.006172703491993061,
+        "n": 1024,
+        "plotted": true,
+        "frequency_rank": 10
       },
       "RlR": {
-        "mean_logodds": -2.1950610675038784,
-        "sem": 0.013601625756276145,
-        "n": 169
+        "mean_logodds": -2.2094067874324392,
+        "sem": 0.013566233237812458,
+        "n": 169,
+        "plotted": false,
+        "frequency_rank": 40
       },
       "llR": {
-        "mean_logodds": -2.149324935166137,
-        "sem": 0.006281249323035054,
-        "n": 863
+        "mean_logodds": -2.1590219828270483,
+        "sem": 0.006299619090496608,
+        "n": 863,
+        "plotted": true,
+        "frequency_rank": 15
       },
       "RRR": {
-        "mean_logodds": -2.061358661043515,
-        "sem": 0.006254483285459131,
-        "n": 4576
+        "mean_logodds": -2.07381395587012,
+        "sem": 0.006306721574857804,
+        "n": 4576,
+        "plotted": true,
+        "frequency_rank": 2
       },
       "rlR": {
-        "mean_logodds": -1.977841518220748,
-        "sem": 0.010126424375502537,
-        "n": 214
+        "mean_logodds": -1.9883114842208012,
+        "sem": 0.010324973052878156,
+        "n": 214,
+        "plotted": false,
+        "frequency_rank": 37
       },
       "rRR": {
-        "mean_logodds": -1.9635806382107548,
-        "sem": 0.012912517413749311,
-        "n": 1152
+        "mean_logodds": -1.9736946438161576,
+        "sem": 0.013054662207552676,
+        "n": 1152,
+        "plotted": true,
+        "frequency_rank": 8
       },
       "lrR": {
-        "mean_logodds": -1.9619171062854825,
-        "sem": 0.011711206516487037,
-        "n": 241
+        "mean_logodds": -1.9699853103316167,
+        "sem": 0.011918520899517898,
+        "n": 241,
+        "plotted": false,
+        "frequency_rank": 36
       },
       "LlR": {
-        "mean_logodds": -1.8671326965291324,
-        "sem": 0.008926793952295545,
-        "n": 311
+        "mean_logodds": -1.8747018950688163,
+        "sem": 0.009318901308947192,
+        "n": 311,
+        "plotted": false,
+        "frequency_rank": 32
       },
       "RrR": {
-        "mean_logodds": -1.8493439335890813,
-        "sem": 0.011346204246540887,
-        "n": 1347
+        "mean_logodds": -1.857751478681093,
+        "sem": 0.011487373014122934,
+        "n": 1347,
+        "plotted": true,
+        "frequency_rank": 5
       },
       "rrR": {
-        "mean_logodds": -1.661853803569483,
-        "sem": 0.023918707478657188,
-        "n": 408
+        "mean_logodds": -1.666961920414119,
+        "sem": 0.024280035137700023,
+        "n": 408,
+        "plotted": false,
+        "frequency_rank": 22
       },
       "lLR": {
-        "mean_logodds": -1.3086644944878867,
-        "sem": 0.025002576658412694,
-        "n": 143
+        "mean_logodds": -1.3107315723512927,
+        "sem": 0.02548856536567462,
+        "n": 143,
+        "plotted": false,
+        "frequency_rank": 49
       },
       "LRR": {
-        "mean_logodds": -1.2873259923049267,
-        "sem": 0.026070515461499074,
-        "n": 153
+        "mean_logodds": -1.2896925054204607,
+        "sem": 0.026578126111263135,
+        "n": 153,
+        "plotted": false,
+        "frequency_rank": 44
       },
       "llr": {
-        "mean_logodds": -1.264082268432923,
-        "sem": 0.016021889694117306,
-        "n": 371
+        "mean_logodds": -1.2649325356139216,
+        "sem": 0.016284744519608825,
+        "n": 371,
+        "plotted": false,
+        "frequency_rank": 25
       },
       "lRr": {
-        "mean_logodds": -1.2639074566590665,
-        "sem": 0.016499034446801383,
-        "n": 376
+        "mean_logodds": -1.2646752337811613,
+        "sem": 0.016746084233964197,
+        "n": 376,
+        "plotted": false,
+        "frequency_rank": 24
       },
       "RRr": {
-        "mean_logodds": -1.1883423774690418,
-        "sem": 0.011444147887362265,
-        "n": 1883
+        "mean_logodds": -1.1903471350678152,
+        "sem": 0.011621462556888328,
+        "n": 1883,
+        "plotted": true,
+        "frequency_rank": 3
       },
       "rRr": {
-        "mean_logodds": -1.0411115079194964,
-        "sem": 0.021041198507123715,
-        "n": 679
+        "mean_logodds": -1.0406246158251675,
+        "sem": 0.021400384422096106,
+        "n": 679,
+        "plotted": false,
+        "frequency_rank": 17
       },
       "rlr": {
-        "mean_logodds": -0.9976369785712255,
-        "sem": 0.021589972174101694,
-        "n": 148
+        "mean_logodds": -0.9936747903503587,
+        "sem": 0.022093155747855475,
+        "n": 148,
+        "plotted": false,
+        "frequency_rank": 46
       },
       "LrR": {
-        "mean_logodds": -0.9962751357347825,
-        "sem": 0.025469223800007535,
-        "n": 132
+        "mean_logodds": -0.992239768973469,
+        "sem": 0.02610180495297771,
+        "n": 132,
+        "plotted": false,
+        "frequency_rank": 52
       },
       "lrr": {
-        "mean_logodds": -0.9776507503630087,
-        "sem": 0.015894037625723136,
-        "n": 319
+        "mean_logodds": -0.9735968093396151,
+        "sem": 0.016257247707272257,
+        "n": 319,
+        "plotted": false,
+        "frequency_rank": 31
       },
       "LLR": {
-        "mean_logodds": -0.9289331758798198,
-        "sem": 0.021436945506436458,
-        "n": 144
+        "mean_logodds": -0.9240028373406408,
+        "sem": 0.022006634661810475,
+        "n": 144,
+        "plotted": false,
+        "frequency_rank": 47
       },
       "Rrr": {
-        "mean_logodds": -0.9138629600234673,
-        "sem": 0.016783007334463643,
-        "n": 973
+        "mean_logodds": -0.9113767332363422,
+        "sem": 0.017073336309211876,
+        "n": 973,
+        "plotted": true,
+        "frequency_rank": 11
       },
       "Llr": {
-        "mean_logodds": -0.8644528999785536,
-        "sem": 0.0134338661199252,
-        "n": 344
+        "mean_logodds": -0.8584560436872465,
+        "sem": 0.01370944582595992,
+        "n": 344,
+        "plotted": false,
+        "frequency_rank": 28
       },
       "rrr": {
-        "mean_logodds": -0.7996204856457224,
-        "sem": 0.017950131088982583,
-        "n": 870
+        "mean_logodds": -0.7948923417378777,
+        "sem": 0.0182858740256572,
+        "n": 870,
+        "plotted": true,
+        "frequency_rank": 14
       },
       "lLr": {
-        "mean_logodds": -0.37149458586256856,
-        "sem": 0.03251907906049342,
-        "n": 191
+        "mean_logodds": -0.3631767214368584,
+        "sem": 0.0333550772634494,
+        "n": 191,
+        "plotted": false,
+        "frequency_rank": 39
       },
       "LRr": {
-        "mean_logodds": -0.368300307333293,
-        "sem": 0.03728323515093845,
-        "n": 165
+        "mean_logodds": -0.3589693144896115,
+        "sem": 0.038208620610106964,
+        "n": 165,
+        "plotted": false,
+        "frequency_rank": 41
       },
       "Lrr": {
-        "mean_logodds": -0.13823705000871414,
-        "sem": 0.02701164552606676,
-        "n": 309
+        "mean_logodds": -0.12447964760174118,
+        "sem": 0.027701026565500893,
+        "n": 309,
+        "plotted": false,
+        "frequency_rank": 33
       },
       "rLr": {
-        "mean_logodds": -0.11127014722655955,
-        "sem": 0.0370381447107504,
-        "n": 124
+        "mean_logodds": -0.09583955138926509,
+        "sem": 0.03803178807118114,
+        "n": 124,
+        "plotted": false,
+        "frequency_rank": 54
       },
       "LLr": {
-        "mean_logodds": -0.007479794297249834,
-        "sem": 0.02688331619741075,
-        "n": 331
+        "mean_logodds": 0.01009011727270256,
+        "sem": 0.027544928884858103,
+        "n": 331,
+        "plotted": false,
+        "frequency_rank": 29
       },
       "lRl": {
-        "mean_logodds": 0.13705428104600698,
-        "sem": 0.03671179435222769,
-        "n": 114
+        "mean_logodds": 0.1227683562040997,
+        "sem": 0.0377480748971642,
+        "n": 114,
+        "plotted": false,
+        "frequency_rank": 56
       },
       "RRl": {
-        "mean_logodds": 0.15463009609710363,
-        "sem": 0.02635489124112539,
-        "n": 345
+        "mean_logodds": 0.14266630290122967,
+        "sem": 0.02708784487660281,
+        "n": 345,
+        "plotted": false,
+        "frequency_rank": 27
       },
       "Rll": {
-        "mean_logodds": 0.24916678038626056,
-        "sem": 0.025617510504878562,
-        "n": 299
+        "mean_logodds": 0.2394415786488269,
+        "sem": 0.026342434272977115,
+        "n": 299,
+        "plotted": false,
+        "frequency_rank": 34
       },
       "rRl": {
-        "mean_logodds": 0.32434630792945945,
-        "sem": 0.03484273053578482,
-        "n": 163
+        "mean_logodds": 0.31548054936290465,
+        "sem": 0.035776494276358546,
+        "n": 163,
+        "plotted": false,
+        "frequency_rank": 42
       },
       "RLl": {
-        "mean_logodds": 0.4138810262516742,
-        "sem": 0.039815486322327676,
-        "n": 130
+        "mean_logodds": 0.40679655540265514,
+        "sem": 0.04085006250283442,
+        "n": 130,
+        "plotted": false,
+        "frequency_rank": 53
       },
       "lll": {
-        "mean_logodds": 0.9110633680557062,
-        "sem": 0.015139931578954968,
-        "n": 1049
+        "mean_logodds": 0.9098207829805011,
+        "sem": 0.015357296007540284,
+        "n": 1049,
+        "plotted": true,
+        "frequency_rank": 9
       },
       "Rrl": {
-        "mean_logodds": 0.9571398233214826,
-        "sem": 0.012574092276536152,
-        "n": 467
+        "mean_logodds": 0.9528650747384437,
+        "sem": 0.012901498874397725,
+        "n": 467,
+        "plotted": false,
+        "frequency_rank": 19
       },
       "Lll": {
-        "mean_logodds": 1.019234217286908,
-        "sem": 0.014886586775230881,
-        "n": 966
+        "mean_logodds": 1.0193870694555105,
+        "sem": 0.015090000622648684,
+        "n": 966,
+        "plotted": true,
+        "frequency_rank": 12
       },
       "rll": {
-        "mean_logodds": 1.0258156272407606,
-        "sem": 0.014002405027589784,
-        "n": 409
+        "mean_logodds": 1.0227758303157182,
+        "sem": 0.014348822386543458,
+        "n": 409,
+        "plotted": false,
+        "frequency_rank": 21
       },
       "RRL": {
-        "mean_logodds": 1.031244358722219,
-        "sem": 0.027936528318866574,
-        "n": 118
+        "mean_logodds": 1.0299474279335468,
+        "sem": 0.028562739603222885,
+        "n": 118,
+        "plotted": false,
+        "frequency_rank": 55
       },
       "lrl": {
-        "mean_logodds": 1.0440836518918912,
-        "sem": 0.023554629839589714,
-        "n": 151
+        "mean_logodds": 1.0416235168996255,
+        "sem": 0.02400463946182263,
+        "n": 151,
+        "plotted": false,
+        "frequency_rank": 45
       },
       "RlL": {
-        "mean_logodds": 1.057042873960224,
-        "sem": 0.024592344807326978,
-        "n": 135
+        "mean_logodds": 1.054208319992209,
+        "sem": 0.02529730573868444,
+        "n": 135,
+        "plotted": false,
+        "frequency_rank": 51
       },
       "lLl": {
-        "mean_logodds": 1.1092149461689977,
-        "sem": 0.019374513094861205,
-        "n": 667
+        "mean_logodds": 1.1095189023869934,
+        "sem": 0.01964054321167191,
+        "n": 667,
+        "plotted": false,
+        "frequency_rank": 18
       },
       "rrl": {
-        "mean_logodds": 1.1935675305890707,
-        "sem": 0.015676966900649167,
-        "n": 357
+        "mean_logodds": 1.1945536968990442,
+        "sem": 0.016025729311571365,
+        "n": 357,
+        "plotted": false,
+        "frequency_rank": 26
       },
       "rRL": {
-        "mean_logodds": 1.2352862738714763,
-        "sem": 0.026754025906810763,
-        "n": 136
+        "mean_logodds": 1.237282389054893,
+        "sem": 0.027342673376899624,
+        "n": 136,
+        "plotted": false,
+        "frequency_rank": 50
       },
       "LLl": {
-        "mean_logodds": 1.2396589193407686,
-        "sem": 0.01022844310874452,
-        "n": 1787
+        "mean_logodds": 1.2422009003208259,
+        "sem": 0.01036326602216517,
+        "n": 1787,
+        "plotted": true,
+        "frequency_rank": 4
       },
       "rLl": {
-        "mean_logodds": 1.2679995659631753,
-        "sem": 0.01576592548946803,
-        "n": 382
+        "mean_logodds": 1.2697009930268701,
+        "sem": 0.01606729289908741,
+        "n": 382,
+        "plotted": false,
+        "frequency_rank": 23
       },
       "RLL": {
-        "mean_logodds": 1.28976515437154,
-        "sem": 0.02558354226111963,
-        "n": 143
+        "mean_logodds": 1.2918476628064626,
+        "sem": 0.02603513898039907,
+        "n": 143,
+        "plotted": false,
+        "frequency_rank": 48
       },
       "llL": {
-        "mean_logodds": 1.7390332954848537,
-        "sem": 0.019971204335164187,
-        "n": 434
+        "mean_logodds": 1.7441013368333058,
+        "sem": 0.020174069798548314,
+        "n": 434,
+        "plotted": false,
+        "frequency_rank": 20
       },
       "RrL": {
-        "mean_logodds": 1.8812736212370436,
-        "sem": 0.009075091261067068,
-        "n": 325
+        "mean_logodds": 1.8879432687226398,
+        "sem": 0.009432329884308506,
+        "n": 325,
+        "plotted": false,
+        "frequency_rank": 30
       },
       "LlL": {
-        "mean_logodds": 1.8983407267659156,
-        "sem": 0.010320381657199822,
-        "n": 1343
+        "mean_logodds": 1.9058625422763704,
+        "sem": 0.010427584685195296,
+        "n": 1343,
+        "plotted": true,
+        "frequency_rank": 6
       },
       "rlL": {
-        "mean_logodds": 1.964179422391167,
-        "sem": 0.010081212567997077,
-        "n": 279
+        "mean_logodds": 1.9727852145387232,
+        "sem": 0.010320540256691482,
+        "n": 279,
+        "plotted": false,
+        "frequency_rank": 35
       },
       "lrL": {
-        "mean_logodds": 1.9871826666628454,
-        "sem": 0.010524252217935893,
-        "n": 199
+        "mean_logodds": 1.996126210590938,
+        "sem": 0.01084420386442796,
+        "n": 199,
+        "plotted": false,
+        "frequency_rank": 38
       },
       "lLL": {
-        "mean_logodds": 2.028067375457623,
-        "sem": 0.01118711173995121,
-        "n": 1185
+        "mean_logodds": 2.036497858354178,
+        "sem": 0.011297713580143835,
+        "n": 1185,
+        "plotted": true,
+        "frequency_rank": 7
       },
       "LLL": {
-        "mean_logodds": 2.083199014877133,
-        "sem": 0.005672649595005108,
-        "n": 4595
+        "mean_logodds": 2.0937779848669407,
+        "sem": 0.005723254014272355,
+        "n": 4595,
+        "plotted": true,
+        "frequency_rank": 1
       },
       "rrL": {
-        "mean_logodds": 2.1110149683233805,
-        "sem": 0.006142514762246795,
-        "n": 817
+        "mean_logodds": 2.123723464603795,
+        "sem": 0.00618973949146804,
+        "n": 817,
+        "plotted": true,
+        "frequency_rank": 16
       },
       "rLL": {
-        "mean_logodds": 2.1810856988529834,
-        "sem": 0.005466327432504592,
-        "n": 944
+        "mean_logodds": 2.194799531651818,
+        "sem": 0.005487453020095179,
+        "n": 944,
+        "plotted": true,
+        "frequency_rank": 13
       },
       "LrL": {
-        "mean_logodds": 2.195178757622121,
-        "sem": 0.012170631303569221,
-        "n": 161
+        "mean_logodds": 2.2091940255442863,
+        "sem": 0.012226026739288381,
+        "n": 161,
+        "plotted": false,
+        "frequency_rank": 43
+      }
+    },
+    "per_animal_min_trials": 10,
+    "by_code_across_animals": {
+      "lRR": {
+        "animal_mean": -2.254082000432318,
+        "animal_sem": 0.09587696881051415,
+        "n_animals": 5
+      },
+      "RlR": {
+        "animal_mean": -2.3059931570316907,
+        "animal_sem": 0.12223490590709259,
+        "n_animals": 4
+      },
+      "llR": {
+        "animal_mean": -2.170044286977145,
+        "animal_sem": 0.0688795267712138,
+        "n_animals": 5
+      },
+      "RRR": {
+        "animal_mean": -2.130000228694896,
+        "animal_sem": 0.11286748173843877,
+        "n_animals": 5
+      },
+      "rlR": {
+        "animal_mean": -2.0600798068806325,
+        "animal_sem": 0.08833116122787615,
+        "n_animals": 5
+      },
+      "rRR": {
+        "animal_mean": -2.038452766421941,
+        "animal_sem": 0.09982291129897879,
+        "n_animals": 5
+      },
+      "lrR": {
+        "animal_mean": -2.00166120428292,
+        "animal_sem": 0.060710516306435584,
+        "n_animals": 5
+      },
+      "LlR": {
+        "animal_mean": -1.939085163597597,
+        "animal_sem": 0.06336440578254145,
+        "n_animals": 5
+      },
+      "RrR": {
+        "animal_mean": -1.9233888733467048,
+        "animal_sem": 0.09910896469512541,
+        "n_animals": 5
+      },
+      "rrR": {
+        "animal_mean": -1.7354824374419167,
+        "animal_sem": 0.09062634560204642,
+        "n_animals": 5
+      },
+      "lLR": {
+        "animal_mean": -1.3467652441601214,
+        "animal_sem": 0.141099704478564,
+        "n_animals": 5
+      },
+      "LRR": {
+        "animal_mean": -1.3923663314728962,
+        "animal_sem": 0.14154424419279152,
+        "n_animals": 5
+      },
+      "llr": {
+        "animal_mean": -1.3484868088635664,
+        "animal_sem": 0.14467474652744935,
+        "n_animals": 5
+      },
+      "lRr": {
+        "animal_mean": -1.4127025795932422,
+        "animal_sem": 0.15002587563904698,
+        "n_animals": 5
+      },
+      "RRr": {
+        "animal_mean": -1.3268658141233167,
+        "animal_sem": 0.1706460632485471,
+        "n_animals": 5
+      },
+      "rRr": {
+        "animal_mean": -1.1518044321403618,
+        "animal_sem": 0.16901122279087558,
+        "n_animals": 5
+      },
+      "rlr": {
+        "animal_mean": -1.1372612191696878,
+        "animal_sem": 0.15260091079382992,
+        "n_animals": 4
+      },
+      "LrR": {
+        "animal_mean": -1.1002083947649872,
+        "animal_sem": 0.13648406350242032,
+        "n_animals": 5
+      },
+      "lrr": {
+        "animal_mean": -1.1503716400351272,
+        "animal_sem": 0.13535065749704073,
+        "n_animals": 5
+      },
+      "LLR": {
+        "animal_mean": -1.0412857943892608,
+        "animal_sem": 0.13197057356124592,
+        "n_animals": 5
+      },
+      "Rrr": {
+        "animal_mean": -1.041959222966058,
+        "animal_sem": 0.15498428353589494,
+        "n_animals": 5
+      },
+      "Llr": {
+        "animal_mean": -1.0474112549211319,
+        "animal_sem": 0.13165860189949635,
+        "n_animals": 5
+      },
+      "rrr": {
+        "animal_mean": -0.8753807330419562,
+        "animal_sem": 0.13836307205681653,
+        "n_animals": 5
+      },
+      "lLr": {
+        "animal_mean": -0.4502286092421411,
+        "animal_sem": 0.23288983211529798,
+        "n_animals": 5
+      },
+      "LRr": {
+        "animal_mean": -0.4863715931277744,
+        "animal_sem": 0.23511670574175147,
+        "n_animals": 5
+      },
+      "Lrr": {
+        "animal_mean": -0.28860206228794194,
+        "animal_sem": 0.23314588279356543,
+        "n_animals": 5
+      },
+      "rLr": {
+        "animal_mean": -0.12467396775784824,
+        "animal_sem": 0.3352203678835829,
+        "n_animals": 3
+      },
+      "LLr": {
+        "animal_mean": -0.23733564030136742,
+        "animal_sem": 0.2390233968396408,
+        "n_animals": 5
+      },
+      "lRl": {
+        "animal_mean": 0.1300449830182502,
+        "animal_sem": 0.3298685149312946,
+        "n_animals": 3
+      },
+      "RRl": {
+        "animal_mean": 0.2548671899217113,
+        "animal_sem": 0.23664060830423558,
+        "n_animals": 5
+      },
+      "Rll": {
+        "animal_mean": 0.27784339349018417,
+        "animal_sem": 0.23124968274865282,
+        "n_animals": 5
+      },
+      "rRl": {
+        "animal_mean": 0.4634253066160475,
+        "animal_sem": 0.23550749504985904,
+        "n_animals": 5
+      },
+      "RLl": {
+        "animal_mean": 0.48914075939249535,
+        "animal_sem": 0.22582888136856955,
+        "n_animals": 5
+      },
+      "lll": {
+        "animal_mean": 0.8615735294785297,
+        "animal_sem": 0.14772712966126317,
+        "n_animals": 5
+      },
+      "Rrl": {
+        "animal_mean": 1.0707680543802136,
+        "animal_sem": 0.1323658645285658,
+        "n_animals": 5
+      },
+      "Lll": {
+        "animal_mean": 1.0320245248114064,
+        "animal_sem": 0.1344274430722913,
+        "n_animals": 5
+      },
+      "rll": {
+        "animal_mean": 1.1079097114126601,
+        "animal_sem": 0.12690392058950814,
+        "n_animals": 5
+      },
+      "RRL": {
+        "animal_mean": 1.0669912222295506,
+        "animal_sem": 0.13318439208207428,
+        "n_animals": 5
+      },
+      "lrl": {
+        "animal_mean": 1.1027107871320763,
+        "animal_sem": 0.13735533846099696,
+        "n_animals": 4
+      },
+      "RlL": {
+        "animal_mean": 1.0957783276463222,
+        "animal_sem": 0.12870755383658028,
+        "n_animals": 5
+      },
+      "lLl": {
+        "animal_mean": 1.1116765208539747,
+        "animal_sem": 0.1427147751742767,
+        "n_animals": 5
+      },
+      "rrl": {
+        "animal_mean": 1.3290410256128478,
+        "animal_sem": 0.13345528132831838,
+        "n_animals": 5
+      },
+      "rRL": {
+        "animal_mean": 1.3324860840704886,
+        "animal_sem": 0.13715471903189477,
+        "n_animals": 5
+      },
+      "LLl": {
+        "animal_mean": 1.3236181818045363,
+        "animal_sem": 0.1453723101209296,
+        "n_animals": 5
+      },
+      "rLl": {
+        "animal_mean": 1.4118138116779821,
+        "animal_sem": 0.1447833799327217,
+        "n_animals": 5
+      },
+      "RLL": {
+        "animal_mean": 1.395944145358051,
+        "animal_sem": 0.135302071690296,
+        "n_animals": 5
+      },
+      "llL": {
+        "animal_mean": 1.7407167785611144,
+        "animal_sem": 0.052690026713432314,
+        "n_animals": 5
+      },
+      "RrL": {
+        "animal_mean": 1.9181601411325062,
+        "animal_sem": 0.05207935189701299,
+        "n_animals": 5
+      },
+      "LlL": {
+        "animal_mean": 1.919843612167245,
+        "animal_sem": 0.06276794978719263,
+        "n_animals": 5
+      },
+      "rlL": {
+        "animal_mean": 1.9897168869144433,
+        "animal_sem": 0.04509974553539392,
+        "n_animals": 5
+      },
+      "lrL": {
+        "animal_mean": 2.007233611443766,
+        "animal_sem": 0.06640327745092087,
+        "n_animals": 3
+      },
+      "lLL": {
+        "animal_mean": 2.062994899055726,
+        "animal_sem": 0.07745189128784928,
+        "n_animals": 5
+      },
+      "LLL": {
+        "animal_mean": 2.126176938511889,
+        "animal_sem": 0.08557423522558646,
+        "n_animals": 5
+      },
+      "rrL": {
+        "animal_mean": 2.1674922093057485,
+        "animal_sem": 0.0652220004373575,
+        "n_animals": 5
+      },
+      "rLL": {
+        "animal_mean": 2.2393593289238813,
+        "animal_sem": 0.07466567197936608,
+        "n_animals": 5
+      },
+      "LrL": {
+        "animal_mean": 2.262655091604511,
+        "animal_sem": 0.0850759818795036,
+        "n_animals": 5
+      }
+    },
+    "by_code_per_animal": {
+      "Fiona": {
+        "LLL": {
+          "mean_logodds": 2.452854369329497,
+          "n": 790
+        },
+        "LLR": {
+          "mean_logodds": -1.008473382187821,
+          "n": 15
+        },
+        "LLl": {
+          "mean_logodds": 1.6452981353721368,
+          "n": 303
+        },
+        "LLr": {
+          "mean_logodds": -0.22428769122068595,
+          "n": 23
+        },
+        "LRR": {
+          "mean_logodds": -1.6699126234854376,
+          "n": 26
+        },
+        "LRr": {
+          "mean_logodds": -0.6602636004810086,
+          "n": 16
+        },
+        "LlL": {
+          "mean_logodds": 2.143917507833141,
+          "n": 265
+        },
+        "LlR": {
+          "mean_logodds": -2.0341149974691506,
+          "n": 16
+        },
+        "Lll": {
+          "mean_logodds": 1.204833415892244,
+          "n": 180
+        },
+        "Llr": {
+          "mean_logodds": -1.0340624468808426,
+          "n": 26
+        },
+        "LrL": {
+          "mean_logodds": 2.600881063017336,
+          "n": 12
+        },
+        "LrR": {
+          "mean_logodds": -1.1846193988880003,
+          "n": 12
+        },
+        "Lrr": {
+          "mean_logodds": -0.347932733980057,
+          "n": 38
+        },
+        "RLL": {
+          "mean_logodds": 1.660635410183558,
+          "n": 19
+        },
+        "RLl": {
+          "mean_logodds": 0.6046341650868324,
+          "n": 17
+        },
+        "RRL": {
+          "mean_logodds": 1.0757603172969568,
+          "n": 18
+        },
+        "RRR": {
+          "mean_logodds": -2.5366140844875735,
+          "n": 634
+        },
+        "RRl": {
+          "mean_logodds": 0.2668588565057663,
+          "n": 36
+        },
+        "RRr": {
+          "mean_logodds": -1.733404944088637,
+          "n": 250
+        },
+        "RlL": {
+          "mean_logodds": 1.177456184150357,
+          "n": 13
+        },
+        "RlR": {
+          "mean_logodds": -2.665910937853541,
+          "n": 15
+        },
+        "Rll": {
+          "mean_logodds": 0.2989483926009936,
+          "n": 37
+        },
+        "RrL": {
+          "mean_logodds": 1.926950617058924,
+          "n": 29
+        },
+        "RrR": {
+          "mean_logodds": -2.228319597534173,
+          "n": 182
+        },
+        "Rrl": {
+          "mean_logodds": 1.0854136165118933,
+          "n": 52
+        },
+        "Rrr": {
+          "mean_logodds": -1.297863914648057,
+          "n": 134
+        },
+        "lLL": {
+          "mean_logodds": 2.3519606831857716,
+          "n": 218
+        },
+        "lLR": {
+          "mean_logodds": -1.5574460081065973,
+          "n": 25
+        },
+        "lLl": {
+          "mean_logodds": 1.426387884001743,
+          "n": 125
+        },
+        "lLr": {
+          "mean_logodds": -0.622655352129976,
+          "n": 30
+        },
+        "lRR": {
+          "mean_logodds": -2.6251080859700946,
+          "n": 137
+        },
+        "lRr": {
+          "mean_logodds": -1.7563251651851548,
+          "n": 34
+        },
+        "llL": {
+          "mean_logodds": 1.8922782405877179,
+          "n": 82
+        },
+        "llR": {
+          "mean_logodds": -2.425343754744648,
+          "n": 141
+        },
+        "lll": {
+          "mean_logodds": 0.9512104544856648,
+          "n": 205
+        },
+        "llr": {
+          "mean_logodds": -1.6678158898089943,
+          "n": 42
+        },
+        "lrR": {
+          "mean_logodds": -2.1425371961554176,
+          "n": 28
+        },
+        "lrl": {
+          "mean_logodds": 1.2355624294660823,
+          "n": 14
+        },
+        "lrr": {
+          "mean_logodds": -1.2741848138683152,
+          "n": 35
+        },
+        "rLL": {
+          "mean_logodds": 2.5319191435269692,
+          "n": 104
+        },
+        "rLl": {
+          "mean_logodds": 1.726647933538632,
+          "n": 41
+        },
+        "rRL": {
+          "mean_logodds": 1.5399018475588062,
+          "n": 18
+        },
+        "rRR": {
+          "mean_logodds": -2.3704484254339473,
+          "n": 143
+        },
+        "rRl": {
+          "mean_logodds": 0.573219887986389,
+          "n": 23
+        },
+        "rRr": {
+          "mean_logodds": -1.51927707952903,
+          "n": 96
+        },
+        "rlL": {
+          "mean_logodds": 2.0673987843952926,
+          "n": 40
+        },
+        "rlR": {
+          "mean_logodds": -2.3578266641278858,
+          "n": 11
+        },
+        "rll": {
+          "mean_logodds": 1.158857256729959,
+          "n": 50
+        },
+        "rlr": {
+          "mean_logodds": -1.3377774388429537,
+          "n": 12
+        },
+        "rrL": {
+          "mean_logodds": 2.4070883858170062,
+          "n": 106
+        },
+        "rrR": {
+          "mean_logodds": -1.893913390227647,
+          "n": 59
+        },
+        "rrl": {
+          "mean_logodds": 1.5180428416955094,
+          "n": 39
+        },
+        "rrr": {
+          "mean_logodds": -1.0191143049651676,
+          "n": 111
+        }
+      },
+      "Knuckles": {
+        "LLL": {
+          "mean_logodds": 1.9912373136880337,
+          "n": 1322
+        },
+        "LLR": {
+          "mean_logodds": -0.83699550620449,
+          "n": 46
+        },
+        "LLl": {
+          "mean_logodds": 1.1837206535493172,
+          "n": 502
+        },
+        "LLr": {
+          "mean_logodds": 0.010611885458297781,
+          "n": 99
+        },
+        "LRR": {
+          "mean_logodds": -1.243814213272845,
+          "n": 50
+        },
+        "LRr": {
+          "mean_logodds": -0.32131863989635523,
+          "n": 59
+        },
+        "LlL": {
+          "mean_logodds": 1.7554948444337453,
+          "n": 362
+        },
+        "LlR": {
+          "mean_logodds": -1.716778532752849,
+          "n": 101
+        },
+        "Lll": {
+          "mean_logodds": 0.8257202956007695,
+          "n": 253
+        },
+        "Llr": {
+          "mean_logodds": -0.8495255868072666,
+          "n": 96
+        },
+        "LrL": {
+          "mean_logodds": 2.1795380786634846,
+          "n": 60
+        },
+        "LrR": {
+          "mean_logodds": -0.8681706165984096,
+          "n": 39
+        },
+        "Lrr": {
+          "mean_logodds": -0.08153914903153332,
+          "n": 100
+        },
+        "RLL": {
+          "mean_logodds": 1.2714830756802813,
+          "n": 43
+        },
+        "RLl": {
+          "mean_logodds": 0.36444892621825614,
+          "n": 39
+        },
+        "RRL": {
+          "mean_logodds": 0.8444261792592842,
+          "n": 21
+        },
+        "RRR": {
+          "mean_logodds": -1.9916167436380114,
+          "n": 1453
+        },
+        "RRl": {
+          "mean_logodds": 0.013588082156724603,
+          "n": 87
+        },
+        "RRr": {
+          "mean_logodds": -1.155845515786137,
+          "n": 626
+        },
+        "RlL": {
+          "mean_logodds": 0.8695308645577039,
+          "n": 43
+        },
+        "RlR": {
+          "mean_logodds": -2.1793596937722257,
+          "n": 58
+        },
+        "Rll": {
+          "mean_logodds": 0.0679095260682467,
+          "n": 93
+        },
+        "RrL": {
+          "mean_logodds": 1.739030629892363,
+          "n": 109
+        },
+        "RrR": {
+          "mean_logodds": -1.7060948173185568,
+          "n": 442
+        },
+        "Rrl": {
+          "mean_logodds": 0.861884730103949,
+          "n": 148
+        },
+        "Rrr": {
+          "mean_logodds": -0.8223649109521245,
+          "n": 305
+        },
+        "lLL": {
+          "mean_logodds": 1.9038975934503641,
+          "n": 313
+        },
+        "lLR": {
+          "mean_logodds": -1.1662686784222742,
+          "n": 47
+        },
+        "lLl": {
+          "mean_logodds": 0.9638937055254287,
+          "n": 150
+        },
+        "lLr": {
+          "mean_logodds": -0.2607848268325177,
+          "n": 63
+        },
+        "lRR": {
+          "mean_logodds": -2.139227671525575,
+          "n": 291
+        },
+        "lRl": {
+          "mean_logodds": 0.11971025808839031,
+          "n": 58
+        },
+        "lRr": {
+          "mean_logodds": -1.2581777398499168,
+          "n": 111
+        },
+        "llL": {
+          "mean_logodds": 1.5631939163370936,
+          "n": 93
+        },
+        "llR": {
+          "mean_logodds": -2.0505859425125283,
+          "n": 255
+        },
+        "lll": {
+          "mean_logodds": 0.627599791745705,
+          "n": 229
+        },
+        "llr": {
+          "mean_logodds": -1.1931929634338208,
+          "n": 117
+        },
+        "lrL": {
+          "mean_logodds": 1.8880715008102196,
+          "n": 72
+        },
+        "lrR": {
+          "mean_logodds": -1.8336601807801056,
+          "n": 74
+        },
+        "lrl": {
+          "mean_logodds": 0.9688132207229582,
+          "n": 33
+        },
+        "lrr": {
+          "mean_logodds": -0.9445824796737484,
+          "n": 106
+        },
+        "rLL": {
+          "mean_logodds": 2.1336457159842483,
+          "n": 294
+        },
+        "rLl": {
+          "mean_logodds": 1.253607548940273,
+          "n": 122
+        },
+        "rLr": {
+          "mean_logodds": -0.09382618494413285,
+          "n": 58
+        },
+        "rRL": {
+          "mean_logodds": 1.1769147333203018,
+          "n": 39
+        },
+        "rRR": {
+          "mean_logodds": -1.867209228905531,
+          "n": 384
+        },
+        "rRl": {
+          "mean_logodds": 0.2914607571268689,
+          "n": 58
+        },
+        "rRr": {
+          "mean_logodds": -0.9579761390720528,
+          "n": 205
+        },
+        "rlL": {
+          "mean_logodds": 1.8346765395917637,
+          "n": 77
+        },
+        "rlR": {
+          "mean_logodds": -1.9034732893128057,
+          "n": 75
+        },
+        "rll": {
+          "mean_logodds": 0.8955281021938057,
+          "n": 122
+        },
+        "rlr": {
+          "mean_logodds": -0.9824889562383253,
+          "n": 54
+        },
+        "rrL": {
+          "mean_logodds": 2.045870965128229,
+          "n": 261
+        },
+        "rrR": {
+          "mean_logodds": -1.509302059261279,
+          "n": 131
+        },
+        "rrl": {
+          "mean_logodds": 1.180750489857419,
+          "n": 117
+        },
+        "rrr": {
+          "mean_logodds": -0.6789203357434193,
+          "n": 284
+        }
+      },
+      "Sonic": {
+        "LLL": {
+          "mean_logodds": 2.006498401488129,
+          "n": 1207
+        },
+        "LLR": {
+          "mean_logodds": -1.3832730503484878,
+          "n": 14
+        },
+        "LLl": {
+          "mean_logodds": 1.328039461209617,
+          "n": 476
+        },
+        "LLr": {
+          "mean_logodds": -0.7075776095686787,
+          "n": 30
+        },
+        "LRR": {
+          "mean_logodds": -1.5624530773596705,
+          "n": 15
+        },
+        "LRr": {
+          "mean_logodds": -0.832884283576921,
+          "n": 25
+        },
+        "LlL": {
+          "mean_logodds": 1.8886718093917136,
+          "n": 399
+        },
+        "LlR": {
+          "mean_logodds": -2.082829055076495,
+          "n": 34
+        },
+        "Lll": {
+          "mean_logodds": 1.1853298132119927,
+          "n": 333
+        },
+        "Llr": {
+          "mean_logodds": -1.3899300721839625,
+          "n": 36
+        },
+        "LrL": {
+          "mean_logodds": 2.211793135239255,
+          "n": 26
+        },
+        "LrR": {
+          "mean_logodds": -1.4221289908860095,
+          "n": 18
+        },
+        "Lrr": {
+          "mean_logodds": -0.7195661899149377,
+          "n": 35
+        },
+        "RLL": {
+          "mean_logodds": 1.5198071525590053,
+          "n": 26
+        },
+        "RLl": {
+          "mean_logodds": 0.7948516150350795,
+          "n": 30
+        },
+        "RRL": {
+          "mean_logodds": 1.3675166085028376,
+          "n": 34
+        },
+        "RRR": {
+          "mean_logodds": -2.215296647013946,
+          "n": 537
+        },
+        "RRl": {
+          "mean_logodds": 0.6671948561964726,
+          "n": 87
+        },
+        "RRr": {
+          "mean_logodds": -1.5332874578959883,
+          "n": 234
+        },
+        "RlL": {
+          "mean_logodds": 1.3688772056616965,
+          "n": 36
+        },
+        "RlR": {
+          "mean_logodds": -2.2463985104061757,
+          "n": 18
+        },
+        "Rll": {
+          "mean_logodds": 0.6880759951147907,
+          "n": 87
+        },
+        "RrL": {
+          "mean_logodds": 2.065218619865155,
+          "n": 60
+        },
+        "RrR": {
+          "mean_logodds": -2.082607673596029,
+          "n": 156
+        },
+        "Rrl": {
+          "mean_logodds": 1.3517513168820774,
+          "n": 93
+        },
+        "Rrr": {
+          "mean_logodds": -1.3354528199659583,
+          "n": 97
+        },
+        "lLL": {
+          "mean_logodds": 1.960793860443149,
+          "n": 379
+        },
+        "lLR": {
+          "mean_logodds": -1.5426219472013327,
+          "n": 29
+        },
+        "lLl": {
+          "mean_logodds": 1.2332849362727198,
+          "n": 232
+        },
+        "lLr": {
+          "mean_logodds": -0.7961546159884467,
+          "n": 39
+        },
+        "lRR": {
+          "mean_logodds": -2.254339068592483,
+          "n": 202
+        },
+        "lRl": {
+          "mean_logodds": 0.7064912673106893,
+          "n": 19
+        },
+        "lRr": {
+          "mean_logodds": -1.566414312762146,
+          "n": 78
+        },
+        "llL": {
+          "mean_logodds": 1.7714513261387594,
+          "n": 188
+        },
+        "llR": {
+          "mean_logodds": -2.200281771556544,
+          "n": 232
+        },
+        "lll": {
+          "mean_logodds": 1.1362213375565733,
+          "n": 450
+        },
+        "llr": {
+          "mean_logodds": -1.510050504442172,
+          "n": 96
+        },
+        "lrL": {
+          "mean_logodds": 2.1175933956801445,
+          "n": 37
+        },
+        "lrR": {
+          "mean_logodds": -2.14073725818946,
+          "n": 43
+        },
+        "lrl": {
+          "mean_logodds": 1.4121181967427565,
+          "n": 38
+        },
+        "lrr": {
+          "mean_logodds": -1.411413045049573,
+          "n": 31
+        },
+        "rLL": {
+          "mean_logodds": 2.2202485887394805,
+          "n": 117
+        },
+        "rLl": {
+          "mean_logodds": 1.5139021378445352,
+          "n": 64
+        },
+        "rLr": {
+          "mean_logodds": -0.720101648681311,
+          "n": 16
+        },
+        "rRL": {
+          "mean_logodds": 1.4820663957563331,
+          "n": 20
+        },
+        "rRR": {
+          "mean_logodds": -2.1681722822929426,
+          "n": 137
+        },
+        "rRl": {
+          "mean_logodds": 0.7845387196870869,
+          "n": 32
+        },
+        "rRr": {
+          "mean_logodds": -1.3827426460597216,
+          "n": 67
+        },
+        "rlL": {
+          "mean_logodds": 2.0911105850201266,
+          "n": 56
+        },
+        "rlR": {
+          "mean_logodds": -2.155522407942826,
+          "n": 18
+        },
+        "rll": {
+          "mean_logodds": 1.3777283982755908,
+          "n": 96
+        },
+        "rlr": {
+          "mean_logodds": -1.4416788626836368,
+          "n": 12
+        },
+        "rrL": {
+          "mean_logodds": 2.1972589339228987,
+          "n": 80
+        },
+        "rrR": {
+          "mean_logodds": -1.9980746478161528,
+          "n": 38
+        },
+        "rrl": {
+          "mean_logodds": 1.4892320808039687,
+          "n": 42
+        },
+        "rrr": {
+          "mean_logodds": -1.053117634830792,
+          "n": 56
+        }
+      },
+      "Sunflower": {
+        "LLL": {
+          "mean_logodds": 2.0421216484390103,
+          "n": 1035
+        },
+        "LLR": {
+          "mean_logodds": -0.6863060798753332,
+          "n": 48
+        },
+        "LLl": {
+          "mean_logodds": 0.8548453280882945,
+          "n": 423
+        },
+        "LLr": {
+          "mean_logodds": 0.5145803933906414,
+          "n": 130
+        },
+        "LRR": {
+          "mean_logodds": -0.9052302660090117,
+          "n": 44
+        },
+        "LRr": {
+          "mean_logodds": 0.3489165976851948,
+          "n": 41
+        },
+        "LlL": {
+          "mean_logodds": 1.8956333007550101,
+          "n": 244
+        },
+        "LlR": {
+          "mean_logodds": -1.9079151604059323,
+          "n": 138
+        },
+        "Lll": {
+          "mean_logodds": 0.6127376652906369,
+          "n": 142
+        },
+        "Llr": {
+          "mean_logodds": -0.6805997869007869,
+          "n": 169
+        },
+        "LrL": {
+          "mean_logodds": 2.16251284479904,
+          "n": 51
+        },
+        "LrR": {
+          "mean_logodds": -0.7026027865739493,
+          "n": 42
+        },
+        "Lrr": {
+          "mean_logodds": 0.491333802365606,
+          "n": 90
+        },
+        "RLL": {
+          "mean_logodds": 0.9245110873110117,
+          "n": 43
+        },
+        "RLl": {
+          "mean_logodds": -0.31244077790048047,
+          "n": 30
+        },
+        "RRL": {
+          "mean_logodds": 0.6987626508154048,
+          "n": 35
+        },
+        "RRR": {
+          "mean_logodds": -1.9369506781955084,
+          "n": 1424
+        },
+        "RRl": {
+          "mean_logodds": -0.4980341196983629,
+          "n": 99
+        },
+        "RRr": {
+          "mean_logodds": -0.754033398509679,
+          "n": 570
+        },
+        "RlL": {
+          "mean_logodds": 0.7227981128664153,
+          "n": 28
+        },
+        "RlR": {
+          "mean_logodds": -2.1323034860948216,
+          "n": 70
+        },
+        "Rll": {
+          "mean_logodds": -0.47792051349701287,
+          "n": 56
+        },
+        "RrL": {
+          "mean_logodds": 1.9202260972123217,
+          "n": 108
+        },
+        "RrR": {
+          "mean_logodds": -1.7852498029407577,
+          "n": 376
+        },
+        "Rrl": {
+          "mean_logodds": 0.6928405841072911,
+          "n": 152
+        },
+        "Rrr": {
+          "mean_logodds": -0.5407762012864372,
+          "n": 294
+        },
+        "lLL": {
+          "mean_logodds": 2.0362202300737344,
+          "n": 217
+        },
+        "lLR": {
+          "mean_logodds": -0.8750596635859376,
+          "n": 25
+        },
+        "lLl": {
+          "mean_logodds": 0.6282533973810301,
+          "n": 115
+        },
+        "lLr": {
+          "mean_logodds": 0.3643713170187094,
+          "n": 40
+        },
+        "lRR": {
+          "mean_logodds": -2.1181847249048724,
+          "n": 325
+        },
+        "lRl": {
+          "mean_logodds": -0.436066576344329,
+          "n": 26
+        },
+        "lRr": {
+          "mean_logodds": -0.9052811787172558,
+          "n": 130
+        },
+        "llL": {
+          "mean_logodds": 1.7318675802248216,
+          "n": 40
+        },
+        "llR": {
+          "mean_logodds": -2.0678436627764065,
+          "n": 184
+        },
+        "lll": {
+          "mean_logodds": 0.41578322503294074,
+          "n": 118
+        },
+        "llr": {
+          "mean_logodds": -0.859023720000375,
+          "n": 93
+        },
+        "lrL": {
+          "mean_logodds": 2.0160359378409343,
+          "n": 76
+        },
+        "lrR": {
+          "mean_logodds": -1.9499449392791477,
+          "n": 77
+        },
+        "lrl": {
+          "mean_logodds": 0.7943493015965085,
+          "n": 63
+        },
+        "lrr": {
+          "mean_logodds": -0.7257700557976251,
+          "n": 124
+        },
+        "rLL": {
+          "mean_logodds": 2.143247712933532,
+          "n": 345
+        },
+        "rLl": {
+          "mean_logodds": 0.9280507687060745,
+          "n": 126
+        },
+        "rLr": {
+          "mean_logodds": 0.4399059303518991,
+          "n": 33
+        },
+        "rRL": {
+          "mean_logodds": 0.8668460814364515,
+          "n": 40
+        },
+        "rRR": {
+          "mean_logodds": -1.874075803505575,
+          "n": 328
+        },
+        "rRl": {
+          "mean_logodds": -0.3483254167892534,
+          "n": 40
+        },
+        "rRr": {
+          "mean_logodds": -0.5865294507951713,
+          "n": 188
+        },
+        "rlL": {
+          "mean_logodds": 1.9733274291921108,
+          "n": 87
+        },
+        "rlR": {
+          "mean_logodds": -1.9955194006602246,
+          "n": 96
+        },
+        "rll": {
+          "mean_logodds": 0.7408957543543053,
+          "n": 118
+        },
+        "rlr": {
+          "mean_logodds": -0.7870996189138355,
+          "n": 61
+        },
+        "rrL": {
+          "mean_logodds": 2.070380517107312,
+          "n": 281
+        },
+        "rrR": {
+          "mean_logodds": -1.6322199966463913,
+          "n": 100
+        },
+        "rrl": {
+          "mean_logodds": 0.8731658684834919,
+          "n": 120
+        },
+        "rrr": {
+          "mean_logodds": -0.435896517084266,
+          "n": 228
+        }
+      },
+      "Zazu": {
+        "LLL": {
+          "mean_logodds": 2.1381729596147765,
+          "n": 241
+        },
+        "LLR": {
+          "mean_logodds": -1.2913809533301712,
+          "n": 21
+        },
+        "LLl": {
+          "mean_logodds": 1.6061873308033157,
+          "n": 83
+        },
+        "LLr": {
+          "mean_logodds": -0.7800051795664117,
+          "n": 49
+        },
+        "LRR": {
+          "mean_logodds": -1.580421477237517,
+          "n": 18
+        },
+        "LRr": {
+          "mean_logodds": -0.9663080393697818,
+          "n": 24
+        },
+        "LlL": {
+          "mean_logodds": 1.9155005984226157,
+          "n": 73
+        },
+        "LlR": {
+          "mean_logodds": -1.953788072283558,
+          "n": 22
+        },
+        "Lll": {
+          "mean_logodds": 1.3315014340613887,
+          "n": 58
+        },
+        "Llr": {
+          "mean_logodds": -1.2829383818328002,
+          "n": 17
+        },
+        "LrL": {
+          "mean_logodds": 2.1585503363034406,
+          "n": 12
+        },
+        "LrR": {
+          "mean_logodds": -1.323520180878567,
+          "n": 21
+        },
+        "Lrr": {
+          "mean_logodds": -0.7853060408787877,
+          "n": 46
+        },
+        "RLL": {
+          "mean_logodds": 1.6032840010563991,
+          "n": 12
+        },
+        "RLl": {
+          "mean_logodds": 0.9942098685227894,
+          "n": 14
+        },
+        "RRL": {
+          "mean_logodds": 1.348490355273269,
+          "n": 10
+        },
+        "RRR": {
+          "mean_logodds": -1.9695229901394384,
+          "n": 528
+        },
+        "RRl": {
+          "mean_logodds": 0.8247282744479562,
+          "n": 36
+        },
+        "RRr": {
+          "mean_logodds": -1.4577577543361422,
+          "n": 203
+        },
+        "RlL": {
+          "mean_logodds": 1.3402292709954389,
+          "n": 15
+        },
+        "Rll": {
+          "mean_logodds": 0.8122035671639029,
+          "n": 26
+        },
+        "RrL": {
+          "mean_logodds": 1.9393747416337666,
+          "n": 19
+        },
+        "RrR": {
+          "mean_logodds": -1.8146724753440067,
+          "n": 191
+        },
+        "Rrl": {
+          "mean_logodds": 1.361950024295857,
+          "n": 22
+        },
+        "Rrr": {
+          "mean_logodds": -1.2133382679777123,
+          "n": 143
+        },
+        "lLL": {
+          "mean_logodds": 2.0621021281256104,
+          "n": 58
+        },
+        "lLR": {
+          "mean_logodds": -1.5924299234844659,
+          "n": 17
+        },
+        "lLl": {
+          "mean_logodds": 1.3065626810889521,
+          "n": 45
+        },
+        "lLr": {
+          "mean_logodds": -0.9359195682784746,
+          "n": 19
+        },
+        "lRR": {
+          "mean_logodds": -2.1335504511685643,
+          "n": 69
+        },
+        "lRr": {
+          "mean_logodds": -1.5773145014517373,
+          "n": 23
+        },
+        "llL": {
+          "mean_logodds": 1.744792829517179,
+          "n": 31
+        },
+        "llR": {
+          "mean_logodds": -2.1061663032955984,
+          "n": 51
+        },
+        "lll": {
+          "mean_logodds": 1.177052838571765,
+          "n": 47
+        },
+        "llr": {
+          "mean_logodds": -1.5123509666324704,
+          "n": 23
+        },
+        "lrR": {
+          "mean_logodds": -1.9414264470104685,
+          "n": 19
+        },
+        "lrr": {
+          "mean_logodds": -1.3959078057863736,
+          "n": 23
+        },
+        "rLL": {
+          "mean_logodds": 2.1677354834351754,
+          "n": 84
+        },
+        "rLl": {
+          "mean_logodds": 1.6368606693603966,
+          "n": 29
+        },
+        "rRL": {
+          "mean_logodds": 1.59670136228055,
+          "n": 19
+        },
+        "rRR": {
+          "mean_logodds": -1.9123580919717085,
+          "n": 160
+        },
+        "rRl": {
+          "mean_logodds": 1.0162325850691463,
+          "n": 10
+        },
+        "rRr": {
+          "mean_logodds": -1.3124968452458332,
+          "n": 123
+        },
+        "rlL": {
+          "mean_logodds": 1.9820710963729227,
+          "n": 19
+        },
+        "rlR": {
+          "mean_logodds": -1.88805727235942,
+          "n": 14
+        },
+        "rll": {
+          "mean_logodds": 1.36653904550964,
+          "n": 23
+        },
+        "rrL": {
+          "mean_logodds": 2.116862244553296,
+          "n": 89
+        },
+        "rrR": {
+          "mean_logodds": -1.6439020932581125,
+          "n": 80
+        },
+        "rrl": {
+          "mean_logodds": 1.58401384722385,
+          "n": 39
+        },
+        "rrr": {
+          "mean_logodds": -1.1898548725861358,
+          "n": 191
+        }
       }
     }
   },
   "panel_e_psychometric": {
     "per_animal": {
       "Fiona": {
-        "bias": -0.17472948219656392,
-        "sensitivity": 0.9767432696370013,
+        "bias": -0.17048897081661857,
+        "sensitivity": 0.9742506521523087,
         "n_bins": 17
       },
       "Knuckles": {
-        "bias": 0.09387010123361728,
-        "sensitivity": 0.9790308280380003,
+        "bias": 0.08862169875964888,
+        "sensitivity": 0.9803320330751903,
         "n_bins": 15
       },
       "Sonic": {
@@ -360,36 +1886,36 @@
         "n_bins": 13
       },
       "Sunflower": {
-        "bias": 0.37460715437533365,
-        "sensitivity": 1.022423656536879,
+        "bias": 0.3756567122274974,
+        "sensitivity": 1.0132633232099268,
         "n_bins": 12
       },
       "Zazu": {
-        "bias": 0.5371431392405174,
-        "sensitivity": 0.9671218288831899,
-        "n_bins": 11
+        "bias": 0.5345726918749732,
+        "sensitivity": 0.9491488604404387,
+        "n_bins": 13
       }
     },
-    "mean_abs_bias": 0.3343445987783727,
-    "sem_abs_bias": 0.08680761668599811,
-    "mean_sensitivity": 0.9619438951850834,
-    "sem_sensitivity": 0.026182465205191623,
+    "mean_abs_bias": 0.33214263810491385,
+    "sem_abs_bias": 0.0876527531579903,
+    "mean_sensitivity": 0.956278952341642,
+    "sem_sensitivity": 0.025140953638747972,
     "n_animals": 5
   },
   "panel_f_switch_curve": {
     "per_animal": {
       "Fiona": {
-        "peak_center": -0.25312002416915186,
-        "width": 1.363574064311817,
-        "amplitude": 0.3748442856204777,
-        "baseline": 7.573585749801124e-16,
+        "peak_center": -0.24739299163944778,
+        "width": 1.3690955137410317,
+        "amplitude": 0.3749127823757936,
+        "baseline": 8.107884709329244e-20,
         "n_bins": 17
       },
       "Knuckles": {
-        "peak_center": 0.09230641589366473,
-        "width": 1.0673507323876614,
-        "amplitude": 0.3797072812547068,
-        "baseline": 0.04596245488837165,
+        "peak_center": 0.08960670226968034,
+        "width": 1.0944694158338895,
+        "amplitude": 0.376123699800614,
+        "baseline": 0.04217177908606913,
         "n_bins": 15
       },
       "Sonic": {
@@ -400,22 +1926,22 @@
         "n_bins": 12
       },
       "Sunflower": {
-        "peak_center": 0.1385282868581978,
-        "width": 0.8794009353379986,
-        "amplitude": 0.5044839932717065,
-        "baseline": 0.032270947101056296,
-        "n_bins": 11
+        "peak_center": 0.027537011376982844,
+        "width": 0.5703375380896862,
+        "amplitude": 0.6511985943095819,
+        "baseline": 0.0966584710408542,
+        "n_bins": 12
       },
       "Zazu": {
-        "peak_center": 0.40087033506152203,
-        "width": 1.2730723496962995,
-        "amplitude": 0.4166787712492747,
-        "baseline": 8.519839386391319e-14,
-        "n_bins": 10
+        "peak_center": 0.42585124908847266,
+        "width": 1.2336706746908683,
+        "amplitude": 0.38026226723919393,
+        "baseline": 0.030519433234642478,
+        "n_bins": 12
       }
     },
-    "mean_peak_center": -0.050732139996836366,
-    "sem_peak_center": 0.17879362755715603,
+    "mean_peak_center": -0.0673287485065453,
+    "sem_peak_center": 0.177258154576026,
     "n_animals": 5
   }
 }

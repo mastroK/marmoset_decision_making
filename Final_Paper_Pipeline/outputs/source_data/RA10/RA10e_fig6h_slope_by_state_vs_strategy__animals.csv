@@ -1,0 +1,22 @@
+# dots: per animal and previous-window K-means state, logistic slope of choosing right on Q_right - Q_left (intercept included, Q ties excluded); bar = mean, error bar = SEM across animals
+Animal_Name,state,slope,se,n_trials,mean_abs_qdiff
+Fiona,Exploitation,3.195157,0.113835,2599,0.567617
+Fiona,Exploration,1.307767,0.125201,969,0.50178
+Fiona,Left Bias,2.069259,0.167759,945,0.419485
+Fiona,Right Bias,2.177326,0.198687,668,0.425708
+Knuckles,Exploitation,2.543562,0.069016,4849,0.574251
+Knuckles,Exploration,1.201119,0.062177,3283,0.540324
+Knuckles,Left Bias,1.564254,0.121556,1265,0.467241
+Knuckles,Right Bias,1.596128,0.111282,1584,0.447673
+Sonic,Exploitation,2.327345,0.085079,3239,0.591398
+Sonic,Exploration,1.050435,0.084141,1623,0.581212
+Sonic,Left Bias,1.533304,0.103579,1746,0.474012
+Sonic,Right Bias,1.087435,0.148777,521,0.527081
+Sunflower,Exploitation,2.101696,0.062462,4044,0.660014
+Sunflower,Exploration,1.65742,0.06135,3465,0.597612
+Sunflower,Left Bias,1.720859,0.144836,847,0.47393
+Sunflower,Right Bias,1.937143,0.117399,1460,0.468689
+Zazu,Exploitation,1.743588,0.110071,1428,0.566355
+Zazu,Exploration,1.167889,0.126147,751,0.582172
+Zazu,Left Bias,1.286465,0.227615,310,0.472658
+Zazu,Right Bias,1.589793,0.176022,771,0.434007

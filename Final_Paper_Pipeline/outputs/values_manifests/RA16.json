@@ -1,0 +1,1297 @@
+{
+ "_stage": "RA16: Q-learning learning rate by schedule, animals vs refits of their frozen history strategy (decision B3)",
+ "config": {
+  "schedules": [
+   "100-0",
+   "90-10",
+   "80-20"
+  ],
+  "fit_at": [
+   "80-20",
+   "100-0"
+  ],
+  "n_sims": 30,
+  "refit_n_starts": 20,
+  "fit_seed": 42,
+  "seed": 42,
+  "alpha_bound_tol": 0.001,
+  "pt2026_phases": [
+   "baseline",
+   "switch",
+   "return"
+  ]
+ },
+ "check_100_0_strategies_vs_Fig9": 2.7200464103316335e-14,
+ "animal_parameters_S7": {
+  "alpha": {
+   "Fiona": {
+    "100-0": 0.9999,
+    "90-10": 0.7223170951797012,
+    "80-20": 0.7267796667357922
+   },
+   "Knuckles": {
+    "100-0": 0.9999,
+    "90-10": 0.8212240913645319,
+    "80-20": 0.6635018366382348
+   },
+   "Sonic": {
+    "100-0": 0.9999,
+    "90-10": 0.9540795445682231,
+    "80-20": 0.8174694151983547
+   },
+   "Sunflower": {
+    "100-0": 0.9999,
+    "90-10": 0.9999,
+    "80-20": 0.9230782345385584
+   },
+   "Zazu": {
+    "100-0": 0.9999,
+    "90-10": 0.8704055380496659,
+    "80-20": 0.8004218918495115
+   }
+  },
+  "beta": {
+   "Fiona": {
+    "100-0": 0.9179740331782268,
+    "90-10": 1.1254183590446953,
+    "80-20": 1.0361413598193858
+   },
+   "Knuckles": {
+    "100-0": 1.138032609039623,
+    "90-10": 1.0167625600787764,
+    "80-20": 1.0363308230766575
+   },
+   "Sonic": {
+    "100-0": 1.0817552052845802,
+    "90-10": 1.0317732228566443,
+    "80-20": 0.8937969904771981
+   },
+   "Sunflower": {
+    "100-0": 1.2536292200703307,
+    "90-10": 1.7432135591758617,
+    "80-20": 1.4330033527682267
+   },
+   "Zazu": {
+    "100-0": 1.186775306813797,
+    "90-10": 0.9415208278515248,
+    "80-20": 1.289360996684315
+   }
+  },
+  "kappa": {
+   "Fiona": {
+    "100-0": 1.4722240481042115,
+    "90-10": 1.5687955422639548,
+    "80-20": 1.4772976510644513
+   },
+   "Knuckles": {
+    "100-0": 1.1925768404996933,
+    "90-10": 1.102517012656457,
+    "80-20": 0.9636446190254906
+   },
+   "Sonic": {
+    "100-0": 1.401254038419771,
+    "90-10": 1.3914598083265102,
+    "80-20": 1.520281181231744
+   },
+   "Sunflower": {
+    "100-0": 1.288167240032508,
+    "90-10": 0.9154687965231371,
+    "80-20": 0.8832520554000598
+   },
+   "Zazu": {
+    "100-0": 1.576650512744125,
+    "90-10": 1.6238764451042278,
+    "80-20": 1.3997284821028466
+   }
+  }
+ },
+ "by_fit": {
+  "80-20": {
+   "refit_alpha_mean_by_schedule": {
+    "100-0": 0.9631101034618371,
+    "90-10": 0.8291221518155606,
+    "80-20": 0.7658003036369804
+   },
+   "refit_alpha_sem_by_schedule": {
+    "100-0": 0.013135272447441601,
+    "90-10": 0.030191310320209476,
+    "80-20": 0.03173252511683606
+   },
+   "animal_alpha_mean_by_schedule": {
+    "100-0": 0.9999,
+    "90-10": 0.8735852538324245,
+    "80-20": 0.7862502089920904
+   },
+   "frac_refits_alpha_at_bound_by_schedule": {
+    "100-0": 0.4666666666666667,
+    "90-10": 0.013333333333333332,
+    "80-20": 0.0
+   },
+   "per_animal_refit_alpha": {
+    "Fiona": {
+     "100-0": 0.9686287132898437,
+     "90-10": 0.8009022772697051,
+     "80-20": 0.736745851481103
+    },
+    "Knuckles": {
+     "100-0": 0.9205171447567486,
+     "90-10": 0.756335547727564,
+     "80-20": 0.6944028286657528
+    },
+    "Sonic": {
+     "100-0": 0.9520149919611025,
+     "90-10": 0.8304507434484407,
+     "80-20": 0.757481903927246
+    },
+    "Sunflower": {
+     "100-0": 0.9999,
+     "90-10": 0.9388211303509549,
+     "80-20": 0.8842659422785133
+    },
+    "Zazu": {
+     "100-0": 0.9744896673014911,
+     "90-10": 0.8191010602811377,
+     "80-20": 0.7561049918322873
+    }
+   },
+   "steps": {
+    "90-10_minus_80-20": {
+     "animal_change_mean": 0.0873350448403341,
+     "refit_change_mean": 0.06332184817858,
+     "refit_change_vs_0_p": 2.74162354263003e-05,
+     "animal_minus_refit_change_mean": 0.0240131966617541,
+     "animal_vs_refit_change_paired_p": 0.438317064263469,
+     "n": 5
+    },
+    "100-0_minus_80-20": {
+     "animal_change_mean": 0.21364979100790968,
+     "refit_change_mean": 0.1973097998248567,
+     "refit_change_vs_0_p": 0.0007671067420060779,
+     "animal_minus_refit_change_mean": 0.01633999118305298,
+     "animal_vs_refit_change_paired_p": 0.5771907109217563,
+     "n": 5
+    },
+    "100-0_minus_90-10": {
+     "animal_change_mean": 0.1263147461675756,
+     "refit_change_mean": 0.1339879516462767,
+     "refit_change_vs_0_p": 0.0025696622161261373,
+     "animal_minus_refit_change_mean": -0.007673205478701118,
+     "animal_vs_refit_change_paired_p": 0.8288562255703839,
+     "n": 5
+    }
+   }
+  },
+  "100-0": {
+   "refit_alpha_mean_by_schedule": {
+    "100-0": 0.9937706251243122,
+    "90-10": 0.9006137389395945,
+    "80-20": 0.8423802575465164
+   },
+   "refit_alpha_sem_by_schedule": {
+    "100-0": 0.003766921537540337,
+    "90-10": 0.03671308023799753,
+    "80-20": 0.04990375245949544
+   },
+   "animal_alpha_mean_by_schedule": {
+    "100-0": 0.9999,
+    "90-10": 0.8735852538324245,
+    "80-20": 0.7862502089920904
+   },
+   "frac_refits_alpha_at_bound_by_schedule": {
+    "100-0": 0.8533333333333333,
+    "90-10": 0.24,
+    "80-20": 0.2
+   },
+   "per_animal_refit_alpha": {
+    "Fiona": {
+     "100-0": 0.987932460072146,
+     "90-10": 0.8065306383589471,
+     "80-20": 0.7166055338829437
+    },
+    "Knuckles": {
+     "100-0": 0.9993341392334257,
+     "90-10": 0.9105549399024149,
+     "80-20": 0.8340355306890637
+    },
+    "Sonic": {
+     "100-0": 0.9999,
+     "90-10": 0.9564218013650257,
+     "80-20": 0.8971350531494602
+    },
+    "Sunflower": {
+     "100-0": 0.9999,
+     "90-10": 0.9999,
+     "80-20": 0.9999
+    },
+    "Zazu": {
+     "100-0": 0.9817865263159896,
+     "90-10": 0.829661315071585,
+     "80-20": 0.764225170011114
+    }
+   },
+   "steps": {
+    "90-10_minus_80-20": {
+     "animal_change_mean": 0.0873350448403341,
+     "refit_change_mean": 0.05823348139307825,
+     "refit_change_vs_0_p": 0.019677799307651893,
+     "animal_minus_refit_change_mean": 0.02910156344725585,
+     "animal_vs_refit_change_paired_p": 0.4407333357022262,
+     "n": 5
+    },
+    "100-0_minus_80-20": {
+     "animal_change_mean": 0.21364979100790968,
+     "refit_change_mean": 0.15139036757779595,
+     "refit_change_vs_0_p": 0.0323150053566773,
+     "animal_minus_refit_change_mean": 0.062259423430113724,
+     "animal_vs_refit_change_paired_p": 0.1368178453178872,
+     "n": 5
+    },
+    "100-0_minus_90-10": {
+     "animal_change_mean": 0.1263147461675756,
+     "refit_change_mean": 0.09315688618471771,
+     "refit_change_vs_0_p": 0.04972963340958292,
+     "animal_minus_refit_change_mean": 0.033157859982857876,
+     "animal_vs_refit_change_paired_p": 0.25302846574515686,
+     "n": 5
+    }
+   }
+  }
+ },
+ "per_animal_summary": [
+  {
+   "fit_at": "100-0",
+   "schedule": "100-0",
+   "Animal_Name": "Fiona",
+   "alpha_mean": 0.987932460072146,
+   "alpha_lo": 0.9279321934632244,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 0.7,
+   "beta_mean": 0.9663728362590172,
+   "kappa_mean": 1.4720984279374716,
+   "sim_reward_rate": 0.7538165842943437
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "100-0",
+   "Animal_Name": "Knuckles",
+   "alpha_mean": 0.9993341392334257,
+   "alpha_lo": 0.9952316486757625,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 0.9666666666666667,
+   "beta_mean": 1.1548024554675071,
+   "kappa_mean": 1.1834030422060884,
+   "sim_reward_rate": 0.7823547494620351
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "100-0",
+   "Animal_Name": "Sonic",
+   "alpha_mean": 0.9999,
+   "alpha_lo": 0.9999,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 1.0,
+   "beta_mean": 1.1250164722586524,
+   "kappa_mean": 1.398715771810554,
+   "sim_reward_rate": 0.7984000731395136
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "100-0",
+   "Animal_Name": "Sunflower",
+   "alpha_mean": 0.9999,
+   "alpha_lo": 0.9999,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 1.0,
+   "beta_mean": 1.2959837843881106,
+   "kappa_mean": 1.2769304207679464,
+   "sim_reward_rate": 0.8165823346648913
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "100-0",
+   "Animal_Name": "Zazu",
+   "alpha_mean": 0.9817865263159896,
+   "alpha_lo": 0.9040857896139123,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 0.6,
+   "beta_mean": 1.2637150695545791,
+   "kappa_mean": 1.5556643003544268,
+   "sim_reward_rate": 0.7819044879171462
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "80-20",
+   "Animal_Name": "Fiona",
+   "alpha_mean": 0.7166055338829437,
+   "alpha_lo": 0.6652065436820126,
+   "alpha_hi": 0.7680522767339654,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 0.9545676020305401,
+   "kappa_mean": 1.3905841934966694,
+   "sim_reward_rate": 0.5878614689072763
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "80-20",
+   "Animal_Name": "Knuckles",
+   "alpha_mean": 0.8340355306890637,
+   "alpha_lo": 0.8054713659772614,
+   "alpha_hi": 0.8686466049182117,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.1772156838400931,
+   "kappa_mean": 1.0284742592768326,
+   "sim_reward_rate": 0.6023706646800762
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "80-20",
+   "Animal_Name": "Sonic",
+   "alpha_mean": 0.8971350531494602,
+   "alpha_lo": 0.845397117981387,
+   "alpha_hi": 0.940278548133593,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.1958268011256215,
+   "kappa_mean": 1.1240930517027086,
+   "sim_reward_rate": 0.602145052645347
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "80-20",
+   "Animal_Name": "Sunflower",
+   "alpha_mean": 0.9999,
+   "alpha_lo": 0.9999,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 1.0,
+   "beta_mean": 1.5019021184776473,
+   "kappa_mean": 0.8066622938491321,
+   "sim_reward_rate": 0.6107728490233227
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "80-20",
+   "Animal_Name": "Zazu",
+   "alpha_mean": 0.764225170011114,
+   "alpha_lo": 0.6860753168945697,
+   "alpha_hi": 0.8352090299493103,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.244563381938251,
+   "kappa_mean": 1.4520311754773552,
+   "sim_reward_rate": 0.606417961220093
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "90-10",
+   "Animal_Name": "Fiona",
+   "alpha_mean": 0.8065306383589471,
+   "alpha_lo": 0.7623454796832593,
+   "alpha_hi": 0.8593427868087931,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 0.930866684347816,
+   "kappa_mean": 1.426176189564553,
+   "sim_reward_rate": 0.6552407392286547
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "90-10",
+   "Animal_Name": "Knuckles",
+   "alpha_mean": 0.9105549399024149,
+   "alpha_lo": 0.8584634344671895,
+   "alpha_hi": 0.964506919384938,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.1390719598888561,
+   "kappa_mean": 1.093126190355921,
+   "sim_reward_rate": 0.6782903663500678
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "90-10",
+   "Animal_Name": "Sonic",
+   "alpha_mean": 0.9564218013650257,
+   "alpha_lo": 0.8531657426146398,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 0.2,
+   "beta_mean": 1.1701384818288134,
+   "kappa_mean": 1.2268421909515135,
+   "sim_reward_rate": 0.6852023002669952
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "90-10",
+   "Animal_Name": "Sunflower",
+   "alpha_mean": 0.9999,
+   "alpha_lo": 0.9999,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 1.0,
+   "beta_mean": 1.4381634946705855,
+   "kappa_mean": 0.9662507304909251,
+   "sim_reward_rate": 0.6989182021217196
+  },
+  {
+   "fit_at": "100-0",
+   "schedule": "90-10",
+   "Animal_Name": "Zazu",
+   "alpha_mean": 0.829661315071585,
+   "alpha_lo": 0.7449746525158829,
+   "alpha_hi": 0.8874105751024204,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.2567703943821285,
+   "kappa_mean": 1.496955541323613,
+   "sim_reward_rate": 0.6834725792630677
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "100-0",
+   "Animal_Name": "Fiona",
+   "alpha_mean": 0.9686287132898437,
+   "alpha_lo": 0.8963295804338461,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 0.4,
+   "beta_mean": 1.2108952991496904,
+   "kappa_mean": 1.5377043260411405,
+   "sim_reward_rate": 0.786381109280615
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "100-0",
+   "Animal_Name": "Knuckles",
+   "alpha_mean": 0.9205171447567486,
+   "alpha_lo": 0.8253566085554556,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 0.1,
+   "beta_mean": 1.1451502157513587,
+   "kappa_mean": 0.9609295585553521,
+   "sim_reward_rate": 0.751270621989958
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "100-0",
+   "Animal_Name": "Sonic",
+   "alpha_mean": 0.9520149919611025,
+   "alpha_lo": 0.8204973682125596,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 0.4666666666666667,
+   "beta_mean": 1.0939526904641157,
+   "kappa_mean": 1.5937407151487168,
+   "sim_reward_rate": 0.7685591515816419
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "100-0",
+   "Animal_Name": "Sunflower",
+   "alpha_mean": 0.9999,
+   "alpha_lo": 0.9999,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 1.0,
+   "beta_mean": 1.420397729408982,
+   "kappa_mean": 1.148751861806175,
+   "sim_reward_rate": 0.8124367509986684
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "100-0",
+   "Animal_Name": "Zazu",
+   "alpha_mean": 0.9744896673014911,
+   "alpha_lo": 0.9072146257148956,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 0.36666666666666664,
+   "beta_mean": 1.4334040452623216,
+   "kappa_mean": 1.4622260267608242,
+   "sim_reward_rate": 0.7960922516302262
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "80-20",
+   "Animal_Name": "Fiona",
+   "alpha_mean": 0.736745851481103,
+   "alpha_lo": 0.6799776931189391,
+   "alpha_hi": 0.8059073979193986,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.1637654136668885,
+   "kappa_mean": 1.436507385539452,
+   "sim_reward_rate": 0.5976939918678382
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "80-20",
+   "Animal_Name": "Knuckles",
+   "alpha_mean": 0.6944028286657528,
+   "alpha_lo": 0.661672725709374,
+   "alpha_hi": 0.7406273325904298,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.1724287022517024,
+   "kappa_mean": 0.8952148382942404,
+   "sim_reward_rate": 0.5925800844300968
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "80-20",
+   "Animal_Name": "Sonic",
+   "alpha_mean": 0.757481903927246,
+   "alpha_lo": 0.6817792947489232,
+   "alpha_hi": 0.8125310509867015,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.0751793920261825,
+   "kappa_mean": 1.487763135202029,
+   "sim_reward_rate": 0.5907494604669413
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "80-20",
+   "Animal_Name": "Sunflower",
+   "alpha_mean": 0.8842659422785133,
+   "alpha_lo": 0.8466204899236948,
+   "alpha_hi": 0.9127183105331104,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.5026706430118872,
+   "kappa_mean": 0.868441758947974,
+   "sim_reward_rate": 0.6166176694758388
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "80-20",
+   "Animal_Name": "Zazu",
+   "alpha_mean": 0.7561049918322873,
+   "alpha_lo": 0.7116714181755518,
+   "alpha_hi": 0.8060595023054132,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.4255251528420279,
+   "kappa_mean": 1.3543353812357666,
+   "sim_reward_rate": 0.6129001776467475
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "90-10",
+   "Animal_Name": "Fiona",
+   "alpha_mean": 0.8009022772697051,
+   "alpha_lo": 0.7433239754930356,
+   "alpha_hi": 0.8512294043042686,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.181473034029401,
+   "kappa_mean": 1.4707771755095433,
+   "sim_reward_rate": 0.6743665115266323
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "90-10",
+   "Animal_Name": "Knuckles",
+   "alpha_mean": 0.756335547727564,
+   "alpha_lo": 0.710327693661299,
+   "alpha_hi": 0.8175006691757234,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.1681494739245906,
+   "kappa_mean": 0.9212471659953613,
+   "sim_reward_rate": 0.6596685991529954
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "90-10",
+   "Animal_Name": "Sonic",
+   "alpha_mean": 0.8304507434484407,
+   "alpha_lo": 0.7370766891062376,
+   "alpha_hi": 0.9274735111106318,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.0662162468970933,
+   "kappa_mean": 1.5083627286835892,
+   "sim_reward_rate": 0.6586054631341138
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "90-10",
+   "Animal_Name": "Sunflower",
+   "alpha_mean": 0.9388211303509549,
+   "alpha_lo": 0.896764095590054,
+   "alpha_hi": 0.9999,
+   "frac_alpha_at_bound": 0.06666666666666667,
+   "beta_mean": 1.4489612160630592,
+   "kappa_mean": 0.9729878914688936,
+   "sim_reward_rate": 0.6991415410385259
+  },
+  {
+   "fit_at": "80-20",
+   "schedule": "90-10",
+   "Animal_Name": "Zazu",
+   "alpha_mean": 0.8191010602811377,
+   "alpha_lo": 0.7738714870165528,
+   "alpha_hi": 0.8719877723704188,
+   "frac_alpha_at_bound": 0.0,
+   "beta_mean": 1.4308398966033207,
+   "kappa_mean": 1.401266397517383,
+   "sim_reward_rate": 0.6972972007997715
+  }
+ ],
+ "n_refits": 900,
+ "mouse_pt2026": {
+  "check_baseline_strategies_vs_Fig9": 5.204170427930421e-15,
+  "by_switch_group": {
+   "70-30": {
+    "n_mice": 9,
+    "alpha": {
+     "animal_mean": {
+      "baseline": 0.9179134082822833,
+      "switch": 0.8095492030988871,
+      "return": 0.8582192636148407
+     },
+     "refit_mean": {
+      "baseline": 0.8429735212954824,
+      "switch": 0.8059082425571789,
+      "return": 0.84046799233148
+     },
+     "steps": {
+      "switch_minus_baseline": {
+       "animal_change": -0.10836420518339603,
+       "refit_change": -0.03706527873830349,
+       "refit_change_vs_0_p": 0.0007639845235463808,
+       "animal_minus_refit": -0.07129892644509254,
+       "animal_vs_refit_paired_p": 0.060181887176282964,
+       "n_animal_change_beyond_refit_same_sign": 8
+      },
+      "return_minus_baseline": {
+       "animal_change": -0.059694144667442384,
+       "refit_change": -0.002505528964002345,
+       "refit_change_vs_0_p": 0.6503266988245726,
+       "animal_minus_refit": -0.05718861570344004,
+       "animal_vs_refit_paired_p": 0.03455990702277068,
+       "n_animal_change_beyond_refit_same_sign": 7
+      },
+      "return_minus_switch": {
+       "animal_change": 0.04867006051595365,
+       "refit_change": 0.034559749774301145,
+       "refit_change_vs_0_p": 0.00036784906901598857,
+       "animal_minus_refit": 0.0141103107416525,
+       "animal_vs_refit_paired_p": 0.6190699129870374,
+       "n_animal_change_beyond_refit_same_sign": 6
+      }
+     }
+    },
+    "beta": {
+     "animal_mean": {
+      "baseline": 1.1763551092428097,
+      "switch": 1.7947500490274249,
+      "return": 1.9992232478518295
+     },
+     "refit_mean": {
+      "baseline": 1.3244414664551551,
+      "switch": 1.3697409344911848,
+      "return": 1.3344516444044587
+     },
+     "steps": {
+      "switch_minus_baseline": {
+       "animal_change": 0.6183949397846151,
+       "refit_change": 0.045299468036029834,
+       "refit_change_vs_0_p": 0.021361733541086794,
+       "animal_minus_refit": 0.5730954717485852,
+       "animal_vs_refit_paired_p": 0.0013449839695534624,
+       "n_animal_change_beyond_refit_same_sign": 8
+      },
+      "return_minus_baseline": {
+       "animal_change": 0.8228681386090196,
+       "refit_change": 0.010010177949303613,
+       "refit_change_vs_0_p": 0.45310170570348707,
+       "animal_minus_refit": 0.8128579606597159,
+       "animal_vs_refit_paired_p": 0.0004316186047235676,
+       "n_animal_change_beyond_refit_same_sign": 9
+      },
+      "return_minus_switch": {
+       "animal_change": 0.20447319882440446,
+       "refit_change": -0.035289290086726224,
+       "refit_change_vs_0_p": 0.030882817215130042,
+       "animal_minus_refit": 0.23976248891113064,
+       "animal_vs_refit_paired_p": 0.003437489247555512,
+       "n_animal_change_beyond_refit_same_sign": 9
+      }
+     }
+    },
+    "kappa": {
+     "animal_mean": {
+      "baseline": 1.406932616025053,
+      "switch": 1.5642878738817805,
+      "return": 1.2912699480224406
+     },
+     "refit_mean": {
+      "baseline": 1.3828935442635364,
+      "switch": 1.333603298330888,
+      "return": 1.3708040741563556
+     },
+     "steps": {
+      "switch_minus_baseline": {
+       "animal_change": 0.15735525785672777,
+       "refit_change": -0.04929024593264838,
+       "refit_change_vs_0_p": 0.0009580673402888511,
+       "animal_minus_refit": 0.20664550378937616,
+       "animal_vs_refit_paired_p": 0.07097670000431124,
+       "n_animal_change_beyond_refit_same_sign": 7
+      },
+      "return_minus_baseline": {
+       "animal_change": -0.11566266800261236,
+       "refit_change": -0.01208947010718083,
+       "refit_change_vs_0_p": 0.045043004060213936,
+       "animal_minus_refit": -0.10357319789543154,
+       "animal_vs_refit_paired_p": 0.15938182868903608,
+       "n_animal_change_beyond_refit_same_sign": 7
+      },
+      "return_minus_switch": {
+       "animal_change": -0.2730179258593402,
+       "refit_change": 0.03720077582546755,
+       "refit_change_vs_0_p": 0.010718420485818921,
+       "animal_minus_refit": -0.31021870168480764,
+       "animal_vs_refit_paired_p": 0.004823423050772986,
+       "n_animal_change_beyond_refit_same_sign": 7
+      }
+     }
+    }
+   },
+   "90-10": {
+    "n_mice": 9,
+    "alpha": {
+     "animal_mean": {
+      "baseline": 0.8249046306564262,
+      "switch": 0.8659147528283109,
+      "return": 0.8430340634886189
+     },
+     "refit_mean": {
+      "baseline": 0.7901759130178203,
+      "switch": 0.8445459446354247,
+      "return": 0.7915424128605714
+     },
+     "steps": {
+      "switch_minus_baseline": {
+       "animal_change": 0.04101012217188474,
+       "refit_change": 0.054370031617604515,
+       "refit_change_vs_0_p": 7.90614246843247e-05,
+       "animal_minus_refit": -0.013359909445719778,
+       "animal_vs_refit_paired_p": 0.6852899466406005,
+       "n_animal_change_beyond_refit_same_sign": 4
+      },
+      "return_minus_baseline": {
+       "animal_change": 0.01812943283219269,
+       "refit_change": 0.001366499842751106,
+       "refit_change_vs_0_p": 0.6947146175532387,
+       "animal_minus_refit": 0.016762932989441585,
+       "animal_vs_refit_paired_p": 0.7780241904531477,
+       "n_animal_change_beyond_refit_same_sign": 5
+      },
+      "return_minus_switch": {
+       "animal_change": -0.022880689339692045,
+       "refit_change": -0.05300353177485341,
+       "refit_change_vs_0_p": 0.0001140606969504633,
+       "animal_minus_refit": 0.030122842435161366,
+       "animal_vs_refit_paired_p": 0.4223896179783545,
+       "n_animal_change_beyond_refit_same_sign": 5
+      }
+     }
+    },
+    "beta": {
+     "animal_mean": {
+      "baseline": 1.2815544588984478,
+      "switch": 1.6977000016571635,
+      "return": 2.0326589463941795
+     },
+     "refit_mean": {
+      "baseline": 1.3956528613807058,
+      "switch": 1.3864156757924553,
+      "return": 1.3885962310041438
+     },
+     "steps": {
+      "switch_minus_baseline": {
+       "animal_change": 0.4161455427587155,
+       "refit_change": -0.009237185588250386,
+       "refit_change_vs_0_p": 0.4123985270097358,
+       "animal_minus_refit": 0.425382728346966,
+       "animal_vs_refit_paired_p": 0.013124464504739941,
+       "n_animal_change_beyond_refit_same_sign": 7
+      },
+      "return_minus_baseline": {
+       "animal_change": 0.7511044874957318,
+       "refit_change": -0.007056630376562099,
+       "refit_change_vs_0_p": 0.39417363132505123,
+       "animal_minus_refit": 0.7581611178722939,
+       "animal_vs_refit_paired_p": 0.003724231354286276,
+       "n_animal_change_beyond_refit_same_sign": 8
+      },
+      "return_minus_switch": {
+       "animal_change": 0.33495894473701615,
+       "refit_change": 0.002180555211688288,
+       "refit_change_vs_0_p": 0.8622750116768336,
+       "animal_minus_refit": 0.3327783895253279,
+       "animal_vs_refit_paired_p": 0.03541097830144421,
+       "n_animal_change_beyond_refit_same_sign": 8
+      }
+     }
+    },
+    "kappa": {
+     "animal_mean": {
+      "baseline": 1.5901665097911317,
+      "switch": 1.3945771344534996,
+      "return": 1.293615333360527
+     },
+     "refit_mean": {
+      "baseline": 1.5767866398724344,
+      "switch": 1.6120435943202536,
+      "return": 1.573912216913727
+     },
+     "steps": {
+      "switch_minus_baseline": {
+       "animal_change": -0.19558937533763252,
+       "refit_change": 0.03525695444781918,
+       "refit_change_vs_0_p": 0.004097380719370167,
+       "animal_minus_refit": -0.2308463297854517,
+       "animal_vs_refit_paired_p": 0.006572121075664604,
+       "n_animal_change_beyond_refit_same_sign": 7
+      },
+      "return_minus_baseline": {
+       "animal_change": -0.296551176430605,
+       "refit_change": -0.002874422958707459,
+       "refit_change_vs_0_p": 0.6057223230992175,
+       "animal_minus_refit": -0.29367675347189753,
+       "animal_vs_refit_paired_p": 0.053653228083579196,
+       "n_animal_change_beyond_refit_same_sign": 6
+      },
+      "return_minus_switch": {
+       "animal_change": -0.10096180109297248,
+       "refit_change": -0.03813137740652664,
+       "refit_change_vs_0_p": 0.0007738589144151102,
+       "animal_minus_refit": -0.06283042368644584,
+       "animal_vs_refit_paired_p": 0.5332932586553869,
+       "n_animal_change_beyond_refit_same_sign": 5
+      }
+     }
+    }
+   }
+  },
+  "per_mouse_summary": [
+   {
+    "phase": "baseline",
+    "arm": "70-30",
+    "Animal_Name": "PT10L",
+    "alpha": 0.9297118436216603,
+    "beta": 1.174793953049525,
+    "kappa": 1.4732072063547865
+   },
+   {
+    "phase": "baseline",
+    "arm": "70-30",
+    "Animal_Name": "PT11N",
+    "alpha": 0.8264689323024041,
+    "beta": 1.1487306455724748,
+    "kappa": 1.2252328993055897
+   },
+   {
+    "phase": "baseline",
+    "arm": "70-30",
+    "Animal_Name": "PT11R",
+    "alpha": 0.8860838925645779,
+    "beta": 1.0357006093853365,
+    "kappa": 1.195638651521998
+   },
+   {
+    "phase": "baseline",
+    "arm": "70-30",
+    "Animal_Name": "PT1R",
+    "alpha": 0.7471014944175697,
+    "beta": 1.1010696102008357,
+    "kappa": 1.7510135477065172
+   },
+   {
+    "phase": "baseline",
+    "arm": "70-30",
+    "Animal_Name": "PT7L",
+    "alpha": 0.7906064860372359,
+    "beta": 1.1579402026021641,
+    "kappa": 1.241442844703
+   },
+   {
+    "phase": "baseline",
+    "arm": "70-30",
+    "Animal_Name": "PT8N",
+    "alpha": 0.8061776180551462,
+    "beta": 1.9357600691835088,
+    "kappa": 1.1863382828502154
+   },
+   {
+    "phase": "baseline",
+    "arm": "70-30",
+    "Animal_Name": "PT8R",
+    "alpha": 0.851435414213893,
+    "beta": 1.6992979489957352,
+    "kappa": 1.1156580552255955
+   },
+   {
+    "phase": "baseline",
+    "arm": "70-30",
+    "Animal_Name": "PT9L",
+    "alpha": 0.7978628693718479,
+    "beta": 1.3994716291728304,
+    "kappa": 1.7462284162242803
+   },
+   {
+    "phase": "baseline",
+    "arm": "70-30",
+    "Animal_Name": "PT9R",
+    "alpha": 0.9513131410750066,
+    "beta": 1.2672085299339841,
+    "kappa": 1.5112819944798446
+   },
+   {
+    "phase": "baseline",
+    "arm": "90-10",
+    "Animal_Name": "PT10N",
+    "alpha": 0.789771313294333,
+    "beta": 1.5690154869282795,
+    "kappa": 1.5057834732252182
+   },
+   {
+    "phase": "baseline",
+    "arm": "90-10",
+    "Animal_Name": "PT10R",
+    "alpha": 0.7663201742532251,
+    "beta": 1.1221270264212968,
+    "kappa": 1.6184093885804884
+   },
+   {
+    "phase": "baseline",
+    "arm": "90-10",
+    "Animal_Name": "PT11L",
+    "alpha": 0.8078847741025672,
+    "beta": 0.8109793132298707,
+    "kappa": 1.7314162295692357
+   },
+   {
+    "phase": "baseline",
+    "arm": "90-10",
+    "Animal_Name": "PT1L",
+    "alpha": 0.7253004634959124,
+    "beta": 1.708447982590277,
+    "kappa": 1.7012741403939418
+   },
+   {
+    "phase": "baseline",
+    "arm": "90-10",
+    "Animal_Name": "PT1N",
+    "alpha": 0.7516922510496696,
+    "beta": 1.1230865172556075,
+    "kappa": 1.5328419774478104
+   },
+   {
+    "phase": "baseline",
+    "arm": "90-10",
+    "Animal_Name": "PT7N",
+    "alpha": 0.8546872807661725,
+    "beta": 0.819956246543499,
+    "kappa": 1.684965471713249
+   },
+   {
+    "phase": "baseline",
+    "arm": "90-10",
+    "Animal_Name": "PT7R",
+    "alpha": 0.7422108293975033,
+    "beta": 1.6961963475480608,
+    "kappa": 1.3506097047372334
+   },
+   {
+    "phase": "baseline",
+    "arm": "90-10",
+    "Animal_Name": "PT8L",
+    "alpha": 0.8453056740304367,
+    "beta": 1.9117978712900607,
+    "kappa": 1.544789424446768
+   },
+   {
+    "phase": "baseline",
+    "arm": "90-10",
+    "Animal_Name": "PT9N",
+    "alpha": 0.8284104567705619,
+    "beta": 1.7992689606193997,
+    "kappa": 1.5209899487379654
+   },
+   {
+    "phase": "return",
+    "arm": "70-30",
+    "Animal_Name": "PT10L",
+    "alpha": 0.9156902862363261,
+    "beta": 1.2272585017359454,
+    "kappa": 1.4537836188974256
+   },
+   {
+    "phase": "return",
+    "arm": "70-30",
+    "Animal_Name": "PT11N",
+    "alpha": 0.810961826067032,
+    "beta": 1.155633496191849,
+    "kappa": 1.227396899156308
+   },
+   {
+    "phase": "return",
+    "arm": "70-30",
+    "Animal_Name": "PT11R",
+    "alpha": 0.8746855164047616,
+    "beta": 1.0247325381290728,
+    "kappa": 1.1977645483686858
+   },
+   {
+    "phase": "return",
+    "arm": "70-30",
+    "Animal_Name": "PT1R",
+    "alpha": 0.7243304971573197,
+    "beta": 1.1526846168160014,
+    "kappa": 1.7179199330059578
+   },
+   {
+    "phase": "return",
+    "arm": "70-30",
+    "Animal_Name": "PT7L",
+    "alpha": 0.8019539915610803,
+    "beta": 1.1309364423260222,
+    "kappa": 1.2477296975433394
+   },
+   {
+    "phase": "return",
+    "arm": "70-30",
+    "Animal_Name": "PT8N",
+    "alpha": 0.8176570131749882,
+    "beta": 1.9100716137431486,
+    "kappa": 1.1712267487166321
+   },
+   {
+    "phase": "return",
+    "arm": "70-30",
+    "Animal_Name": "PT8R",
+    "alpha": 0.8781458820393392,
+    "beta": 1.6850270716564728,
+    "kappa": 1.0998265265276868
+   },
+   {
+    "phase": "return",
+    "arm": "70-30",
+    "Animal_Name": "PT9L",
+    "alpha": 0.7930950351894169,
+    "beta": 1.4710039933089492,
+    "kappa": 1.711851758787659
+   },
+   {
+    "phase": "return",
+    "arm": "70-30",
+    "Animal_Name": "PT9R",
+    "alpha": 0.9476918831530566,
+    "beta": 1.2527165257326658,
+    "kappa": 1.5097369364035051
+   },
+   {
+    "phase": "return",
+    "arm": "90-10",
+    "Animal_Name": "PT10N",
+    "alpha": 0.7866613754574171,
+    "beta": 1.539160460938835,
+    "kappa": 1.5026313152006086
+   },
+   {
+    "phase": "return",
+    "arm": "90-10",
+    "Animal_Name": "PT10R",
+    "alpha": 0.7661290558129603,
+    "beta": 1.107840901109296,
+    "kappa": 1.6286368415667867
+   },
+   {
+    "phase": "return",
+    "arm": "90-10",
+    "Animal_Name": "PT11L",
+    "alpha": 0.7957555366883856,
+    "beta": 0.7761292183325945,
+    "kappa": 1.7437243068735622
+   },
+   {
+    "phase": "return",
+    "arm": "90-10",
+    "Animal_Name": "PT1L",
+    "alpha": 0.7213165858237549,
+    "beta": 1.7231019944349242,
+    "kappa": 1.6761151091235542
+   },
+   {
+    "phase": "return",
+    "arm": "90-10",
+    "Animal_Name": "PT1N",
+    "alpha": 0.7566465371002826,
+    "beta": 1.1312540209365172,
+    "kappa": 1.510109148148277
+   },
+   {
+    "phase": "return",
+    "arm": "90-10",
+    "Animal_Name": "PT7N",
+    "alpha": 0.8781406119864862,
+    "beta": 0.7832825780569393,
+    "kappa": 1.67316854317722
+   },
+   {
+    "phase": "return",
+    "arm": "90-10",
+    "Animal_Name": "PT7R",
+    "alpha": 0.7369955942345315,
+    "beta": 1.726682976918019,
+    "kappa": 1.3530991245589372
+   },
+   {
+    "phase": "return",
+    "arm": "90-10",
+    "Animal_Name": "PT8L",
+    "alpha": 0.8525526943716607,
+    "beta": 1.9125451176057984,
+    "kappa": 1.5666212474830297
+   },
+   {
+    "phase": "return",
+    "arm": "90-10",
+    "Animal_Name": "PT9N",
+    "alpha": 0.8296837242696626,
+    "beta": 1.7973688107043693,
+    "kappa": 1.5111043160915676
+   },
+   {
+    "phase": "switch",
+    "arm": "70-30",
+    "Animal_Name": "PT10L",
+    "alpha": 0.8924680964538663,
+    "beta": 1.1969685333667999,
+    "kappa": 1.4148220222093821
+   },
+   {
+    "phase": "switch",
+    "arm": "70-30",
+    "Animal_Name": "PT11N",
+    "alpha": 0.784754383965666,
+    "beta": 1.1921969810566737,
+    "kappa": 1.1875675516524908
+   },
+   {
+    "phase": "switch",
+    "arm": "70-30",
+    "Animal_Name": "PT11R",
+    "alpha": 0.8744211858385732,
+    "beta": 1.0278377585856444,
+    "kappa": 1.160400935810042
+   },
+   {
+    "phase": "switch",
+    "arm": "70-30",
+    "Animal_Name": "PT1R",
+    "alpha": 0.6617926685604503,
+    "beta": 1.2217835493539548,
+    "kappa": 1.7368742135273125
+   },
+   {
+    "phase": "switch",
+    "arm": "70-30",
+    "Animal_Name": "PT7L",
+    "alpha": 0.7521997353438441,
+    "beta": 1.1668963450829637,
+    "kappa": 1.2171037891849195
+   },
+   {
+    "phase": "switch",
+    "arm": "70-30",
+    "Animal_Name": "PT8N",
+    "alpha": 0.7774944763833349,
+    "beta": 1.9197156276012461,
+    "kappa": 1.1516061438602094
+   },
+   {
+    "phase": "switch",
+    "arm": "70-30",
+    "Animal_Name": "PT8R",
+    "alpha": 0.8364935812325207,
+    "beta": 1.7574254165500092,
+    "kappa": 1.018716432284131
+   },
+   {
+    "phase": "switch",
+    "arm": "70-30",
+    "Animal_Name": "PT9L",
+    "alpha": 0.7571005370461753,
+    "beta": 1.4908410612860892,
+    "kappa": 1.6984166876225326
+   },
+   {
+    "phase": "switch",
+    "arm": "70-30",
+    "Animal_Name": "PT9R",
+    "alpha": 0.9164495181901795,
+    "beta": 1.3540031375372823,
+    "kappa": 1.4169219088269718
+   },
+   {
+    "phase": "switch",
+    "arm": "90-10",
+    "Animal_Name": "PT10N",
+    "alpha": 0.8148632280994831,
+    "beta": 1.5904160024058955,
+    "kappa": 1.548696794993073
+   },
+   {
+    "phase": "switch",
+    "arm": "90-10",
+    "Animal_Name": "PT10R",
+    "alpha": 0.8274249997663521,
+    "beta": 1.119791818593934,
+    "kappa": 1.6645361160801135
+   },
+   {
+    "phase": "switch",
+    "arm": "90-10",
+    "Animal_Name": "PT11L",
+    "alpha": 0.8986922480255493,
+    "beta": 0.7639437717024442,
+    "kappa": 1.7436054073244056
+   },
+   {
+    "phase": "switch",
+    "arm": "90-10",
+    "Animal_Name": "PT1L",
+    "alpha": 0.7714263727185221,
+    "beta": 1.726674681168792,
+    "kappa": 1.7006842270783509
+   },
+   {
+    "phase": "switch",
+    "arm": "90-10",
+    "Animal_Name": "PT1N",
+    "alpha": 0.8218562124081104,
+    "beta": 1.0541146112154895,
+    "kappa": 1.5431517051798143
+   },
+   {
+    "phase": "switch",
+    "arm": "90-10",
+    "Animal_Name": "PT7N",
+    "alpha": 0.9342002347887466,
+    "beta": 0.8099509679008909,
+    "kappa": 1.6996995217499415
+   },
+   {
+    "phase": "switch",
+    "arm": "90-10",
+    "Animal_Name": "PT7R",
+    "alpha": 0.7828999132428114,
+    "beta": 1.713050024959079,
+    "kappa": 1.4037403694149906
+   },
+   {
+    "phase": "switch",
+    "arm": "90-10",
+    "Animal_Name": "PT8L",
+    "alpha": 0.8863165027516874,
+    "beta": 1.8865138270821207,
+    "kappa": 1.6140577914880094
+   },
+   {
+    "phase": "switch",
+    "arm": "90-10",
+    "Animal_Name": "PT9N",
+    "alpha": 0.8632337899175601,
+    "beta": 1.8132853771034523,
+    "kappa": 1.590220415573584
+   }
+  ]
+ },
+ "runtime_total_s": 1394.4
+}

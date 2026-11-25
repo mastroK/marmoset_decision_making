@@ -1,0 +1,18 @@
+# One row per confusion cell: held-out trials (all five session folds) by K-means state and RF prediction
+kmeans_state,rf_predicted_state,n_trials,fraction_of_row
+Exploitation,Exploitation,14054,0.824474950134929
+Exploitation,Exploration,1537,0.09016778129766514
+Exploitation,Left Bias,733,0.04300129062536665
+Exploitation,Right Bias,722,0.042355977942039186
+Exploration,Exploitation,1171,0.1157686604053386
+Exploration,Exploration,5669,0.5604547701433514
+Exploration,Left Bias,1674,0.16549678695007414
+Exploration,Right Bias,1601,0.15827978250123578
+Left Bias,Exploitation,187,0.04016323024054983
+Left Bias,Exploration,382,0.0820446735395189
+Left Bias,Left Bias,4087,0.8777920962199313
+Left Bias,Right Bias,0,0.0
+Right Bias,Exploitation,149,0.03270412642669008
+Right Bias,Exploration,333,0.07309043020193152
+Right Bias,Left Bias,0,0.0
+Right Bias,Right Bias,4074,0.8942054433713784

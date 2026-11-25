@@ -1,0 +1,23 @@
+# One row per (schedule, parameter, group, source): share of refits at a fit bound and median |recovered - generating| over animals (previously printed on the panel)
+schedule,parameter,group,source,frac_refits_at_bound,median_abs_error
+100-0,alpha,marmoset,own,0.62,0.0
+100-0,alpha,marmoset,cross,0.03,0.04400832951020295
+100-0,beta,marmoset,own,0.0,0.030964373692177027
+100-0,beta,marmoset,cross,0.0,0.0339140962692579
+100-0,kappa,marmoset,own,0.0,0.026236418854476806
+100-0,kappa,marmoset,cross,0.0,0.03127543680877942
+90-10,alpha,marmoset,own,0.13,0.03983137579054519
+90-10,alpha,mouse (this study),own,0.044444444444444446,0.032629722816122975
+90-10,beta,marmoset,own,0.0,0.035304617257344184
+90-10,beta,mouse (this study),own,0.0,0.05800809703265375
+90-10,kappa,marmoset,own,0.0,0.026344719274758677
+90-10,kappa,mouse (this study),own,0.0,0.030755571800529458
+80-20,alpha,marmoset,own,0.01,0.01993836542390448
+80-20,alpha,mouse (this study),own,0.1361111111111111,0.030031021192993945
+80-20,beta,marmoset,own,0.0,0.03858698830378571
+80-20,beta,mouse (this study),own,0.0,0.05250837805387987
+80-20,kappa,marmoset,own,0.0,0.015930700312492108
+80-20,kappa,mouse (this study),own,0.0,0.03060751582864152
+70-30,alpha,mouse (this study),own,0.044444444444444446,0.02748920409583039
+70-30,beta,mouse (this study),own,0.0,0.08035003521421902
+70-30,kappa,mouse (this study),own,0.0,0.030557175437643025

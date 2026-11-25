@@ -321,3 +321,67 @@ def mixed_model_age_effects(session_df, metrics, animal_col="Animal_Name", age_c
                              age_coef=np.nan, age_se=np.nan, age_z=np.nan, age_p=np.nan, converged=False,
                              error=str(exc)[:200]))
     return pd.DataFrame(rows)
+
+
+def within_animal_life_stage_comparison(session_df, animals, metrics, bin_col="Life_Stage",
+                                        animal_col="Animal_Name"):
+    """Per animal, per metric: Adolescent vs. Adult session values,
+    Mann-Whitney U (two-sided, unpaired -- sessions are not matched
+    across the two life stages, just two unordered groups of sessions
+    from the same animal). Deliberately NOT pooled across `animals`: this
+    is a set of separate within-animal comparisons (see age_effects.
+    assign_life_stage_bin's module docstring -- Knuckles/Sonic are
+    littermates, not independent replicates of "adolescent").
+    """
+    rows = []
+    for animal in animals:
+        d_animal = session_df[session_df[animal_col] == animal]
+        for metric, label in metrics:
+            d = d_animal.dropna(subset=[metric, bin_col])
+            adol = d.loc[d[bin_col] == "Adolescent", metric].values
+            adult = d.loc[d[bin_col] == "Adult", metric].values
+            if len(adol) >= 1 and len(adult) >= 1:
+                u_stat, p = stats.mannwhitneyu(adol, adult, alternative="two-sided")
+            else:
+                u_stat, p = np.nan, np.nan
+            rows.append(dict(
+                animal=animal, metric=metric, label=label,
+                n_adolescent=int(len(adol)), n_adult=int(len(adult)),
+                median_adolescent=float(np.median(adol)) if len(adol) else np.nan,
+                median_adult=float(np.median(adult)) if len(adult) else np.nan,
+                iqr_adolescent=float(np.subtract(*np.percentile(adol, [75, 25]))) if len(adol) else np.nan,
+                iqr_adult=float(np.subtract(*np.percentile(adult, [75, 25]))) if len(adult) else np.nan,
+                u_stat=float(u_stat) if pd.notna(u_stat) else np.nan, p=float(p) if pd.notna(p) else np.nan,
+            ))
+    return pd.DataFrame(rows)
+
+
+def within_animal_life_stage_comparison_adjusted(session_df, animals, metrics, bin_col="Life_Stage",
+                                                  animal_col="Animal_Name", condition_col="prob_Condition"):
+    """Condition-adjusted companion to `within_animal_life_stage_comparison`.
+    Per animal, per metric: OLS `metric ~ C(Life_Stage) + C(prob_Condition)`,
+    reporting the Life_Stage (Adult vs. Adolescent) coefficient after
+    controlling for prob_Condition. Needed because each animal's own
+    condition MIX shifts sharply between its Adolescent and Adult
+    sessions (verified: e.g. Knuckles is 84%% 80-20 as an adolescent vs.
+    38%% as an adult) -- without this adjustment, a raw Adolescent-vs-
+    Adult difference in a condition-sensitive metric could just be
+    reflecting that mix shift, not maturation.
+    """
+    rows = []
+    for animal in animals:
+        d_animal = session_df[session_df[animal_col] == animal]
+        for metric, label in metrics:
+            d = d_animal.dropna(subset=[metric, bin_col, condition_col]).copy()
+            n_conditions = d[condition_col].nunique()
+            if d[bin_col].nunique() < 2 or n_conditions < 2 or len(d) < n_conditions + 2:
+                rows.append(dict(animal=animal, metric=metric, label=label, n_sessions=int(len(d)),
+                                 adj_coef=np.nan, adj_p=np.nan, note="not estimable"))
+                continue
+            fit = smf.ols(f"Q('{metric}') ~ C({bin_col}) + C({condition_col})", data=d).fit()
+            term = [t for t in fit.params.index if t.startswith(f"C({bin_col})")][0]
+            rows.append(dict(
+                animal=animal, metric=metric, label=label, n_sessions=int(len(d)),
+                adj_coef=float(fit.params[term]), adj_p=float(fit.pvalues[term]), note="",
+            ))
+    return pd.DataFrame(rows)

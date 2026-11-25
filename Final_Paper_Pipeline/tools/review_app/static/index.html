@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure Review</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/yaml/yaml.min.js"></script>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <strong>Figure review</strong>
+  <nav>
+    <button id="mode-fig" class="tab on">Figures</button>
+    <button id="mode-ms" class="tab">Manuscript &amp; comments</button>
+  </nav>
+  <span class="spacer"></span>
+  <button id="reload-text" title="Re-read the draft legends, the manuscript and the tracker">Reload text</button>
+</header>
+
+<main id="view-fig">
+  <aside id="fig-list"></aside>
+  <section id="fig-main">
+    <div id="empty" class="muted">Pick a panel on the left.</div>
+    <div id="panel" hidden>
+      <div class="bar">
+        <span id="panel-title"></span>
+        <span id="kstate" class="pill">not loaded</span>
+        <span class="spacer"></span>
+        <button id="b-load" title="Run the whole notebook once in a live kernel, so panels can be re-drawn in seconds">Load figure</button>
+        <button id="b-redraw" title="Reload plotting code and re-run only this panel's cell">Re-draw panel</button>
+        <button id="b-setup" title="Re-run the notebook's first cell (config, colours) and then this panel">Re-run setup + panel</button>
+        <button id="b-full" class="warn" title="Re-run the whole notebook with nbconvert (official outputs), then list any changed values">Full run &amp; check values</button>
+      </div>
+      <div class="top">
+        <div class="figbox"><img id="svg" alt="panel"><div id="redraw-msg" class="muted"></div></div>
+        <div class="side">
+          <h3>Legend <span id="legend-src" class="muted"></span></h3>
+          <div id="legend" class="legend"></div>
+          <h3>Reviewer comments on this figure</h3>
+          <div id="fig-comments"></div>
+        </div>
+      </div>
+      <div class="tabs">
+        <button data-t="cell" class="on">Panel cell</button>
+        <button data-t="funcs">Plot functions</button>
+        <button data-t="style">Style &amp; config</button>
+        <button data-t="values">Values</button>
+        <button data-t="changes">My changes</button>
+        <button data-t="log">Log</button>
+      </div>
+      <div class="tabbody" id="t-cell"></div>
+      <div class="tabbody" id="t-funcs" hidden></div>
+      <div class="tabbody" id="t-style" hidden></div>
+      <div class="tabbody" id="t-values" hidden></div>
+      <div class="tabbody" id="t-changes" hidden></div>
+      <div class="tabbody" id="t-log" hidden></div>
+    </div>
+  </section>
+</main>
+
+<main id="view-ms" hidden>
+  <aside id="ms-outline"></aside>
+  <section id="ms-text"></section>
+  <aside id="ms-side">
+    <div class="filters">
+      <select id="c-filter">
+        <option value="all">All comments</option>
+        <option value="unlinked">No confirmed location</option>
+        <option value="proposed">Has proposed links</option>
+        <option value="general">General (editorial)</option>
+      </select>
+    </div>
+    <div id="c-detail" class="muted">Click a comment chip or a comment in the list.</div>
+    <div id="c-list"></div>
+  </aside>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -122,11 +122,17 @@ def per_sim_state_shifts(null_occ_df):
 
 
 def null_shift_test(null_occ_df, observed_shift_by_state, states):
-    """Empirical two-sided p-value per state: fraction of null sims whose
+    """Empirical p-value per state: fraction of null sims whose
     simulated (100-0 minus 80-20) occupancy shift -- averaged across
     animals, matching this pipeline's per-animal-then-pooled convention --
     is at least as extreme as the real observed shift (`observed_shift_
     by_state[state]`, computed from Fig 8's own real classified data).
+
+    `p_empirical` compares magnitudes (|null| >= |observed|): it asks whether
+    the real shift is LARGER than the null's, so a real shift smaller than,
+    or opposite to, a large null shift is never flagged. `p_two_sided`
+    (added 2026-10-23) = 2 * min(P(null <= observed), P(null >= observed))
+    asks whether the real shift DIFFERS from the null's in either direction.
     """
     per_sim_state = per_sim_state_shifts(null_occ_df)
 
@@ -136,8 +142,9 @@ def null_shift_test(null_occ_df, observed_shift_by_state, states):
         observed_shift = observed_shift_by_state.get(state, np.nan)
         if len(null_shifts) and pd.notna(observed_shift):
             p = float(np.mean(np.abs(null_shifts) >= abs(observed_shift)))
+            p2 = float(min(1.0, 2 * min(np.mean(null_shifts <= observed_shift), np.mean(null_shifts >= observed_shift))))
         else:
-            p = np.nan
+            p = p2 = np.nan
         rows.append({
             "state": state,
             "observed_shift": observed_shift,
@@ -145,6 +152,7 @@ def null_shift_test(null_occ_df, observed_shift_by_state, states):
             "null_std_shift": float(null_shifts.std()) if len(null_shifts) else np.nan,
             "n_null_sims": int(len(null_shifts)),
             "p_empirical": p,
+            "p_two_sided": p2,
         })
     return pd.DataFrame(rows)
 

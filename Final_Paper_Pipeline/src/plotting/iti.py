@@ -1,117 +1,121 @@
 """Panel rendering for Figure 1, stage 2 (panels e-f: ITI distributions,
-performance vs. ITI, performance after long breaks).
+performance vs. ITI; plus the long-break check, not a submitted panel).
 
-Ported to match the source notebook's own actual publication-figure code
-(_source_archive/by_figure/Fig1/04_LocationBasedShifting.ipynb):
+Restyled 2026-11-20 (panels e, f) to reproduce the SUBMITTED Figure 1 (v11 forSUB
+page 1): source drawing code from _source_archive/by_figure/Fig1/04_LocationBasedShifting.ipynb
+plus the Illustrator edits, axes at the submitted sizes (config fig1.panel_axes_in).
 
-- plot_iti_ridge <- the standalone ridge-plot cell at lines 1391-1425
-  (In[21], saves 'ITI_Distributions_ridge.svg'), NOT CELL 11's embedded
-  Panel A version (lines 1152-1223, part of the 4-panel 'ITI_Analysis.svg').
-  The standalone cell is later in the notebook, has its own dedicated
-  single-panel output filename, and differs in several details (alpha 0.5
-  not 0.7, solid not dashed median line, no legend/title) -- by the
-  "later cell + own dedicated output filename wins" rule used elsewhere in
-  this pipeline (e.g. Fig 6's K-Means figure), this is the authoritative
-  version.
-- plot_iti_performance <- the standalone cell at lines 1431-1499 (In[79],
-  "Performance vs ITI - Standalone with Individual Animals", saves
-  'Performance_vs_ITI_All_Animals.svg'), NOT CELL 11's embedded Panel C.
-  This version overlays a per-animal line on top of gray group-mean bars,
-  which needed a new (purely additive) per-animal aggregation function,
-  `iti_analysis.performance_by_iti_bin_by_animal`.
-- plot_long_break_performance <- CELL 11's Panel D (lines 1310-1364, part
-  of 'ITI_Analysis.svg'). No standalone single-panel cell exists for this
-  specific panel anywhere else in the notebook (confirmed by search), so
-  CELL 11's embedded version is the only -- and therefore authoritative --
-  source for this panel's styling.
+- plot_iti_ridge <- the standalone ridge-plot cell (In[18], 'ITI_Distributions_ridge.svg').
+- plot_iti_performance <- the standalone "Performance vs ITI - Standalone with
+  Individual Animals" cell (In[19], 'Performance_vs_ITI_All_Animals.svg'): grey
+  bars +/- SEM over all trials and one 'o-' line per animal (lines restored
+  2026-11-19 per the legend; the submitted page showed the animal dots only).
+- plot_long_break_performance <- CELL 11's Panel D. Not a panel of the submitted
+  figure; left as it was (not restyled).
+
+Only the drawing changed; values and Source Data tables are unchanged.
 """
 
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 
-from .style import clean_axes
+from .style import clean_axes, mean_with_error, fixed_axes
+from .fig1 import CHANCE_GREY, CHANCE_DASHES
+from ..io.source_data import record
 from ..features.history_encoding import sort_animals
 
 
 def plot_iti_ridge(df_timing_filtered, config, out_path):
-    """Ported from the standalone ridge-plot cell, lines 1391-1425."""
-    fontsize = config["plotting"]["fontsize"]
-    tick_length = config["plotting"]["tick_length"]
-    animal_colors = config["plotting"]["animal_colors"]
-    animal_order = config["plotting"]["animal_order"]
-
-    fig, ax = plt.subplots(figsize=(4, 2))
+    """Panel e as submitted (standalone ridge-plot cell, In[18], + Illustrator):
+    one density ridge per animal (alpha 0.5, thin black outline), its median as a
+    vertical line in the animal colour; y label 'ITI density per animal', no left
+    spine, x 0-15 s. Ridges are stacked bottom-up in config animal_order."""
+    p = config["plotting"]
+    fontsize = p["fontsize"]
+    animal_colors = p["animal_colors"]
+    w, h = config["fig1"]["panel_axes_in"]["e"]
+    fig, ax = fixed_axes(w, h, left=0.4)
     offset_scale = 0.15
-    animals = sort_animals(df_timing_filtered["Animal_Name"].unique(), animal_order)
+    animals = sort_animals(df_timing_filtered["Animal_Name"].unique(), p["animal_order"])
 
+    ridge_frames = []
     for idx, animal in enumerate(animals):
         data = df_timing_filtered[df_timing_filtered["Animal_Name"] == animal]["ITI"].values
         counts, bins = np.histogram(data, bins=50, range=(0, 50), density=True)
         bin_centers = (bins[:-1] + bins[1:]) / 2
         baseline = idx * offset_scale
         ax.fill_between(bin_centers, baseline, baseline + counts, color=animal_colors.get(animal, "#888"),
-                         alpha=0.5, edgecolor="black", linewidth=0.3, label=animal)
+                        alpha=0.5, edgecolor="black", linewidth=0.3)
         median_iti = np.median(data)
         ax.plot([median_iti, median_iti], [baseline, baseline + counts.max()],
                 color=animal_colors.get(animal, "#888"), linestyle="-", linewidth=2, alpha=0.8)
+        ridge_frames.append(pd.DataFrame({
+            "animal": animal, "bin_center_s": bin_centers, "density": counts,
+            "baseline_offset": baseline, "median_iti_s": median_iti, "n_trials": len(data),
+        }))
 
-    ax.set_xlabel("intertrial interval (secs)", fontsize=fontsize)
-    ax.set_ylabel("Animal", fontsize=fontsize)
+    record(out_path, pd.concat(ridge_frames, ignore_index=True) if ridge_frames else None,
+           note="One row per animal x 1-s ITI bin (0-50 s); density is the normalised histogram height drawn above baseline_offset, median_iti_s the animal's median ITI (vertical line)")
+    ax.set_xlabel("intertrial interval (secs)", fontsize=fontsize, labelpad=1)
+    ax.set_ylabel("ITI density per animal", fontsize=fontsize)
     ax.set_xlim(0, 15)
+    ax.set_xticks(range(0, 15, 2))
     ax.set_yticks([])
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_visible(False)
-    ax.tick_params(axis="x", labelsize=fontsize, length=tick_length)
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.tick_params(axis="x", labelsize=fontsize, length=p["tick_length"])
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
 def plot_iti_performance(iti_performance, animal_iti_performance, config, out_path):
-    """Ported from the standalone "Performance vs ITI - Standalone with
-    Individual Animals" cell, lines 1452-1499.
-
-    `animal_iti_performance` is the new (purely additive) per-animal
-    accuracy-by-ITI-bin frame from
-    `behavior_metrics.iti_analysis.performance_by_iti_bin_by_animal` --
-    needed to draw the per-animal line overlay this panel has in the
-    source, which the previous version of this function did not receive.
-    """
-    fontsize = config["plotting"]["fontsize"]
-    lw = config["plotting"]["line_width"]
-    tick_length = config["plotting"]["tick_length"]
-    animal_colors = config["plotting"]["animal_colors"]
-    animal_order = config["plotting"]["animal_order"]
+    """Panel f in the submitted style (standalone "Performance vs ITI" cell, In[19]):
+    grey bars = accuracy over all trials in each ITI bin (alpha 0.5, black edge)
+    with black SEM bars, and one line with dots per animal ('o-', animal colour,
+    alpha 0.7). The per-animal lines are drawn as in the source code (restored
+    2026-11-19; the submitted page showed the dots only)."""
+    p = config["plotting"]
+    fontsize = p["fontsize"]
+    lw = p["line_width"]
+    animal_colors = p["animal_colors"]
     iti_labels = list(iti_performance["ITI_bin"])
-
-    fig, ax = plt.subplots(figsize=(2, 2))
+    w, h = config["fig1"]["panel_axes_in"]["f"]
+    fig, ax = fixed_axes(w, h)
     x_pos = np.arange(len(iti_performance))
 
-    ax.bar(x_pos, iti_performance["accuracy"], color="gray", alpha=0.5,
-           edgecolor="black", linewidth=lw, label="Group Mean", zorder=1)
-    ax.errorbar(x_pos, iti_performance["accuracy"], yerr=iti_performance["sem"],
-                fmt="none", color="black", linewidth=lw, capsize=3, capthick=lw, zorder=2)
+    ax.bar(x_pos, iti_performance["accuracy"], 0.8, color="gray", alpha=0.5, edgecolor="black", linewidth=lw,
+           zorder=1)
+    ax.errorbar(x_pos, iti_performance["accuracy"], yerr=iti_performance["sem"], fmt="none", color="black",
+                linewidth=lw, capsize=3, capthick=lw, zorder=2)
 
-    for animal in sort_animals(animal_iti_performance["animal"].unique(), animal_order):
+    plotted_animals = []
+    for animal in sort_animals(animal_iti_performance["animal"].unique(), p["animal_order"]):
         animal_data = animal_iti_performance[animal_iti_performance["animal"] == animal]
         if len(animal_data) >= 3:
             x_positions = [iti_labels.index(b) for b in animal_data["ITI_bin"] if b in iti_labels]
             y_values = animal_data["accuracy"].values[:len(x_positions)]
             ax.plot(x_positions, y_values, "o-", color=animal_colors.get(animal, "#888"),
-                    linewidth=1.5, markersize=5, alpha=0.7, label=animal, zorder=3)
+                    linewidth=1.5, markersize=5, alpha=0.7, zorder=3)
+            plotted_animals.append(animal)
 
-    ax.axhline(0.5, color="gray", linestyle="--", linewidth=lw, alpha=0.5)
+    record(out_path, iti_performance, suffix="group_mean",
+           note="One row per ITI bin; accuracy/sem/n are the trial-level mean, SEM and trial count (grey bar +/- SEM)")
+    record(out_path, animal_iti_performance[animal_iti_performance["animal"].isin(plotted_animals)], suffix="animals",
+           note="One row per animal x ITI bin (coloured lines and dots); accuracy is that animal's mean accuracy on trials in the bin")
+    ax.axhline(0.5, color=CHANCE_GREY, linestyle=(0, CHANCE_DASHES), linewidth=1.2, zorder=4)
     ax.set_xticks(x_pos)
-    ax.set_xticklabels(iti_performance["ITI_bin"], rotation=30, ha="right")
+    ax.set_xticklabels(iti_performance["ITI_bin"], rotation=30, ha="right", rotation_mode="anchor")
     ax.set_ylabel("accuracy", fontsize=fontsize)
-    ax.set_xlabel("intertrial interval", fontsize=fontsize)
+    ax.set_xlabel("intertrial interval", fontsize=fontsize, labelpad=1)
     ax.set_ylim(0.4, 1.0)
+    ax.set_yticks([0.4, 0.6, 0.8, 1.0])
+    ax.set_xlim(-0.6, len(x_pos) - 0.4)
     clean_axes(ax)
-    ax.tick_params(axis="both", labelsize=fontsize, length=tick_length)
+    ax.tick_params(axis="both", labelsize=fontsize, length=p["tick_length"])
     ax.grid(axis="y", alpha=0.3, linestyle=":", linewidth=lw)
-
-    plt.tight_layout()
-    plt.savefig(out_path, dpi=300)
+    ax.set_axisbelow(True)
+    plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -131,8 +135,14 @@ def plot_long_break_performance(break_result, long_break_threshold, config, out_
     ns = [row_false["n"], row_true["n"]]
 
     x_pos = np.arange(2)
-    ax.bar(x_pos, accs, color=["steelblue", "coral"], alpha=0.7, edgecolor="black", linewidth=lw)
-    ax.errorbar(x_pos, accs, yerr=sems, fmt="none", color="black", linewidth=lw, capsize=3, capthick=lw)
+    # ED-7: mean line +/- SEM in place of the bar. `break_result` carries
+    # only the trial-level mean/SEM per condition (the individual
+    # observations are binary trial outcomes), so no points are overlaid.
+    for i, color in enumerate(["steelblue", "coral"]):
+        mean_with_error(ax, [x_pos[i]], [accs[i]], [sems[i]], colors=color, lw=lw, width=0.6)
+    record(out_path, pd.DataFrame({"condition": ["short_break", "long_break"], "long_break": [False, True],
+                                   "accuracy": accs, "sem": sems, "n_trials": ns}),
+           note=f"One row per break condition (ITI below / at or above {long_break_threshold} s); accuracy/sem are the trial-level mean and SEM, n_trials the trial count")
 
     for i in range(2):
         ax.text(i, accs[i] + sems[i] + 0.02, f"n={ns[i]:,}", ha="center", fontsize=fontsize - 1)

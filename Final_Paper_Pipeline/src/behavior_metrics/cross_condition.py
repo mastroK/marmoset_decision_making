@@ -513,8 +513,8 @@ def compute_cross_bias_rates(df_80, df_100, shared_animals):
 # Reviewer-response addition (RA7_100_0_vs_80_20_validity.ipynb, comment 1):
 # recomputes block length directly from whichever two condition dataframes
 # are passed in, rather than reusing a cached number from a different
-# pipeline/snapshot (e.g. `analyses/RA6_9010_vs_8020/lib.py`'s cached
-# marmoset block-length numbers, computed from yet another snapshot).
+# pipeline/snapshot (e.g. a cached marmoset block-length number computed
+# from yet another snapshot).
 # ---------------------------------------------------------------------------
 
 def block_length_by_condition(df_80, df_100):

@@ -1,0 +1,17 @@
+# dots: per animal and state, K-means dwell / dwell of independent labels at the same occupancy (dwell_vs_independent); bar = mean, error bar = SEM across animals
+Animal_Name,state,p_self,dwell_trials,occupancy,dwell_vs_independent
+Fiona,Exploitation,0.883822,8.607477,0.533192,4.018041
+Fiona,Exploration,0.70894,3.435714,0.185643,2.797899
+Fiona,Bias,0.791352,4.792763,0.281166,3.445203
+Knuckles,Exploitation,0.856111,6.949796,0.466442,3.708119
+Knuckles,Exploration,0.770049,4.348745,0.299791,3.045032
+Knuckles,Bias,0.754188,4.068146,0.233767,3.117146
+Sonic,Exploitation,0.865103,7.413043,0.478328,3.867178
+Sonic,Exploration,0.720397,3.576497,0.226259,2.767282
+Sonic,Bias,0.793447,4.841379,0.295413,3.411172
+Sunflower,Exploitation,0.82459,5.700935,0.434871,3.221762
+Sunflower,Exploration,0.77984,4.542153,0.356655,2.922169
+Sunflower,Bias,0.723498,3.616608,0.208473,2.862641
+Zazu,Exploitation,0.845436,6.469828,0.460147,3.492755
+Zazu,Exploration,0.704698,3.386364,0.228387,2.612961
+Zazu,Bias,0.812992,5.347368,0.311465,3.681848

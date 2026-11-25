@@ -39,6 +39,8 @@ from matplotlib.colors import LinearSegmentedColormap
 import seaborn as sns
 
 from .reversal_alignment import BLOCK_COLORS
+from .style import mean_with_error, REWARDED_COLOR, UNREWARDED_COLOR
+from ..io.source_data import record
 
 FONTSIZE = 8
 
@@ -99,16 +101,17 @@ def plot_kmeans_example_session(df_ex, state_colors, display_labels, classes_v3,
     ax1.set_ylabel("Block", fontsize=FONTSIZE)
     ax1.spines[["top", "right", "left", "bottom"]].set_visible(False)
 
-    # Row 2: choice location, colored by outcome (green filled = rewarded,
-    # red hollow = unrewarded), dashed lines at block transitions
+    # Row 2: choice location, colored by outcome (filled REWARDED_COLOR =
+    # rewarded, open UNREWARDED_COLOR = unrewarded -- the colour-vision-safe
+    # Okabe-Ito pair from style.py, ED-4), dashed lines at block transitions
     ax2 = fig.add_subplot(gs[1], sharex=ax1)
     unique_locs = sorted(df_ex["PhysicalChoice"].dropna().unique())
     loc_to_y = {loc: i for i, loc in enumerate(unique_locs)}
     for _, trial in df_ex.iterrows():
         if pd.notna(trial["PhysicalChoice"]):
             y_val = loc_to_y[trial["PhysicalChoice"]]
-            face = "#2ecc71" if trial["Outcome_Binary"] == 1 else "none"
-            edge = "#2ecc71" if trial["Outcome_Binary"] == 1 else "#e74c3c"
+            face = REWARDED_COLOR if trial["Outcome_Binary"] == 1 else "none"
+            edge = REWARDED_COLOR if trial["Outcome_Binary"] == 1 else UNREWARDED_COLOR
             ax2.scatter(trial["t"], y_val, s=10, marker="o", facecolors=face, edgecolors=edge,
                         alpha=0.7, linewidth=0.3)
     for _, st in block_starts.items():
@@ -155,6 +158,10 @@ def plot_kmeans_example_session(df_ex, state_colors, display_labels, classes_v3,
     ax4.set_xlabel("Trial", fontsize=FONTSIZE)
     ax4.spines[["top", "right"]].set_visible(False)
 
+    record(out_path, df_ex, columns=["t", "BlockCount", "PhysicalChoice", "Outcome_Binary", "Rolling_Accuracy",
+                                     "KMeans_State"],
+           note="One row per trial of the example session: t = trial index, BlockCount, PhysicalChoice (row 2 y), "
+                "Outcome_Binary (1 = rewarded, filled marker), Rolling_Accuracy (row 3), KMeans_State (row 4 colour)")
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
@@ -209,6 +216,9 @@ def plot_kmeans_pca_scatter(kmeans_result, classes, state_colors, display_labels
     axR.text(0.02, 0.03, bottom_label, transform=axR.transAxes, color=state_colors[bottom_state],
               fontsize=FONTSIZE - 1, style="italic", va="bottom", ha="left", alpha=0.85)
 
+    record(out_path, df_plot, columns=[target_col, "PC1_j", "PC2_j", "PC3_j"],
+           note=f"One row per plotted PCA point (jittered, sigma=0.03): {target_col} = K-Means cluster (colour), "
+                "PC1_j/PC2_j (left panel), PC1_j/PC3_j (right panel)")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -216,8 +226,9 @@ def plot_kmeans_pca_scatter(kmeans_result, classes, state_colors, display_labels
 
 def plot_state_occupancy_bar(occ_df, classes, state_colors, display_labels, out_path, seed=42):
     """Fig 6 panel c: "State occupancy (% of trials) per behavioral state.
-    Bars indicate the mean across animals; dots indicate individual
-    animal means (n=5)." `occ_df` is one row per (animal, state) with an
+    Horizontal line indicates the mean across animals (+/- SEM); dots
+    indicate individual animal means (n=5)." (ED-7: the submission's bars
+    replaced by `style.mean_with_error`.) `occ_df` is one row per (animal, state) with an
     `Occupancy` (%) column -- e.g.
     state_clustering.state_occupancy_by_animal(df, classes,
     state_col="Behavioral_State_v3") called on the FULL classified
@@ -232,8 +243,7 @@ def plot_state_occupancy_bar(occ_df, classes, state_colors, display_labels, out_
 
     means = [occ_df.loc[occ_df["State"] == s, "Occupancy"].mean() for s in classes]
     sems = [occ_df.loc[occ_df["State"] == s, "Occupancy"].sem() for s in classes]
-    ax.bar(x, means, yerr=sems, capsize=3, color=[state_colors[s] for s in classes],
-           edgecolor="black", linewidth=0.5, alpha=0.85)
+    mean_with_error(ax, x, means, sems, colors=[state_colors[s] for s in classes], capsize=3)
 
     for i, s in enumerate(classes):
         vals = occ_df.loc[occ_df["State"] == s, "Occupancy"].values
@@ -245,6 +255,12 @@ def plot_state_occupancy_bar(occ_df, classes, state_colors, display_labels, out_
     ax.set_xticklabels([display_labels.get(s, s) for s in classes], fontsize=FONTSIZE - 1, rotation=20, ha="right")
     ax.set_ylabel("State occupancy (% of trials)", fontsize=FONTSIZE)
     ax.spines[["top", "right"]].set_visible(False)
+
+    record(out_path, occ_df[occ_df["State"].isin(classes)], suffix="animal_means",
+           note="One row per (animal, state): Occupancy = % of that animal's trials in the state (individual dots)")
+    record(out_path, pd.DataFrame({"State": classes, "mean": means, "sem": sems,
+                                   "n_animals": [int((occ_df["State"] == s).sum()) for s in classes]}),
+           suffix="state_means", note="One row per state: mean and SEM of occupancy across animals (mean line +/- SEM)")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -255,7 +271,11 @@ def plot_hmm_transition_and_dwell(hmm_result, classes_3, state_colors, display_l
     Hidden Markov Model fit to behavioral features...") and e ("Mean
     dwell time per HMM state, derived analytically from self-transition
     probabilities."). No emission-means panel here -- that heatmap is
-    Supp Fig 4's real panel c (see plot_hmm_emission_means).
+    Supp Fig 4's real panel c (see plot_hmm_emission_means). Since
+    2026-10-16 the fitted model is the categorical HMM
+    (`run_categorical_hmm_validation`; the legend's "Gaussian" needs
+    updating in the manuscript); the panel itself only needs the
+    transition matrix and dwell times, which both fits provide.
     """
     fig, (axB, axD) = plt.subplots(1, 2, figsize=(6.8, 3.3))
     labels = [display_labels.get(c, c) for c in classes_3]
@@ -284,6 +304,12 @@ def plot_hmm_transition_and_dwell(hmm_result, classes_3, state_colors, display_l
         axD.text(i, d + 0.2, f"{d:.1f}", ha="center", fontsize=FONTSIZE - 1, color="black")
     axD.spines[["top", "right"]].set_visible(False)
 
+    record(out_path, pd.DataFrame([{"from_state": classes_3[i], "to_state": classes_3[j], "probability": trans_mat[i, j]}
+                                   for i in range(len(classes_3)) for j in range(len(classes_3))]),
+           suffix="transition_matrix",
+           note="One row per heatmap cell (panel d): HMM transition probability from_state -> to_state")
+    record(out_path, pd.DataFrame({"state": classes_3, "mean_dwell_trials": dwells}), suffix="dwell_time",
+           note="One row per state (panel e): mean dwell time in trials, 1 / (1 - self-transition probability)")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -328,6 +354,9 @@ def plot_wsls_state_scatter(wsls_state_df, display_labels, out_path):
     ]
     ax.legend(handles=handles, fontsize=FONTSIZE - 1, frameon=False, loc="lower right")
     ax.spines[["top", "right"]].set_visible(False)
+    record(out_path, wsls_state_df[wsls_state_df["state"].isin(["Engaged", "Exploration"])],
+           note="One row per (session, state) point: lose_switch (x), win_stay (y), rolling_accuracy_in_state "
+                "(colour); state Engaged = Exploitation (circles), Exploration (squares)")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -360,6 +389,10 @@ def plot_kmeans_model_selection(kmeans_result, out_path):
     axB.legend(fontsize=FONTSIZE - 1, frameon=False)
     axB.spines[["top", "right"]].set_visible(False)
 
+    record(out_path, pd.DataFrame({"K": list(k_range), "silhouette": list(kmeans_result["silhouette_by_k"]),
+                                   "BIC": list(kmeans_result["bic_by_k"]), "AIC": list(kmeans_result["aic_by_k"]),
+                                   "K_used": [k_best] * len(list(k_range))}),
+           note="One row per number of clusters K: silhouette (left), BIC and AIC (right); K_used = chosen K")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -380,6 +413,9 @@ def plot_kmeans_cluster_heatmap(kmeans_result, classes, display_labels, out_path
                 xticklabels=feat_labels, yticklabels=[display_labels.get(c, c) for c in classes], ax=ax)
     ax.tick_params(axis="both", labelsize=FONTSIZE)
     ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
+    record(out_path, profiles.rename_axis("cluster").reset_index().melt(id_vars="cluster", var_name="feature",
+                                                                         value_name="mean_value"),
+           note="One row per heatmap cell: K-Means cluster (row), feature (column), mean feature value (train centroid)")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -391,21 +427,37 @@ def plot_hmm_emission_means(hmm_result, classes_3, display_labels, out_path):
     (high absolute deviation, low accuracy), Exploitation (high accuracy,
     near-zero switching), and Exploration (moderate accuracy, high
     switching), derived independently of the K-Means solution." A single
-    small heatmap (this pipeline's HMM uses the same 4-feature set as
-    K-Means -- Signed_Deviation/Choice_Deviation/Rolling_Accuracy/
-    Rolling_Switch_Rate, see config.yaml's `state_taxonomy.features` --
-    so columns are labeled for what they actually are here rather than
-    copying the source manuscript's possibly-differently-ordered column
-    headers).
+    small heatmap whose columns are whatever features the HMM was fit on
+    (config.yaml's `state_taxonomy.hmm.features`), labeled for what they
+    actually are rather than copying the source manuscript's column headers.
+    For the published categorical HMM (`run_categorical_hmm_validation`,
+    `hmm_result["model"] == "categorical_joint"`) the cell values are the
+    EXPECTED value of each feature under the state's emission distribution
+    (sum over lattice levels of level x probability), the categorical
+    counterpart of a Gaussian emission mean and on the same scale, so the
+    panel reads exactly as before; for a Gaussian fit they are the fitted
+    means. The colorbar label says which.
     """
     fig, ax = plt.subplots(figsize=(4.4, 3.0))
     means_df = pd.DataFrame(hmm_result["emission_means"]).T.reindex(classes_3)
-    feat_labels = ["Signed\nDeviation", "Choice\nDeviation", "Accuracy", "Switch\nRate"]
+    _feat_label_map = {
+        "Signed_Deviation": "Signed\nDeviation", "Choice_Deviation": "Abs.\nDeviation",
+        "Abs_Deviation": "Abs.\nDeviation\n(dup.)", "Rolling_Accuracy": "Accuracy",
+        "Rolling_Switch_Rate": "Switch\nRate",
+    }
+    feat_labels = [_feat_label_map.get(c, c) for c in means_df.columns]
+    is_categorical = hmm_result.get("model") == "categorical_joint"
+    cbar_label = "Expected value\n(categorical HMM)" if is_categorical else "Mean value"
     sns.heatmap(means_df, annot=True, fmt=".3f", cmap="RdBu_r", center=0, linewidths=0.5,
-                cbar_kws={"shrink": 0.8, "label": "Mean value"},
+                cbar_kws={"shrink": 0.8, "label": cbar_label},
                 xticklabels=feat_labels, yticklabels=[display_labels.get(c, c) for c in classes_3], ax=ax)
     ax.tick_params(axis="both", labelsize=FONTSIZE)
     ax.set_yticklabels(ax.get_yticklabels(), rotation=0)
+    record(out_path, means_df.rename_axis("state").reset_index().melt(id_vars="state", var_name="feature",
+                                                                      value_name="value"),
+           note="One row per heatmap cell: HMM state (row), feature (column), value = "
+                + ("expected feature value under the categorical emission distribution" if is_categorical
+                   else "fitted Gaussian emission mean"))
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
@@ -416,8 +468,10 @@ def plot_panel_d_behavioral_metrics(session_df, summary, states_order, state_col
     across seven behavioral states ... (top, left) probability of
     selecting the high probability choice, (top, right) switch rate,
     (bottom, left) probability of selecting the rightward option, (bottom,
-    right) choice entropy (bits). Bars indicate the mean across all
-    animals; dots represent individual session averages." A 2x2 grid,
+    right) choice entropy (bits). Horizontal lines indicate the mean
+    across all animals (+/- SEM); dots represent individual session
+    averages." (ED-7: the submission's bars replaced by
+    `style.mean_with_error`.) A 2x2 grid,
     one subplot per metric; `session_df`/`summary` are
     `state_taxonomy_v7.state_behavioral_metrics_by_state`'s outputs.
     """
@@ -433,13 +487,16 @@ def plot_panel_d_behavioral_metrics(session_df, summary, states_order, state_col
     x = np.arange(len(states))
 
     fig, axes = plt.subplots(2, 2, figsize=(8.5, 6.5))
+    summary_rows = []
     for metric, ylabel, r, c in panels:
         ax = axes[r, c]
         summ = summary[metric].set_index("Behavioral_State")
         means = [summ.loc[s, "mean"] if s in summ.index else np.nan for s in states]
         sems = [summ.loc[s, "sem"] if s in summ.index else np.nan for s in states]
-        ax.bar(x, means, yerr=sems, capsize=3, color=[state_colors.get(s, "#888") for s in states],
-               edgecolor="black", linewidth=0.5, alpha=0.85, zorder=2)
+        mean_with_error(ax, x, means, sems, colors=[state_colors.get(s, "#888") for s in states], capsize=3)
+        summary_rows += [{"metric": metric, "Behavioral_State": s, "mean": m, "sem": e,
+                          "n_animals": (int(summ.loc[s, "n"]) if s in summ.index else 0)}
+                         for s, m, e in zip(states, means, sems)]
 
         for i, s in enumerate(states):
             vals = session_df.loc[session_df["Behavioral_State"] == s, metric].values
@@ -451,6 +508,12 @@ def plot_panel_d_behavioral_metrics(session_df, summary, states_order, state_col
         ax.set_ylabel(ylabel, fontsize=FONTSIZE)
         ax.spines[["top", "right"]].set_visible(False)
 
+    record(out_path, session_df[session_df["Behavioral_State"].isin(states)], suffix="sessions",
+           columns=["Animal_Name", "Session_ID", "Behavioral_State", "n_trials", "p_high_prob", "switch_rate",
+                    "p_right", "entropy_bits"],
+           note="One row per (animal, session, state) dot: the four per-session metrics plotted in the 2x2 grid")
+    record(out_path, pd.DataFrame(summary_rows), suffix="state_means",
+           note="One row per (metric, state): mean and SEM across animals of the animal-level means (mean line +/- SEM)")
     plt.tight_layout()
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

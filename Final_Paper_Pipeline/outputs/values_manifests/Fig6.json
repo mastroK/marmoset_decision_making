@@ -1,216 +1,2232 @@
 {
-  "_stage": "Fig 6 -- K-Means (K=4) + HMM (K=3) clustering, matched to the manuscript's real panels a-f",
-  "n_trials": 36673,
-  "n_sessions": 100,
-  "n_animals": 5,
-  "state_v3_distribution": {
-    "Engaged": 17367,
-    "Exploration": 11653,
-    "Left Bias": 3736,
-    "Right Bias": 3717,
-    "Unknown": 200
+  "_stage": "Fig 6 -- K-means behavioural states (k = 3, Bias split by side) and label-free validation; rebuilt 2026-11-04 without rule-based labels",
+  "data": {
+    "n_trials": 36673,
+    "n_trials_labelled": 36473,
+    "n_sessions": 100,
+    "n_animals": 5,
+    "animals": [
+      "Fiona",
+      "Knuckles",
+      "Sonic",
+      "Zazu",
+      "Sunflower"
+    ],
+    "trials_per_animal": {
+      "Fiona": 5196,
+      "Knuckles": 11004,
+      "Sonic": 7143,
+      "Sunflower": 9854,
+      "Zazu": 3276
+    },
+    "sessions_per_animal": {
+      "Fiona": 14,
+      "Knuckles": 23,
+      "Sonic": 14,
+      "Sunflower": 35,
+      "Zazu": 14
+    }
   },
-  "kmeans": {
+  "kmeans_model": {
+    "features": [
+      "Choice_Deviation",
+      "Rolling_Accuracy",
+      "Rolling_Switch_Rate"
+    ],
+    "k": 3,
+    "seed": 42,
+    "n_init": 20,
+    "signed_col": "Signed_Deviation",
+    "n_trials_fit": 36473,
+    "cluster_profiles_raw": {
+      "Exploration": {
+        "Choice_Deviation": 0.19666929185535212,
+        "Rolling_Accuracy": 0.4568451794972764,
+        "Rolling_Switch_Rate": 0.42403524315810204
+      },
+      "Bias": {
+        "Choice_Deviation": 0.6408228534258457,
+        "Rolling_Accuracy": 0.4136762792714657,
+        "Rolling_Switch_Rate": 0.15549111014744146
+      },
+      "Exploitation": {
+        "Choice_Deviation": 0.17330661361730343,
+        "Rolling_Accuracy": 0.787335439705108,
+        "Rolling_Switch_Rate": 0.0759688334991126
+      }
+    },
+    "scaler_mean": [
+      0.2980478710278837,
+      0.6007932808744368,
+      0.1930190369131504
+    ],
+    "scaler_scale": [
+      0.23687220753216273,
+      0.25470822753691114,
+      0.1923713898761572
+    ],
+    "centroids_standardised": [
+      [
+        -0.42798849315729237,
+        -0.5651490050760102,
+        1.2008865060114693
+      ],
+      [
+        1.447088225204374,
+        -0.7346327341383359,
+        -0.1950806031492936
+      ],
+      [
+        -0.5266183766773982,
+        0.7323758664358019,
+        -0.6084595193151837
+      ]
+    ]
+  },
+  "state_sizes_pooled": {
+    "fraction_4state": {
+      "Exploitation": 0.468593205933156,
+      "Exploration": 0.2785073890274998,
+      "Left Bias": 0.1279850848572917,
+      "Right Bias": 0.12491432018205248
+    },
+    "fraction_3state": {
+      "Exploitation": 0.468593205933156,
+      "Exploration": 0.2785073890274998,
+      "Bias": 0.25289940503934416
+    },
+    "n_trials_4state": {
+      "Exploitation": 17091,
+      "Exploration": 10158,
+      "Left Bias": 4668,
+      "Right Bias": 4556
+    }
+  },
+  "panel_a_example_session": {
+    "session_id": "2023-10-30_20231030_Knuckles_Reversal3.1",
+    "animal": "Knuckles",
+    "n_trials": 486,
+    "n_blocks": 25,
+    "tv_distance_to_pooled_occupancy": 0.02994926400824828,
+    "occupancy": {
+      "Exploitation": 0.4691358024691358,
+      "Exploration": 0.2736625514403292,
+      "Left Bias": 0.102880658436214,
+      "Right Bias": 0.15432098765432098
+    },
+    "n_candidate_sessions": 51,
+    "selection_rule": "length within IQR of session lengths (270-487 trials), >= 3 blocks, all four states present; minimum total-variation distance between the session's state occupancy and the pooled occupancy",
+    "displayed_window": {
+      "window_trials": 150,
+      "first_trial_index_in_session": 241,
+      "last_trial_index_in_session": 390,
+      "first_trial": 241,
+      "last_trial": 390,
+      "tv_distance_to_pooled_occupancy": 0.03525987259982269,
+      "selection_rule": "window starting on a block's first trial, all four states present, minimum total-variation distance to the pooled occupancy",
+      "n_blocks_shown": 8,
+      "occupancy": {
+        "Exploitation": 0.43333333333333335,
+        "Exploration": 0.3,
+        "Left Bias": 0.14,
+        "Right Bias": 0.12666666666666668
+      }
+    }
+  },
+  "panel_b_feature_profiles": {
+    "unit": "mean feature value per animal and state; mean and SEM across animals (n = 5)",
+    "state_means": {
+      "Choice_Deviation": {
+        "Exploitation": {
+          "mean": 0.17370205929396348,
+          "sem": 0.0015446085154019957
+        },
+        "Exploration": {
+          "mean": 0.19850674762525705,
+          "sem": 0.0034440507555640164
+        },
+        "Left Bias": {
+          "mean": 0.6325990198319648,
+          "sem": 0.008645965375238889
+        },
+        "Right Bias": {
+          "mean": 0.6449458068410447,
+          "sem": 0.008702330287389978
+        }
+      },
+      "Rolling_Accuracy": {
+        "Exploitation": {
+          "mean": 0.7857233179159726,
+          "sem": 0.003258556434494649
+        },
+        "Exploration": {
+          "mean": 0.45269584278985703,
+          "sem": 0.010226269541942093
+        },
+        "Left Bias": {
+          "mean": 0.4121900428923645,
+          "sem": 0.01476119137982359
+        },
+        "Right Bias": {
+          "mean": 0.42875364951839534,
+          "sem": 0.01625343720403143
+        }
+      },
+      "Rolling_Switch_Rate": {
+        "Exploitation": {
+          "mean": 0.07512309696079897,
+          "sem": 0.004906918017343599
+        },
+        "Exploration": {
+          "mean": 0.41235641792774846,
+          "sem": 0.01029653261377856
+        },
+        "Left Bias": {
+          "mean": 0.15944295710965428,
+          "sem": 0.010470628013757059
+        },
+        "Right Bias": {
+          "mean": 0.15416575150847991,
+          "sem": 0.008734864869659511
+        }
+      },
+      "Rolling_PRight": {
+        "Exploitation": {
+          "mean": 0.5089046673793206,
+          "sem": 0.06849780819377378
+        },
+        "Exploration": {
+          "mean": 0.5044166313620416,
+          "sem": 0.010472038361123369
+        },
+        "Left Bias": {
+          "mean": 0.16542773541791927,
+          "sem": 0.00915171871974868
+        },
+        "Right Bias": {
+          "mean": 0.8463799166482536,
+          "sem": 0.00888858713920685
+        }
+      }
+    },
+    "by_animal": {
+      "Choice_Deviation": {
+        "Fiona": {
+          "Exploitation": 0.17657266811279826,
+          "Exploration": 0.20443409247757074,
+          "Left Bias": 0.6520761245674741,
+          "Right Bias": 0.6455611390284757
+        },
+        "Knuckles": {
+          "Exploitation": 0.17408274785323963,
+          "Exploration": 0.2001963746223565,
+          "Left Bias": 0.6246968352558414,
+          "Right Bias": 0.6364518364518366
+        },
+        "Sonic": {
+          "Exploitation": 0.1760209066041422,
+          "Exploration": 0.20611866501854145,
+          "Left Bias": 0.6545564272782136,
+          "Right Bias": 0.6285087719298246
+        },
+        "Sunflower": {
+          "Exploitation": 0.16788048552754437,
+          "Exploration": 0.18733276401935672,
+          "Left Bias": 0.6137214611872146,
+          "Right Bias": 0.6361718161266013
+        },
+        "Zazu": {
+          "Exploitation": 0.17395348837209298,
+          "Exploration": 0.19445184198845986,
+          "Left Bias": 0.6179442508710801,
+          "Right Bias": 0.6780354706684857
+        }
+      },
+      "Rolling_Accuracy": {
+        "Fiona": {
+          "Exploitation": 0.7876416003856351,
+          "Exploration": 0.4228433402346446,
+          "Left Bias": 0.3945982314494425,
+          "Right Bias": 0.43182579564489104
+        },
+        "Knuckles": {
+          "Exploitation": 0.7901606817590423,
+          "Exploration": 0.45609768378650556,
+          "Left Bias": 0.4257320319432121,
+          "Right Bias": 0.42037422037422045
+        },
+        "Sonic": {
+          "Exploitation": 0.7778184837827276,
+          "Exploration": 0.4363617634940255,
+          "Left Bias": 0.3654797827398914,
+          "Right Bias": 0.4789473684210526
+        },
+        "Sunflower": {
+          "Exploitation": 0.794413320883909,
+          "Exploration": 0.4722554322041939,
+          "Left Bias": 0.4516210045662101,
+          "Right Bias": 0.43526752072343633
+        },
+        "Zazu": {
+          "Exploitation": 0.7785825027685491,
+          "Exploration": 0.47592099422991563,
+          "Left Bias": 0.42351916376306625,
+          "Right Bias": 0.3773533424283766
+        }
+      },
+      "Rolling_Switch_Rate": {
+        "Fiona": {
+          "Exploitation": 0.06652205350686913,
+          "Exploration": 0.395048309178744,
+          "Left Bias": 0.1317762399077278,
+          "Right Bias": 0.14673366834170853
+        },
+        "Knuckles": {
+          "Exploitation": 0.07412177985948479,
+          "Exploration": 0.4389677744209467,
+          "Left Bias": 0.17086660751257024,
+          "Right Bias": 0.16424116424116425
+        },
+        "Sonic": {
+          "Exploitation": 0.06505959359124658,
+          "Exploration": 0.4059332509270705,
+          "Left Bias": 0.13880506940253468,
+          "Right Bias": 0.17149122807017544
+        },
+        "Sunflower": {
+          "Exploitation": 0.09243697478991597,
+          "Exploration": 0.43401651010532316,
+          "Left Bias": 0.187648401826484,
+          "Right Bias": 0.1650339110776187
+        },
+        "Zazu": {
+          "Exploitation": 0.0774750830564784,
+          "Exploration": 0.3878162450066578,
+          "Left Bias": 0.1681184668989547,
+          "Right Bias": 0.12332878581173261
+        }
+      },
+      "Rolling_PRight": {
+        "Fiona": {
+          "Exploitation": 0.431525668835864,
+          "Exploration": 0.5146825396825397,
+          "Left Bias": 0.1458477508650519,
+          "Right Bias": 0.8455611390284756
+        },
+        "Knuckles": {
+          "Exploitation": 0.534816549570648,
+          "Exploration": 0.5045770392749245,
+          "Left Bias": 0.17477077787636794,
+          "Right Bias": 0.838946638946639
+        },
+        "Sonic": {
+          "Exploitation": 0.2955500195388824,
+          "Exploration": 0.46483312731767606,
+          "Left Bias": 0.14109837054918528,
+          "Right Bias": 0.8298245614035087
+        },
+        "Sunflower": {
+          "Exploitation": 0.5838935574229692,
+          "Exploration": 0.5120694563051523,
+          "Left Bias": 0.1854566210045662,
+          "Right Bias": 0.8370761115297661
+        },
+        "Zazu": {
+          "Exploitation": 0.6987375415282392,
+          "Exploration": 0.5259209942299157,
+          "Left Bias": 0.17996515679442507,
+          "Right Bias": 0.8804911323328786
+        }
+      }
+    }
+  },
+  "panel_c_model_selection": {
     "k_range": [
       2,
       3,
       4,
       5,
-      6,
-      7,
-      8
+      6
     ],
-    "silhouette_by_k": [
-      0.3191674485901878,
-      0.4001994681697165,
-      0.39755787262112563,
-      0.33924582791456864,
-      0.3585247384448666,
-      0.3500498831881755,
-      0.3387875613144289
-    ],
-    "bic_by_k": [
-      268588.56003120414,
-      -188116.30516145963,
-      -249686.1639440449,
-      -335385.91517790075,
-      -368634.80209098017,
-      -350305.31845793704,
-      -380654.45485540957
-    ],
-    "aic_by_k": [
-      268348.802372553,
-      -188480.07540217176,
-      -250173.94676681797,
-      -335997.7105827348,
-      -369370.61007787514,
-      -351165.13902689295,
-      -381638.2880064265
-    ],
+    "k_selected": 3,
+    "silhouette_by_k": {
+      "2": 0.38376877821239735,
+      "3": 0.4239337351508235,
+      "4": 0.38349743677674936,
+      "5": 0.3761935311544037,
+      "6": 0.38423212234325915
+    },
+    "stability_by_k": {
+      "2": {
+        "mean_ari": 0.9151061194177148,
+        "ci95_low": 0.7426503536473827,
+        "ci95_high": 1.0
+      },
+      "3": {
+        "mean_ari": 0.9695081585365349,
+        "ci95_low": 0.7384677864770629,
+        "ci95_high": 1.0
+      },
+      "4": {
+        "mean_ari": 0.8205840045152227,
+        "ci95_low": 0.6590019357248798,
+        "ci95_high": 1.0
+      },
+      "5": {
+        "mean_ari": 0.6961496972358239,
+        "ci95_low": 0.4741131133124424,
+        "ci95_high": 0.9627932693944456
+      },
+      "6": {
+        "mean_ari": 0.6464923970072446,
+        "ci95_low": 0.4611763480644452,
+        "ci95_high": 0.9033442637433332
+      }
+    },
+    "stability_n_boot": 30,
     "best_k_silhouette": 3,
-    "best_k_bic": 8,
-    "k_used": 4,
-    "n_train_trials": 28782,
-    "n_test_trials": 7691,
-    "ari_train": 0.8475400974460228,
-    "ari_test": 0.8512892780043468,
-    "cluster_profiles": {
-      "Engaged": {
-        "Signed_Deviation": -0.0024,
-        "Choice_Deviation": 0.1721,
-        "Rolling_Accuracy": 0.785,
-        "Rolling_Switch_Rate": 0.0763
-      },
-      "Exploration": {
-        "Signed_Deviation": -0.0061,
-        "Choice_Deviation": 0.1863,
-        "Rolling_Accuracy": 0.4616,
-        "Rolling_Switch_Rate": 0.4207
-      },
-      "Left Bias": {
-        "Signed_Deviation": -0.6388,
-        "Choice_Deviation": 0.6388,
-        "Rolling_Accuracy": 0.3987,
-        "Rolling_Switch_Rate": 0.1649
-      },
-      "Right Bias": {
-        "Signed_Deviation": 0.6441,
-        "Choice_Deviation": 0.6441,
-        "Rolling_Accuracy": 0.4197,
-        "Rolling_Switch_Rate": 0.1671
-      }
-    },
-    "pca_explained_variance": [
-      0.3767704495483104,
-      0.2829750573751601,
-      0.24960085838282545
-    ]
+    "best_k_stability": 3
   },
-  "hmm": {
-    "classes_3": [
-      "Bias",
-      "Engaged",
-      "Exploration"
-    ],
-    "n_train_trials": 28382,
-    "n_test_trials": 7591,
-    "converged": true,
-    "train_loglik": -96842.79050042632,
-    "ari_train_3state": 0.45729464634662864,
-    "ari_test_3state": 0.471551313289314,
-    "ari_test_4state_posthoc_direction": 0.508677033994058,
-    "transition_matrix": {
-      "Bias": {
-        "Bias": 0.7695,
-        "Engaged": 0.006,
-        "Exploration": 0.2245
-      },
-      "Engaged": {
-        "Bias": 0.0279,
-        "Engaged": 0.7594,
-        "Exploration": 0.2127
-      },
-      "Exploration": {
-        "Bias": 0.0232,
-        "Engaged": 0.1718,
-        "Exploration": 0.805
-      }
+  "panel_d_occupancy": {
+    "unit": "percent of each animal's labelled trials; mean and SEM across animals (n = 5)",
+    "mean_percent": {
+      "Exploitation": 47.396017704035174,
+      "Exploration": 25.979507418299157,
+      "Left Bias": 13.258804290648891,
+      "Right Bias": 13.36567058701677
     },
-    "state_stickiness": {
-      "Bias": 0.7694539466384228,
-      "Engaged": 0.7593940903483111,
-      "Exploration": 0.8049907491784756
+    "sem_percent": {
+      "Exploitation": 1.6186070463161666,
+      "Exploration": 3.0441600060137923,
+      "Left Bias": 2.950333291609815,
+      "Right Bias": 2.5836428694126146
     },
-    "mean_dwell_trials": {
-      "Bias": 4.337528165930686,
-      "Engaged": 4.1561738921859455,
-      "Exploration": 5.127961857128593
+    "min_percent": {
+      "Exploitation": 43.47473107367566,
+      "Exploration": 18.59122401847575,
+      "Left Bias": 7.408159123198701,
+      "Right Bias": 6.383872322553549
     },
-    "emission_means": {
-      "Bias": {
-        "Signed_Deviation": 0.7117,
-        "Choice_Deviation": 0.7118,
-        "Rolling_Accuracy": 0.4183,
-        "Rolling_Switch_Rate": 0.1445
-      },
-      "Engaged": {
-        "Signed_Deviation": -0.0042,
-        "Choice_Deviation": 0.2,
-        "Rolling_Accuracy": 0.7962,
-        "Rolling_Switch_Rate": 0.0476
-      },
-      "Exploration": {
-        "Signed_Deviation": -0.1394,
-        "Choice_Deviation": 0.2943,
-        "Rolling_Accuracy": 0.4887,
-        "Rolling_Switch_Rate": 0.3083
-      }
-    }
-  },
-  "panel_a_example_session": {
-    "session_id": "2023-09-28_20230928_Knuckles_Reversal3.1",
-    "n_trials": 510
-  },
-  "panel_c_state_occupancy": {
-    "by_animal": {
+    "max_percent": {
+      "Exploitation": 53.23325635103926,
+      "Exploration": 35.65049725999594,
+      "Left Bias": 23.197536049279012,
+      "Right Bias": 22.374847374847377
+    },
+    "by_animal_percent": {
       "Fiona": {
-        "Engaged": 53.38722093918399,
-        "Exploration": 24.210931485758273,
-        "Left Bias": 13.221709006928407,
-        "Right Bias": 9.18013856812933
+        "Exploitation": 53.23325635103926,
+        "Exploration": 18.59122401847575,
+        "Left Bias": 16.68591224018476,
+        "Right Bias": 11.48960739030023
       },
       "Knuckles": {
-        "Engaged": 47.43729552889858,
-        "Exploration": 33.63322428207924,
-        "Left Bias": 8.178844056706652,
-        "Right Bias": 10.750636132315522
+        "Exploitation": 46.56488549618321,
+        "Exploration": 30.079970919665577,
+        "Left Bias": 10.241730279898219,
+        "Right Bias": 13.113413304253
       },
       "Sonic": {
-        "Engaged": 48.20103597928041,
-        "Exploration": 27.87344253114938,
-        "Left Bias": 18.85762284754305,
-        "Right Bias": 5.06789864202716
+        "Exploitation": 47.767044659106816,
+        "Exploration": 22.651546969060618,
+        "Left Bias": 23.197536049279012,
+        "Right Bias": 6.383872322553549
       },
       "Sunflower": {
-        "Engaged": 44.702658818753804,
-        "Exploration": 38.44124213517353,
-        "Left Bias": 5.967119951288817,
-        "Right Bias": 10.888979094783844
+        "Exploitation": 43.47473107367566,
+        "Exploration": 35.65049725999594,
+        "Left Bias": 7.408159123198701,
+        "Right Bias": 13.466612543129694
       },
       "Zazu": {
-        "Engaged": 46.55067155067155,
-        "Exploration": 27.93040293040293,
-        "Left Bias": 6.532356532356533,
-        "Right Bias": 18.986568986568987
+        "Exploitation": 45.94017094017094,
+        "Exploration": 22.924297924297925,
+        "Left Bias": 8.76068376068376,
+        "Right Bias": 22.374847374847377
       }
-    },
-    "mean_across_animals": {
-      "Engaged": 48.05577656335767,
-      "Exploration": 30.41784867291267,
-      "Left Bias": 10.551530478964692,
-      "Right Bias": 10.974844284764968
-    },
-    "sem_across_animals": {
-      "Engaged": 1.454933983533619,
-      "Exploration": 2.5089907618666003,
-      "Left Bias": 2.4384548772150874,
-      "Right Bias": 2.2622814840284113
     }
   },
-  "panel_f_wsls_by_state": {
-    "Engaged": {
-      "win_stay_mean": 0.9562416961436004,
-      "win_stay_sem": 0.003114509212279885,
-      "lose_switch_mean": 0.12883167229885806,
-      "lose_switch_sem": 0.012085138304705386,
-      "n_session_state_rows": 100
+  "panel_e_hmm": {
+    "fit": "one pooled HMM over all 80-20 sessions and animals; every session Viterbi-decoded (per-animal decoding)",
+    "model": "categorical_joint",
+    "features": [
+      "Choice_Deviation",
+      "Rolling_Accuracy",
+      "Rolling_Switch_Rate"
+    ],
+    "n_states": 3,
+    "n_trials_drop": 5,
+    "n_restarts": 10,
+    "emission_prior": 2.0,
+    "initialisation": "emission tables from K-means states",
+    "state_naming": "highest expected Choice_Deviation = Bias; of the rest higher expected Rolling_Accuracy = Exploitation",
+    "n_trials_fit": 35973,
+    "n_sessions_fit": 100,
+    "n_joint_symbols": 180,
+    "lattice_levels": {
+      "Choice_Deviation": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+      ],
+      "Rolling_Accuracy": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "Rolling_Switch_Rate": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ]
     },
-    "Exploration": {
-      "win_stay_mean": 0.800258092305342,
-      "win_stay_sem": 0.008703669773805723,
-      "lose_switch_mean": 0.4913661631128328,
-      "lose_switch_sem": 0.01051987650490566,
-      "n_session_state_rows": 100
+    "train_loglik": -115051.94746129584,
+    "converged": true,
+    "selected_restart": 7,
+    "transition_matrix": {
+      "Exploitation": {
+        "Exploitation": 0.8532420048668209,
+        "Exploration": 0.08090497600474277,
+        "Bias": 0.06585301912843629
+      },
+      "Exploration": {
+        "Exploitation": 0.1048920089963209,
+        "Exploration": 0.8328446105488998,
+        "Bias": 0.0622633804547793
+      },
+      "Bias": {
+        "Exploitation": 0.000702245141276078,
+        "Exploration": 0.19529782858816208,
+        "Bias": 0.8039999262705618
+      }
+    },
+    "start_prob": {
+      "Exploitation": 0.31936909501340716,
+      "Exploration": 0.5745472705767425,
+      "Bias": 0.10608363440985029
+    },
+    "expected_dwell_trials_model": {
+      "Exploitation": 6.8139388187507315,
+      "Exploration": 5.982457420510159,
+      "Bias": 5.102038897089482
+    },
+    "decoded_dwell_trials_by_animal": {
+      "Fiona": {
+        "Exploitation": 7.9079999999999995,
+        "Exploration": 4.776836158192091,
+        "Bias": 5.893877551020409
+      },
+      "Knuckles": {
+        "Exploitation": 6.662109375000001,
+        "Exploration": 6.406976744186045,
+        "Bias": 5.083503054989816
+      },
+      "Sonic": {
+        "Exploitation": 8.371527777777779,
+        "Exploration": 5.294478527607361,
+        "Bias": 5.9681159420289855
+      },
+      "Sunflower": {
+        "Exploitation": 5.701594533029612,
+        "Exploration": 7.400000000000003,
+        "Bias": 4.802884615384616
+      },
+      "Zazu": {
+        "Exploitation": 7.111111111111111,
+        "Exploration": 5.595454545454545,
+        "Bias": 6.763513513513514
+      }
+    },
+    "decoded_dwell_trials_mean": {
+      "Exploitation": 7.150868559383701,
+      "Exploration": 5.894749195088009,
+      "Bias": 5.702378935387467
+    },
+    "decoded_dwell_trials_sem": {
+      "Exploitation": 0.46926103313067197,
+      "Exploration": 0.4597710716944859,
+      "Bias": 0.348237839445847
+    },
+    "emission_expected_values": {
+      "Exploitation": {
+        "Choice_Deviation": 0.2016846921176127,
+        "Rolling_Accuracy": 0.820467145974959,
+        "Rolling_Switch_Rate": 0.024348706005786855
+      },
+      "Exploration": {
+        "Choice_Deviation": 0.18159714647550887,
+        "Rolling_Accuracy": 0.5365629592424482,
+        "Rolling_Switch_Rate": 0.34181789174912275
+      },
+      "Bias": {
+        "Choice_Deviation": 0.6414635025505286,
+        "Rolling_Accuracy": 0.4248535273255507,
+        "Rolling_Switch_Rate": 0.16160503732284695
+      }
+    },
+    "decoded_state_fraction": {
+      "Exploitation": 0.313401717955133,
+      "Exploration": 0.4357434742723709,
+      "Left Bias": 0.12531620937925667,
+      "Right Bias": 0.1255385983932394
+    },
+    "restart_diagnostics": [
+      {
+        "restart": 0,
+        "train_loglik": -119767.28961069291,
+        "converged": true
+      },
+      {
+        "restart": 1,
+        "train_loglik": -115051.95586504272,
+        "converged": true
+      },
+      {
+        "restart": 2,
+        "train_loglik": -115051.95153638965,
+        "converged": true
+      },
+      {
+        "restart": 3,
+        "train_loglik": -119770.05366634685,
+        "converged": true
+      },
+      {
+        "restart": 4,
+        "train_loglik": -119765.72172066088,
+        "converged": true
+      },
+      {
+        "restart": 5,
+        "train_loglik": -115051.95461644855,
+        "converged": true
+      },
+      {
+        "restart": 6,
+        "train_loglik": -115051.95428767713,
+        "converged": true
+      },
+      {
+        "restart": 7,
+        "train_loglik": -115051.94746129584,
+        "converged": true
+      },
+      {
+        "restart": 8,
+        "train_loglik": -115051.95576314078,
+        "converged": true
+      },
+      {
+        "restart": 9,
+        "train_loglik": -115051.9532251615,
+        "converged": true
+      }
+    ],
+    "random_init_check": {
+      "n_fits": 30,
+      "per_fit": [
+        {
+          "restart": 0,
+          "train_loglik": -115878.09702354678,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.2045408688390462,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.2585540382337126,
+              "Rolling_Accuracy": 0.7990743599424189,
+              "Rolling_Switch_Rate": 0.01096506805701495
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.3189168529369017,
+              "Rolling_Accuracy": 0.48984828180606993,
+              "Rolling_Switch_Rate": 0.28453771653105503
+            },
+            "Bias": {
+              "Choice_Deviation": 0.3235814254670978,
+              "Rolling_Accuracy": 0.5185443204930908,
+              "Rolling_Switch_Rate": 0.28882102612779276
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.630783837934953,
+            "Exploration": 1.2207232070002219,
+            "Bias": 1.0259169531573076
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.3908515131264231
+        },
+        {
+          "restart": 1,
+          "train_loglik": -116697.02108508744,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.17688109398362198,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.2871482434740421,
+              "Rolling_Accuracy": 0.5231582701893084,
+              "Rolling_Switch_Rate": 0.3252691954092164
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.24889376053747836,
+              "Rolling_Accuracy": 0.5201973905269848,
+              "Rolling_Switch_Rate": 0.29778374057869555
+            },
+            "Bias": {
+              "Choice_Deviation": 0.34340998422235586,
+              "Rolling_Accuracy": 0.7229338043341856,
+              "Rolling_Switch_Rate": 0.006534012810076842
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 1.9224283345047255,
+            "Exploration": 1.0,
+            "Bias": 6.564860378271398
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.3730220306725814
+        },
+        {
+          "restart": 2,
+          "train_loglik": -115878.05154826363,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.2045408688390462,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.2586354525215303,
+              "Rolling_Accuracy": 0.7990402264452832,
+              "Rolling_Switch_Rate": 0.010964405304486488
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.3189322873234364,
+              "Rolling_Accuracy": 0.48978842212540163,
+              "Rolling_Switch_Rate": 0.28461291105175923
+            },
+            "Bias": {
+              "Choice_Deviation": 0.32349263372487813,
+              "Rolling_Accuracy": 0.5186368802033616,
+              "Rolling_Switch_Rate": 0.28878256834598665
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.631624019433122,
+            "Exploration": 1.2223790296675727,
+            "Bias": 1.025049954052915
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.3908515131264231
+        },
+        {
+          "restart": 3,
+          "train_loglik": -115878.15636021677,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.2045408688390462,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.25856748708871413,
+              "Rolling_Accuracy": 0.7990681763585438,
+              "Rolling_Switch_Rate": 0.010956965096734323
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.31898874332224325,
+              "Rolling_Accuracy": 0.4897763238846249,
+              "Rolling_Switch_Rate": 0.2846185341171137
+            },
+            "Bias": {
+              "Choice_Deviation": 0.32349047583692875,
+              "Rolling_Accuracy": 0.5186817499018603,
+              "Rolling_Switch_Rate": 0.28874470542155545
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.63101530170212,
+            "Exploration": 1.2230199889805953,
+            "Bias": 1.0245492943303833
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.3908515131264231
+        },
+        {
+          "restart": 4,
+          "train_loglik": -119174.89947502503,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.3152380668248426,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.2479389796439214,
+              "Rolling_Accuracy": 0.768490369853325,
+              "Rolling_Switch_Rate": 0.10848740780007865
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.22652899282876116,
+              "Rolling_Accuracy": 0.7573594669359571,
+              "Rolling_Switch_Rate": 0.07938185416100554
+            },
+            "Bias": {
+              "Choice_Deviation": 0.37605702528261054,
+              "Rolling_Accuracy": 0.4072993790078553,
+              "Rolling_Switch_Rate": 0.31864569756840455
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 1.0271830276769922,
+            "Exploration": 1.1418261786689103,
+            "Bias": 9.06665806636876
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.21460509964179864
+        },
+        {
+          "restart": 5,
+          "train_loglik": -115099.93665524325,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.397773818556333,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.2261967292502551,
+              "Rolling_Accuracy": 0.8086941202119209,
+              "Rolling_Switch_Rate": 0.008801832023036277
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.27141210043243336,
+              "Rolling_Accuracy": 0.43031096131045116,
+              "Rolling_Switch_Rate": 0.4256934855831507
+            },
+            "Bias": {
+              "Choice_Deviation": 0.38151817184284187,
+              "Rolling_Accuracy": 0.5670472574910774,
+              "Rolling_Switch_Rate": 0.16612356872415399
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.502182475977123,
+            "Exploration": 6.062462880746379,
+            "Bias": 4.076332973354645
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.44615989674192846
+        },
+        {
+          "restart": 6,
+          "train_loglik": -117640.86348099363,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.20567371198107506,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.29306191188475633,
+              "Rolling_Accuracy": 0.7814653026986335,
+              "Rolling_Switch_Rate": 0.009213598234484989
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.25157685042722366,
+              "Rolling_Accuracy": 0.7722061500956072,
+              "Rolling_Switch_Rate": 0.21915157128870305
+            },
+            "Bias": {
+              "Choice_Deviation": 0.31121817888519504,
+              "Rolling_Accuracy": 0.4701273584123952,
+              "Rolling_Switch_Rate": 0.3054640798676475
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.675915520562671,
+            "Exploration": 1.0,
+            "Bias": 8.687467498262167
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.45980652709452946
+        },
+        {
+          "restart": 7,
+          "train_loglik": -115878.14368389333,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.2045408688390462,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.2586490162513893,
+              "Rolling_Accuracy": 0.799034464530952,
+              "Rolling_Switch_Rate": 0.010963292247882533
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.31895283899510046,
+              "Rolling_Accuracy": 0.4897613867653303,
+              "Rolling_Switch_Rate": 0.28464260981179623
+            },
+            "Bias": {
+              "Choice_Deviation": 0.3234581871299569,
+              "Rolling_Accuracy": 0.5186844036158401,
+              "Rolling_Switch_Rate": 0.28875830940366887
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.6317425624269895,
+            "Exploration": 1.223107937756128,
+            "Bias": 1.0245204052974948
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.3908515131264231
+        },
+        {
+          "restart": 8,
+          "train_loglik": -116697.02018785298,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.17688109398362198,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.28714972785538345,
+              "Rolling_Accuracy": 0.5231610488281186,
+              "Rolling_Switch_Rate": 0.32526397015368474
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.24889435877293034,
+              "Rolling_Accuracy": 0.5201923788308189,
+              "Rolling_Switch_Rate": 0.29779607679471587
+            },
+            "Bias": {
+              "Choice_Deviation": 0.34340996885820213,
+              "Rolling_Accuracy": 0.7229338081170305,
+              "Rolling_Switch_Rate": 0.006534013441050259
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 1.9221635205189687,
+            "Exploration": 1.0,
+            "Bias": 6.564860960159594
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.3730220306725814
+        },
+        {
+          "restart": 9,
+          "train_loglik": -115032.68183425328,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.32387795824130794,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.22364999897404939,
+              "Rolling_Accuracy": 0.8154676898025404,
+              "Rolling_Switch_Rate": 0.012757927958338942
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.2278933987462724,
+              "Rolling_Accuracy": 0.6555313516023766,
+              "Rolling_Switch_Rate": 0.22409049836979583
+            },
+            "Bias": {
+              "Choice_Deviation": 0.4390289063939,
+              "Rolling_Accuracy": 0.3552299272278518,
+              "Rolling_Switch_Rate": 0.3317510249759285
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.606918777649232,
+            "Exploration": 3.3747599565958364,
+            "Bias": 6.4363901862167
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.4202723255391258
+        },
+        {
+          "restart": 10,
+          "train_loglik": -119174.88670842706,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.31643117294409245,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.24777665882081648,
+              "Rolling_Accuracy": 0.7683546873618581,
+              "Rolling_Switch_Rate": 0.10867812356238991
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.2264555444796073,
+              "Rolling_Accuracy": 0.7573808435384329,
+              "Rolling_Switch_Rate": 0.07938728376438504
+            },
+            "Bias": {
+              "Choice_Deviation": 0.3762521850172732,
+              "Rolling_Accuracy": 0.4072793084851625,
+              "Rolling_Switch_Rate": 0.31862597372348556
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 1.0256910108473833,
+            "Exploration": 1.144292448512575,
+            "Bias": 9.06202733034827
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.21415832988598532
+        },
+        {
+          "restart": 11,
+          "train_loglik": -115878.10041841312,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.2045408688390462,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.2585545463014521,
+              "Rolling_Accuracy": 0.7990741442861553,
+              "Rolling_Switch_Rate": 0.010964740830399049
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.31891972014148157,
+              "Rolling_Accuracy": 0.4898454453966839,
+              "Rolling_Switch_Rate": 0.2845409623799852
+            },
+            "Bias": {
+              "Choice_Deviation": 0.32357783241396265,
+              "Rolling_Accuracy": 0.5185497214849648,
+              "Rolling_Switch_Rate": 0.28881794957163054
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.630791293353729,
+            "Exploration": 1.220810484950302,
+            "Bias": 1.0258597012336594
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.3908515131264231
+        },
+        {
+          "restart": 12,
+          "train_loglik": -115568.83896991615,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.4532531661564419,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.20742229834374704,
+              "Rolling_Accuracy": 0.8112493209009322,
+              "Rolling_Switch_Rate": 0.011072206674999719
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.19084701685812508,
+              "Rolling_Accuracy": 0.5635598659933542,
+              "Rolling_Switch_Rate": 0.3674049231462302
+            },
+            "Bias": {
+              "Choice_Deviation": 0.5108369170193313,
+              "Rolling_Accuracy": 0.447538040709861,
+              "Rolling_Switch_Rate": 0.1711112615692228
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.407447779777745,
+            "Exploration": 5.470493146534109,
+            "Bias": 4.757823952627054
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.7336346873968839
+        },
+        {
+          "restart": 13,
+          "train_loglik": -115051.94805005925,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.5570808240404697,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.20168386420294943,
+              "Rolling_Accuracy": 0.8204674555910462,
+              "Rolling_Switch_Rate": 0.024350476796380822
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.18159767707276875,
+              "Rolling_Accuracy": 0.5365604333538238,
+              "Rolling_Switch_Rate": 0.3418188723394655
+            },
+            "Bias": {
+              "Choice_Deviation": 0.641463776527528,
+              "Rolling_Accuracy": 0.42485383643501623,
+              "Rolling_Switch_Rate": 0.16160496305222866
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.813993767354989,
+            "Exploration": 5.982428448079122,
+            "Bias": 5.102034052599244
+          },
+          "ari_vs_kmeans_init_hmm_3state": 1.0
+        },
+        {
+          "restart": 14,
+          "train_loglik": -117593.19636365557,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.38300308928117704,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.2381937475075178,
+              "Rolling_Accuracy": 0.8171801341724214,
+              "Rolling_Switch_Rate": 0.040063765276161935
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.17658469373971725,
+              "Rolling_Accuracy": 0.6412168274309801,
+              "Rolling_Switch_Rate": 0.19371408116898514
+            },
+            "Bias": {
+              "Choice_Deviation": 0.37895888627864316,
+              "Rolling_Accuracy": 0.4285809848797153,
+              "Rolling_Switch_Rate": 0.31260435683336985
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.425660236365266,
+            "Exploration": 1.000130174350441,
+            "Bias": 7.170234341160519
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.40602139274891524
+        },
+        {
+          "restart": 15,
+          "train_loglik": -115878.1479161136,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.2045408688390462,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.2586457973862347,
+              "Rolling_Accuracy": 0.7990357835836548,
+              "Rolling_Switch_Rate": 0.010962925992239863
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.31895541588562254,
+              "Rolling_Accuracy": 0.48976092449083963,
+              "Rolling_Switch_Rate": 0.2846427592226598
+            },
+            "Bias": {
+              "Choice_Deviation": 0.32345818404757537,
+              "Rolling_Accuracy": 0.5186863509664285,
+              "Rolling_Switch_Rate": 0.28875663935189066
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.631715045045197,
+            "Exploration": 1.2231367483363613,
+            "Bias": 1.0245001681938941
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.3908515131264231
+        },
+        {
+          "restart": 16,
+          "train_loglik": -115099.91246909677,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.3978246376207249,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.2261816357824092,
+              "Rolling_Accuracy": 0.8086835789741871,
+              "Rolling_Switch_Rate": 0.00878295679758782
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.27161984076238016,
+              "Rolling_Accuracy": 0.43014450804572735,
+              "Rolling_Switch_Rate": 0.42548505514654666
+            },
+            "Bias": {
+              "Choice_Deviation": 0.38143273599363037,
+              "Rolling_Accuracy": 0.5673142928615552,
+              "Rolling_Switch_Rate": 0.166088696384751
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.501417460854647,
+            "Exploration": 6.066879771117063,
+            "Bias": 4.073256556370569
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.4460081654946198
+        },
+        {
+          "restart": 17,
+          "train_loglik": -116575.22951843061,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.17691600072206248,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.28793777738770515,
+              "Rolling_Accuracy": 0.5233450603824455,
+              "Rolling_Switch_Rate": 0.3233741735858156
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.2474586670834251,
+              "Rolling_Accuracy": 0.519846614905299,
+              "Rolling_Switch_Rate": 0.30140584085007616
+            },
+            "Bias": {
+              "Choice_Deviation": 0.3434047861165318,
+              "Rolling_Accuracy": 0.722933991125603,
+              "Rolling_Switch_Rate": 0.006535641271851967
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 1.918431478434743,
+            "Exploration": 1.0,
+            "Bias": 6.5647135231495595
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.3729175032728275
+        },
+        {
+          "restart": 18,
+          "train_loglik": -116574.94331119426,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.17853860559726462,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.287894816805428,
+              "Rolling_Accuracy": 0.5232455104248372,
+              "Rolling_Switch_Rate": 0.3234429069351981
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.24745897326140479,
+              "Rolling_Accuracy": 0.5200486663384987,
+              "Rolling_Switch_Rate": 0.3012543082475764
+            },
+            "Bias": {
+              "Choice_Deviation": 0.34341413729388104,
+              "Rolling_Accuracy": 0.7229194877160333,
+              "Rolling_Switch_Rate": 0.00653552413359359
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 1.9229731555570653,
+            "Exploration": 1.0000000000001192,
+            "Bias": 6.5640503113054125
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.3753695486042002
+        },
+        {
+          "restart": 19,
+          "train_loglik": -119174.89481941106,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.31645107523412586,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.24770194022983535,
+              "Rolling_Accuracy": 0.7683481740281887,
+              "Rolling_Switch_Rate": 0.10876592822910176
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.2264818269612041,
+              "Rolling_Accuracy": 0.7574689277896209,
+              "Rolling_Switch_Rate": 0.07932550852123967
+            },
+            "Bias": {
+              "Choice_Deviation": 0.37626534332317635,
+              "Rolling_Accuracy": 0.4073067931450657,
+              "Rolling_Switch_Rate": 0.318592305909135
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 1.0246420673376908,
+            "Exploration": 1.1460403698552326,
+            "Bias": 9.06381114927827
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.2141797597217587
+        },
+        {
+          "restart": 20,
+          "train_loglik": -119175.11866759752,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.3152868728439176,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.24806654458691632,
+              "Rolling_Accuracy": 0.768509470929799,
+              "Rolling_Switch_Rate": 0.10826267415162646
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.22637957018358945,
+              "Rolling_Accuracy": 0.7571306404646524,
+              "Rolling_Switch_Rate": 0.07956357476299264
+            },
+            "Bias": {
+              "Choice_Deviation": 0.376098180470517,
+              "Rolling_Accuracy": 0.40724928404780514,
+              "Rolling_Switch_Rate": 0.3187029691513568
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 1.0300226088024151,
+            "Exploration": 1.1372122131539821,
+            "Bias": 9.06237975740612
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.21475570379914008
+        },
+        {
+          "restart": 21,
+          "train_loglik": -116575.23043008684,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.17691600072206248,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.28793805757558494,
+              "Rolling_Accuracy": 0.5233454323266867,
+              "Rolling_Switch_Rate": 0.3233731705396343
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.24745890481319796,
+              "Rolling_Accuracy": 0.5198459940654611,
+              "Rolling_Switch_Rate": 0.30140816896335715
+            },
+            "Bias": {
+              "Choice_Deviation": 0.34340478894807513,
+              "Rolling_Accuracy": 0.7229339789816711,
+              "Rolling_Switch_Rate": 0.006535641443856397
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 1.9183741987606968,
+            "Exploration": 1.0,
+            "Bias": 6.5647130641410865
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.3729175032728275
+        },
+        {
+          "restart": 22,
+          "train_loglik": -115099.93595655802,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.3978246376207249,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.22618620562839806,
+              "Rolling_Accuracy": 0.8086959678981439,
+              "Rolling_Switch_Rate": 0.008799319506459093
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.27151103121094916,
+              "Rolling_Accuracy": 0.43023168565151787,
+              "Rolling_Switch_Rate": 0.42559595464936295
+            },
+            "Bias": {
+              "Choice_Deviation": 0.38148284131411714,
+              "Rolling_Accuracy": 0.5671625386545892,
+              "Rolling_Switch_Rate": 0.1661059868211914
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.502021973921246,
+            "Exploration": 6.064484791581564,
+            "Bias": 4.074800400626135
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.4460081654946198
+        },
+        {
+          "restart": 23,
+          "train_loglik": -115203.48043215455,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.3681347384275467,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.22379820440889236,
+              "Rolling_Accuracy": 0.8140183765156077,
+              "Rolling_Switch_Rate": 0.012616051310393535
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.32014394149817227,
+              "Rolling_Accuracy": 0.6277116650112724,
+              "Rolling_Switch_Rate": 0.18508734275857397
+            },
+            "Bias": {
+              "Choice_Deviation": 0.35058582873819805,
+              "Rolling_Accuracy": 0.37547232792463875,
+              "Rolling_Switch_Rate": 0.37594387698094334
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.5864299825019605,
+            "Exploration": 3.506038457248664,
+            "Bias": 6.3997937978459465
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.4087320938919161
+        },
+        {
+          "restart": 24,
+          "train_loglik": -115051.95044870792,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.5570808240404697,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.20167905670966368,
+              "Rolling_Accuracy": 0.8204689175062327,
+              "Rolling_Switch_Rate": 0.02436081175613274
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.18160131909442015,
+              "Rolling_Accuracy": 0.5365472283018713,
+              "Rolling_Switch_Rate": 0.3418256544111788
+            },
+            "Bias": {
+              "Choice_Deviation": 0.6414624845599811,
+              "Rolling_Accuracy": 0.42485354736079206,
+              "Rolling_Switch_Rate": 0.16160365675004013
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.814312943700099,
+            "Exploration": 5.982260880039671,
+            "Bias": 5.1020396978938765
+          },
+          "ari_vs_kmeans_init_hmm_3state": 1.0
+        },
+        {
+          "restart": 25,
+          "train_loglik": -115099.84067011284,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.397773818556333,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.22626047704016544,
+              "Rolling_Accuracy": 0.8086416518217956,
+              "Rolling_Switch_Rate": 0.00875539943552747
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.2714154707988323,
+              "Rolling_Accuracy": 0.4303146216781436,
+              "Rolling_Switch_Rate": 0.42568207361400834
+            },
+            "Bias": {
+              "Choice_Deviation": 0.381455356715183,
+              "Rolling_Accuracy": 0.5671186595007043,
+              "Rolling_Switch_Rate": 0.1661375556924121
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 6.500953523643757,
+            "Exploration": 6.062815284854328,
+            "Bias": 4.076414205501094
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.44615989674192846
+        },
+        {
+          "restart": 26,
+          "train_loglik": -119765.07523097722,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.3247627455553458,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.14378125110227574,
+              "Rolling_Accuracy": 0.7579939211814174,
+              "Rolling_Switch_Rate": 0.1129514958385025
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.208453074392931,
+              "Rolling_Accuracy": 0.7133507968663358,
+              "Rolling_Switch_Rate": 0.15751825456666904
+            },
+            "Bias": {
+              "Choice_Deviation": 0.4902588229158382,
+              "Rolling_Accuracy": 0.3930626295955615,
+              "Rolling_Switch_Rate": 0.29075427016532296
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 1.3812649628424813,
+            "Exploration": 1.0115342327468035,
+            "Bias": 6.907580219179157
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.21091183698164945
+        },
+        {
+          "restart": 27,
+          "train_loglik": -119174.96908473094,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.3124865722744132,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.2478209726380518,
+              "Rolling_Accuracy": 0.7685990933291944,
+              "Rolling_Switch_Rate": 0.10875682715684099
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.2268916102215716,
+              "Rolling_Accuracy": 0.7578125429744699,
+              "Rolling_Switch_Rate": 0.07900929634198167
+            },
+            "Bias": {
+              "Choice_Deviation": 0.3757889052960701,
+              "Rolling_Accuracy": 0.40742753168694235,
+              "Rolling_Switch_Rate": 0.31853649568807546
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 1.023027801711383,
+            "Exploration": 1.1489274722969078,
+            "Bias": 9.08008029634553
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.21856081549391831
+        },
+        {
+          "restart": 28,
+          "train_loglik": -119722.68819971217,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.2191513346254275,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.2723614905598279,
+              "Rolling_Accuracy": 0.7209559458325981,
+              "Rolling_Switch_Rate": 0.08174506355103832
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.309936256935759,
+              "Rolling_Accuracy": 0.47412040512292775,
+              "Rolling_Switch_Rate": 0.3265906420075943
+            },
+            "Bias": {
+              "Choice_Deviation": 0.3547887621475203,
+              "Rolling_Accuracy": 0.4541757594148112,
+              "Rolling_Switch_Rate": 0.32273691883522704
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 8.268815174668136,
+            "Exploration": 1.1038137550613893,
+            "Bias": 1.0860589223870016
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.18653188446604113
+        },
+        {
+          "restart": 29,
+          "train_loglik": -116575.22690660186,
+          "converged": true,
+          "ari_vs_kmeans_3state": 0.17691600072206248,
+          "expected_values": {
+            "Exploitation": {
+              "Choice_Deviation": 0.28793650092185835,
+              "Rolling_Accuracy": 0.5233431675680987,
+              "Rolling_Switch_Rate": 0.3233789300534988
+            },
+            "Exploration": {
+              "Choice_Deviation": 0.24745738829225097,
+              "Rolling_Accuracy": 0.5198498325067593,
+              "Rolling_Switch_Rate": 0.3013948016814501
+            },
+            "Bias": {
+              "Choice_Deviation": 0.3434047869799679,
+              "Rolling_Accuracy": 0.7229340249588075,
+              "Rolling_Switch_Rate": 0.006535642837007033
+            }
+          },
+          "expected_dwell_trials": {
+            "Exploitation": 1.9187047893255331,
+            "Exploration": 1.0000000000000067,
+            "Bias": 6.56471463008026
+          },
+          "ari_vs_kmeans_init_hmm_3state": 0.3729175032728275
+        }
+      ],
+      "best_random_loglik": -115032.68183425328,
+      "best_random_minus_kmeans_init_loglik": 19.26562704256503,
+      "best_random_ari_vs_kmeans_3state": 0.32387795824130794,
+      "best_random_ari_vs_kmeans_init_hmm_3state": 0.4202723255391258,
+      "best_random_expected_values": {
+        "Exploitation": {
+          "Choice_Deviation": 0.22364999897404939,
+          "Rolling_Accuracy": 0.8154676898025404,
+          "Rolling_Switch_Rate": 0.012757927958338942
+        },
+        "Exploration": {
+          "Choice_Deviation": 0.2278933987462724,
+          "Rolling_Accuracy": 0.6555313516023766,
+          "Rolling_Switch_Rate": 0.22409049836979583
+        },
+        "Bias": {
+          "Choice_Deviation": 0.4390289063939,
+          "Rolling_Accuracy": 0.3552299272278518,
+          "Rolling_Switch_Rate": 0.3317510249759285
+        }
+      },
+      "n_fits_ari_vs_kmeans_init_hmm_above_0.9": 2,
+      "n_fits_loglik_above_kmeans_init": 1
+    }
+  },
+  "panel_f_validation": {
+    "session_folds": {
+      "n_folds": 5,
+      "seed": 42,
+      "n_sessions_per_fold": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    "i_heldout_reproducibility": {
+      "unit": "one ARI per session fold (n = 5 folds): fold-model labels vs fresh K-means on the held-out sessions",
+      "ari_by_fold": [
+        0.9996048127400429,
+        0.8509870180254373,
+        1.0,
+        0.9379545020555652,
+        0.9361980978628393
+      ],
+      "ari_mean": 0.9449488861367769,
+      "ari_sem": 0.027360761880388784,
+      "ari_min": 0.8509870180254373,
+      "ari_max": 1.0,
+      "fold_model_vs_all_data_model_ari_by_fold": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "ii_kmeans_vs_hmm": {
+      "hmm": "held-out: HMM fitted on four folds decodes the fifth; per animal",
+      "by_animal_3state": {
+        "Fiona": {
+          "ari": 0.597744654800849,
+          "frac_matched": 0.8347639484978541,
+          "frac_matched_chance": 0.34705750628447174,
+          "n_trials": 5126.0
+        },
+        "Knuckles": {
+          "ari": 0.5607078368945518,
+          "frac_matched": 0.8360731012948848,
+          "frac_matched_chance": 0.33714481552259606,
+          "n_trials": 10889.0
+        },
+        "Sonic": {
+          "ari": 0.6187281113394455,
+          "frac_matched": 0.8481549554644422,
+          "frac_matched_chance": 0.3322992118967615,
+          "n_trials": 7073.0
+        },
+        "Sunflower": {
+          "ari": 0.49655981130407173,
+          "frac_matched": 0.8086579192065296,
+          "frac_matched_chance": 0.3454087063634068,
+          "n_trials": 9679.0
+        },
+        "Zazu": {
+          "ari": 0.5844240963041158,
+          "frac_matched": 0.8253275109170306,
+          "frac_matched_chance": 0.32409230353723073,
+          "n_trials": 3206.0
+        }
+      },
+      "ari_3state_mean": 0.5716329021286068,
+      "ari_3state_sem": 0.020998479734235333,
+      "ari_4state_mean": 0.564301724079424,
+      "ari_4state_sem": 0.01980736495026383,
+      "frac_matched_mean": 0.8305954870761483,
+      "frac_matched_sem": 0.006575422857429793,
+      "frac_matched_chance_mean": 0.3372005087208934,
+      "frac_matched_vs_chance_test": {
+        "contrast": "frac_matched vs frac_matched_chance",
+        "test": "paired t-test across animals",
+        "n_animals": 5,
+        "df": 4,
+        "t": 56.269624585224555,
+        "p": 5.972295863348111e-07,
+        "mean_a": 0.8305954870761483,
+        "sem_a": 0.006575422857429793,
+        "mean_b": 0.3372005087208934,
+        "sem_b": 0.00424491322016443,
+        "mean_diff": 0.4933949783552549,
+        "sem_diff": 0.008768407146700815,
+        "n_animals_a_gt_b": 5
+      },
+      "pooled_ari_3state": 0.5581936468786982,
+      "pooled_frac_matched": 0.8299280015567231,
+      "contingency_kmeans_rows_hmm_cols": {
+        "Exploitation": {
+          "Exploitation": 11300,
+          "Exploration": 5372,
+          "Left Bias": 105,
+          "Right Bias": 100
+        },
+        "Exploration": {
+          "Exploitation": 0,
+          "Exploration": 9822,
+          "Left Bias": 33,
+          "Right Bias": 66
+        },
+        "Left Bias": {
+          "Exploitation": 7,
+          "Exploration": 236,
+          "Left Bias": 4380,
+          "Right Bias": 0
+        },
+        "Right Bias": {
+          "Exploitation": 3,
+          "Exploration": 196,
+          "Left Bias": 0,
+          "Right Bias": 4353
+        }
+      },
+      "fold_fits": [
+        {
+          "fold": 0,
+          "n_test_sessions": 20,
+          "n_test_trials": 7536,
+          "train_loglik": -90563.01199101121,
+          "expected_dwell_trials": {
+            "Exploitation": 6.854049954933754,
+            "Exploration": 5.906322041236313,
+            "Bias": 5.177741529132218
+          }
+        },
+        {
+          "fold": 1,
+          "n_test_sessions": 20,
+          "n_test_trials": 7547,
+          "train_loglik": -91926.24015076453,
+          "expected_dwell_trials": {
+            "Exploitation": 6.970261247188474,
+            "Exploration": 5.960171347723476,
+            "Bias": 5.1229533045491795
+          }
+        },
+        {
+          "fold": 2,
+          "n_test_sessions": 20,
+          "n_test_trials": 6052,
+          "train_loglik": -95218.01577082691,
+          "expected_dwell_trials": {
+            "Exploitation": 6.834646501813107,
+            "Exploration": 6.066865286834301,
+            "Bias": 5.078944439037465
+          }
+        },
+        {
+          "fold": 3,
+          "n_test_sessions": 20,
+          "n_test_trials": 7543,
+          "train_loglik": -91113.79247160061,
+          "expected_dwell_trials": {
+            "Exploitation": 6.76939344181964,
+            "Exploration": 5.921514385689133,
+            "Bias": 5.109194087602669
+          }
+        },
+        {
+          "fold": 4,
+          "n_test_sessions": 20,
+          "n_test_trials": 7295,
+          "train_loglik": -91665.11860884663,
+          "expected_dwell_trials": {
+            "Exploitation": 6.778357730342485,
+            "Exploration": 5.998355629489942,
+            "Bias": 5.053224283956401
+          }
+        }
+      ],
+      "full_fit_decoding": {
+        "ari_3state_mean": 0.5705961669017385,
+        "ari_3state_sem": 0.021198603657490205,
+        "ari_4state_mean": 0.5630082911976709,
+        "frac_matched_mean": 0.8299552607922103,
+        "frac_matched_sem": 0.006690120378163146,
+        "by_animal_3state": {
+          "Fiona": {
+            "ari": 0.5992102511437419,
+            "frac_matched": 0.8355442840421381
+          },
+          "Knuckles": {
+            "ari": 0.5581359360642602,
+            "frac_matched": 0.834971071723758
+          },
+          "Sonic": {
+            "ari": 0.6182959326004492,
+            "frac_matched": 0.8478721900183798
+          },
+          "Sunflower": {
+            "ari": 0.49565957481746326,
+            "frac_matched": 0.8082446533732823
+          },
+          "Zazu": {
+            "ari": 0.5816791398827785,
+            "frac_matched": 0.8231441048034934
+          }
+        }
+      }
+    },
+    "iii_random_forest": {
+      "target": "KMeans_State (4 states)",
+      "predictors": [
+        "Reward_Lag1",
+        "Reward_Lag2",
+        "Reward_Lag3",
+        "Choice_Lag1",
+        "Choice_Lag2",
+        "Choice_Lag3",
+        "WinStay_Lag1",
+        "LoseShift_Lag1",
+        "WinStay_Lag2",
+        "LoseShift_Lag2",
+        "Block_Transition",
+        "TrialWithinBlock"
+      ],
+      "n_estimators": 300,
+      "max_depth": 8,
+      "seed": 42,
+      "class_weight": "balanced",
+      "held_out": "by session, five folds",
+      "by_animal": {
+        "Fiona": {
+          "balanced_accuracy": 0.8039030746663199,
+          "accuracy": 0.8058664608259359,
+          "majority_baseline": 0.5335777692010807,
+          "n_trials": 5182.0
+        },
+        "Knuckles": {
+          "balanced_accuracy": 0.7913505649916861,
+          "accuracy": 0.7665968491029961,
+          "majority_baseline": 0.46534923959566526,
+          "n_trials": 10981.0
+        },
+        "Sonic": {
+          "balanced_accuracy": 0.7804114991940105,
+          "accuracy": 0.7723383363725628,
+          "majority_baseline": 0.47734605133959884,
+          "n_trials": 7129.0
+        },
+        "Sunflower": {
+          "balanced_accuracy": 0.7844972612729251,
+          "accuracy": 0.7428455036154394,
+          "majority_baseline": 0.4347693247784907,
+          "n_trials": 9819.0
+        },
+        "Zazu": {
+          "balanced_accuracy": 0.7715282489463534,
+          "accuracy": 0.7633353770692827,
+          "majority_baseline": 0.4595340282035561,
+          "n_trials": 3262.0
+        }
+      },
+      "balanced_accuracy_mean": 0.786338129814259,
+      "balanced_accuracy_sem": 0.005438281497314874,
+      "chance_balanced_accuracy": 0.25,
+      "test_vs_chance": {
+        "contrast": "RF balanced accuracy vs chance (0.25)",
+        "test": "one-sample t-test across animals",
+        "null_value": 0.25,
+        "n_animals": 5,
+        "df": 4,
+        "t": 98.62272301996016,
+        "p": 6.337904319214139e-08,
+        "mean": 0.786338129814259,
+        "sem": 0.005438281497314874,
+        "min": 0.7715282489463534,
+        "max": 0.8039030746663199
+      },
+      "pooled_balanced_accuracy": 0.7892318149673976
+    }
+  },
+  "panel_g_wsls_by_state": {
+    "unit": "per animal and state; mean and SEM across animals (n = 5); paired t-tests across animals",
+    "note": "top-level values = OWN-window states (window includes trial t; circular), kept only to document the circularity check and NOT plotted (panel_g_wsls_by_state.svg archived 2026-11-19); the figure panel is panel_g_wsls_by_state_prev_window.svg = control_previous_window",
+    "by_animal": {
+      "win_stay": {
+        "Fiona": {
+          "Exploitation": 0.9619346171070309,
+          "Exploration": 0.7573696145124716,
+          "Left Bias": 0.9094076655052264,
+          "Right Bias": 0.9466666666666667
+        },
+        "Knuckles": {
+          "Exploitation": 0.9602505420380631,
+          "Exploration": 0.7291799109980928,
+          "Left Bias": 0.9249394673123487,
+          "Right Bias": 0.9087301587301587
+        },
+        "Sonic": {
+          "Exploitation": 0.9655677655677656,
+          "Exploration": 0.7272727272727273,
+          "Left Bias": 0.9388145315487572,
+          "Right Bias": 0.8608247422680413
+        },
+        "Sunflower": {
+          "Exploitation": 0.9462151394422311,
+          "Exploration": 0.8022432113341205,
+          "Left Bias": 0.927007299270073,
+          "Right Bias": 0.9422680412371134
+        },
+        "Zazu": {
+          "Exploitation": 0.9441666666666667,
+          "Exploration": 0.7018970189701897,
+          "Left Bias": 0.897196261682243,
+          "Right Bias": 0.9153225806451613
+        }
+      },
+      "lose_switch": {
+        "Fiona": {
+          "Exploitation": 0.0600375234521576,
+          "Exploration": 0.49333333333333335,
+          "Left Bias": 0.24310344827586206,
+          "Right Bias": 0.2768817204301075
+        },
+        "Knuckles": {
+          "Exploitation": 0.11819116135662898,
+          "Exploration": 0.5791594703511802,
+          "Left Bias": 0.29831932773109243,
+          "Right Bias": 0.29073482428115016
+        },
+        "Sonic": {
+          "Exploitation": 0.08797653958944282,
+          "Exploration": 0.5119182746878547,
+          "Left Bias": 0.21516754850088182,
+          "Right Bias": 0.3053435114503817
+        },
+        "Sunflower": {
+          "Exploitation": 0.18441558441558442,
+          "Exploration": 0.6283672347443651,
+          "Left Bias": 0.3793859649122807,
+          "Right Bias": 0.3028503562945368
+        },
+        "Zazu": {
+          "Exploitation": 0.05245901639344262,
+          "Exploration": 0.5,
+          "Left Bias": 0.24444444444444444,
+          "Right Bias": 0.18969072164948453
+        }
+      }
+    },
+    "mean": {
+      "win_stay": {
+        "Exploitation": 0.9556269461643515,
+        "Exploration": 0.7435924966175204,
+        "Left Bias": 0.9194730450637296,
+        "Right Bias": 0.9147624379094281
+      },
+      "lose_switch": {
+        "Exploitation": 0.10061596504145127,
+        "Exploration": 0.5425556626233468,
+        "Left Bias": 0.2760841467729123,
+        "Right Bias": 0.2731002268211321
+      }
+    },
+    "sem": {
+      "win_stay": {
+        "Exploitation": 0.004358350340871094,
+        "Exploration": 0.017091351125939437,
+        "Left Bias": 0.007274293098229255,
+        "Right Bias": 0.015362967145213352
+      },
+      "lose_switch": {
+        "Exploitation": 0.023933993015610836,
+        "Exploration": 0.02634002307479379,
+        "Left Bias": 0.029124987626577194,
+        "Right Bias": 0.02145591280024908
+      }
+    },
+    "n_trials_win_lose_by_animal": {
+      "Fiona|Exploitation": [
+        2233,
+        533
+      ],
+      "Fiona|Exploration": [
+        441,
+        525
+      ],
+      "Fiona|Left Bias": [
+        287,
+        580
+      ],
+      "Fiona|Right Bias": [
+        225,
+        372
+      ],
+      "Knuckles|Exploitation": [
+        4151,
+        973
+      ],
+      "Knuckles|Exploration": [
+        1573,
+        1737
+      ],
+      "Knuckles|Left Bias": [
+        413,
+        714
+      ],
+      "Knuckles|Right Bias": [
+        504,
+        939
+      ],
+      "Sonic|Exploitation": [
+        2730,
+        682
+      ],
+      "Sonic|Exploration": [
+        737,
+        881
+      ],
+      "Sonic|Left Bias": [
+        523,
+        1134
+      ],
+      "Sonic|Right Bias": [
+        194,
+        262
+      ],
+      "Sunflower|Exploitation": [
+        3514,
+        770
+      ],
+      "Sunflower|Exploration": [
+        1694,
+        1819
+      ],
+      "Sunflower|Left Bias": [
+        274,
+        456
+      ],
+      "Sunflower|Right Bias": [
+        485,
+        842
+      ],
+      "Zazu|Exploitation": [
+        1200,
+        305
+      ],
+      "Zazu|Exploration": [
+        369,
+        382
+      ],
+      "Zazu|Left Bias": [
+        107,
+        180
+      ],
+      "Zazu|Right Bias": [
+        248,
+        485
+      ]
+    },
+    "tests_exploitation_vs_exploration": {
+      "win_stay": {
+        "contrast": "Exploitation vs Exploration",
+        "test": "paired t-test across animals",
+        "n_animals": 5,
+        "df": 4,
+        "t": 11.6242507570706,
+        "p": 0.0003130130613640916,
+        "mean_a": 0.9556269461643515,
+        "sem_a": 0.004358350340871094,
+        "mean_b": 0.7435924966175204,
+        "sem_b": 0.017091351125939437,
+        "mean_diff": 0.2120344495468311,
+        "sem_diff": 0.01824069817298619,
+        "n_animals_a_gt_b": 5
+      },
+      "lose_switch": {
+        "contrast": "Exploitation vs Exploration",
+        "test": "paired t-test across animals",
+        "n_animals": 5,
+        "df": 4,
+        "t": -70.04538224655658,
+        "p": 2.4891056512414804e-07,
+        "mean_a": 0.10061596504145127,
+        "sem_a": 0.023933993015610836,
+        "mean_b": 0.5425556626233468,
+        "sem_b": 0.02634002307479379,
+        "mean_diff": -0.44193969758189533,
+        "sem_diff": 0.006309333797712568,
+        "n_animals_a_gt_b": 0
+      }
+    },
+    "control_previous_window": {
+      "labels": "same K-means model applied to features of the window ending on trial t-1",
+      "agreement_with_current_labels": 0.8343001677068155,
+      "by_animal": {
+        "win_stay": {
+          "Fiona": {
+            "Exploitation": 0.9464636542239686,
+            "Exploration": 0.8775933609958506,
+            "Left Bias": 0.9018567639257294,
+            "Right Bias": 0.9230769230769231
+          },
+          "Knuckles": {
+            "Exploitation": 0.9309787004583445,
+            "Exploration": 0.8380566801619433,
+            "Left Bias": 0.895910780669145,
+            "Right Bias": 0.8834355828220859
+          },
+          "Sonic": {
+            "Exploitation": 0.9390145395799677,
+            "Exploration": 0.8692403486924035,
+            "Left Bias": 0.9075500770416025,
+            "Right Bias": 0.8536585365853658
+          },
+          "Sunflower": {
+            "Exploitation": 0.9106789716545814,
+            "Exploration": 0.8894009216589862,
+            "Left Bias": 0.9008498583569405,
+            "Right Bias": 0.9207920792079208
+          },
+          "Zazu": {
+            "Exploitation": 0.8948322756119673,
+            "Exploration": 0.8787878787878788,
+            "Left Bias": 0.8872180451127819,
+            "Right Bias": 0.901060070671378
+          }
+        },
+        "lose_switch": {
+          "Fiona": {
+            "Exploitation": 0.15808170515097691,
+            "Exploration": 0.29713114754098363,
+            "Left Bias": 0.3045774647887324,
+            "Right Bias": 0.3219895287958115
+          },
+          "Knuckles": {
+            "Exploitation": 0.2894736842105263,
+            "Exploration": 0.3938223938223938,
+            "Left Bias": 0.43191196698762035,
+            "Right Bias": 0.3723175965665236
+          },
+          "Sonic": {
+            "Exploitation": 0.20707732634338138,
+            "Exploration": 0.3097560975609756,
+            "Left Bias": 0.2853236098450319,
+            "Right Bias": 0.4
+          },
+          "Sunflower": {
+            "Exploitation": 0.403960396039604,
+            "Exploration": 0.44884488448844884,
+            "Left Bias": 0.5344129554655871,
+            "Right Bias": 0.41100702576112413
+          },
+          "Zazu": {
+            "Exploitation": 0.19692307692307692,
+            "Exploration": 0.28291316526610644,
+            "Left Bias": 0.3220338983050847,
+            "Right Bias": 0.24180327868852458
+          }
+        }
+      },
+      "mean": {
+        "win_stay": {
+          "Exploitation": 0.9243936283057659,
+          "Exploration": 0.8706158380594126,
+          "Left Bias": 0.8986771050212399,
+          "Right Bias": 0.8964046384727347
+        },
+        "lose_switch": {
+          "Exploitation": 0.25110323773351306,
+          "Exploration": 0.3464935377357817,
+          "Left Bias": 0.3756519790784113,
+          "Right Bias": 0.3494234859623968
+        }
+      },
+      "sem": {
+        "win_stay": {
+          "Exploitation": 0.009503119608633573,
+          "Exploration": 0.00874739440013507,
+          "Left Bias": 0.0034097164448635485,
+          "Right Bias": 0.012890416423859538
+        },
+        "lose_switch": {
+          "Exploitation": 0.043797476086778656,
+          "Exploration": 0.03205040377302253,
+          "Left Bias": 0.04714654458104231,
+          "Right Bias": 0.03099144032324131
+        }
+      },
+      "n_trials_win_lose_by_animal": {
+        "Fiona|Exploitation": [
+          2036,
+          563
+        ],
+        "Fiona|Exploration": [
+          482,
+          488
+        ],
+        "Fiona|Left Bias": [
+          377,
+          568
+        ],
+        "Fiona|Right Bias": [
+          286,
+          382
+        ],
+        "Knuckles|Exploitation": [
+          3709,
+          1140
+        ],
+        "Knuckles|Exploration": [
+          1729,
+          1554
+        ],
+        "Knuckles|Left Bias": [
+          538,
+          727
+        ],
+        "Knuckles|Right Bias": [
+          652,
+          932
+        ],
+        "Sonic|Exploitation": [
+          2476,
+          763
+        ],
+        "Sonic|Exploration": [
+          803,
+          820
+        ],
+        "Sonic|Left Bias": [
+          649,
+          1097
+        ],
+        "Sonic|Right Bias": [
+          246,
+          275
+        ],
+        "Sunflower|Exploitation": [
+          3034,
+          1010
+        ],
+        "Sunflower|Exploration": [
+          1953,
+          1515
+        ],
+        "Sunflower|Left Bias": [
+          353,
+          494
+        ],
+        "Sunflower|Right Bias": [
+          606,
+          854
+        ],
+        "Zazu|Exploitation": [
+          1103,
+          325
+        ],
+        "Zazu|Exploration": [
+          396,
+          357
+        ],
+        "Zazu|Left Bias": [
+          133,
+          177
+        ],
+        "Zazu|Right Bias": [
+          283,
+          488
+        ]
+      },
+      "tests_exploitation_vs_exploration": {
+        "win_stay": {
+          "contrast": "Exploitation vs Exploration",
+          "test": "paired t-test across animals",
+          "n_animals": 5,
+          "df": 4,
+          "t": 3.586787946119618,
+          "p": 0.023027706835865375,
+          "mean_a": 0.9243936283057659,
+          "sem_a": 0.009503119608633573,
+          "mean_b": 0.8706158380594126,
+          "sem_b": 0.00874739440013507,
+          "mean_diff": 0.05377779024635343,
+          "sem_diff": 0.014993300706425414,
+          "n_animals_a_gt_b": 5
+        },
+        "lose_switch": {
+          "contrast": "Exploitation vs Exploration",
+          "test": "paired t-test across animals",
+          "n_animals": 5,
+          "df": 4,
+          "t": -6.236727520597877,
+          "p": 0.003367652853203831,
+          "mean_a": 0.25110323773351306,
+          "sem_a": 0.043797476086778656,
+          "mean_b": 0.3464935377357817,
+          "sem_b": 0.03205040377302253,
+          "mean_diff": -0.09539030000226856,
+          "sem_diff": 0.015294928259608185,
+          "n_animals_a_gt_b": 0
+        }
+      }
     }
   }
 }

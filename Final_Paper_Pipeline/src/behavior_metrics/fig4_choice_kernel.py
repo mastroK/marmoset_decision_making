@@ -199,12 +199,73 @@ def select_example_session(df, min_trials=100):
     return counts.index[0]
 
 
+def select_representative_lr_session(df, min_trials=100, logodds_right_col="Model_Log_Odds"):
+    """Pick panel a's example session as a representative LEFT/RIGHT session
+    (replaces the Top/Bottom choice of `select_example_session`, whose
+    option-0 "left" log-odds trace referred to the bottom target).
+
+    Selection rule (stated, not by eye):
+      1. candidates = sessions in which every trial's PhysicalChoice contains
+         "Right" when Choice_Binary == 1 and "Left" when Choice_Binary == 0
+         (i.e. the two targets are a genuine left/right pair; excludes the
+         3 Top/Bottom sessions), with >= `min_trials` trials;
+      2. per session: accuracy = fraction of trials on which the animal chose
+         the current high-probability side (High_Prob_Is_Right), and model
+         fit = mean per-trial log-likelihood of the observed choice under
+         that animal's fitted sticky Q-learning model (from
+         `logodds_right_col` = logit P(right));
+      3. each is converted to a percentile rank across the candidates; the
+         session closest (Euclidean distance) to the joint median
+         (50th, 50th percentile) is chosen; ties broken by Session_ID.
+
+    Returns (session_id, info) where info holds the chosen session's values,
+    the candidate medians and percentiles, and the number of candidates.
+    """
+    d = df.copy()
+    is_right = d["PhysicalChoice"].astype(str).str.contains("Right")
+    is_left = d["PhysicalChoice"].astype(str).str.contains("Left")
+    d["_side_ok"] = np.where(d["Choice_Binary"] == 1, is_right & ~is_left, is_left & ~is_right)
+    d["_correct"] = (d["Choice_Binary"] == d["High_Prob_Is_Right"].astype(int)).astype(float)
+    p_right = 1.0 / (1.0 + np.exp(-d[logodds_right_col].astype(float)))
+    p_chosen = np.where(d["Choice_Binary"] == 1, p_right, 1.0 - p_right)
+    d["_loglik"] = np.log(np.clip(p_chosen, 1e-12, 1.0))
+
+    per = d.groupby("Session_ID").agg(
+        animal=("Animal_Name", "first"), n_trials=("Choice_Binary", "size"),
+        all_left_right=("_side_ok", "all"), accuracy=("_correct", "mean"),
+        mean_loglik=("_loglik", "mean"),
+    )
+    cand = per[per["all_left_right"] & (per["n_trials"] >= min_trials)].copy()
+    if len(cand) == 0:
+        raise ValueError("No left/right session with >= min_trials trials found.")
+    cand["accuracy_pct"] = cand["accuracy"].rank(pct=True)
+    cand["loglik_pct"] = cand["mean_loglik"].rank(pct=True)
+    cand["dist_to_median"] = np.hypot(cand["accuracy_pct"] - 0.5, cand["loglik_pct"] - 0.5)
+    cand = cand.reset_index().sort_values(["dist_to_median", "Session_ID"])
+    best = cand.iloc[0]
+    info = {
+        "session_id": best["Session_ID"],
+        "animal": best["animal"],
+        "n_trials_in_session": int(best["n_trials"]),
+        "session_accuracy": float(best["accuracy"]),
+        "session_mean_loglik": float(best["mean_loglik"]),
+        "session_accuracy_percentile": float(best["accuracy_pct"]),
+        "session_loglik_percentile": float(best["loglik_pct"]),
+        "n_candidate_sessions": int(len(cand)),
+        "candidate_median_accuracy": float(cand["accuracy"].median()),
+        "candidate_median_loglik": float(cand["mean_loglik"].median()),
+        "runner_up_session_id": cand.iloc[1]["Session_ID"] if len(cand) > 1 else None,
+    }
+    return best["Session_ID"], info
+
+
 def high_prob_shading_spans(session_df, trial_col="Trial", high_prob_col="High_Prob_Is_Right"):
     """Contiguous (start, end) trial spans where `high_prob_col` is False
-    (i.e. the OTHER coded option -- Bottom, for a vertical/Top-Bottom
-    session -- is the high-probability choice), for panel a's background
-    shading ("Shaded regions indicate that the bottom is the high
-    probability choice.")."""
+    (i.e. the OTHER coded option -- Left, for the left/right example session
+    panel a now uses; Bottom for a vertical/Top-Bottom session -- is the
+    high-probability choice), for panel a's background shading (manuscript
+    legend at submission: "Shaded regions indicate that the bottom is the
+    high probability choice"; now: the left side)."""
     d = session_df.sort_values(trial_col).reset_index(drop=True)
     shade = ~d[high_prob_col].astype(bool)
     spans = []

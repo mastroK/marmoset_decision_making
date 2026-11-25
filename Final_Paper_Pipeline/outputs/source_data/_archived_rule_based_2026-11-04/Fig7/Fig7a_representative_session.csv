@@ -1,0 +1,526 @@
+# One row per trial of the representative session: BlockCount (top), Rolling_Accuracy (middle), Behavioral_State (bottom strip colour)
+trial_index,Trial,BlockCount,Rolling_Accuracy,Behavioral_State
+0,1,1,,Unknown
+1,2,1,,Unknown
+2,3,1,0.6666666666666666,Exploit
+3,4,1,0.5,Exploit
+4,5,1,0.6,Exploit
+5,6,1,0.6,Exploit
+6,7,1,0.8,Exploit
+7,8,1,0.8,Exploit
+8,9,1,1.0,Exploit
+9,10,1,1.0,Exploit
+10,11,1,1.0,Exploit
+11,12,1,1.0,Exploit
+12,13,1,1.0,Exploit
+13,14,1,1.0,Exploit
+14,15,1,1.0,Exploit
+15,16,1,0.8,Exploit
+16,17,1,0.8,Exploit
+17,18,1,0.8,Exploit
+18,19,1,0.6,Exploit
+19,20,1,0.6,Exploit
+20,21,2,0.6,Adapting (fast)
+21,22,2,0.6,Adapting (fast)
+22,23,2,0.6,Adapting (fast)
+23,24,2,0.6,Adapting (fast)
+24,25,2,0.6,Adapting (fast)
+25,26,2,0.8,Exploit
+26,27,2,0.8,Exploit
+27,28,2,0.8,Exploit
+28,29,2,1.0,Exploit
+29,30,2,0.8,Exploit
+30,31,2,0.8,Exploit
+31,32,2,0.8,Exploit
+32,33,2,0.8,Exploit
+33,34,2,0.8,Exploit
+34,35,2,1.0,Exploit
+35,36,2,1.0,Exploit
+36,37,2,0.8,Exploit
+37,38,2,0.8,Exploit
+38,39,2,0.8,Exploit
+39,40,2,0.6,Exploit
+40,41,3,0.6,Adapting (slow)
+41,42,3,0.6,Adapting (slow)
+42,43,3,0.4,Adapting (slow)
+43,44,3,0.2,Adapting (slow)
+44,45,3,0.2,Adapting (slow)
+45,46,3,0.0,Left Bias
+46,47,3,0.0,Left Bias
+47,48,3,0.2,Random Exploration
+48,49,3,0.2,Left Bias
+49,50,3,0.2,Left Bias
+50,51,3,0.4,Directed Exploration
+51,52,3,0.6,Directed Exploration
+52,53,3,0.4,Directed Exploration
+53,54,3,0.6,Directed Exploration
+54,55,3,0.8,Exploit
+55,56,3,0.8,Exploit
+56,57,3,0.6,Exploit
+57,58,3,0.8,Exploit
+58,59,3,0.8,Exploit
+59,60,3,0.8,Exploit
+60,61,4,0.6,Adapting (slow)
+61,62,4,0.6,Adapting (slow)
+62,63,4,0.4,Adapting (slow)
+63,64,4,0.4,Adapting (slow)
+64,65,4,0.4,Adapting (slow)
+65,66,4,0.6,Directed Exploration
+66,67,4,0.6,Directed Exploration
+67,68,4,0.8,Exploit
+68,69,4,0.6,Exploit
+69,70,4,0.6,Exploit
+70,71,4,0.4,Exploit
+71,72,4,0.6,Directed Exploration
+72,73,4,0.4,Directed Exploration
+73,74,4,0.6,Directed Exploration
+74,75,4,0.6,Directed Exploration
+75,76,4,0.8,Exploit
+76,77,4,0.8,Exploit
+77,78,4,1.0,Exploit
+78,79,4,1.0,Exploit
+79,80,4,1.0,Exploit
+80,81,5,0.8,Adapting (slow)
+81,82,5,0.6,Adapting (slow)
+82,83,5,0.6,Adapting (slow)
+83,84,5,0.4,Adapting (slow)
+84,85,5,0.2,Adapting (slow)
+85,86,5,0.2,Random Exploration
+86,87,5,0.4,Directed Exploration
+87,88,5,0.4,Directed Exploration
+88,89,5,0.6,Directed Exploration
+89,90,5,0.6,Directed Exploration
+90,91,5,0.6,Directed Exploration
+91,92,5,0.6,Directed Exploration
+92,93,5,0.4,Directed Exploration
+93,94,5,0.4,Left Bias
+94,95,5,0.4,Left Bias
+95,96,5,0.4,Left Bias
+96,97,5,0.2,Left Bias
+97,98,5,0.4,Left Bias
+98,99,5,0.4,Directed Exploration
+99,100,5,0.6,Directed Exploration
+100,101,6,0.6,Adapting (slow)
+101,102,6,0.6,Adapting (slow)
+102,103,6,0.4,Adapting (slow)
+103,104,6,0.2,Adapting (slow)
+104,105,6,0.2,Adapting (slow)
+105,106,6,0.4,Directed Exploration
+106,107,6,0.6,Directed Exploration
+107,108,6,0.8,Exploit
+108,109,6,1.0,Exploit
+109,110,6,1.0,Exploit
+110,111,6,1.0,Exploit
+111,112,6,1.0,Exploit
+112,113,6,1.0,Exploit
+113,114,6,1.0,Exploit
+114,115,6,1.0,Exploit
+115,116,6,1.0,Exploit
+116,117,6,0.8,Exploit
+117,118,6,0.8,Exploit
+118,119,6,0.6,Directed Exploration
+119,120,6,0.6,Directed Exploration
+120,121,7,0.4,Adapting (slow)
+121,122,7,0.4,Adapting (slow)
+122,123,7,0.2,Adapting (slow)
+123,124,7,0.4,Adapting (slow)
+124,125,7,0.2,Adapting (slow)
+125,126,7,0.2,Random Exploration
+126,127,7,0.2,Random Exploration
+127,128,7,0.2,Left Bias
+128,129,7,0.0,Left Bias
+129,130,7,0.2,Left Bias
+130,131,7,0.4,Directed Exploration
+131,132,7,0.6,Directed Exploration
+132,133,7,0.8,Exploit
+133,134,7,0.8,Exploit
+134,135,7,0.6,Exploit
+135,136,7,0.4,Directed Exploration
+136,137,7,0.4,Directed Exploration
+137,138,7,0.2,Random Exploration
+138,139,7,0.4,Directed Exploration
+139,140,7,0.4,Directed Exploration
+140,141,8,0.4,Adapting (slow)
+141,142,8,0.2,Adapting (slow)
+142,143,8,0.2,Adapting (slow)
+143,144,8,0.0,Adapting (slow)
+144,145,8,0.0,Adapting (slow)
+145,146,8,0.2,Right Bias
+146,147,8,0.2,Random Exploration
+147,148,8,0.4,Directed Exploration
+148,149,8,0.6,Directed Exploration
+149,150,8,0.8,Exploit
+150,151,8,0.8,Exploit
+151,152,8,1.0,Exploit
+152,153,8,1.0,Exploit
+153,154,8,0.8,Exploit
+154,155,8,0.8,Exploit
+155,156,8,0.8,Exploit
+156,157,8,0.6,Exploit
+157,158,8,0.6,Exploit
+158,159,8,0.6,Exploit
+159,160,8,0.4,Directed Exploration
+160,161,9,0.4,Adapting (fast)
+161,162,9,0.4,Adapting (fast)
+162,163,9,0.4,Adapting (fast)
+163,164,9,0.6,Adapting (fast)
+164,165,9,0.8,Adapting (fast)
+165,166,9,0.8,Exploit
+166,167,9,0.8,Exploit
+167,168,9,0.8,Exploit
+168,169,9,0.8,Exploit
+169,170,9,0.8,Exploit
+170,171,9,0.8,Exploit
+171,172,9,1.0,Exploit
+172,173,9,1.0,Exploit
+173,174,9,1.0,Exploit
+174,175,9,1.0,Exploit
+175,176,9,0.8,Exploit
+176,177,9,0.8,Exploit
+177,178,9,0.6,Directed Exploration
+178,179,9,0.4,Left Bias
+179,180,9,0.2,Left Bias
+180,181,10,0.2,Adapting (fast)
+181,182,10,0.2,Adapting (fast)
+182,183,10,0.4,Adapting (fast)
+183,184,10,0.6,Adapting (fast)
+184,185,10,0.8,Adapting (fast)
+185,186,10,0.8,Exploit
+186,187,10,0.6,Exploit
+187,188,10,0.6,Exploit
+188,189,10,0.4,Directed Exploration
+189,190,10,0.2,Random Exploration
+190,191,10,0.2,Random Exploration
+191,192,10,0.4,Directed Exploration
+192,193,10,0.4,Directed Exploration
+193,194,10,0.6,Directed Exploration
+194,195,10,0.6,Directed Exploration
+195,196,10,0.8,Exploit
+196,197,10,0.8,Exploit
+197,198,10,0.6,Exploit
+198,199,10,0.6,Exploit
+199,200,10,0.8,Exploit
+200,201,11,0.6,Adapting (fast)
+201,202,11,0.6,Adapting (fast)
+202,203,11,0.8,Adapting (fast)
+203,204,11,0.6,Adapting (fast)
+204,205,11,0.6,Adapting (fast)
+205,206,11,0.8,Exploit
+206,207,11,0.8,Exploit
+207,208,11,0.8,Exploit
+208,209,11,1.0,Exploit
+209,210,11,1.0,Exploit
+210,211,11,1.0,Exploit
+211,212,11,1.0,Exploit
+212,213,11,1.0,Exploit
+213,214,11,1.0,Exploit
+214,215,11,1.0,Exploit
+215,216,11,0.8,Exploit
+216,217,11,0.6,Directed Exploration
+217,218,11,0.6,Directed Exploration
+218,219,11,0.6,Directed Exploration
+219,220,11,0.4,Directed Exploration
+220,221,12,0.6,Adapting (fast)
+221,222,12,0.6,Adapting (fast)
+222,223,12,0.6,Adapting (fast)
+223,224,12,0.4,Adapting (fast)
+224,225,12,0.6,Adapting (fast)
+225,226,12,0.4,Right Bias
+226,227,12,0.6,Right Bias
+227,228,12,0.6,Directed Exploration
+228,229,12,0.8,Exploit
+229,230,12,0.8,Exploit
+230,231,12,1.0,Exploit
+231,232,12,1.0,Exploit
+232,233,12,1.0,Exploit
+233,234,12,1.0,Exploit
+234,235,12,0.8,Exploit
+235,236,12,0.8,Exploit
+236,237,12,0.8,Exploit
+237,238,12,0.8,Exploit
+238,239,12,0.8,Exploit
+239,240,12,1.0,Exploit
+240,241,13,0.8,Adapting (slow)
+241,242,13,0.6,Adapting (slow)
+242,243,13,0.6,Adapting (slow)
+243,244,13,0.6,Adapting (slow)
+244,245,13,0.4,Adapting (slow)
+245,246,13,0.6,Directed Exploration
+246,247,13,0.8,Exploit
+247,248,13,0.8,Exploit
+248,249,13,0.6,Directed Exploration
+249,250,13,0.8,Exploit
+250,251,13,0.6,Exploit
+251,252,13,0.4,Directed Exploration
+252,253,13,0.4,Directed Exploration
+253,254,13,0.4,Directed Exploration
+254,255,13,0.4,Directed Exploration
+255,256,13,0.4,Directed Exploration
+256,257,13,0.6,Directed Exploration
+257,258,13,0.4,Directed Exploration
+258,259,13,0.4,Directed Exploration
+259,260,13,0.4,Directed Exploration
+260,261,14,0.6,Adapting (fast)
+261,262,14,0.6,Adapting (fast)
+262,263,14,0.8,Adapting (fast)
+263,264,14,1.0,Adapting (fast)
+264,265,14,1.0,Adapting (fast)
+265,266,14,1.0,Exploit
+266,267,14,0.8,Exploit
+267,268,14,0.8,Exploit
+268,269,14,0.8,Exploit
+269,270,14,0.6,Directed Exploration
+270,271,14,0.4,Directed Exploration
+271,272,14,0.4,Directed Exploration
+272,273,14,0.4,Directed Exploration
+273,274,14,0.4,Directed Exploration
+274,275,14,0.4,Directed Exploration
+275,276,14,0.4,Directed Exploration
+276,277,14,0.4,Directed Exploration
+277,278,14,0.4,Directed Exploration
+278,279,14,0.2,Random Exploration
+279,280,14,0.4,Directed Exploration
+280,281,15,0.6,Adapting (fast)
+281,282,15,0.6,Adapting (fast)
+282,283,15,0.4,Adapting (fast)
+283,284,15,0.6,Adapting (fast)
+284,285,15,0.6,Adapting (fast)
+285,286,15,0.6,Directed Exploration
+286,287,15,0.8,Exploit
+287,288,15,1.0,Exploit
+288,289,15,1.0,Exploit
+289,290,15,1.0,Exploit
+290,291,15,1.0,Exploit
+291,292,15,0.8,Exploit
+292,293,15,0.8,Exploit
+293,294,15,0.6,Directed Exploration
+294,295,15,0.4,Directed Exploration
+295,296,15,0.4,Directed Exploration
+296,297,15,0.6,Directed Exploration
+297,298,15,0.4,Directed Exploration
+298,299,15,0.6,Directed Exploration
+299,300,15,0.8,Exploit
+300,301,16,0.6,Adapting (slow)
+301,302,16,0.4,Adapting (slow)
+302,303,16,0.6,Adapting (slow)
+303,304,16,0.4,Adapting (slow)
+304,305,16,0.4,Adapting (slow)
+305,306,16,0.6,Directed Exploration
+306,307,16,0.8,Exploit
+307,308,16,0.8,Exploit
+308,309,16,0.8,Exploit
+309,310,16,0.8,Exploit
+310,311,16,0.8,Exploit
+311,312,16,0.8,Exploit
+312,313,16,0.8,Exploit
+313,314,16,0.8,Exploit
+314,315,16,0.6,Exploit
+315,316,16,0.6,Exploit
+316,317,16,0.6,Exploit
+317,318,16,0.6,Exploit
+318,319,16,0.8,Exploit
+319,320,16,1.0,Exploit
+320,321,17,0.8,Adapting (slow)
+321,322,17,0.6,Adapting (slow)
+322,323,17,0.4,Adapting (slow)
+323,324,17,0.2,Adapting (slow)
+324,325,17,0.0,Adapting (slow)
+325,326,17,0.2,Random Exploration
+326,327,17,0.4,Directed Exploration
+327,328,17,0.6,Directed Exploration
+328,329,17,0.8,Exploit
+329,330,17,1.0,Exploit
+330,331,17,1.0,Exploit
+331,332,17,1.0,Exploit
+332,333,17,0.8,Exploit
+333,334,17,0.8,Exploit
+334,335,17,0.6,Directed Exploration
+335,336,17,0.6,Directed Exploration
+336,337,17,0.6,Directed Exploration
+337,338,17,0.6,Directed Exploration
+338,339,17,0.6,Directed Exploration
+339,340,17,0.8,Exploit
+340,341,18,0.6,Adapting (slow)
+341,342,18,0.4,Adapting (slow)
+342,343,18,0.4,Adapting (slow)
+343,344,18,0.4,Adapting (slow)
+344,345,18,0.4,Adapting (slow)
+345,346,18,0.6,Directed Exploration
+346,347,18,0.8,Exploit
+347,348,18,1.0,Exploit
+348,349,18,0.8,Exploit
+349,350,18,0.6,Exploit
+350,351,18,0.6,Exploit
+351,352,18,0.6,Exploit
+352,353,18,0.6,Exploit
+353,354,18,0.6,Exploit
+354,355,18,0.6,Directed Exploration
+355,356,18,0.6,Directed Exploration
+356,357,18,0.6,Directed Exploration
+357,358,18,0.4,Directed Exploration
+358,359,18,0.6,Directed Exploration
+359,360,18,0.8,Exploit
+360,361,19,0.6,Adapting (slow)
+361,362,19,0.4,Adapting (slow)
+362,363,19,0.4,Adapting (slow)
+363,364,19,0.2,Adapting (slow)
+364,365,19,0.2,Adapting (slow)
+365,366,19,0.4,Directed Exploration
+366,367,19,0.4,Directed Exploration
+367,368,19,0.4,Directed Exploration
+368,369,19,0.4,Directed Exploration
+369,370,19,0.4,Directed Exploration
+370,371,19,0.2,Random Exploration
+371,372,19,0.4,Directed Exploration
+372,373,19,0.6,Directed Exploration
+373,374,19,0.8,Exploit
+374,375,19,0.8,Exploit
+375,376,19,1.0,Exploit
+376,377,19,0.8,Exploit
+377,378,19,0.8,Exploit
+378,379,19,0.8,Exploit
+379,380,19,0.6,Directed Exploration
+380,381,20,0.6,Adapting (fast)
+381,382,20,0.8,Adapting (fast)
+382,383,20,0.8,Adapting (fast)
+383,384,20,0.6,Adapting (fast)
+384,385,20,0.8,Adapting (fast)
+385,386,20,0.6,Directed Exploration
+386,387,20,0.6,Directed Exploration
+387,388,20,0.6,Directed Exploration
+388,389,20,0.8,Exploit
+389,390,20,0.6,Exploit
+390,391,20,0.8,Exploit
+391,392,20,0.8,Exploit
+392,393,20,0.8,Exploit
+393,394,20,0.8,Exploit
+394,395,20,0.8,Exploit
+395,396,20,0.8,Exploit
+396,397,20,0.6,Exploit
+397,398,20,0.6,Exploit
+398,399,20,0.6,Exploit
+399,400,20,0.8,Exploit
+400,401,21,0.8,Adapting (fast)
+401,402,21,1.0,Adapting (fast)
+402,403,21,1.0,Adapting (fast)
+403,404,21,0.8,Adapting (fast)
+404,405,21,0.8,Adapting (fast)
+405,406,21,0.6,Directed Exploration
+406,407,21,0.6,Left Bias
+407,408,21,0.4,Left Bias
+408,409,21,0.4,Left Bias
+409,410,21,0.2,Left Bias
+410,411,21,0.2,Left Bias
+411,412,21,0.0,Left Bias
+412,413,21,0.0,Left Bias
+413,414,21,0.2,Random Exploration
+414,415,21,0.2,Random Exploration
+415,416,21,0.2,Random Exploration
+416,417,21,0.2,Random Exploration
+417,418,21,0.4,Directed Exploration
+418,419,21,0.2,Random Exploration
+419,420,21,0.2,Random Exploration
+420,421,22,0.4,Adapting (fast)
+421,422,22,0.4,Adapting (fast)
+422,423,22,0.4,Adapting (fast)
+423,424,22,0.6,Adapting (fast)
+424,425,22,0.6,Adapting (fast)
+425,426,22,0.6,Directed Exploration
+426,427,22,0.6,Directed Exploration
+427,428,22,0.4,Exploit
+428,429,22,0.2,Random Exploration
+429,430,22,0.2,Random Exploration
+430,431,22,0.0,Random Exploration
+431,432,22,0.0,Right Bias
+432,433,22,0.0,Right Bias
+433,434,22,0.0,Right Bias
+434,435,22,0.2,Random Exploration
+435,436,22,0.4,Directed Exploration
+436,437,22,0.6,Directed Exploration
+437,438,22,0.8,Exploit
+438,439,22,1.0,Exploit
+439,440,22,1.0,Exploit
+440,441,23,0.8,Adapting (fast)
+441,442,23,0.8,Adapting (fast)
+442,443,23,0.8,Adapting (fast)
+443,444,23,0.6,Adapting (fast)
+444,445,23,0.6,Adapting (fast)
+445,446,23,0.6,Left Bias
+446,447,23,0.4,Left Bias
+447,448,23,0.4,Left Bias
+448,449,23,0.6,Directed Exploration
+449,450,23,0.6,Directed Exploration
+450,451,23,0.8,Exploit
+451,452,23,1.0,Exploit
+452,453,23,1.0,Exploit
+453,454,23,1.0,Exploit
+454,455,23,1.0,Exploit
+455,456,23,1.0,Exploit
+456,457,23,1.0,Exploit
+457,458,23,0.8,Exploit
+458,459,23,0.8,Exploit
+459,460,23,0.8,Exploit
+460,461,24,0.6,Adapting (slow)
+461,462,24,0.6,Adapting (slow)
+462,463,24,0.6,Adapting (slow)
+463,464,24,0.4,Adapting (slow)
+464,465,24,0.4,Adapting (slow)
+465,466,24,0.6,Directed Exploration
+466,467,24,0.6,Exploit
+467,468,24,0.8,Exploit
+468,469,24,1.0,Exploit
+469,470,24,1.0,Exploit
+470,471,24,1.0,Exploit
+471,472,24,1.0,Exploit
+472,473,24,1.0,Exploit
+473,474,24,0.8,Exploit
+474,475,24,0.8,Exploit
+475,476,24,0.8,Exploit
+476,477,24,0.6,Directed Exploration
+477,478,24,0.4,Directed Exploration
+478,479,24,0.6,Directed Exploration
+479,480,24,0.4,Right Bias
+480,481,25,0.4,Adapting (fast)
+481,482,25,0.6,Adapting (fast)
+482,483,25,0.6,Adapting (fast)
+483,484,25,0.4,Adapting (fast)
+484,485,25,0.6,Adapting (fast)
+485,486,25,0.4,Directed Exploration
+486,487,25,0.4,Directed Exploration
+487,488,25,0.6,Directed Exploration
+488,489,25,0.8,Exploit
+489,490,25,0.6,Directed Exploration
+490,491,25,0.8,Exploit
+491,492,25,0.6,Directed Exploration
+492,493,25,0.4,Directed Exploration
+493,494,25,0.2,Random Exploration
+494,495,25,0.2,Random Exploration
+495,496,25,0.0,Random Exploration
+496,497,25,0.0,Left Bias
+497,498,25,0.0,Left Bias
+498,499,25,0.2,Random Exploration
+499,500,25,0.2,Left Bias
+500,501,26,0.4,Adapting (slow)
+501,502,26,0.4,Adapting (slow)
+502,503,26,0.6,Adapting (slow)
+503,504,26,0.4,Adapting (slow)
+504,505,26,0.4,Adapting (slow)
+505,506,26,0.4,Right Bias
+506,507,26,0.6,Directed Exploration
+507,508,26,0.6,Directed Exploration
+508,509,26,0.8,Exploit
+509,510,26,1.0,Exploit
+510,511,26,0.8,Exploit
+511,512,26,0.6,Directed Exploration
+512,513,26,0.6,Directed Exploration
+513,514,26,0.6,Directed Exploration
+514,515,26,0.6,Directed Exploration
+515,516,26,0.8,Exploit
+516,517,26,1.0,Exploit
+517,518,26,1.0,Exploit
+518,519,26,1.0,Exploit
+519,520,26,0.8,Exploit
+520,521,27,0.8,Adapting (slow)
+521,522,27,0.6,Adapting (slow)
+522,523,27,0.6,Adapting (slow)
+523,524,27,0.4,Adapting (slow)

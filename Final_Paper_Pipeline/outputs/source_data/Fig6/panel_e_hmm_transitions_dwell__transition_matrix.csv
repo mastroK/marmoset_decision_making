@@ -1,0 +1,11 @@
+# One row per heat-map cell: transition probability of the pooled categorical HMM
+from_state,to_state,probability
+Exploitation,Exploitation,0.8532420048668209
+Exploitation,Exploration,0.08090497600474277
+Exploitation,Bias,0.06585301912843629
+Exploration,Exploitation,0.1048920089963209
+Exploration,Exploration,0.8328446105488998
+Exploration,Bias,0.0622633804547793
+Bias,Exploitation,0.000702245141276078
+Bias,Exploration,0.19529782858816208
+Bias,Bias,0.8039999262705618
