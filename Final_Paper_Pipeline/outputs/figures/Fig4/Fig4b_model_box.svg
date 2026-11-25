@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="244.8pt" height="243.36pt" viewBox="0 0 244.8 243.36" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-25T17:59:31.759019</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 243.36 
+L 244.8 243.36 
+L 244.8 0 
+L 0 0 
+L 0 243.36 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 15.12 239.76 
+L 229.68 239.76 
+Q 241.2 239.76 241.2 228.24 
+L 241.2 15.12 
+Q 241.2 3.6 229.68 3.6 
+L 15.12 3.6 
+Q 3.6 3.6 3.6 15.12 
+L 3.6 228.24 
+Q 3.6 239.76 15.12 239.76 
+z
+" clip-path="url(#pe585f14346)" style="fill: #fbf4e8; stroke: #b5b5b5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 8.5px; font-family: 'Arial'; text-anchor: middle" x="122.4" y="23.799375" transform="rotate(-0 122.4 23.799375)">Q-Learning Model with Choice Kernel</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: start" x="12.96" y="41.67" transform="rotate(-0 12.96 41.67)">Value update (chosen action a):</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 7.3px; font-family: 'Arial'; text-anchor: start" x="21.6" y="52.867156" transform="rotate(-0 21.6 52.867156)">Q(a, t+1) = Q(a, t) + α · [R(t) − Q(a, t)]</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 7.3px; font-family: 'Arial'; text-anchor: start" x="21.6" y="64.243156" transform="rotate(-0 21.6 64.243156)">Q(unchosen, t+1) = Q(unchosen, t)</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: start" x="12.96" y="82.420125" transform="rotate(-0 12.96 82.420125)">Choice kernel:</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 7.3px; font-family: 'Arial'; text-anchor: start" x="21.6" y="93.616875" transform="rotate(-0 21.6 93.616875)">C(a, t) = 1 if a was chosen on trial t − 1, else 0</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: start" x="12.96" y="111.796125" transform="rotate(-0 12.96 111.796125)">Decision variable:</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 7.3px; font-family: 'Arial'; text-anchor: start" x="21.6" y="122.995156" transform="rotate(-0 21.6 122.995156)">V(a, t) = β · Q(a, t) + κ · C(a, t)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: start" x="12.96" y="141.174" transform="rotate(-0 12.96 141.174)">Choice probability (softmax):</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 7.3px; font-family: 'Arial'; text-anchor: start" x="21.6" y="152.368875" transform="rotate(-0 21.6 152.368875)">P(a, t) = exp V(a, t) / [exp V(left, t) + exp V(right, t)]</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 7.3px; font-family: 'Arial'; text-anchor: start" x="21.6" y="163.747156" transform="rotate(-0 21.6 163.747156)">logit P(right, t) = β · [Q(right, t) − Q(left, t)] ± κ</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 6.8px; font-family: 'Arial'; text-anchor: start; fill: #595959" x="21.6" y="174.9915" transform="rotate(-0 21.6 174.9915)">(+κ after a right choice, −κ after a left choice)</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 8px; font-family: 'Arial'; text-anchor: start" x="12.96" y="193.300125" transform="rotate(-0 12.96 193.300125)">Parameters:</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.3px; font-family: 'Arial'; text-anchor: start" x="21.6" y="204.452391" transform="rotate(-0 21.6 204.452391)">α = learning rate</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.3px; font-family: 'Arial'; text-anchor: start" x="21.6" y="215.915648" transform="rotate(-0 21.6 215.915648)">β = inverse temperature</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.3px; font-family: 'Arial'; text-anchor: start" x="21.6" y="227.248875" transform="rotate(-0 21.6 227.248875)">κ = choice-kernel weight (&gt; 0 repeat, &lt; 0 alternate)</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe585f14346">
+   <rect x="0" y="0" width="244.8" height="243.36"/>
+  </clipPath>
+ </defs>
+</svg>

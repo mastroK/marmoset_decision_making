@@ -1,7 +1,7 @@
 {
  "title": "Figure 4",
  "out": "Fig4/Figure4_layout.pdf",
- "note": "Positions follow the submitted page (v11_forSUB-04). The restyled c and d are taller than submitted (d now shows bars with animal dots), so d and the e-f row sit lower and f 0.3 in further right. Fig4b_model_from_submitted.png is a 300-dpi crop of the submitted model box; replace it with the vector art.",
+ "note": "Positions follow the submitted page (v11_forSUB-04). The restyled c and d are taller than submitted (d now shows bars with animal dots), so d and the e-f row sit lower and f 0.3 in further right. b: Fig4b_model_box.svg (tools/draw_fig4b_model_box.py, 25 Nov), vector art in the per-action notation of the revised Results; the submitted crop Fig4b_model_from_submitted.png is kept.",
  "pages": [
   {
    "title_xy": [
@@ -18,7 +18,7 @@
     ],
     [
      "b",
-     "Fig4/Fig4b_model_from_submitted.png",
+     "Fig4/Fig4b_model_box.svg",
      0.58,
      2.84
     ],
