@@ -359,8 +359,11 @@ fig4:
                           # (candidate nb ~line 4267: `bins = np.linspace(-5, 5, 30)`)
   logodds_clip: 5.0       # log-odds clipped to +/- this before binning (candidate nb ~line 4264:
                           # `np.clip(log_odds, -5, 5)`)
-  logodds_min_trials_per_bin: 5   # bins with fewer trials than this are dropped before fitting/
-                          # plotting (candidate nb ~line 4290: `binned[binned['n'] >= 5]`)
+  logodds_min_trials_per_bin: 10  # bins with fewer trials than this are dropped before fitting/
+                          # plotting. Was 5 (candidate nb ~line 4290: `binned[binned['n'] >= 5]`); raised to 10
+                          # on 25 Nov 2026, the per-animal minimum of panel d: at 5, one bin of 7 early-session
+                          # trials (Sunflower, log-odds 0, all switches) gave p(switch) = 1. It is the only bin
+                          # with fewer than 54 trials in panels e and f.
   # Panels e/f sigmoid/peaked-curve fits: NEW code for this figure (per task scope -- not a
   # port). Panel e (p(choose LEFT) vs. log-odds prediction) is fit with a standard logistic
   # (scipy.optimize.curve_fit); p0 matches the candidate notebook's own psychometric fit
