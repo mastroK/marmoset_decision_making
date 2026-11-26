@@ -9,10 +9,13 @@ State labels are NOT made here. The notebook labels trials with the paper's own 
 categorical HMM (`fig6_kmeans.fit_categorical_hmm` / `decode_hmm`, config `state_taxonomy.hmm`); this module only
 takes those label columns and computes ITIs, outcome histories and transition matrices from them.
 
-ITI definition (identical to RA3 and Fig 1): `iti_analysis.compute_iti` -- the ITI of trial t is the start time of
-trial t minus the start time of trial t - 1 in the same session (AbsoluteTrialStartTime, seconds), so it is the
-interval *preceding* trial t (it includes trial t - 1's response and feedback period); the first trial of every
-session has none. ITIs above `fig1.max_iti` (1000 s) are excluded as implausible (`iti_analysis.filter_iti`, `<=`).
+ITI definition (realigned 26 Nov 2026, as Fig 1e-i and Supplementary Figure 1d-e):
+`iti_analysis.pause_before_choice` -- the ITI of trial t is the pause before the choice on trial t, from the
+outcome of trial t - 1 to the outcome of trial t (start(t + 1) - start(t), since the next stimuli appear a fixed ~2 s
+after each outcome and there is no start cue). The first and last trial of each session have none. Until 26 Nov this
+module used `compute_iti` (start(t) - start(t - 1)), which holds the pause inside trial t - 1 and so paired each
+pause with the state and previous outcome of the following trial. ITIs above `fig1.max_iti` (1000 s) are excluded
+as implausible (`<=` kept).
 
 One difference from RA3, made on purpose: every neighbour quantity (previous / next state, previous outcomes) is
 computed on the full, unfiltered trial sequence and only then are trials without a valid ITI dropped. RA3 shifted
@@ -41,7 +44,7 @@ def add_trial_context(df, state_cols, max_iti, n_hist=3, outcome_col="Outcome_Bi
       and for every column c in `state_cols`: c__prev (trial t - 1) and c__next (trial t + 1), within session.
     """
     d = df.sort_values(KEYS).reset_index(drop=True)
-    it = iti_analysis.compute_iti(d)[[session_col, "Trial", "ITI"]]
+    it = iti_analysis.pause_before_choice(d)[[session_col, "Trial", "ITI"]]
     d = d.merge(it, on=[session_col, "Trial"], how="left")
     d["ITI_valid"] = d["ITI"].notna() & (d["ITI"] <= max_iti)
     g = d.groupby(session_col, sort=False)

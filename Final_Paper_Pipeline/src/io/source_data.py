@@ -18,6 +18,29 @@ import glob
 import pandas as pd
 
 _SOURCE_DIR_NAME = "source_data"
+
+# Internal cohort names that must not reach reviewer-facing files (26 Nov 2026).
+# The pipeline keys the mice tested for this study as "mouse_pt2026"; Source Data
+# shows the manuscript's names instead.
+_PUBLIC_NAMES = [("mouse_pt2026", "mouse_this_study"), ("PT2026", "mice tested for this study")]
+
+
+def public_text(x):
+    """Replace internal cohort names in a string with the manuscript's names."""
+    if not isinstance(x, str):
+        return x
+    for old, new in _PUBLIC_NAMES:
+        x = x.replace(old, new)
+    return x
+
+
+def public_frame(df):
+    """Apply `public_text` to every string cell and column name of a data frame."""
+    df = df.rename(columns=public_text)
+    for c in df.columns:
+        if df[c].dtype == object:
+            df[c] = df[c].map(public_text)
+    return df
 _MAX_SHEET = 31  # Excel sheet-name limit
 
 
@@ -67,6 +90,8 @@ def record(out_path, df, suffix=None, note=None, columns=None):
     if columns is not None:
         cols = [c for c in columns if c in df.columns]
         df = df[cols]
+    df = public_frame(df)
+    note = public_text(note)
     target = _target_csv(out_path, suffix)
     os.makedirs(os.path.dirname(target), exist_ok=True)
     with open(target, "w", encoding="utf-8", newline="") as f:
