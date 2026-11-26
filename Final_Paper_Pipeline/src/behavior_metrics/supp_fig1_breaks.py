@@ -16,6 +16,14 @@ Corrected 26 Nov 2026 (definition audit):
   - pre_block_change_accuracy: the window took positions -6 to -2 and skipped
     the last trial before the change (-1). It now takes -pre_window to -1, and
     reports the animal mean +/- SEM beside the trial-pooled values.
+  - prepare_break_analysis_df (second correction, 26 Nov 2026): a break is
+    now a long pause before choice t (iti_analysis.pause_before_choice: the
+    outcome-to-outcome interval ending with choice t), and it is related to
+    what came BEFORE it: the outcome of trial t-1, and whether trial t opens a
+    new block (the pause then happens with the new block's stimuli on screen).
+    The ported code measured start(t) - start(t-1), which holds the pause
+    inside trial t-1, so its "previous outcome" was the outcome of the choice
+    that ended the break.
 """
 
 import numpy as np
@@ -71,18 +79,20 @@ def pre_block_change_accuracy(df, pre_window):
 
 
 def prepare_break_analysis_df(df, bout_iti_threshold):
-    """Trial-level dataframe with ITI, is_break, previous-trial outcome,
-    and block-transition flags -- shared prep for STAT 3 and STAT 4.
-    Ported from lines 5261-5266, 5320, 5347-5351, 5380-5381."""
-    d = df.sort_values(["Session_ID", "Trial"]).copy()
+    """Trial-level dataframe for STAT 3 and STAT 4: for each trial t (not the
+    first or last of its session), ITI_calc = the pause before choice t
+    (iti_analysis.pause_before_choice), is_break = ITI_calc >= threshold,
+    prev_outcome = outcome of trial t-1 (the outcome the break followed), and
+    block_transition = trial t is the first trial of a new block. All shifts are
+    taken on the full trial sequence before any row is dropped."""
+    from .iti_analysis import pause_before_choice
+    d = df.sort_values(["Session_ID", "Trial"]).reset_index(drop=True).copy()
     d["prev_block"] = d.groupby("Session_ID")["BlockCount"].shift(1)
     d["block_transition"] = (d["prev_block"].notna() & (d["BlockCount"] != d["prev_block"])).astype(int)
     d["prev_outcome"] = d.groupby("Session_ID")["Outcome"].shift(1)
-    d["Prev_StartTime"] = d.groupby("Session_ID")["AbsoluteTrialStartTime"].shift(1)
-    d["ITI_calc"] = (d["AbsoluteTrialStartTime"] - d["Prev_StartTime"]) / 1000
-    # All shifts are taken on the full trial sequence, before any row is dropped.
-    d = d[d["ITI_calc"].notna() & d["prev_outcome"].notna()].copy()
-
+    pause = pause_before_choice(d)[["Session_ID", "Trial", "ITI"]].rename(columns={"ITI": "ITI_calc"})
+    d = d.merge(pause, on=["Session_ID", "Trial"], how="inner")
+    d = d[d["prev_outcome"].notna()].copy()
     d["is_break"] = (d["ITI_calc"] >= bout_iti_threshold).astype(int)
     return d
 

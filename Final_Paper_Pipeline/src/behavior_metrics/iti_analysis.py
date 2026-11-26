@@ -25,6 +25,31 @@ def compute_iti(df):
     return d.dropna(subset=["ITI"])
 
 
+def pause_before_choice(df):
+    """Per-trial pause (seconds) before the choice on trial t: the time from the
+    outcome of trial t-1 to the outcome of trial t, assigned to trial t. Column
+    name "ITI" so the panel functions below work unchanged. Used by Fig 1e-f and
+    Supplementary Figure 1d-e since 26 Nov 2026.
+
+    The task has no start cue: about 2 s after an outcome the next stimuli appear
+    and stay (timing out and reappearing) until the animal touches. A long pause
+    therefore sits INSIDE the trial whose choice ends it (in the sessions with
+    event codes, most of a long interval lies between stimulus onset and the
+    touch of the same trial). The logged trial start follows each outcome by a
+    near-constant gap (median 2.26 s), so start(t+1) - start(t) is the outcome-
+    to-outcome interval that ends with choice t. `compute_iti` (start(t) -
+    start(t-1), scored on trial t) instead holds the pause inside trial t-1 and
+    so scores the second choice after a pause.
+
+    No value for the first trial of a session (no previous outcome) or the last
+    (no following timestamp)."""
+    d = df.sort_values(["Session_ID", "Trial"]).reset_index(drop=True).copy()
+    nxt = d.groupby("Session_ID")["AbsoluteTrialStartTime"].shift(-1)
+    d["ITI"] = (nxt - d["AbsoluteTrialStartTime"]) / 1000
+    d.loc[~d["Session_ID"].duplicated(), "ITI"] = np.nan
+    return d.dropna(subset=["ITI"])
+
+
 def filter_iti(df_timing, max_iti):
     """Drop implausible ITIs above max_iti seconds. Ported from lines 1137-1139."""
     return df_timing[df_timing["ITI"] <= max_iti].copy()

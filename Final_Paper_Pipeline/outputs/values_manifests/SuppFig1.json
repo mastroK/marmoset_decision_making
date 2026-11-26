@@ -95,38 +95,38 @@
     "wilcoxon_p_vs_chance_per_animal": 0.001953125
   },
   "p_break_win_vs_loss": {
-    "n_trials": 79243,
+    "n_trials": 78880,
     "n_animals": 10,
-    "p_break_win": 0.08665372957288606,
-    "p_break_loss": 0.19219739559590937,
+    "p_break_win": 0.08640179863110081,
+    "p_break_loss": 0.17642516025355207,
     "wilcoxon_p": 0.001953125
   },
   "p_break_transition_vs_within": {
-    "n_trials": 79243,
+    "n_trials": 78880,
     "n_animals": 10,
-    "p_break_transition": 0.11025364034639122,
-    "p_break_same_block": 0.11309700355274929,
-    "wilcoxon_p": 0.6953125
+    "p_break_transition": 0.16148939014604963,
+    "p_break_same_block": 0.10814688120719415,
+    "wilcoxon_p": 0.001953125
   },
   "p_break_by_outcome_and_transition": {
     "rewarded_transition": {
-      "mean": 0.08981462098382428,
-      "sem": 0.0199548463015079,
+      "mean": 0.15859984049874398,
+      "sem": 0.02706256265346243,
       "n_animals": 10
     },
     "rewarded_same_block": {
-      "mean": 0.0865704089210511,
-      "sem": 0.011484790662182814,
+      "mean": 0.08409381933547379,
+      "sem": 0.01132316948122407,
       "n_animals": 10
     },
     "unrewarded_transition": {
-      "mean": 0.19944941322227908,
-      "sem": 0.027659392454536687,
+      "mean": 0.18893984064715774,
+      "sem": 0.03096611522683549,
       "n_animals": 10
     },
     "unrewarded_same_block": {
-      "mean": 0.19182597422346898,
-      "sem": 0.014982002318789512,
+      "mean": 0.17635588844888084,
+      "sem": 0.017216862560363984,
       "n_animals": 10
     },
     "n_animals_common": 10

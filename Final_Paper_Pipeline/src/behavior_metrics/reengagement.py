@@ -15,8 +15,9 @@ STAT 5-7 came from it while the figure came from these cells. Both the figure
 and the text statistics now come from the one definition below.
 
 Bout definition (reproduces the submitted panels exactly on the pipeline data):
-  - ITI = start-time difference to the previous trial of the session (s). The
-    first trial of each session (no ITI) and trials with ITI > max_iti
+  - ITI = the pause before each choice: the time from the previous outcome to
+    the outcome of that choice (iti_analysis.pause_before_choice). The first
+    and last trial of each session (no value) and trials with ITI > max_iti
     (1000 s) are dropped before bouts are built.
   - A new bout starts when ITI > bout_iti_threshold (15 s, strictly greater)
     or the block differs from the previous kept trial's block.
@@ -25,6 +26,12 @@ Bout definition (reproduces the submitted panels exactly on the pipeline data):
     'block_transition' if its first trial is the first trial of a block, else
     'iti_break'.
   Blocks are identified by BlockCount (the true block index).
+
+Realigned 26 Nov 2026: the ported code used start(t) - start(t-1) as the ITI
+of trial t. The task has no start cue, so a pause sits inside the trial whose
+choice ends it; that ITI held the pause inside trial t-1, so each bout began on
+the second choice after a pause and the first choice was counted as the last
+trial of the previous bout.
 
 Corrected 26 Nov 2026 (definition audit): the ported code typed a bout
 'block_transition' when its block differed from that of the previous KEPT
@@ -51,9 +58,8 @@ def kept_bouts(df, bout_iti_threshold, max_iti, min_bout_trials):
     length filter."""
     t = df.sort_values(["Session_ID", "Trial"]).reset_index(drop=True).copy()
     t["Block_Start"] = t["BlockCount"] != t.groupby("Session_ID")["BlockCount"].shift(1)
-    prev = t.groupby("Session_ID")["AbsoluteTrialStartTime"].shift(1)
-    t["ITI"] = (t["AbsoluteTrialStartTime"] - prev) / 1000
-    t = t.dropna(subset=["ITI"])
+    from .iti_analysis import pause_before_choice
+    t = pause_before_choice(t)
     t = t[t["ITI"] <= max_iti].reset_index(drop=True)
     prev_block = t.groupby("Session_ID")["BlockCount"].shift(1)
     t["Is_Break"] = (t["ITI"] > bout_iti_threshold) | (t["BlockCount"] != prev_block)
@@ -186,13 +192,14 @@ def reengagement_summary(bt_bouts):
 
 
 def disengagement_accuracy(df, disengagement_iti_threshold):
-    """Accuracy on trials preceded by a long ITI (>= disengagement_iti_threshold),
-    trial-level and per-animal-vs-chance. Ported from lines 5260-5263,
-    5320-5327 (Fig 1F / STAT 2)."""
-    d = df.sort_values(["Session_ID", "Trial"]).copy()
-    d["Prev_StartTime"] = d.groupby("Session_ID")["AbsoluteTrialStartTime"].shift(1)
-    d["ITI_calc"] = (d["AbsoluteTrialStartTime"] - d["Prev_StartTime"]) / 1000
-    d = d[d["ITI_calc"].notna()]
+    """Accuracy of the first choice after a pause longer than
+    disengagement_iti_threshold, trial-level and per-animal-vs-chance (Fig 1f /
+    STAT 2). The pause is the outcome-to-outcome interval ending with that choice
+    (iti_analysis.pause_before_choice; corrected 26 Nov 2026 from start(t) -
+    start(t-1), which scored the second choice after the pause). All pauses above
+    the threshold are included (no upper limit)."""
+    from .iti_analysis import pause_before_choice
+    d = pause_before_choice(df).rename(columns={"ITI": "ITI_calc"})
 
     high_iti = d[d["ITI_calc"] > disengagement_iti_threshold]["Outcome"]
     high_iti_per_animal = d[d["ITI_calc"] > disengagement_iti_threshold].groupby("Animal_Name")["Outcome"].mean()
@@ -204,4 +211,7 @@ def disengagement_accuracy(df, disengagement_iti_threshold):
         "mean": float(high_iti.mean()),
         "sem": float(scipy_stats.sem(high_iti)),
         "wilcoxon_p_vs_chance_per_animal": float(p_val),
+        "animal_mean": float(high_iti_per_animal.mean()),
+        "animal_sem": float(high_iti_per_animal.sem()),
+        "mean_pause_s": float(d[d["ITI_calc"] > disengagement_iti_threshold]["ITI_calc"].mean()),
     }
