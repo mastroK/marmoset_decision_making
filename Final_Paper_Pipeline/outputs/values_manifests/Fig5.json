@@ -67,16 +67,50 @@
     "sem_of_animal_means": 0.014809430382964542
   },
   "panel_c_adherence_by_outcome": {
+    "split_by": "outcome of the previous trial in the same session (Prev_Outcome_Binary); corrected 2026-11-25",
     "n_animals": 5,
-    "p_follow_win": 0.792614044582278,
-    "p_follow_loss": 0.5687286334878845,
+    "p_follow_win": 0.8338573010672015,
+    "p_follow_win_sem": 0.011300227351372509,
+    "p_follow_loss": 0.5041613655275259,
+    "p_follow_loss_sem": 0.0163183293597004,
+    "model_predicted_p_follow_win": 0.8255125277337308,
+    "model_predicted_p_follow_loss": 0.5210499091399529,
+    "observed_vs_model": {
+      "after_win": {
+        "observed_mean": 0.8338573010672015,
+        "observed_sem": 0.011300227351372509,
+        "predicted_mean": 0.8255125277337308,
+        "predicted_sem": 0.010782746429621123,
+        "paired_t": 3.1717421826806067,
+        "p": 0.03380133727450321,
+        "n_animals_observed_above": 5
+      },
+      "after_loss": {
+        "observed_mean": 0.5041613655275259,
+        "observed_sem": 0.0163183293597004,
+        "predicted_mean": 0.5210499091399529,
+        "predicted_sem": 0.02232128962570596,
+        "paired_t": -2.0328857481251914,
+        "p": 0.11184484596194048,
+        "n_animals_observed_above": 1
+      },
+      "asymmetry_win_minus_loss": {
+        "observed_mean": 0.32969593553967547,
+        "observed_sem": 0.010509945835245333,
+        "predicted_mean": 0.304462618593778,
+        "predicted_sem": 0.013773990637990436,
+        "paired_t": 2.5053759964456104,
+        "p": 0.06638421521820394,
+        "n_animals_observed_above": 4
+      }
+    },
     "wilcoxon_stat": 0.0,
     "wilcoxon_p": 0.0625,
-    "paired_ttest_stat_by_animal": 25.36137755592515,
-    "paired_ttest_p_by_animal": 1.4353964055131748e-05,
+    "paired_ttest_stat_by_animal": 31.36989863772969,
+    "paired_ttest_p_by_animal": 6.154068703456382e-06,
     "paired_ttest_df_by_animal": 4,
-    "paired_ttest_stat_naive_session_level": 38.67458723197068,
-    "paired_ttest_p_naive_session_level": 1.4711979968252276e-61,
+    "paired_ttest_stat_naive_session_level": 44.23484191490234,
+    "paired_ttest_p_naive_session_level": 5.0785439968931296e-67,
     "n_sessions_naive": 100
   },
   "panel_d_violation_by_trial_in_block": {

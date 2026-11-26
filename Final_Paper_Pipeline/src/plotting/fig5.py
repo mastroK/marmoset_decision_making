@@ -215,11 +215,17 @@ def plot_fig5c(by_outcome, config, out_path):
     lines, large mean dot with black edge (SEM bar in the dot colour, as
     drawn), dashed line at 0.5, y label "adherence rate". Colours are the
     colour-vision-safe vermilion (unrewarded) / blue (rewarded) pair (ED-4)
-    in place of the submitted red / teal."""
+    in place of the submitted red / teal.
+
+    Corrected 2026-11-25: split by the PREVIOUS trial's outcome
+    (Prev_Outcome_Binary; the submitted panel split by the scored trial's own
+    outcome), and the single-kappa model's predicted adherence is drawn as an
+    open grey diamond beside each mean (Model_P_Higher_Q, averaged like the
+    observed values)."""
     p = _p(config)
     fs = p["fontsize"]
     c5 = config["fig5"]
-    session_outcome = by_outcome["session_outcome"]
+    session_outcome = by_outcome["session_outcome"].rename(columns={"Prev_Outcome_Binary": "Outcome_Binary"})
     outcome_labels = {0: "unrewarded", 1: "rewarded"}
     outcome_colors = {0: UNREWARDED_COLOR, 1: REWARDED_COLOR}
 
@@ -232,6 +238,8 @@ def plot_fig5c(by_outcome, config, out_path):
                    color=outcome_colors[outcome], alpha=0.4, s=9, linewidths=0.8, zorder=3)
         ax.errorbar([outcome], [mean], yerr=[sem], fmt="o", color=outcome_colors[outcome], markersize=5.8,
                     capsize=2.9, elinewidth=0.75, markeredgecolor="black", markeredgewidth=0.7, zorder=5)
+        ax.scatter([outcome + 0.2], [sdf["Model_P_Higher_Q"].mean()], marker="D", s=22, facecolor="white",
+                   edgecolor="0.35", linewidths=0.9, zorder=6, label="model" if outcome == 0 else None)
     for _, sdf in session_outcome.groupby("Session_ID"):
         if len(sdf) == 2:
             vals = sdf.sort_values("Outcome_Binary")
@@ -239,8 +247,10 @@ def plot_fig5c(by_outcome, config, out_path):
     ax.axhline(0.5, color="gray", linestyle="--", linewidth=1.0, alpha=0.5, zorder=1)
     ax.set_xticks([0, 1])
     ax.set_xticklabels([outcome_labels[0], outcome_labels[1]])
-    ax.set_xlim(-0.22, 1.26)
+    ax.set_xlim(-0.22, 1.36)
+    ax.set_xlabel("previous trial", fontsize=fs)
     ax.set_ylabel("adherence rate", fontsize=fs)
+    ax.legend(loc="lower right", frameon=False, fontsize=fs - 1, handletextpad=0.3, borderaxespad=0.2)
     ax.set_ylim(0.25, 1.0)
     ax.set_yticks([0.25, 0.5, 0.75, 1.0])
     clean_axes(ax)
@@ -249,14 +259,18 @@ def plot_fig5c(by_outcome, config, out_path):
     # Source Data (ED-6)
     record(out_path, session_outcome, suffix="sessions",
            note="one row per session x previous-trial outcome (dots, paired by grey lines): "
-                "Chose_Higher_Q = adherence rate; Outcome_Binary 0 = unrewarded, 1 = rewarded",
-           columns=["Animal_Name", "Session_ID", "Outcome_Binary", "Chose_Higher_Q"])
-    outcome_summary = (session_outcome.groupby("Outcome_Binary")["Chose_Higher_Q"]
-                       .agg(mean_adherence="mean", n_sessions="count").reset_index())
+                "Chose_Higher_Q = adherence rate; Model_P_Higher_Q = the model's predicted adherence; "
+                "Outcome_Binary = outcome of the PREVIOUS trial, 0 = unrewarded, 1 = rewarded",
+           columns=["Animal_Name", "Session_ID", "Outcome_Binary", "Chose_Higher_Q", "Model_P_Higher_Q"])
+    outcome_summary = (session_outcome.groupby("Outcome_Binary")
+                       .agg(mean_adherence=("Chose_Higher_Q", "mean"),
+                            model_predicted_adherence=("Model_P_Higher_Q", "mean"),
+                            n_sessions=("Chose_Higher_Q", "count")).reset_index())
     outcome_summary["outcome"] = outcome_summary["Outcome_Binary"].map(outcome_labels)
     record(out_path, outcome_summary, suffix="outcome_means",
-           note="one row per outcome (large dots): mean adherence rate across sessions, n_sessions",
-           columns=["Outcome_Binary", "outcome", "mean_adherence", "n_sessions"])
+           note="one row per previous-trial outcome (large dots): mean adherence rate across sessions; "
+                "model_predicted_adherence = open grey diamond; n_sessions",
+           columns=["Outcome_Binary", "outcome", "mean_adherence", "model_predicted_adherence", "n_sessions"])
 
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

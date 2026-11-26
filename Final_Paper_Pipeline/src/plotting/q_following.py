@@ -96,7 +96,8 @@ def plot_q_following(by_animal, by_trial_in_block, by_outcome, config, out_path)
 
     # Panel C: by previous outcome
     ax = axes[2]
-    session_outcome = by_outcome["session_outcome"]
+    # previous-trial outcome (corrected 2026-11-25; see q_following_by_outcome)
+    session_outcome = by_outcome["session_outcome"].rename(columns={"Prev_Outcome_Binary": "Outcome_Binary"})
     outcome_labels = {0: "Unrewarded", 1: "Rewarded"}
     # unrewarded vermilion / rewarded blue, as in Fig 5c and panel c (was red /
     # teal; ED-4)
@@ -269,7 +270,8 @@ def plot_observed_vs_predicted_adherence(result, config, out_path):
         "Animal_Name": list(result["animal_observed"].keys()),
         "policy_predicted_adherence": [result["animal_predicted"][a] for a in result["animal_observed"]],
         "observed_adherence": [result["animal_observed"][a] for a in result["animal_observed"]],
-    }), note="one row per animal (dot): x = policy-predicted adherence rate, y = observed adherence rate")
+    }), note="one row per animal (dot): x = model-predicted adherence (the fitted policy's probability of "
+             "choosing the higher-Q option, averaged per session then per animal), y = observed adherence rate")
 
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

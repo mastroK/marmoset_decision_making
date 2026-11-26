@@ -618,21 +618,34 @@ def q_following_by_trial_in_block(df_valid):
 
 
 def q_following_by_outcome(df_valid):
-    """Per-session P(follow Q-values) split by previous-trial outcome
-    (win/loss), plus a per-animal paired Wilcoxon test (win vs. loss).
-    (Panel C, lines 1040-1045; the source only plots session-level dots --
-    the per-animal paired test is added here, matching the pseudoreplication
-    fix applied throughout this pipeline for win/loss-type comparisons.)
+    """Per-session P(follow Q-values) split by the PREVIOUS trial's outcome
+    (win/loss), with the fitted model's own prediction, plus per-animal
+    paired tests.
+
+    CORRECTED 2026-11-25. The submitted analysis (source notebook
+    SuppFig3_candidate_07_GLM_HMM_v1_cleaned, "Panel C: by previous outcome")
+    and this function until today grouped by `Outcome_Binary`, the outcome of
+    the SAME trial whose adherence is scored. That split is circular: choosing
+    the higher-Q option is choosing the side more likely to pay, so adherence
+    is higher on rewarded trials by construction (0.793 vs 0.569). The split
+    is now by the previous trial's outcome within the session
+    (`Prev_Outcome_Binary`), as the Results and legends describe it.
+
+    The model's prediction per trial is Model_P_Higher_Q, the fitted policy's
+    probability of choosing the higher-Q option (see
+    add_model_p_higher_q); it is averaged exactly like the observed
+    adherence (per session, then per animal).
     """
+    d = add_model_p_higher_q(add_prev_outcome(df_valid))
+    d = d[d["Prev_Outcome_Binary"].notna()]
     session_outcome = (
-        df_valid.groupby(["Animal_Name", "Session_ID", "Outcome_Binary"])["Chose_Higher_Q"]
+        d.groupby(["Animal_Name", "Session_ID", "Prev_Outcome_Binary"])[["Chose_Higher_Q", "Model_P_Higher_Q"]]
         .mean().reset_index()
     )
-    animal_outcome = (
-        session_outcome.groupby(["Animal_Name", "Outcome_Binary"])["Chose_Higher_Q"]
-        .mean().unstack("Outcome_Binary")
-    )
-    animal_outcome = animal_outcome.dropna()
+    session_outcome["Prev_Outcome_Binary"] = session_outcome["Prev_Outcome_Binary"].astype(int)
+    by_animal = session_outcome.groupby(["Animal_Name", "Prev_Outcome_Binary"])[["Chose_Higher_Q", "Model_P_Higher_Q"]].mean()
+    animal_outcome = by_animal["Chose_Higher_Q"].unstack("Prev_Outcome_Binary").dropna()
+    animal_pred = by_animal["Model_P_Higher_Q"].unstack("Prev_Outcome_Binary").reindex(animal_outcome.index)
     stat, p = scipy_stats.wilcoxon(animal_outcome[1], animal_outcome[0])
 
     # ADDITIVE (Figure 5c): the manuscript's Fig 5c reports this same
@@ -648,7 +661,7 @@ def q_following_by_outcome(df_valid):
         animal_outcome[1], animal_outcome[0]
     )
     session_pivot = (
-        session_outcome.pivot_table(index="Session_ID", columns="Outcome_Binary",
+        session_outcome.pivot_table(index="Session_ID", columns="Prev_Outcome_Binary",
                                      values="Chose_Higher_Q")
         .dropna()
     )
@@ -656,11 +669,33 @@ def q_following_by_outcome(df_valid):
         session_pivot[1], session_pivot[0]
     )
 
+    # observed vs the single-kappa model's own prediction, per outcome and for the asymmetry
+    vs_model = {}
+    for o, name in ((1, "after_win"), (0, "after_loss")):
+        t, pv = scipy_stats.ttest_rel(animal_outcome[o], animal_pred[o])
+        vs_model[name] = {"observed_mean": float(animal_outcome[o].mean()), "observed_sem": float(animal_outcome[o].sem()),
+                          "predicted_mean": float(animal_pred[o].mean()), "predicted_sem": float(animal_pred[o].sem()),
+                          "paired_t": float(t), "p": float(pv),
+                          "n_animals_observed_above": int((animal_outcome[o] > animal_pred[o]).sum())}
+    asym_obs = animal_outcome[1] - animal_outcome[0]
+    asym_pred = animal_pred[1] - animal_pred[0]
+    t, pv = scipy_stats.ttest_rel(asym_obs, asym_pred)
+    vs_model["asymmetry_win_minus_loss"] = {"observed_mean": float(asym_obs.mean()), "observed_sem": float(asym_obs.sem()),
+                                            "predicted_mean": float(asym_pred.mean()), "predicted_sem": float(asym_pred.sem()),
+                                            "paired_t": float(t), "p": float(pv),
+                                            "n_animals_observed_above": int((asym_obs > asym_pred).sum())}
+
     return {
         "session_outcome": session_outcome,
+        "split_by": "outcome of the previous trial in the same session (Prev_Outcome_Binary); corrected 2026-11-25",
         "n_animals": int(animal_outcome.shape[0]),
         "p_follow_win": float(animal_outcome[1].mean()),
+        "p_follow_win_sem": float(animal_outcome[1].sem()),
         "p_follow_loss": float(animal_outcome[0].mean()),
+        "p_follow_loss_sem": float(animal_outcome[0].sem()),
+        "model_predicted_p_follow_win": float(animal_pred[1].mean()),
+        "model_predicted_p_follow_loss": float(animal_pred[0].mean()),
+        "observed_vs_model": vs_model,
         "wilcoxon_stat": float(stat),
         "wilcoxon_p": float(p),
         "paired_ttest_stat_by_animal": float(ttest_stat_by_animal),
@@ -704,34 +739,36 @@ def violation_rate_by_trial_in_block(df_valid):
     return by_pos
 
 
+def add_model_p_higher_q(df_valid):
+    """Model_P_Higher_Q: the fitted policy's probability of choosing the
+    option with the higher Q-value on this trial, P_model(right) if
+    Q_right > Q_left, otherwise 1 - P_model(right) (ties are already
+    excluded from df_valid). Its mean is the adherence rate the model itself
+    predicts, the direct counterpart of the observed Chose_Higher_Q."""
+    d = df_valid.copy()
+    p = d["Model_P_Right"]
+    d["Model_P_Higher_Q"] = np.where(d["Q_diff"] > 0, p, 1.0 - p)
+    return d
+
+
 def add_policy_predicted_adherence(df_valid):
-    """Per-trial "policy-predicted adherence" -- the theoretical quantity
-    the manuscript's Results text calls the policy-predicted adherence rate
-    (Supp Fig 3 panel b). The Results text gives two phrasings in the same
-    sentence, presented as equivalent ("...or, in other words..."), that are
-    NOT actually the same quantity for a binary softmax policy:
-      (1) "the probability that a single draw from the policy produces the
-          argmax choice" = max(p, 1-p)
-      (2) "the probability that two independent draws from the policy
-          agree" = p^2 + (1-p)^2
-    where p = Model_P_Right. This is a genuine ambiguity in the manuscript
-    text itself, not resolved by the text alone -- but empirically
-    resolved here: computed per-animal and compared against the
-    manuscript's own printed cross-check numbers (observed 0.704+/-0.017,
-    policy-predicted 0.722+/-0.013, t(4)=-0.871, p=0.433), definition (2)
-    reproduces those numbers almost exactly (0.721+/-0.013, t(4)=-0.974,
-    p=0.385) while definition (1) does not (0.818+/-0.012, t(4)=-5.520,
-    p=0.0053). Definition (2), p^2+(1-p)^2, is therefore used as the
-    primary "Policy_Predicted_Adherence" column (this is picking the
-    textually-intended formula using independent evidence, not tuning a
-    free parameter to match a value); definition (1) is also computed as
-    "Policy_Argmax_Single_Draw" and reported alongside as a cross-check,
-    not silently discarded. ADDITIVE: adds two new columns; does not touch
-    Chose_Higher_Q/Violation or any existing column.
+    """Per-trial policy-predicted adherence (Supp Fig 3 b, c).
+
+    CORRECTED 2026-11-25. Policy_Predicted_Adherence is now the model's own
+    probability of choosing the higher-Q option (Model_P_Higher_Q), the
+    quantity the observed adherence (Chose_Higher_Q) should be compared with.
+    Until today it was p^2 + (1 - p)^2, the probability that two independent
+    draws from the policy agree; that formula had been chosen because it
+    reproduced the submitted number (0.722), not because it predicts
+    adherence. It is kept as Policy_Two_Draw_Agreement, and max(p, 1 - p)
+    as Policy_Argmax_Single_Draw (the probability that a draw picks the
+    option the policy favours, which can differ from the higher-Q option
+    because of the choice kernel), both for the record only.
     """
-    df_valid = df_valid.copy()
+    df_valid = add_model_p_higher_q(df_valid)
     p = df_valid["Model_P_Right"]
-    df_valid["Policy_Predicted_Adherence"] = p**2 + (1.0 - p) ** 2
+    df_valid["Policy_Predicted_Adherence"] = df_valid["Model_P_Higher_Q"]
+    df_valid["Policy_Two_Draw_Agreement"] = p**2 + (1.0 - p) ** 2
     df_valid["Policy_Argmax_Single_Draw"] = np.maximum(p, 1.0 - p)
     return df_valid
 
@@ -747,14 +784,14 @@ def observed_vs_predicted_adherence_by_animal(df_valid_pred):
     animals (observed vs. each predicted definition; matching the
     manuscript's own t(4) comparison in form, Results text/Supp Fig 3b
     legend)."""
+    cols = ["Chose_Higher_Q", "Policy_Predicted_Adherence", "Policy_Argmax_Single_Draw", "Policy_Two_Draw_Agreement"]
     session_animal = (
-        df_valid_pred.groupby(["Animal_Name", "Session_ID"])[
-            ["Chose_Higher_Q", "Policy_Predicted_Adherence", "Policy_Argmax_Single_Draw"]
-        ].mean().reset_index()
+        df_valid_pred.groupby(["Animal_Name", "Session_ID"])[cols].mean().reset_index()
     )
-    animal_means = session_animal.groupby("Animal_Name")[
-        ["Chose_Higher_Q", "Policy_Predicted_Adherence", "Policy_Argmax_Single_Draw"]
-    ].mean()
+    animal_means = session_animal.groupby("Animal_Name")[cols].mean()
+    stat_two, p_two = scipy_stats.ttest_rel(
+        animal_means["Chose_Higher_Q"], animal_means["Policy_Two_Draw_Agreement"]
+    )
     stat, p = scipy_stats.ttest_rel(
         animal_means["Chose_Higher_Q"], animal_means["Policy_Predicted_Adherence"]
     )
@@ -779,6 +816,12 @@ def observed_vs_predicted_adherence_by_animal(df_valid_pred):
         "predicted_argmax_single_draw_sem": float(animal_means["Policy_Argmax_Single_Draw"].sem()),
         "paired_ttest_stat_argmax_single_draw": float(stat_alt),
         "paired_ttest_p_argmax_single_draw": float(p_alt),
+        # The formula used until 2026-11-25 (p^2 + (1-p)^2), for the record only.
+        "predicted_definition": "model P(choose the higher-Q option), Model_P_Higher_Q (corrected 2026-11-25)",
+        "previous_two_draw_agreement_mean": float(animal_means["Policy_Two_Draw_Agreement"].mean()),
+        "previous_two_draw_agreement_sem": float(animal_means["Policy_Two_Draw_Agreement"].sem()),
+        "paired_ttest_stat_two_draw_agreement": float(stat_two),
+        "paired_ttest_p_two_draw_agreement": float(p_two),
     }
 
 
@@ -787,7 +830,10 @@ def add_prev_outcome(df_valid):
     split panel c's observed-minus-predicted-adherence curve by whether the
     prior trial was rewarded. ADDITIVE: adds Prev_Outcome_Binary only."""
     d = df_valid.sort_values(["Animal_Name", "Session_ID", "Trial"]).copy()
-    d["Prev_Outcome_Binary"] = d.groupby(["Animal_Name", "Session_ID"])["Outcome_Binary"].shift(1)
+    g = d.groupby(["Animal_Name", "Session_ID"])
+    d["Prev_Outcome_Binary"] = g["Outcome_Binary"].shift(1)
+    # df_valid has Q-value ties removed; only use the row above if it is the immediately preceding trial
+    d.loc[g["Trial"].shift(1) != d["Trial"] - 1, "Prev_Outcome_Binary"] = np.nan
     return d
 
 

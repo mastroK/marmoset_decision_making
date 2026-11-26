@@ -1,4 +1,4 @@
-# one row per outcome (large dots): mean adherence rate across sessions, n_sessions
-Outcome_Binary,outcome,mean_adherence,n_sessions
-0,unrewarded,0.5727453801347048,100
-1,rewarded,0.7983230121585585,100
+# one row per previous-trial outcome (large dots): mean adherence rate across sessions; model_predicted_adherence = open grey diamond; n_sessions
+Outcome_Binary,outcome,mean_adherence,model_predicted_adherence,n_sessions
+0,unrewarded,0.5120726213937483,0.531503954512959,100
+1,rewarded,0.836425146442094,0.8271770912758776,100
