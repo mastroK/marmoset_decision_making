@@ -338,8 +338,11 @@ def plot_exemplar_session(session_data, accuracy_col, config, out_path, outcome_
     d["continuous_trial"] = range(len(d))
     if d[outcome_col].isna().any():
         d[outcome_col] = d["Reward"].map({"Rewarded": 1, "Unrewarded": 0})
-    d["Prev_StartTime"] = d["AbsoluteTrialStartTime"].shift(1)
-    d["ITI_calc"] = (d["AbsoluteTrialStartTime"] - d["Prev_StartTime"]) / 1000
+    # 26 Nov 2026: the interval is scored on the choice that ends it (outcome of t-1 to outcome of t =
+    # start(t+1) - start(t); iti_analysis.pause_before_choice), as in Figure 1. It was start(t) - start(t-1),
+    # which drew each pause one trial late. No value on the session's first trial.
+    d["ITI_calc"] = (d["AbsoluteTrialStartTime"].shift(-1) - d["AbsoluteTrialStartTime"]) / 1000
+    d.loc[d.index[0], "ITI_calc"] = np.nan
     d["rolling_accuracy"] = d[accuracy_col].rolling(window=win, min_periods=1, center=True).mean()
 
     n_show = cfg["exemplar_n_trials"]
@@ -444,8 +447,8 @@ def plot_exemplar_session(session_data, accuracy_col, config, out_path, outcome_
     trial_cols = list(dict.fromkeys(trial_cols))
     record(out_path, d[trial_cols],
            note=f"One row per trial of the exemplar session in time order (first {n_show} shown); PhysicalChoice "
-                f"is the chosen location, {outcome_col} the reward outcome (marker fill), ITI_calc the inter-trial "
-                f"interval (s; axis clipped at {cfg['exemplar_iti_ylim'][1]} s), rolling_accuracy the centred "
+                f"is the chosen location, {outcome_col} the reward outcome (marker fill), ITI_calc the interval from "
+                f"the previous outcome to this choice's outcome (s; axis clipped at {cfg['exemplar_iti_ylim'][1]} s), rolling_accuracy the centred "
                 f"{win}-trial mean of {accuracy_col}")
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

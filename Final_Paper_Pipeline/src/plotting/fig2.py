@@ -368,7 +368,11 @@ def plot_exemplar_session(session_data, session_trans, config, out_path):
     # session: 1,2,3,4,1,2,3), so its x axis spliced trials 202-283 into blocks 1-3. Here the
     # first fig2.exemplar_n_blocks blocks are shown in their real order.
     d = session_data.sort_values("Trial").reset_index(drop=True).copy()
-    d["ITI_calc"] = (d["AbsoluteTrialStartTime"] - d["AbsoluteTrialStartTime"].shift(1)) / 1000
+    # 26 Nov 2026: the interval is scored on the choice that ends it (outcome of t-1 to outcome of t =
+    # start(t+1) - start(t); iti_analysis.pause_before_choice), as in Figure 1. It was start(t) - start(t-1),
+    # which drew each pause one trial late. No value on the session's first trial.
+    d["ITI_calc"] = (d["AbsoluteTrialStartTime"].shift(-1) - d["AbsoluteTrialStartTime"]) / 1000
+    d.loc[d.index[0], "ITI_calc"] = np.nan
     d["rolling_accuracy"] = d["Outcome"].rolling(window=win, min_periods=1, center=True).mean()
     keep = sorted(d["BlockCount"].unique())[: config["fig2"].get("exemplar_n_blocks", len(d))]
     d = d[d["BlockCount"].isin(keep)].reset_index(drop=True)
@@ -462,7 +466,7 @@ def plot_exemplar_session(session_data, session_trans, config, out_path):
         ax.tick_params(axis="both", labelsize=fs, length=tl)
 
     record(out_path, d[["continuous_trial", "BlockCount", "Block", "PhysicalChoice", "Outcome", "ITI_calc", "rolling_accuracy"]],
-           note=f"Exemplar session {d['Session_ID'].iloc[0]}: one row per trial (choice location, outcome, ITI in s, "
+           note=f"Exemplar session {d['Session_ID'].iloc[0]}: one row per trial (choice location, outcome, ITI_calc = interval from the previous outcome to this choice's outcome in s, "
                 f"{win}-trial centred rolling accuracy); transitions in the transitions sheet")
     record(out_path, session_trans, suffix="transitions",
            note="one row per block transition in the exemplar session (cued = solid blue, uncued = dashed orange)")
