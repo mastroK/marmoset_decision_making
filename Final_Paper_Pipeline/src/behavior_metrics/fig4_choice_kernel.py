@@ -300,3 +300,37 @@ def fit_gaussian_bump_per_animal(binned_df, group_col="Animal_Name",
             "amplitude": float(popt[2]), "baseline": float(popt[3]), "n_bins": int(len(gdf)),
         })
     return pd.DataFrame(rows)
+
+
+def model_switch_probability(df_q, choice_col="Choice_Binary", p_right_col="Model_P_Right",
+                             session_col="Session_ID"):
+    """Panel f model line (added 26 Nov 2026): the fitted model's probability of
+    switching on trial t, i.e. of choosing the side opposite the choice on trial
+    t-1 in the same session: 1 - P(right) after a right choice, P(right) after a
+    left choice. NaN on each session's first trial. Returned in df_q's index."""
+    d = df_q.sort_values([session_col, "Trial"])
+    prev = d.groupby(session_col)[choice_col].shift(1)
+    p = pd.Series(np.where(prev == 1, 1 - d[p_right_col], np.where(prev == 0, d[p_right_col], np.nan)),
+                  index=d.index)
+    return p.reindex(df_q.index)
+
+
+def compare_switch_to_model(df, logodds_col, observed_col="PhysicalSwitch", model_col="Model_P_Switch",
+                            near=1.0, far=2.0, group_col="Animal_Name"):
+    """Per animal, observed vs model-predicted p(switch) on trials where the model
+    is near indifference (|log-odds| < near) and where it is confident
+    (|log-odds| >= far); paired t-test across animals for each."""
+    from scipy import stats
+    d = df[df[observed_col].notna() & df[model_col].notna() & df[logodds_col].notna()]
+    out = {}
+    for name, mask in (("near_indifference", d[logodds_col].abs() < near), ("confident", d[logodds_col].abs() >= far)):
+        g = d[mask].groupby(group_col).agg(observed=(observed_col, "mean"), model=(model_col, "mean"),
+                                           n=(observed_col, "size"))
+        t = stats.ttest_rel(g["observed"], g["model"])
+        out[name] = {"per_animal": g.to_dict(orient="index"),
+                     "observed_mean": float(g["observed"].mean()), "observed_sem": float(g["observed"].sem()),
+                     "model_mean": float(g["model"].mean()), "model_sem": float(g["model"].sem()),
+                     "n_lower_than_model": int((g["observed"] < g["model"]).sum()), "n_animals": int(len(g)),
+                     "t": float(t.statistic), "df": int(len(g) - 1), "p": float(t.pvalue)}
+    out["thresholds"] = {"near_abs_logodds_lt": near, "confident_abs_logodds_ge": far}
+    return out

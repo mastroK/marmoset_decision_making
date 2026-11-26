@@ -1942,6 +1942,88 @@
     },
     "mean_peak_center": -0.04637079669716927,
     "sem_peak_center": 0.18125613126110207,
-    "n_animals": 5
+    "n_animals": 5,
+    "model_vs_observed": {
+      "near_indifference": {
+        "per_animal": {
+          "Fiona": {
+            "observed": 0.32142857142857145,
+            "model": 0.36868239541417147,
+            "n": 644
+          },
+          "Knuckles": {
+            "observed": 0.37718229801055625,
+            "model": 0.38606882387980007,
+            "n": 2463
+          },
+          "Sonic": {
+            "observed": 0.25967413441955195,
+            "model": 0.32319297990528933,
+            "n": 982
+          },
+          "Sunflower": {
+            "observed": 0.3902127659574468,
+            "model": 0.3640845909523947,
+            "n": 4700
+          },
+          "Zazu": {
+            "observed": 0.29596412556053814,
+            "model": 0.3019584761311616,
+            "n": 446
+          }
+        },
+        "observed_mean": 0.3288923790753329,
+        "observed_sem": 0.024518615188762766,
+        "model_mean": 0.3487974532565634,
+        "model_sem": 0.015600867612776237,
+        "n_lower_than_model": 4,
+        "n_animals": 5,
+        "t": -1.2484527347893684,
+        "df": 4,
+        "p": 0.2799489489523697
+      },
+      "confident": {
+        "per_animal": {
+          "Fiona": {
+            "observed": 0.06840264282938205,
+            "model": 0.07590411730658238,
+            "n": 2573
+          },
+          "Knuckles": {
+            "observed": 0.0885925925925926,
+            "model": 0.10123769878630842,
+            "n": 3375
+          },
+          "Sonic": {
+            "observed": 0.0812676498274239,
+            "model": 0.10001745171973452,
+            "n": 3187
+          },
+          "Sunflower": {
+            "observed": 0.08824814329401486,
+            "model": 0.1084978274252887,
+            "n": 4578
+          },
+          "Zazu": {
+            "observed": 0.10209205020920502,
+            "model": 0.10545837708510755,
+            "n": 1195
+          }
+        },
+        "observed_mean": 0.08572061575052368,
+        "observed_sem": 0.005488176401634098,
+        "model_mean": 0.09822309446460431,
+        "model_sem": 0.005780846610003203,
+        "n_lower_than_model": 5,
+        "n_animals": 5,
+        "t": -3.8810742825763986,
+        "df": 4,
+        "p": 0.017825017313441514
+      },
+      "thresholds": {
+        "near_abs_logodds_lt": 1.0,
+        "confident_abs_logodds_ge": 2.0
+      }
+    }
   }
 }

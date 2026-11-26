@@ -147,3 +147,33 @@ def summarize_pooled(wsls_sessions_df):
         "n_sessions_win": len(ws),
         "n_sessions_lose": len(ls),
     }
+
+
+# 26 Nov 2026 (first-author decision): every win-stay / lose-switch in the paper is computed per session and
+# then averaged per animal, as the Methods state and as Figures 2-3 already did. For state-conditioned values a
+# (session, state) cell contributes win-stay only if it has at least this many trials after a win (lose-switch:
+# after a loss), so that a cell with one or two trials cannot contribute a degenerate 0 or 1.
+MIN_TRIALS_PER_SESSION_STATE = 3
+
+
+def session_averaged_wsls(d, group_cols, session_col="Session_ID", prev_outcome_col="Prev_Outcome",
+                          switch_col="PhysicalSwitch", min_per_session=MIN_TRIALS_PER_SESSION_STATE):
+    """Win-stay and lose-switch per (group, session), then the mean over sessions within each group.
+
+    `d` holds one row per scored trial t, with the outcome of trial t-1 (same session) in `prev_outcome_col`
+    (1 rewarded, 0 not) and whether t switched in `switch_col` (1/0). Returns one row per group with
+    win_stay, lose_switch (session means), n_win / n_lose (trials in the contributing sessions) and
+    n_sessions_win / n_sessions_lose."""
+    keys = list(group_cols) + [session_col]
+    x = d[d[prev_outcome_col].isin([0, 1]) & d[switch_col].notna()]
+    per = x.groupby(keys + [prev_outcome_col])[switch_col].agg(["mean", "size"]).reset_index()
+    win = per[(per[prev_outcome_col] == 1) & (per["size"] >= min_per_session)].assign(win_stay=lambda t: 1 - t["mean"])
+    lose = per[(per[prev_outcome_col] == 0) & (per["size"] >= min_per_session)].assign(lose_switch=lambda t: t["mean"])
+    w = win.groupby(list(group_cols)).agg(win_stay=("win_stay", "mean"), n_win=("size", "sum"),
+                                          n_sessions_win=("size", "size"))
+    l = lose.groupby(list(group_cols)).agg(lose_switch=("lose_switch", "mean"), n_lose=("size", "sum"),
+                                           n_sessions_lose=("size", "size"))
+    out = w.join(l, how="outer").reset_index()
+    for c in ("n_win", "n_lose", "n_sessions_win", "n_sessions_lose"):
+        out[c] = out[c].fillna(0).astype(int)
+    return out

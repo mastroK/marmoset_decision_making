@@ -458,18 +458,29 @@ def rf_confusion(pred, target_col, classes=STATES_4):
 
 
 # ---------------------------------------------------------------- win-stay / lose-switch by state
-def wsls_by_state_animal(df, state_col, states=STATES_4, animal_col="Animal_Name", session_col="Session_ID"):
+def wsls_by_state_animal(df, state_col, states=STATES_4, animal_col="Animal_Name", session_col="Session_ID",
+                         unit="session", min_per_session=None):
     """Per (animal, state): win-stay = P(stay on trial t | trial t-1 rewarded)
     and lose-switch = P(switch on trial t | trial t-1 unrewarded), over the
     animal's trials t labelled `state` (t-1 from the same session; the first
-    trial of a session has no predecessor and is excluded)."""
+    trial of a session has no predecessor and is excluded).
+
+    unit="session" (default since 26 Nov 2026): computed per session and then
+    averaged over the animal's sessions, as the Methods state and as Figures
+    2-3 do; a (session, state) cell needs wsls.MIN_TRIALS_PER_SESSION_STATE
+    trials after a win (after a loss) to contribute. unit="pooled" is the
+    previous computation (all the animal's trials in the state pooled)."""
+    from .wsls import session_averaged_wsls, MIN_TRIALS_PER_SESSION_STATE
     d = df.sort_values([session_col, "Trial"]).copy()
     d["_prev_out"] = d.groupby(session_col)["Outcome_Binary"].shift(1)
     d = d.dropna(subset=["_prev_out", state_col])
+    d = d[d[state_col].isin(states)]
+    if unit == "session":
+        out = session_averaged_wsls(d, [animal_col, state_col], session_col, "_prev_out", "PhysicalSwitch",
+                                    MIN_TRIALS_PER_SESSION_STATE if min_per_session is None else min_per_session)
+        return out.rename(columns={animal_col: "animal", state_col: "state"})
     rows = []
     for (a, s), g in d.groupby([animal_col, state_col]):
-        if s not in states:
-            continue
         w, l = g[g["_prev_out"] == 1], g[g["_prev_out"] == 0]
         rows.append({"animal": a, "state": s,
                      "win_stay": float((w["PhysicalSwitch"] == 0).mean()) if len(w) else np.nan,

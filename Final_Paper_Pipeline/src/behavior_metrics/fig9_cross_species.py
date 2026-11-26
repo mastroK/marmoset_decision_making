@@ -568,3 +568,15 @@ def scheme_occupancy(dfs_by_condition, conditions, model_for, post_window,
                          "n_trials": int(w["n_trials"])})
     return pd.DataFrame(rows)
 
+
+
+def strategy_effect_reverses(d):
+    """Figure 7d rule (26 Nov 2026): a state's task/strategy split is not
+    interpreted when the strategy effect changes sign between the two session
+    sets, i.e. when the two lines of the panel cross: (marmoset strategies -
+    mouse strategies) on marmoset sessions versus on mouse sessions. `d` is one
+    decomposition entry (one mouse group, one state). Replaces Bias being
+    marked as an interaction in both mouse groups regardless of the data."""
+    a = d["policy_effect_on_ref_task_RR_minus_OR"]
+    b = d["policy_effect_on_other_task_RO_minus_OO"]
+    return bool(np.sign(a) != np.sign(b))

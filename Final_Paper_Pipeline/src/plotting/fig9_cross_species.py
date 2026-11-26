@@ -1135,13 +1135,22 @@ def plot_state_occupancy_mock(values, tests, states, groups, style, config, out_
 
 
 # ----------------------------------------------------------------------- Fig 7d
+def _signed(x, nd=3):
+    """+0.012 / −0.012 (true minus sign) for the Figure 7d subtitles."""
+    return f"{x:+.{nd}f}".replace("-", "\u2212")
+
+
 def plot_task_strategy_mock(decomp, real_values, mouse_groups, states, style, config, out_path, state_colors,
-                            no_split_states=("Bias",)):
+                            no_split_states=None):
     """Rows: marmoset vs one mouse group. Columns: states. x = session structure; one line per
     set of frozen strategies (each animal's frozen choice-history strategy, mean over
     simulations, mean +/- SEM across animals; small dots = animals); open markers = observed
     occupancy of each group on its own sessions. Title: state; under it the split of the
-    simulated gap into task (sessions) and strategy parts. Same Source Data as plot_task_policy."""
+    simulated gap into task (sessions) and strategy parts. Same Source Data as plot_task_policy.
+    A panel is marked "task × strategy interaction" instead of split when the two lines cross
+    (fig9_cross_species.strategy_effect_reverses), per mouse group and state (26 Nov 2026; Bias had
+    been marked in both groups). Pass no_split_states to force the old per-state labels."""
+    from ..behavior_metrics.fig9_cross_species import strategy_effect_reverses
     ac = config["plotting"]["animal_colors"]
     rng = np.random.default_rng(config["random_seed"])
     fig = _mk(config, "fig7_d")
@@ -1180,9 +1189,11 @@ def plot_task_strategy_mock(decomp, real_values, mouse_groups, states, style, co
                 grows.append({"mouse_group": style[mg]["label"], "state": s, "policy_group": f"REAL {style[g]['label']}",
                               "task_structure": style[g]["label"], "mean": rv.mean(),
                               "sem": rv.std(ddof=1) / np.sqrt(len(rv)), "n_animals": len(rv)})
-            fr = d["fraction_task"]
-            sub = ("task × strategy interaction" if s in no_split_states else
-                   (f"task {100 * fr:.0f}% | strategy {100 * d['fraction_policy']:.0f}%" if fr is not None else None))
+            interaction = (s in no_split_states) if no_split_states is not None else strategy_effect_reverses(d)
+            # 26 Nov 2026: the split is given in occupancy units (marmoset minus mouse; task + strategy = the
+            # simulated species difference), not as percentages, which exceed 100% when the effects differ in sign.
+            sub = ("task × strategy interaction" if interaction else
+                   f"task {_signed(d['task_effect'])} | strategy {_signed(d['policy_effect'])}")
             _title(ax, s, state_colors, pad=2, sub=sub)
             ax.set_xticks([0, 1])
             ax.set_xticklabels(["marmoset\nsessions", f"{_disp(mg, config)}\nsessions"], fontsize=TFS - 1)

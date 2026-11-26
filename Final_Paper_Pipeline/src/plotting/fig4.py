@@ -450,7 +450,7 @@ def _savgol_curve(y, window, polyorder):
     return savgol_filter(np.asarray(y, dtype=float), window_length=wl, polyorder=polyorder)
 
 
-def plot_switch_curve(binned_f, fits_f, config, out_path):
+def plot_switch_curve(binned_f, fits_f, config, out_path, binned_model=None):
     """Panel f: p(switch) binned across the log-odds prediction for individual
     marmosets (dots) with one line per animal, drawn as the submitted panel.
 
@@ -459,6 +459,11 @@ def plot_switch_curve(binned_f, fits_f, config, out_path):
     config fig4.panel_f_line selects the line: "savgol" (submitted, default) or
     "gaussian_bump" (the Gaussian-bump fit of fig4_choice_kernel, which is fitted
     and reported in the values manifest either way; see gaussian_bump's docstring).
+
+    binned_model (added 26 Nov 2026): the fitted model's predicted p(switch)
+    (fig4_choice_kernel.model_switch_probability), binned per animal like the
+    dots. Drawn as one black dashed line, the mean across animals in each bin
+    held by at least fig4.panel_f_model_line_min_animals animals.
     """
     cfg = config["fig4"]
     f = _fonts(config, "f")
@@ -491,7 +496,19 @@ def plot_switch_curve(binned_f, fits_f, config, out_path):
                                         fit_row["amplitude"].iloc[0], fit_row["baseline"].iloc[0])
                 ax.plot(x_smooth, gaussian_bump(x_smooth, x0, sigma, amp, base), color=color,
                         linewidth=cfg["curve_line_width"], alpha=0.8, label=animal, zorder=3)
+    model_line = None
+    if binned_model is not None:
+        model_line = (binned_model.groupby("bin_center")["mean"].agg(["mean", "sem", "count"]).reset_index()
+                      .rename(columns={"count": "n_animals"}))
+        model_line = model_line[model_line["n_animals"] >= cfg["panel_f_model_line_min_animals"]]
+        ax.plot(model_line["bin_center"], model_line["mean"], color="black", linewidth=1.2,
+                linestyle=(0, (3, 2)), zorder=6, label="_nolegend_")
     _curve_axes_style(ax, config, f, "p(switch)", clip)
+    if model_line is not None:   # own key, upper right, clear of the animal key and the data
+        ax.add_artist(ax.get_legend())
+        ax.legend(handles=[Line2D([0], [0], color="black", linewidth=1.2, linestyle=(0, (3, 2)),
+                                  label="Q-learning model")],
+                  fontsize=f["legend"], frameon=False, loc="upper right", handlelength=2.2)
 
     # Source Data (ED-6)
     record(out_path, binned_f, suffix="binned",
@@ -508,6 +525,15 @@ def plot_switch_curve(binned_f, fits_f, config, out_path):
                     f"{window}, polynomial order {polyorder}) of that animal's binned p(switch), as in the "
                     f"submitted panel's source code",
                columns=["Animal_Name", "bin_center", "mean", "smoothed"])
+    if model_line is not None:
+        record(out_path, binned_model, suffix="model_binned",
+               note="one row per animal x log-odds bin: mean = the fitted Q-learning model's predicted p(switch) "
+                    "(probability of choosing the side opposite the previous choice), same bins and trials as the dots",
+               columns=["Animal_Name", "bin_center", "mean", "sem", "n"])
+        record(out_path, model_line, suffix="model_line",
+               note="the black dashed line: mean (and s.e.m.) across animals of the model's binned p(switch), "
+                    f"bins held by at least {cfg['panel_f_model_line_min_animals']} animals",
+               columns=["bin_center", "mean", "sem", "n_animals"])
 
     plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)

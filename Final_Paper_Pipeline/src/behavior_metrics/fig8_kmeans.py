@@ -203,12 +203,27 @@ def decision_table(df, state_col="KMeans_State"):
     })
 
 
-def wsls_by_prev_state(dec, states, min_trials):
+def wsls_by_prev_state(dec, states, min_trials, unit="session", min_per_session=None):
     """Per animal and state: win-stay = P(stay | t-1 rewarded and labelled S),
     lose-switch = P(switch | t-1 unrewarded and labelled S). Values from fewer than
-    `min_trials` decisions are NaN."""
+    `min_trials` decisions are NaN.
+
+    unit="session" (default since 26 Nov 2026): computed per session and averaged
+    over the animal's sessions (a session contributes with at least
+    wsls.MIN_TRIALS_PER_SESSION_STATE decisions after a win / after a loss);
+    `min_trials` then applies to the decisions in the contributing sessions.
+    unit="pooled" is the previous computation."""
+    x = dec[dec["prev_state"].isin(states)]
+    if unit == "session":
+        from .wsls import session_averaged_wsls, MIN_TRIALS_PER_SESSION_STATE
+        out = session_averaged_wsls(x, ["Animal_Name", "prev_state"], "Session_ID", "prev_outcome", "switch",
+                                    MIN_TRIALS_PER_SESSION_STATE if min_per_session is None else min_per_session)
+        out = out.rename(columns={"prev_state": "state"})
+        out.loc[out["n_win"] < min_trials, "win_stay"] = np.nan
+        out.loc[out["n_lose"] < min_trials, "lose_switch"] = np.nan
+        return out
     rows = []
-    for (a, s), g in dec[dec["prev_state"].isin(states)].groupby(["Animal_Name", "prev_state"]):
+    for (a, s), g in x.groupby(["Animal_Name", "prev_state"]):
         w, l = g[g["prev_outcome"] == 1], g[g["prev_outcome"] == 0]
         rows.append({"Animal_Name": a, "state": s,
                      "win_stay": float(1 - w["switch"].mean()) if len(w) >= min_trials else np.nan,

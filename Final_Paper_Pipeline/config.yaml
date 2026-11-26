@@ -428,6 +428,10 @@ fig4:
   panel_f_line: "savgol"               # "savgol" = submitted line (Savitzky-Golay of the bins, 06 cell 38)
                                        # or "gaussian_bump" (the fit; reported in the manifest either way)
   panel_f_savgol: [5, 2]               # window, polynomial order (06, cell 38)
+  panel_f_model_line_min_animals: 3    # 26 Nov 2026: the model line (black dashed, mean of the animals' binned
+                                       # model p(switch)) is drawn only in bins that at least this many animals have
+  panel_f_model_near: 1.0              # |log-odds| below this = near indifference (observed vs model p(switch))
+  panel_f_model_far: 2.0               # |log-odds| at or above this = model confident
 
 # ---------------------------------------------------------------------------
 # Supplementary Figure 2 -- Q-learning model comparison (pure QL / +sticky
