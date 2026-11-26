@@ -18,321 +18,209 @@
       "tag": "PAPER"
     }
   },
-  "part1_n_trials": 11484,
-  "part1_n_sessions": 53,
+  "part1_n_trials": 11152,
+  "part1_n_sessions": 52,
   "part1_reward_history_only": {
     "111": {
-      "p_switch": 0.11557021406596345,
-      "sem": 0.015335454363458645,
+      "p_switch": 0.11856176552525684,
+      "sem": 0.014984287951829201,
       "n_animals": 6,
-      "n_trials": 6148
+      "n_trials": 5958
     },
     "011": {
-      "p_switch": 0.16394962022839263,
-      "sem": 0.03496511677446026,
+      "p_switch": 0.16386912790355287,
+      "sem": 0.03260586304841877,
       "n_animals": 6,
-      "n_trials": 949
+      "n_trials": 919
     },
     "001": {
-      "p_switch": 0.2015526104131143,
-      "sem": 0.043194400537915845,
+      "p_switch": 0.19908616737895982,
+      "sem": 0.03687383955403014,
       "n_animals": 6,
-      "n_trials": 780
+      "n_trials": 749
     },
     "101": {
-      "p_switch": 0.21959116210905408,
-      "sem": 0.04653500389265846,
+      "p_switch": 0.21941700676248496,
+      "sem": 0.04100062894710643,
       "n_animals": 6,
-      "n_trials": 427
-    },
-    "110": {
-      "p_switch": 0.35199186622806056,
-      "sem": 0.042098926575675585,
-      "n_animals": 6,
-      "n_trials": 957
+      "n_trials": 410
     },
     "010": {
-      "p_switch": 0.35387692327347503,
-      "sem": 0.0381269202421509,
+      "p_switch": 0.3530631724597242,
+      "sem": 0.025200998636161275,
       "n_animals": 6,
-      "n_trials": 266
+      "n_trials": 251
+    },
+    "110": {
+      "p_switch": 0.3544622549410408,
+      "sem": 0.036119341798809323,
+      "n_animals": 6,
+      "n_trials": 928
     },
     "100": {
-      "p_switch": 0.4305767054296466,
-      "sem": 0.027039340605147167,
+      "p_switch": 0.4337401871794661,
+      "sem": 0.01868798341591835,
       "n_animals": 6,
-      "n_trials": 793
+      "n_trials": 765
     },
     "000": {
-      "p_switch": 0.5086144474249116,
-      "sem": 0.05383805320239945,
+      "p_switch": 0.4874253864525917,
+      "sem": 0.022944762686921985,
       "n_animals": 6,
-      "n_trials": 1005
+      "n_trials": 900
     }
   },
   "part1_choice_and_reward_joint": [
     {
-      "choice_reward_code": "001|101",
-      "decision_seq": "001",
-      "reward_seq": "101",
-      "p_switch": 0.0,
-      "sem": NaN,
-      "n_animals": 1,
-      "n_trials": 2
-    },
-    {
       "choice_reward_code": "111|111",
       "decision_seq": "111",
       "reward_seq": "111",
-      "p_switch": 0.11557021406596345,
-      "sem": 0.015335454363458645,
+      "p_switch": 0.11856176552525684,
+      "sem": 0.014984287951829201,
       "n_animals": 6,
-      "n_trials": 6148
+      "n_trials": 5958
     },
     {
       "choice_reward_code": "011|011",
       "decision_seq": "011",
       "reward_seq": "011",
-      "p_switch": 0.1608052102905044,
-      "sem": 0.03266184283607745,
+      "p_switch": 0.16386912790355287,
+      "sem": 0.03260586304841877,
       "n_animals": 6,
-      "n_trials": 946
+      "n_trials": 919
     },
     {
       "choice_reward_code": "001|001",
       "decision_seq": "001",
       "reward_seq": "001",
-      "p_switch": 0.1939951517686991,
-      "sem": 0.036204339083279836,
+      "p_switch": 0.19908616737895982,
+      "sem": 0.03687383955403014,
       "n_animals": 6,
-      "n_trials": 773
+      "n_trials": 749
     },
     {
       "choice_reward_code": "101|101",
       "decision_seq": "101",
       "reward_seq": "101",
-      "p_switch": 0.21537660272208092,
-      "sem": 0.042854422964758276,
+      "p_switch": 0.21941700676248496,
+      "sem": 0.04100062894710643,
       "n_animals": 6,
-      "n_trials": 420
+      "n_trials": 410
     },
     {
       "choice_reward_code": "010|010",
       "decision_seq": "010",
       "reward_seq": "010",
-      "p_switch": 0.3429621623587141,
-      "sem": 0.028580364921450916,
+      "p_switch": 0.3530631724597242,
+      "sem": 0.025200998636161275,
       "n_animals": 6,
-      "n_trials": 257
+      "n_trials": 251
     },
     {
       "choice_reward_code": "110|110",
       "decision_seq": "110",
       "reward_seq": "110",
-      "p_switch": 0.34969902632460115,
-      "sem": 0.04056958559451174,
+      "p_switch": 0.3544622549410408,
+      "sem": 0.036119341798809323,
       "n_animals": 6,
-      "n_trials": 954
+      "n_trials": 928
     },
     {
       "choice_reward_code": "100|100",
       "decision_seq": "100",
       "reward_seq": "100",
-      "p_switch": 0.4263661791138571,
-      "sem": 0.02445908457411865,
+      "p_switch": 0.4337401871794661,
+      "sem": 0.01868798341591835,
       "n_animals": 6,
-      "n_trials": 788
+      "n_trials": 765
     },
     {
       "choice_reward_code": "000|000",
       "decision_seq": "000",
       "reward_seq": "000",
-      "p_switch": 0.5086144474249116,
-      "sem": 0.05383805320239945,
+      "p_switch": 0.4874253864525917,
+      "sem": 0.022944762686921985,
       "n_animals": 6,
-      "n_trials": 1005
-    },
-    {
-      "choice_reward_code": "000|001",
-      "decision_seq": "000",
-      "reward_seq": "001",
-      "p_switch": 1.0,
-      "sem": NaN,
-      "n_animals": 1,
-      "n_trials": 7
-    },
-    {
-      "choice_reward_code": "000|010",
-      "decision_seq": "000",
-      "reward_seq": "010",
-      "p_switch": 1.0,
-      "sem": NaN,
-      "n_animals": 1,
-      "n_trials": 9
-    },
-    {
-      "choice_reward_code": "000|011",
-      "decision_seq": "000",
-      "reward_seq": "011",
-      "p_switch": 1.0,
-      "sem": NaN,
-      "n_animals": 1,
-      "n_trials": 3
-    },
-    {
-      "choice_reward_code": "000|100",
-      "decision_seq": "000",
-      "reward_seq": "100",
-      "p_switch": 1.0,
-      "sem": NaN,
-      "n_animals": 1,
-      "n_trials": 5
-    },
-    {
-      "choice_reward_code": "000|101",
-      "decision_seq": "000",
-      "reward_seq": "101",
-      "p_switch": 1.0,
-      "sem": NaN,
-      "n_animals": 1,
-      "n_trials": 5
-    },
-    {
-      "choice_reward_code": "000|110",
-      "decision_seq": "000",
-      "reward_seq": "110",
-      "p_switch": 1.0,
-      "sem": NaN,
-      "n_animals": 1,
-      "n_trials": 3
+      "n_trials": 900
     }
   ],
   "part1_choice_history_variance_given_reward_history": [
     {
       "reward_seq": "000",
       "n_choice_codes": 1,
-      "p_switch_min": 0.5086144474249116,
-      "p_switch_max": 0.5086144474249116,
+      "p_switch_min": 0.4874253864525917,
+      "p_switch_max": 0.4874253864525917,
       "p_switch_range": null,
       "p_switch_sd_across_choice_codes": null
     },
     {
       "reward_seq": "001",
       "n_choice_codes": 1,
-      "p_switch_min": 0.1939951517686991,
-      "p_switch_max": 0.1939951517686991,
+      "p_switch_min": 0.19908616737895982,
+      "p_switch_max": 0.19908616737895982,
       "p_switch_range": null,
       "p_switch_sd_across_choice_codes": null
     },
     {
       "reward_seq": "010",
       "n_choice_codes": 1,
-      "p_switch_min": 0.3429621623587141,
-      "p_switch_max": 0.3429621623587141,
+      "p_switch_min": 0.3530631724597242,
+      "p_switch_max": 0.3530631724597242,
       "p_switch_range": null,
       "p_switch_sd_across_choice_codes": null
     },
     {
       "reward_seq": "011",
       "n_choice_codes": 1,
-      "p_switch_min": 0.1608052102905044,
-      "p_switch_max": 0.1608052102905044,
+      "p_switch_min": 0.16386912790355287,
+      "p_switch_max": 0.16386912790355287,
       "p_switch_range": null,
       "p_switch_sd_across_choice_codes": null
     },
     {
       "reward_seq": "100",
       "n_choice_codes": 1,
-      "p_switch_min": 0.4263661791138571,
-      "p_switch_max": 0.4263661791138571,
+      "p_switch_min": 0.4337401871794661,
+      "p_switch_max": 0.4337401871794661,
       "p_switch_range": null,
       "p_switch_sd_across_choice_codes": null
     },
     {
       "reward_seq": "101",
       "n_choice_codes": 1,
-      "p_switch_min": 0.21537660272208092,
-      "p_switch_max": 0.21537660272208092,
+      "p_switch_min": 0.21941700676248496,
+      "p_switch_max": 0.21941700676248496,
       "p_switch_range": null,
       "p_switch_sd_across_choice_codes": null
     },
     {
       "reward_seq": "110",
       "n_choice_codes": 1,
-      "p_switch_min": 0.34969902632460115,
-      "p_switch_max": 0.34969902632460115,
+      "p_switch_min": 0.3544622549410408,
+      "p_switch_max": 0.3544622549410408,
       "p_switch_range": null,
       "p_switch_sd_across_choice_codes": null
     },
     {
       "reward_seq": "111",
       "n_choice_codes": 1,
-      "p_switch_min": 0.11557021406596345,
-      "p_switch_max": 0.11557021406596345,
+      "p_switch_min": 0.11856176552525684,
+      "p_switch_max": 0.11856176552525684,
       "p_switch_range": null,
       "p_switch_sd_across_choice_codes": null
     }
   ],
-  "part1_choice_history_dropped_low_n_codes": [
-    {
-      "choice_reward_code": "001|101",
-      "decision_seq": "001",
-      "reward_seq": "101",
-      "n_trials": 2,
-      "n_animals": 1
-    },
-    {
-      "choice_reward_code": "000|001",
-      "decision_seq": "000",
-      "reward_seq": "001",
-      "n_trials": 7,
-      "n_animals": 1
-    },
-    {
-      "choice_reward_code": "000|010",
-      "decision_seq": "000",
-      "reward_seq": "010",
-      "n_trials": 9,
-      "n_animals": 1
-    },
-    {
-      "choice_reward_code": "000|011",
-      "decision_seq": "000",
-      "reward_seq": "011",
-      "n_trials": 3,
-      "n_animals": 1
-    },
-    {
-      "choice_reward_code": "000|100",
-      "decision_seq": "000",
-      "reward_seq": "100",
-      "n_trials": 5,
-      "n_animals": 1
-    },
-    {
-      "choice_reward_code": "000|101",
-      "decision_seq": "000",
-      "reward_seq": "101",
-      "n_trials": 5,
-      "n_animals": 1
-    },
-    {
-      "choice_reward_code": "000|110",
-      "decision_seq": "000",
-      "reward_seq": "110",
-      "n_trials": 3,
-      "n_animals": 1
-    }
-  ],
+  "part1_choice_history_dropped_low_n_codes": [],
   "part1_choice_history_untestable": true,
+  "part1_n_trials_unmapped_location": 110,
   "part1_physical_side_persistence": {
     "per_animal": [
       {
         "Animal_Name": "Coral",
         "reward_seq": "000",
         "persisted_side": "Left",
-        "p_switch": 0.8504672897196262,
-        "n_trials": 107
+        "p_switch": 0.5675675675675675,
+        "n_trials": 37
       },
       {
         "Animal_Name": "Coral",
@@ -345,8 +233,8 @@
         "Animal_Name": "Coral",
         "reward_seq": "001",
         "persisted_side": "Left",
-        "p_switch": 0.7777777777777778,
-        "n_trials": 9
+        "p_switch": 0.0,
+        "n_trials": 2
       },
       {
         "Animal_Name": "Coral",
@@ -357,17 +245,10 @@
       },
       {
         "Animal_Name": "Coral",
-        "reward_seq": "010",
-        "persisted_side": "Left",
-        "p_switch": 1.0,
-        "n_trials": 9
-      },
-      {
-        "Animal_Name": "Coral",
         "reward_seq": "011",
         "persisted_side": "Left",
-        "p_switch": 0.5,
-        "n_trials": 6
+        "p_switch": 0.0,
+        "n_trials": 3
       },
       {
         "Animal_Name": "Coral",
@@ -380,8 +261,8 @@
         "Animal_Name": "Coral",
         "reward_seq": "100",
         "persisted_side": "Left",
-        "p_switch": 0.625,
-        "n_trials": 8
+        "p_switch": 0.0,
+        "n_trials": 3
       },
       {
         "Animal_Name": "Coral",
@@ -392,17 +273,10 @@
       },
       {
         "Animal_Name": "Coral",
-        "reward_seq": "101",
-        "persisted_side": "Left",
-        "p_switch": 1.0,
-        "n_trials": 5
-      },
-      {
-        "Animal_Name": "Coral",
         "reward_seq": "110",
         "persisted_side": "Left",
-        "p_switch": 0.7142857142857143,
-        "n_trials": 7
+        "p_switch": 0.5,
+        "n_trials": 4
       },
       {
         "Animal_Name": "Coral",
@@ -429,8 +303,8 @@
         "Animal_Name": "Fiona",
         "reward_seq": "000",
         "persisted_side": "Left",
-        "p_switch": 0.3283582089552239,
-        "n_trials": 134
+        "p_switch": 0.43137254901960786,
+        "n_trials": 102
       },
       {
         "Animal_Name": "Fiona",
@@ -443,8 +317,8 @@
         "Animal_Name": "Fiona",
         "reward_seq": "001",
         "persisted_side": "Left",
-        "p_switch": 0.03571428571428571,
-        "n_trials": 28
+        "p_switch": 0.14285714285714285,
+        "n_trials": 7
       },
       {
         "Animal_Name": "Fiona",
@@ -455,17 +329,10 @@
       },
       {
         "Animal_Name": "Fiona",
-        "reward_seq": "010",
-        "persisted_side": "Left",
-        "p_switch": 0.0,
-        "n_trials": 6
-      },
-      {
-        "Animal_Name": "Fiona",
         "reward_seq": "011",
         "persisted_side": "Left",
         "p_switch": 0.0,
-        "n_trials": 34
+        "n_trials": 10
       },
       {
         "Animal_Name": "Fiona",
@@ -478,8 +345,8 @@
         "Animal_Name": "Fiona",
         "reward_seq": "100",
         "persisted_side": "Left",
-        "p_switch": 0.20408163265306123,
-        "n_trials": 49
+        "p_switch": 0.35714285714285715,
+        "n_trials": 28
       },
       {
         "Animal_Name": "Fiona",
@@ -490,17 +357,10 @@
       },
       {
         "Animal_Name": "Fiona",
-        "reward_seq": "101",
-        "persisted_side": "Left",
-        "p_switch": 0.0,
-        "n_trials": 10
-      },
-      {
-        "Animal_Name": "Fiona",
         "reward_seq": "110",
         "persisted_side": "Left",
-        "p_switch": 0.07142857142857142,
-        "n_trials": 56
+        "p_switch": 0.12903225806451613,
+        "n_trials": 31
       },
       {
         "Animal_Name": "Fiona",
@@ -513,8 +373,8 @@
         "Animal_Name": "Fiona",
         "reward_seq": "111",
         "persisted_side": "Left",
-        "p_switch": 0.09007832898172324,
-        "n_trials": 766
+        "p_switch": 0.11979166666666667,
+        "n_trials": 576
       },
       {
         "Animal_Name": "Fiona",
@@ -935,27 +795,27 @@
         "reward_seq": "000",
         "n_animals": 6,
         "n_trials_right": 441,
-        "n_trials_left": 512,
+        "n_trials_left": 410,
         "mean_p_switch_right": 0.5307062384208892,
-        "mean_p_switch_left": 0.538263151988044,
-        "paired_t": -0.0687103697690791,
-        "paired_p": 0.9478833683805845
+        "mean_p_switch_left": 0.5082822549734315,
+        "paired_t": 0.29159190237249005,
+        "paired_p": 0.7823088418577936
       },
       {
         "reward_seq": "001",
         "n_animals": 6,
         "n_trials_right": 45,
-        "n_trials_left": 107,
+        "n_trials_left": 79,
         "mean_p_switch_right": 0.07527777777777778,
-        "mean_p_switch_left": 0.3893662295836209,
-        "paired_t": -3.0979153609564323,
-        "paired_p": 0.026916707124614754
+        "mean_p_switch_left": 0.27759374281113414,
+        "paired_t": -4.2218499390729995,
+        "paired_p": 0.008313024516638507
       },
       {
         "reward_seq": "010",
         "n_animals": 1,
         "n_trials_right": 5,
-        "n_trials_left": 49,
+        "n_trials_left": 34,
         "mean_p_switch_right": 0.4,
         "mean_p_switch_left": 0.25925925925925924,
         "paired_t": NaN,
@@ -965,27 +825,27 @@
         "reward_seq": "011",
         "n_animals": 6,
         "n_trials_right": 59,
-        "n_trials_left": 108,
+        "n_trials_left": 81,
         "mean_p_switch_right": 0.08886328725038402,
-        "mean_p_switch_left": 0.2824074074074074,
-        "paired_t": -2.544736427587575,
-        "paired_p": 0.05159543504484731
+        "mean_p_switch_left": 0.19907407407407407,
+        "paired_t": -2.198130064486536,
+        "paired_p": 0.07928038982088904
       },
       {
         "reward_seq": "100",
         "n_animals": 6,
         "n_trials_right": 143,
-        "n_trials_left": 175,
+        "n_trials_left": 149,
         "mean_p_switch_right": 0.4726816079139917,
-        "mean_p_switch_left": 0.4494408162125249,
-        "paired_t": 0.5271969023532304,
-        "paired_p": 0.6206022589932622
+        "mean_p_switch_left": 0.37078435362749085,
+        "paired_t": 0.8303460626060211,
+        "paired_p": 0.4441691940235534
       },
       {
         "reward_seq": "101",
         "n_animals": 1,
         "n_trials_right": 10,
-        "n_trials_left": 46,
+        "n_trials_left": 31,
         "mean_p_switch_right": 0.1,
         "mean_p_switch_left": 0.3125,
         "paired_t": NaN,
@@ -995,21 +855,21 @@
         "reward_seq": "110",
         "n_animals": 6,
         "n_trials_right": 175,
-        "n_trials_left": 198,
+        "n_trials_left": 170,
         "mean_p_switch_right": 0.2733516483516484,
-        "mean_p_switch_left": 0.37621848739495795,
-        "paired_t": -1.4241235348834624,
-        "paired_p": 0.21371174493535505
+        "mean_p_switch_left": 0.3501048161199964,
+        "paired_t": -1.877194292653957,
+        "paired_p": 0.11930582842154137
       },
       {
         "reward_seq": "111",
         "n_animals": 6,
         "n_trials_right": 3067,
-        "n_trials_left": 2988,
+        "n_trials_left": 2798,
         "mean_p_switch_right": 0.09778242995993046,
-        "mean_p_switch_left": 0.14138988417173956,
-        "paired_t": -1.9439723972857608,
-        "paired_p": 0.10951221228010304
+        "mean_p_switch_left": 0.14634210711923015,
+        "paired_t": -2.430416855687789,
+        "paired_p": 0.059350169667881744
       }
     ]
   },
@@ -1025,18 +885,18 @@
     "stratified": {
       "n_animals": 6,
       "mean_right": 0.2564438316124369,
-      "mean_left": 0.3628476627930491,
-      "t": -1.7065960310265604,
-      "p": 0.14860774901378668,
+      "mean_left": 0.30869689145422613,
+      "t": -1.3298296469439346,
+      "p": 0.24100914433404821,
       "per_animal": [
         {
           "Animal_Name": "Coral",
-          "Left": 0.6174279698033592,
+          "Left": 0.21743410076743408,
           "Right": 0.27825297385459163
         },
         {
           "Animal_Name": "Fiona",
-          "Left": 0.12161017128881091,
+          "Left": 0.19669941229179844,
           "Right": 0.2291358750419886
         },
         {
@@ -1064,18 +924,18 @@
     "naive_trial_weighted": {
       "n_animals": 6,
       "mean_right": 0.16591266695745302,
-      "mean_left": 0.242672369912981,
-      "t": -1.5139924106278435,
-      "p": 0.1904492086588035,
+      "mean_left": 0.2131684550554933,
+      "t": -2.64918827523977,
+      "p": 0.04547079431304693,
       "per_animal": [
         {
           "Animal_Name": "Coral",
-          "Left": 0.5257352941176471,
+          "Left": 0.29891304347826086,
           "Right": 0.2204968944099379
         },
         {
           "Animal_Name": "Fiona",
-          "Left": 0.11996251171508904,
+          "Left": 0.16976127320954906,
           "Right": 0.16998191681735986
         },
         {
@@ -1218,7 +1078,7 @@
   },
   "response_manifest": {
     "R1-f_physical_side_persistence_pooled": {
-      "sentence": "Pooling the physical Right- vs. Left-persistence comparison across the 6 reward sequences with data from all 6 animals (rather than 8 separate small tests), animals show a LOWER switch rate after persisting Right than after persisting Left: 0.256 vs. 0.363 (stratified, equal weight per reward_seq; paired t=-1.707, p=0.1486), and 0.166 vs. 0.243 (naive trial-weighted pooling; t=-1.514, p=0.1904) -- both methods agree in direction and magnitude, so this is not an artifact of how the pooling was done.",
+      "sentence": "Pooling the physical Right- vs. Left-persistence comparison across the 6 reward sequences with data from all 6 animals (rather than 8 separate small tests), animals show a LOWER switch rate after persisting Right than after persisting Left: 0.256 vs. 0.309 (stratified, equal weight per reward_seq; paired t=-1.330, p=0.241), and 0.166 vs. 0.213 (naive trial-weighted pooling; t=-2.649, p=0.04547) -- both methods agree in direction and magnitude, so this is not an artifact of how the pooling was done.",
       "pooled_result": {
         "eligible_reward_seqs": [
           "000",
@@ -1231,18 +1091,18 @@
         "stratified": {
           "n_animals": 6,
           "mean_right": 0.2564438316124369,
-          "mean_left": 0.3628476627930491,
-          "t": -1.7065960310265604,
-          "p": 0.14860774901378668,
+          "mean_left": 0.30869689145422613,
+          "t": -1.3298296469439346,
+          "p": 0.24100914433404821,
           "per_animal": [
             {
               "Animal_Name": "Coral",
-              "Left": 0.6174279698033592,
+              "Left": 0.21743410076743408,
               "Right": 0.27825297385459163
             },
             {
               "Animal_Name": "Fiona",
-              "Left": 0.12161017128881091,
+              "Left": 0.19669941229179844,
               "Right": 0.2291358750419886
             },
             {
@@ -1270,18 +1130,18 @@
         "naive_trial_weighted": {
           "n_animals": 6,
           "mean_right": 0.16591266695745302,
-          "mean_left": 0.242672369912981,
-          "t": -1.5139924106278435,
-          "p": 0.1904492086588035,
+          "mean_left": 0.2131684550554933,
+          "t": -2.64918827523977,
+          "p": 0.04547079431304693,
           "per_animal": [
             {
               "Animal_Name": "Coral",
-              "Left": 0.5257352941176471,
+              "Left": 0.29891304347826086,
               "Right": 0.2204968944099379
             },
             {
               "Animal_Name": "Fiona",
-              "Left": 0.11996251171508904,
+              "Left": 0.16976127320954906,
               "Right": 0.16998191681735986
             },
             {
@@ -1309,42 +1169,42 @@
       }
     },
     "R1-f_physical_side_persistence_by_reward_seq": {
-      "sentence": "Per-reward-sequence breakdown (8 sequences, not corrected for multiple comparisons): for the single most common sequence, reward_seq='111' (three consecutive rewards either way, n=3067 right / 2988 left trials, 6 animals), paired t=-1.944, p=0.1095. Full breakdown in part1_physical_side_persistence above; the pooled test above is the primary result.",
+      "sentence": "Per-reward-sequence breakdown (8 sequences, not corrected for multiple comparisons): for the single most common sequence, reward_seq='111' (three consecutive rewards either way, n=3067 right / 2798 left trials, 6 animals), paired t=-2.430, p=0.05935. Full breakdown in part1_physical_side_persistence above; the pooled test above is the primary result.",
       "reward_111_result": {
         "n_animals": 6.0,
         "n_trials_right": 3067.0,
-        "n_trials_left": 2988.0,
+        "n_trials_left": 2798.0,
         "mean_p_switch_right": 0.09778242995993046,
-        "mean_p_switch_left": 0.14138988417173956,
-        "paired_t": -1.9439723972857608,
-        "paired_p": 0.10951221228010304
+        "mean_p_switch_left": 0.14634210711923015,
+        "paired_t": -2.430416855687789,
+        "paired_p": 0.059350169667881744
       },
       "full_summary": [
         {
           "reward_seq": "000",
           "n_animals": 6,
           "n_trials_right": 441,
-          "n_trials_left": 512,
+          "n_trials_left": 410,
           "mean_p_switch_right": 0.5307062384208892,
-          "mean_p_switch_left": 0.538263151988044,
-          "paired_t": -0.0687103697690791,
-          "paired_p": 0.9478833683805845
+          "mean_p_switch_left": 0.5082822549734315,
+          "paired_t": 0.29159190237249005,
+          "paired_p": 0.7823088418577936
         },
         {
           "reward_seq": "001",
           "n_animals": 6,
           "n_trials_right": 45,
-          "n_trials_left": 107,
+          "n_trials_left": 79,
           "mean_p_switch_right": 0.07527777777777778,
-          "mean_p_switch_left": 0.3893662295836209,
-          "paired_t": -3.0979153609564323,
-          "paired_p": 0.026916707124614754
+          "mean_p_switch_left": 0.27759374281113414,
+          "paired_t": -4.2218499390729995,
+          "paired_p": 0.008313024516638507
         },
         {
           "reward_seq": "010",
           "n_animals": 1,
           "n_trials_right": 5,
-          "n_trials_left": 49,
+          "n_trials_left": 34,
           "mean_p_switch_right": 0.4,
           "mean_p_switch_left": 0.25925925925925924,
           "paired_t": NaN,
@@ -1354,27 +1214,27 @@
           "reward_seq": "011",
           "n_animals": 6,
           "n_trials_right": 59,
-          "n_trials_left": 108,
+          "n_trials_left": 81,
           "mean_p_switch_right": 0.08886328725038402,
-          "mean_p_switch_left": 0.2824074074074074,
-          "paired_t": -2.544736427587575,
-          "paired_p": 0.05159543504484731
+          "mean_p_switch_left": 0.19907407407407407,
+          "paired_t": -2.198130064486536,
+          "paired_p": 0.07928038982088904
         },
         {
           "reward_seq": "100",
           "n_animals": 6,
           "n_trials_right": 143,
-          "n_trials_left": 175,
+          "n_trials_left": 149,
           "mean_p_switch_right": 0.4726816079139917,
-          "mean_p_switch_left": 0.4494408162125249,
-          "paired_t": 0.5271969023532304,
-          "paired_p": 0.6206022589932622
+          "mean_p_switch_left": 0.37078435362749085,
+          "paired_t": 0.8303460626060211,
+          "paired_p": 0.4441691940235534
         },
         {
           "reward_seq": "101",
           "n_animals": 1,
           "n_trials_right": 10,
-          "n_trials_left": 46,
+          "n_trials_left": 31,
           "mean_p_switch_right": 0.1,
           "mean_p_switch_left": 0.3125,
           "paired_t": NaN,
@@ -1384,28 +1244,28 @@
           "reward_seq": "110",
           "n_animals": 6,
           "n_trials_right": 175,
-          "n_trials_left": 198,
+          "n_trials_left": 170,
           "mean_p_switch_right": 0.2733516483516484,
-          "mean_p_switch_left": 0.37621848739495795,
-          "paired_t": -1.4241235348834624,
-          "paired_p": 0.21371174493535505
+          "mean_p_switch_left": 0.3501048161199964,
+          "paired_t": -1.877194292653957,
+          "paired_p": 0.11930582842154137
         },
         {
           "reward_seq": "111",
           "n_animals": 6,
           "n_trials_right": 3067,
-          "n_trials_left": 2988,
+          "n_trials_left": 2798,
           "mean_p_switch_right": 0.09778242995993046,
-          "mean_p_switch_left": 0.14138988417173956,
-          "paired_t": -1.9439723972857608,
-          "paired_p": 0.10951221228010304
+          "mean_p_switch_left": 0.14634210711923015,
+          "paired_t": -2.430416855687789,
+          "paired_p": 0.059350169667881744
         }
       ]
     },
     "R1-f_target_identity_choice_history_untestable": {
-      "sentence": "A separate, earlier approach -- jointly conditioning on choice history built from StimuliChosen (TargetA/TargetB, a probability-based label) rather than physical side -- was found UNTESTABLE after excluding low-n codes: every reward_seq retains exactly one target-identity choice code once codes with < 30 pooled trials are dropped (7 of 15 codes), because target-identity choice sequences and reward sequences are nearly collinear in this data. Superseded by the physical-side-persistence result above, which is well-powered and does answer the reviewer's question.",
-      "n_codes_total": 15,
-      "n_codes_dropped_low_n": 7,
+      "sentence": "A separate, earlier approach -- jointly conditioning on choice history built from StimuliChosen (TargetA/TargetB, a probability-based label) rather than physical side -- was found UNTESTABLE after excluding low-n codes: every reward_seq retains exactly one target-identity choice code once codes with < 30 pooled trials are dropped (0 of 8 codes), because target-identity choice sequences and reward sequences are nearly collinear in this data. Superseded by the physical-side-persistence result above, which is well-powered and does answer the reviewer's question.",
+      "n_codes_total": 8,
+      "n_codes_dropped_low_n": 0,
       "min_trials_threshold": 30,
       "untestable": true
     },

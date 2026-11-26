@@ -6,6 +6,16 @@ Ported from _source_archive/by_figure/Fig1/04_LocationBasedShifting.ipynb's
 STAT 3 (lines 5343-5374), and STAT 4 (lines 5376-5403) -- the same
 authoritative section stage 3 (Fig 1 f/h/i) was built from. These three
 stats are the ones that section itself labels "Supp Fig 1F"/"Supp Fig 1G".
+
+Corrected 26 Nov 2026 (definition audit):
+  - prepare_break_analysis_df: the block-transition flag was computed after
+    rows had been dropped, so the first remaining trial of every session had
+    no previous block and was counted as a transition (361 session starts,
+    p(break) about 0.40, added to the real transitions). The flag is now taken
+    on the full trial sequence, from BlockCount.
+  - pre_block_change_accuracy: the window took positions -6 to -2 and skipped
+    the last trial before the change (-1). It now takes -pre_window to -1, and
+    reports the animal mean +/- SEM beside the trial-pooled values.
 """
 
 import numpy as np
@@ -25,9 +35,9 @@ def pre_block_change_accuracy(df, pre_window):
     records = []
     for session_id in df["Session_ID"].unique():
         session_data = df[df["Session_ID"] == session_id].sort_values("Trial")
-        block_arr = session_data["Block"].values
-        for i in range(len(session_data) - 1):
-            if block_arr[i] != block_arr[i + 1]:
+        block_arr = session_data["BlockCount"].values
+        for i in range(1, len(session_data)):
+            if block_arr[i] != block_arr[i - 1]:  # trial i opens a new block (position 0)
                 for rel_pos in range(-pre_window, 0):
                     abs_pos = i + rel_pos
                     if 0 <= abs_pos < len(session_data):
@@ -49,6 +59,8 @@ def pre_block_change_accuracy(df, pre_window):
         "mean": float(pre_block.mean()),
         "sem": float(scipy_stats.sem(pre_block)),
         "wilcoxon_p_vs_chance_per_animal": float(p_val),
+        "animal_mean": float(pre_per_animal.mean()),
+        "animal_sem": float(pre_per_animal.sem()),
         # Added for plotting fidelity only (per-animal points overlaid on the
         # summary bar, matching the per-animal-scatter-over-bar convention
         # used throughout 04_LocationBasedShifting.ipynb -- e.g. its
@@ -63,16 +75,15 @@ def prepare_break_analysis_df(df, bout_iti_threshold):
     and block-transition flags -- shared prep for STAT 3 and STAT 4.
     Ported from lines 5261-5266, 5320, 5347-5351, 5380-5381."""
     d = df.sort_values(["Session_ID", "Trial"]).copy()
+    d["prev_block"] = d.groupby("Session_ID")["BlockCount"].shift(1)
+    d["block_transition"] = (d["prev_block"].notna() & (d["BlockCount"] != d["prev_block"])).astype(int)
+    d["prev_outcome"] = d.groupby("Session_ID")["Outcome"].shift(1)
     d["Prev_StartTime"] = d.groupby("Session_ID")["AbsoluteTrialStartTime"].shift(1)
     d["ITI_calc"] = (d["AbsoluteTrialStartTime"] - d["Prev_StartTime"]) / 1000
-    d = d[d["ITI_calc"].notna()].copy()
+    # All shifts are taken on the full trial sequence, before any row is dropped.
+    d = d[d["ITI_calc"].notna() & d["prev_outcome"].notna()].copy()
 
     d["is_break"] = (d["ITI_calc"] >= bout_iti_threshold).astype(int)
-    d["prev_outcome"] = d.groupby("Session_ID")["Outcome"].shift(1)
-    d = d[d["prev_outcome"].notna()].copy()
-
-    d["prev_block"] = d.groupby("Session_ID")["Block"].shift(1)
-    d["block_transition"] = (d["Block"] != d["prev_block"]).astype(int)
     return d
 
 

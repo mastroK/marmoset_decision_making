@@ -340,11 +340,13 @@ def plot_reversal_alignment(summary_df, config, out_path):
 
 def _transition_lines(ax, session, trans, alpha, zorder):
     """A line at the first trial of each block after the first (in time order),
-    styled by that transition's type (classify_transitions: to_block = block label)."""
+    styled by that transition's type (classify_transitions: to_block = BlockCount)."""
     kind = dict(zip(trans["to_block"], trans["transition_type"]))
-    starts = session.groupby("BlockCount").agg(x=("continuous_trial", "min"), label=("Block", "first")).iloc[1:]
-    for _, r in starts.iterrows():
-        cued = kind.get(r["label"], "UNCUED") == "CUED"
+    starts = session.groupby("BlockCount").agg(x=("continuous_trial", "min")).iloc[1:]
+    for bc, r in starts.iterrows():
+        if bc not in kind:  # e.g. a shaping block: no task transition
+            continue
+        cued = kind[bc] == "CUED"
         ax.axvline(r["x"] - 0.5, color=CUED_COLOR if cued else UNCUED_COLOR,
                    linestyle="-" if cued else "--", linewidth=2, alpha=alpha, zorder=zorder)
 
@@ -372,7 +374,7 @@ def plot_exemplar_session(session_data, session_trans, config, out_path):
     d = d[d["BlockCount"].isin(keep)].reset_index(drop=True)
     d["continuous_trial"] = range(len(d))
     first_trial = d.groupby("BlockCount")["continuous_trial"].min()
-    session_trans = session_trans[session_trans["to_block"].isin(d["Block"].unique())]
+    session_trans = session_trans[session_trans["to_block"].isin(d["BlockCount"].unique())]
     blocks = keep
     n = len(d)
 
@@ -459,7 +461,7 @@ def plot_exemplar_session(session_data, session_trans, config, out_path):
         clean_axes(ax)
         ax.tick_params(axis="both", labelsize=fs, length=tl)
 
-    record(out_path, d[["continuous_trial", "Block", "PhysicalChoice", "Outcome", "ITI_calc", "rolling_accuracy"]],
+    record(out_path, d[["continuous_trial", "BlockCount", "Block", "PhysicalChoice", "Outcome", "ITI_calc", "rolling_accuracy"]],
            note=f"Exemplar session {d['Session_ID'].iloc[0]}: one row per trial (choice location, outcome, ITI in s, "
                 f"{win}-trial centred rolling accuracy); transitions in the transitions sheet")
     record(out_path, session_trans, suffix="transitions",

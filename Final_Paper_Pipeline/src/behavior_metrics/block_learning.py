@@ -20,7 +20,17 @@ exploratory analysis in the same notebook. `trials_to_criterion_consecutive`
 was removed; `trials_to_criterion_rolling` (below) reuses Fig 2/3's shared
 rolling-window rule (behavior_metrics/criterion.py) instead, which is what
 the manuscript's own legend actually describes.
+
+Corrected 26 Nov 2026 (definition audit): blocks are now identified by
+`BlockCount`, the true block index. The ported code used `Block`, a stimulus-
+set label that repeats within a session, so separate blocks sharing a label
+were merged into one "block" (94 of 349 longest blocks were two or more real
+blocks joined), inflating block length and distorting panels b-c.
+`session_accuracy_trajectory` (panel d, "whole-session accuracy") now uses
+every trial of the session; the ported code used only the longest block.
 """
+
+BLOCK_COL = "BlockCount"
 
 import numpy as np
 import pandas as pd
@@ -34,8 +44,8 @@ def summarize_blocks(df):
     records = []
     for session_id in df["Session_ID"].unique():
         session_df = df[df["Session_ID"] == session_id].sort_values("Trial")
-        for block_num in session_df["Block"].unique():
-            block_df = session_df[session_df["Block"] == block_num]
+        for block_num in session_df[BLOCK_COL].unique():
+            block_df = session_df[session_df[BLOCK_COL] == block_num]
             records.append({
                 "session_id": session_id,
                 "animal": block_df["Animal_Name"].iloc[0],
@@ -76,7 +86,7 @@ def within_block_learning_curve(df, long_blocks_filtered, trial_bin_size):
     records = []
     for _, block_info in long_blocks_filtered.iterrows():
         block_trials = df[
-            (df["Session_ID"] == block_info["session_id"]) & (df["Block"] == block_info["block"])
+            (df["Session_ID"] == block_info["session_id"]) & (df[BLOCK_COL] == block_info["block"])
         ].sort_values("Trial").copy()
         block_trials["trial_in_block"] = range(len(block_trials))
         for _, trial in block_trials.iterrows():
@@ -113,7 +123,7 @@ def trials_to_criterion_rolling(df, long_blocks_filtered, criterion_accuracy, cr
         ["session_id", "to_block", "animal"]
     ]
     return _criterion.trials_to_criterion(
-        df, transitions_df, accuracy_col, criterion_accuracy, criterion_window, block_col="Block"
+        df, transitions_df, accuracy_col, criterion_accuracy, criterion_window, block_col=BLOCK_COL
     )
 
 
@@ -123,7 +133,7 @@ def asymptotic_performance(df, long_blocks_filtered, asymptote_window):
     records = []
     for _, block_info in long_blocks_filtered.iterrows():
         block_trials = df[
-            (df["Session_ID"] == block_info["session_id"]) & (df["Block"] == block_info["block"])
+            (df["Session_ID"] == block_info["session_id"]) & (df[BLOCK_COL] == block_info["block"])
         ].sort_values("Trial")
         if len(block_trials) >= asymptote_window:
             asymptote_trials = block_trials.tail(asymptote_window)
@@ -138,9 +148,11 @@ def asymptotic_performance(df, long_blocks_filtered, asymptote_window):
 
 
 def session_accuracy_trajectory(df, long_blocks_filtered):
-    """Chronological per-session accuracy (restricted to trials from
-    qualifying long blocks), per animal, with a 0-indexed session_number.
-    Ported from lines 761-802."""
+    """Chronological per-session accuracy over ALL trials of each session, per
+    animal, with a 0-indexed session_number. Sessions are those with a
+    qualifying long block (the panel b-c session set). Ported from lines
+    761-802, which restricted the accuracy to the longest block's trials even
+    though the panel and text call it whole-session accuracy."""
     records = []
     for animal in long_blocks_filtered["animal"].unique():
         animal_blocks = long_blocks_filtered[long_blocks_filtered["animal"] == animal].copy()
@@ -156,9 +168,7 @@ def session_accuracy_trajectory(df, long_blocks_filtered):
 
         for session_id in unique_sessions:
             session_blocks = animal_blocks[animal_blocks["session_id"] == session_id]
-            session_trials = df[
-                (df["Session_ID"] == session_id) & (df["Block"].isin(session_blocks["block"]))
-            ]
+            session_trials = df[df["Session_ID"] == session_id]
             records.append({
                 "animal": animal,
                 "session_id": session_id,

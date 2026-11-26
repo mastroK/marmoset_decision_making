@@ -22,9 +22,15 @@ Bout definition (reproduces the submitted panels exactly on the pipeline data):
     or the block differs from the previous kept trial's block.
   - Bouts shorter than min_bout_trials (10) are dropped.
   - Bout type: 'first' for the first kept bout of a session; otherwise
-    'block_transition' if its block differs from the previous kept trial's
-    block (that is, the last trial of the previous KEPT bout), else
+    'block_transition' if its first trial is the first trial of a block, else
     'iti_break'.
+  Blocks are identified by BlockCount (the true block index).
+
+Corrected 26 Nov 2026 (definition audit): the ported code typed a bout
+'block_transition' when its block differed from that of the previous KEPT
+trial. When the bout that opened a block was shorter than min_bout_trials and
+dropped, the next kept bout started mid-block yet was typed 'block_transition'
+(27% of those bouts). It also used the repeating `Block` label.
 Panel h uses 'iti_break' bouts and panel i 'block_transition' bouts, each in
 sessions with at least min_bouts_per_session of that type (3 for both; the
 submitted panel h used 70 sessions with >= 3, which is what reproduces it, not
@@ -44,12 +50,13 @@ def kept_bouts(df, bout_iti_threshold, max_iti, min_bout_trials):
     sorted by session and trial. Also returns the number of bouts before the
     length filter."""
     t = df.sort_values(["Session_ID", "Trial"]).reset_index(drop=True).copy()
+    t["Block_Start"] = t["BlockCount"] != t.groupby("Session_ID")["BlockCount"].shift(1)
     prev = t.groupby("Session_ID")["AbsoluteTrialStartTime"].shift(1)
     t["ITI"] = (t["AbsoluteTrialStartTime"] - prev) / 1000
     t = t.dropna(subset=["ITI"])
     t = t[t["ITI"] <= max_iti].reset_index(drop=True)
-    prev_block = t.groupby("Session_ID")["Block"].shift(1)
-    t["Is_Break"] = (t["ITI"] > bout_iti_threshold) | (t["Block"] != prev_block)
+    prev_block = t.groupby("Session_ID")["BlockCount"].shift(1)
+    t["Is_Break"] = (t["ITI"] > bout_iti_threshold) | (t["BlockCount"] != prev_block)
     t["Bout_ID"] = t.groupby("Session_ID")["Is_Break"].cumsum()
     t["Trial_in_Bout"] = t.groupby(["Session_ID", "Bout_ID"]).cumcount()
     lengths = t.groupby(["Session_ID", "Bout_ID"])["Trial"].transform("size")
@@ -57,11 +64,9 @@ def kept_bouts(df, bout_iti_threshold, max_iti, min_bout_trials):
     k = t[lengths >= min_bout_trials].reset_index(drop=True)
 
     starts = k[k["Trial_in_Bout"] == 0].copy()
-    prev_kept_block = k.groupby("Session_ID")["Block"].shift(1).loc[starts.index]
     first_of_session = ~starts["Session_ID"].duplicated()
     starts["Bout_Type"] = np.where(first_of_session, "first",
-                                   np.where(starts["Block"].values != prev_kept_block.values,
-                                            "block_transition", "iti_break"))
+                                   np.where(starts["Block_Start"].values, "block_transition", "iti_break"))
     k = k.merge(starts[["Session_ID", "Bout_ID", "Bout_Type"]], on=["Session_ID", "Bout_ID"], how="left")
     return k, n_bouts_all
 
@@ -87,7 +92,7 @@ def representative_session_trace(kept, min_bouts_session, min_bouts_example, exa
     session_id = good.index[example_index] if len(good) > example_index else good.index[0]
     d = kept[kept["Session_ID"] == session_id].sort_values("Trial").reset_index(drop=True).copy()
     d["bout_num"] = d["Bout_ID"]
-    d["block_change"] = d["Block"] != d["Block"].shift(1)
+    d["block_change"] = d["BlockCount"] != d["BlockCount"].shift(1)
     d.loc[0, "block_change"] = False
     d["rolling_accuracy"] = d["Outcome"].rolling(rolling_window, min_periods=1, center=True).mean()
     return d, session_id

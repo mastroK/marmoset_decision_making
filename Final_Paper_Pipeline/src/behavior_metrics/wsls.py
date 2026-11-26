@@ -14,15 +14,33 @@ import pandas as pd
 from scipy import stats
 
 
-def win_stay_lose_shift_by_session(df):
-    """df must have Session_ID, Animal_Name, Block, Trial, Outcome,
-    PhysicalSwitch. Returns one row per session: session_id, animal,
-    win_stay, lose_shift, n_win, n_lose.
+def win_stay_lose_shift_by_session(df, exclude_col=None, skip_col=None):
+    """df must have Session_ID, Animal_Name, Trial, Outcome, PhysicalSwitch.
+    Returns one row per session: session_id, animal, win_stay, lose_shift,
+    n_win, n_lose.
+
+    The previous outcome is that of trial t-1 of the same session (sorted by
+    Session_ID, Trial). Corrected 26 Nov 2026: the ported code sorted by
+    Session_ID, Block, Trial before shifting, and `Block` is a label that
+    repeats within a session, so at block starts the "previous" outcome could
+    come from many trials earlier.
+
+    exclude_col: optional boolean column; flagged trials are neither scored nor
+        used as the previous trial (e.g. Fig 2 shaping trials).
+    skip_col: optional boolean column; flagged trials are not scored but still
+        serve as the previous trial (e.g. Fig 2's first trial after a cued
+        transition, where the stimuli moved and a location switch is forced).
     """
-    d = df[df["PhysicalSwitch"].notna()].copy()
-    d = d.sort_values(["Session_ID", "Block", "Trial"]).reset_index(drop=True)
+    d = df.sort_values(["Session_ID", "Trial"]).copy()
     d["Prev_Outcome"] = d.groupby("Session_ID")["Outcome"].shift(1)
-    d = d[d["Prev_Outcome"].notna()].copy()
+    keep = d["PhysicalSwitch"].notna() & d["Prev_Outcome"].notna()
+    if exclude_col is not None:
+        ex = d[exclude_col].fillna(False).astype(bool)
+        prev_ex = ex.groupby(d["Session_ID"]).shift(1).fillna(False).astype(bool)
+        keep &= ~ex & ~prev_ex
+    if skip_col is not None:
+        keep &= ~d[skip_col].fillna(False).astype(bool)
+    d = d[keep].copy()
 
     records = []
     for session_id in d["Session_ID"].unique():

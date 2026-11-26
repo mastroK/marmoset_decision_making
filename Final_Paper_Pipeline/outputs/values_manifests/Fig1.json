@@ -16,41 +16,46 @@
     "Zazu"
   ],
   "n_qualifying_blocks": 349,
-  "within_block_learning_first_bin_accuracy": 0.5081184336198663,
+  "block_length": {
+    "mean_all_blocks": 28.199078993978038,
+    "n_blocks": 2823,
+    "mean_excluding_last_block_of_session": 28.91219512195122
+  },
+  "within_block_learning_first_bin_accuracy": 0.4804202483285578,
   "within_block_learning_last_bin_accuracy": 0.5,
   "trials_to_criterion": {
     "n_sessions_total": 349,
-    "n_reached": 318,
-    "pct_reached": 91.11747851002865,
-    "mean": 8.817610062893081,
-    "sem": 0.28676022827893327,
+    "n_reached": 317,
+    "pct_reached": 90.83094555873924,
+    "mean": 9.170347003154575,
+    "sem": 0.2915164555336111,
     "n_animals": 10,
-    "mean_per_animal": 8.730418446644858,
-    "sem_per_animal": 0.45071964099390055
+    "mean_per_animal": 9.000503428971117,
+    "sem_per_animal": 0.43368142885755284
   },
   "late_accuracy": {
     "n_sessions": 349,
-    "mean": 0.748997134670487,
-    "sem": 0.014060901933667396,
+    "mean": 0.7595988538681947,
+    "sem": 0.013635244815981825,
     "n_animals": 10,
-    "mean_per_animal": 0.7449245884067118,
-    "sem_per_animal": 0.024881409716392668
+    "mean_per_animal": 0.7538367788862629,
+    "sem_per_animal": 0.024362847966510986
   },
   "session_bins": {
-    "bin0_mean": 0.7246507612849945,
-    "bin0_sem": 0.03275057590892238,
+    "bin0_mean": 0.7641285312518309,
+    "bin0_sem": 0.022551013329771816,
     "bin0_n": 50.0,
-    "bin1_mean": 0.6712588094110988,
-    "bin1_sem": 0.024644660343997725,
+    "bin1_mean": 0.728908027270184,
+    "bin1_sem": 0.01701514436803621,
     "bin1_n": 50.0,
-    "bin1_per_animal_mean": 0.6712588094110988,
-    "bin1_per_animal_sem": 0.026211960224475715,
+    "bin1_per_animal_mean": 0.7289080272701841,
+    "bin1_per_animal_sem": 0.022293269952649804,
     "n_animals": 10.0,
-    "mannwhitney_p_bin0_vs_bin1": 0.06556923132623889,
+    "mannwhitney_p_bin0_vs_bin1": 0.08418435628780345,
     "wilcoxon_p_bin1_vs_chance_per_animal": 0.001953125
   },
-  "asymptotic_accuracy_overall_mean": 0.7400887573964497,
-  "asymptotic_accuracy_overall_sem": 0.01136377596053545,
+  "asymptotic_accuracy_overall_mean": 0.7458579881656805,
+  "asymptotic_accuracy_overall_sem": 0.011109819990351055,
   "iti": {
     "n_trials": 79118,
     "mean": 13.20193245834576,
@@ -173,45 +178,45 @@
   "bout_start_vs_end": [
     {
       "bout_rank": 1,
-      "n_bouts": 70,
-      "n_bouts_with_end": 70,
+      "n_bouts": 195,
+      "n_bouts_with_end": 195,
       "n_animals": 10,
-      "start_mean": 0.6904761904761905,
-      "start_sem": 0.04307131517079455,
-      "end_mean": 0.789367605344496,
-      "end_sem": 0.032953967303111384,
-      "wilcoxon_p_sessions": 0.030854538697971782,
-      "animal_start_mean": 0.7013492063492064,
-      "animal_end_mean": 0.7864374780097819,
-      "wilcoxon_p_animals": 0.1953125
+      "start_mean": 0.7504273504273503,
+      "start_sem": 0.02378959148917771,
+      "end_mean": 0.7977986957956809,
+      "end_sem": 0.018435194545026866,
+      "wilcoxon_p_sessions": 0.07574072408127393,
+      "animal_start_mean": 0.7500098162794446,
+      "animal_end_mean": 0.8148513832611745,
+      "wilcoxon_p_animals": 0.10546875
     },
     {
       "bout_rank": 2,
-      "n_bouts": 70,
-      "n_bouts_with_end": 70,
+      "n_bouts": 195,
+      "n_bouts_with_end": 195,
       "n_animals": 10,
-      "start_mean": 0.7571428571428571,
-      "start_sem": 0.039505471063032,
-      "end_mean": 0.8548831839998913,
-      "end_sem": 0.025050852062637255,
-      "wilcoxon_p_sessions": 0.03527315656827573,
-      "animal_start_mean": 0.7889285714285714,
-      "animal_end_mean": 0.8483318420015126,
-      "wilcoxon_p_animals": 0.25
+      "start_mean": 0.7880341880341881,
+      "start_sem": 0.021346892853287315,
+      "end_mean": 0.8319534893163372,
+      "end_sem": 0.017329027867987394,
+      "wilcoxon_p_sessions": 0.06125425142974478,
+      "animal_start_mean": 0.7845926244030481,
+      "animal_end_mean": 0.8175737784971135,
+      "wilcoxon_p_animals": 0.193359375
     },
     {
       "bout_rank": 3,
-      "n_bouts": 70,
-      "n_bouts_with_end": 70,
+      "n_bouts": 195,
+      "n_bouts_with_end": 195,
       "n_animals": 10,
-      "start_mean": 0.819047619047619,
-      "start_sem": 0.0330113603116516,
-      "end_mean": 0.844873838013596,
-      "end_sem": 0.027501935245344274,
-      "wilcoxon_p_sessions": 0.5805035550820213,
-      "animal_start_mean": 0.7506481481481482,
-      "animal_end_mean": 0.8375412141739679,
-      "wilcoxon_p_animals": 0.193359375
+      "start_mean": 0.7743589743589744,
+      "start_sem": 0.023034295519317197,
+      "end_mean": 0.8235028144238611,
+      "end_sem": 0.017988332104961546,
+      "wilcoxon_p_sessions": 0.08580488285580237,
+      "animal_start_mean": 0.7765184962624401,
+      "animal_end_mean": 0.7852450941398865,
+      "wilcoxon_p_animals": 1.0
     }
   ],
   "bout_length_kruskal": {
@@ -221,27 +226,27 @@
       3
     ],
     "means": [
-      20.857142857142858,
-      18.357142857142858,
-      16.0
+      18.882051282051282,
+      17.8,
+      18.03076923076923
     ],
     "medians": [
-      17.0,
-      15.5,
-      14.0
+      16.0,
+      15.0,
+      15.0
     ],
     "sems": [
-      2.5834547394929483,
-      1.0871041011910416,
-      0.8449092469672503
+      1.0247310263838547,
+      0.6823789457779494,
+      0.6752647121874881
     ],
     "n_per_rank": [
-      70,
-      70,
-      70
+      195,
+      195,
+      195
     ],
-    "h_stat": 4.591658175701125,
-    "p_value": 0.10067788784278944
+    "h_stat": 2.7889359129933826,
+    "p_value": 0.24796492940743953
   },
   "bout_definition": {
     "bout_iti_threshold": 15,
@@ -252,54 +257,54 @@
     "bout_end_from_trial": 7
   },
   "reengagement": {
-    "n_bouts_total": 693,
+    "n_bouts_total": 540,
     "n_animals": 10,
-    "frac_reached_criterion": 0.9682539682539683,
-    "mean_trials_to_criterion": 5.412816691505216,
-    "sem_trials_to_criterion": 0.10227574620282859
+    "frac_reached_criterion": 0.9685185185185186,
+    "mean_trials_to_criterion": 5.435946462715105,
+    "sem_trials_to_criterion": 0.11121259707172394
   },
   "reengagement_start_vs_end": [
     {
       "bout_rank": 1,
-      "n_bouts": 231,
-      "n_bouts_with_end": 231,
+      "n_bouts": 180,
+      "n_bouts_with_end": 180,
       "n_animals": 10,
-      "start_mean": 0.5930735930735931,
-      "start_sem": 0.026260006253541465,
-      "end_mean": 0.8486090867142104,
-      "end_sem": 0.012696816936664716,
-      "wilcoxon_p_sessions": 7.694286196971798e-16,
-      "animal_start_mean": 0.6145899019833376,
-      "animal_end_mean": 0.8513407200055113,
-      "wilcoxon_p_animals": 0.001953125
+      "start_mean": 0.5407407407407407,
+      "start_sem": 0.029026026449243892,
+      "end_mean": 0.8658234493748592,
+      "end_sem": 0.012784109006028329,
+      "wilcoxon_p_sessions": 1.2782409107746542e-16,
+      "animal_start_mean": 0.54985060038773,
+      "animal_end_mean": 0.8559468670662463,
+      "wilcoxon_p_animals": 0.005859375
     },
     {
       "bout_rank": 2,
-      "n_bouts": 231,
-      "n_bouts_with_end": 231,
+      "n_bouts": 180,
+      "n_bouts_with_end": 180,
       "n_animals": 10,
-      "start_mean": 0.6103896103896104,
-      "start_sem": 0.0255608435575523,
-      "end_mean": 0.8371583189610261,
-      "end_sem": 0.013781082251058266,
-      "wilcoxon_p_sessions": 2.1862148512515235e-13,
-      "animal_start_mean": 0.6368365550729148,
-      "animal_end_mean": 0.816705641470681,
-      "wilcoxon_p_animals": 0.00390625
+      "start_mean": 0.6055555555555555,
+      "start_sem": 0.029998160736316837,
+      "end_mean": 0.8498466802318537,
+      "end_sem": 0.01575374083726335,
+      "wilcoxon_p_sessions": 4.873421209389115e-13,
+      "animal_start_mean": 0.6669560545759962,
+      "animal_end_mean": 0.7975885274372191,
+      "wilcoxon_p_animals": 0.193359375
     },
     {
       "bout_rank": 3,
-      "n_bouts": 231,
-      "n_bouts_with_end": 231,
+      "n_bouts": 180,
+      "n_bouts_with_end": 180,
       "n_animals": 10,
-      "start_mean": 0.6089466089466089,
-      "start_sem": 0.025750690221306525,
-      "end_mean": 0.8503532474111096,
-      "end_sem": 0.01353375469160615,
-      "wilcoxon_p_sessions": 2.5191529026123984e-16,
-      "animal_start_mean": 0.6059375690694957,
-      "animal_end_mean": 0.7930873404004103,
-      "wilcoxon_p_animals": 0.005859375
+      "start_mean": 0.5592592592592592,
+      "start_sem": 0.030018909776545765,
+      "end_mean": 0.8503875113074811,
+      "end_sem": 0.01424334015462889,
+      "wilcoxon_p_sessions": 4.2882801632079016e-15,
+      "animal_start_mean": 0.5337619570358411,
+      "animal_end_mean": 0.7403718304715543,
+      "wilcoxon_p_animals": 0.07421875
     }
   ],
   "reengagement_bout_length_kruskal": {
@@ -309,9 +314,9 @@
       3
     ],
     "means": [
-      25.216450216450216,
-      23.12121212121212,
-      22.658008658008658
+      24.772222222222222,
+      23.555555555555557,
+      22.394444444444446
     ],
     "medians": [
       20.0,
@@ -319,16 +324,16 @@
       20.0
     ],
     "sems": [
-      0.8546016700646405,
-      0.7498366226545172,
-      0.687578788449215
+      0.8777839654371793,
+      0.7319617367041097,
+      0.7917363870984025
     ],
     "n_per_rank": [
-      231,
-      231,
-      231
+      180,
+      180,
+      180
     ],
-    "h_stat": 6.333363750448294,
-    "p_value": 0.042143202567083864
+    "h_stat": 6.178740972635392,
+    "p_value": 0.045530607525310365
   }
 }
